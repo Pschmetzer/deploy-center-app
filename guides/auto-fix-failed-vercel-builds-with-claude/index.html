@@ -114,7 +114,7 @@
     "name": "Is my build log sent anywhere?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "To Claude under your own account, with recognized secrets masked: the claude CLI on your Mac, or your Claude Code routine if you chose the cloud. Deploy Center has no server of its own."
+     "text": "To Claude under your own account, with recognized secrets masked: the claude CLI on your Mac, or your Claude Code routine if you chose the cloud. The log does not go to a server of ours."
     }
    },
    {
@@ -231,7 +231,7 @@ deploys autofix routine trig_XXXXXXXX</code></pre>
 <h2 id="faq">Questions</h2>
   <details><summary>How do I fix a failed Vercel build with AI?</summary><p>Give the agent the error lines from the build log and the commit. Deploy Center does this for you: Copy for Claude for one failure, or Autofix, which hands failed builds to Claude and opens a fix PR.</p></details>
   <details><summary>Does Autofix merge or deploy by itself?</summary><p>Autofix itself never merges, but with pull request auto-merge switched on, Deploy Center merges the fix PR without a review. If its fix PR is merged and the build is still red, Deploy Center deploys exactly that commit itself.</p></details>
-  <details><summary>Is my build log sent anywhere?</summary><p>To Claude under your own account, with recognized secrets masked: the claude CLI on your Mac, or your Claude Code routine if you chose the cloud. Deploy Center has no server of its own.</p></details>
+  <details><summary>Is my build log sent anywhere?</summary><p>To Claude under your own account, with recognized secrets masked: the claude CLI on your Mac, or your Claude Code routine if you chose the cloud. The log does not go to a server of ours.</p></details>
   <details><summary>Does it work for Render?</summary><p>Yes. Failed builds, failed pre-deploy commands and failed updates are handed over (build_failed, pre_deploy_failed, update_failed); cancelled deploys are not.</p></details>
 
 <div class="ctabox">

@@ -54,14 +54,14 @@
   &lt;details&gt;&lt;summary&gt;Ist ein Rollback kostenlos?&lt;/summary&gt;&lt;p&gt;Ja. Laut Netlify verbraucht ein Rollback auf einen früheren Produktions-Deploy keine Credits.&lt;/p&gt;&lt;/details&gt;</content>
   </entry>
   <entry>
-    <title>Keine Telemetrie, kein Server: wie die Update-Prüfung läuft</title>
+    <title>Keine Telemetrie: wie die Update-Prüfung läuft</title>
     <link href="https://deploycenter.app/de/blog/updates-ohne-telemetrie-und-ohne-server/"/>
     <id>https://deploycenter.app/de/blog/updates-ohne-telemetrie-und-ohne-server/</id>
     <published>2026-12-24T00:00:00Z</published>
     <updated>2026-12-30T00:00:00Z</updated>
-    <summary>Deploy Center hat keinen Server und keine Telemetrie und aktualisiert sich doch selbst. Was die Prüfung sendet, was GitHub sieht und wie du sie abschaltest.</summary>
-    <content type="html">&lt;h1&gt;Keine Telemetrie, kein Server: wie die Update-Prüfung läuft&lt;/h1&gt;
-&lt;p class=&quot;answer&quot;&gt;Einmal am Tag liest Deploy Center eine statische Datei, &lt;code&gt;deploycenter.app/appcast.xml&lt;/code&gt;, und vergleicht die Version darin mit der eigenen. Es gibt keinen Server von uns, der dich zählen könnte, kein Konto und kein Systemprofil in der Anfrage. Eine neue Version kommt von GitHub Releases und wird nur installiert, wenn ihre Signatur zum Schlüssel in der App passt.&lt;/p&gt;
+    <summary>Deploy Center sendet keine Telemetrie und aktualisiert sich selbst. Was die Prüfung sendet, was GitHub sieht und wie du sie abschaltest.</summary>
+    <content type="html">&lt;h1&gt;Keine Telemetrie: wie die Update-Prüfung läuft&lt;/h1&gt;
+&lt;p class=&quot;answer&quot;&gt;Einmal am Tag liest Deploy Center eine statische Datei, &lt;code&gt;deploycenter.app/appcast.xml&lt;/code&gt;, und vergleicht die Version darin mit der eigenen. Die Anfrage geht an GitHub Pages, nicht an einen Server von uns, ohne Konto und ohne Systemprofil. Eine neue Version kommt von GitHub Releases und wird nur installiert, wenn ihre Signatur zum Schlüssel in der App passt.&lt;/p&gt;
 
 
 
@@ -83,7 +83,8 @@
 &lt;p&gt;Wer die Website ändern könnte, könnte ein Update ankündigen. Signieren könnte er es nicht.&lt;/p&gt;
 
 &lt;h2 id=&quot;cost&quot;&gt;Was uns das kostet&lt;/h2&gt;
-&lt;p&gt;Wir wissen nicht, wie viele die App nutzen, welche Anbieter sie verbinden oder wo sie hängen bleiben. Von einem Absturz erfahren wir, wenn uns jemand schreibt. Für ein Werkzeug, das Deploy-Schlüssel hält, ist das richtig herum: Du sollst keinem Versprechen über Daten trauen müssen, die deinen Mac nie verlassen mussten.&lt;/p&gt;
+&lt;p&gt;Aus der Update-Prüfung erfahren wir nicht, wie viele die App nutzen, welche Anbieter sie verbinden oder wo sie hängen bleiben. Von einem Absturz erfahren wir, wenn uns jemand schreibt. Für ein Werkzeug, das Deploy-Schlüssel hält, ist das richtig herum: Du sollst keinem Versprechen über Daten trauen müssen, die deinen Mac nie verlassen mussten.&lt;/p&gt;
+&lt;p&gt;Der Lizenzschlüssel ist von der Update-Prüfung getrennt: Die Mac-App aus unserem Download sendet unserem Lizenzserver den Schlüssel und wenige Angaben zum Mac, wir sehen also, welche Macs aktiviert sind. Die &lt;a href=&quot;https://deploycenter.app/datenschutz.html&quot;&gt;Datenschutzerklärung&lt;/a&gt; nennt sie.&lt;/p&gt;
 
 &lt;h2 id=&quot;yourself&quot;&gt;Prüf es selbst&lt;/h2&gt;
 &lt;ul&gt;

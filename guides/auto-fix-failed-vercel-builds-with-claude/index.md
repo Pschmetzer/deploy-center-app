@@ -79,7 +79,7 @@ Autofix itself never merges, but with pull request auto-merge switched on, Deplo
 
 ### Is my build log sent anywhere?
 
-To Claude under your own account, with recognized secrets masked: the claude CLI on your Mac, or your Claude Code routine if you chose the cloud. Deploy Center has no server of its own.
+To Claude under your own account, with recognized secrets masked: the claude CLI on your Mac, or your Claude Code routine if you chose the cloud. The log does not go to a server of ours.
 
 ### Does it work for Render?
 

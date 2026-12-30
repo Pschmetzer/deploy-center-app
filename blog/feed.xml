@@ -54,14 +54,14 @@
   &lt;details&gt;&lt;summary&gt;Is a rollback free?&lt;/summary&gt;&lt;p&gt;Yes. Netlify says rolling back to a previous production deploy uses no credits.&lt;/p&gt;&lt;/details&gt;</content>
   </entry>
   <entry>
-    <title>No telemetry, no server: how the update check works</title>
+    <title>No telemetry: how the update check works</title>
     <link href="https://deploycenter.app/blog/updates-without-telemetry-or-a-server/"/>
     <id>https://deploycenter.app/blog/updates-without-telemetry-or-a-server/</id>
     <published>2026-12-24T00:00:00Z</published>
     <updated>2026-12-30T00:00:00Z</updated>
-    <summary>Deploy Center has no server and no telemetry, yet it updates itself. What the daily check sends, what GitHub sees, how a download is verified, how to stop it.</summary>
-    <content type="html">&lt;h1&gt;No telemetry, no server: how the update check works&lt;/h1&gt;
-&lt;p class=&quot;answer&quot;&gt;Once a day Deploy Center reads one static file, &lt;code&gt;deploycenter.app/appcast.xml&lt;/code&gt;, and compares the version in it with its own. There is no server of ours that could count you, no account and no system profile in the request. A new version comes from GitHub Releases and is installed only when its signature matches the key inside the app.&lt;/p&gt;
+    <summary>Deploy Center sends no telemetry, and it updates itself. What the daily check sends, what GitHub sees, how a download is verified, how to stop it.</summary>
+    <content type="html">&lt;h1&gt;No telemetry: how the update check works&lt;/h1&gt;
+&lt;p class=&quot;answer&quot;&gt;Once a day Deploy Center reads one static file, &lt;code&gt;deploycenter.app/appcast.xml&lt;/code&gt;, and compares the version in it with its own. The request goes to GitHub Pages, not to a server of ours, with no account and no system profile. A new version comes from GitHub Releases and is installed only when its signature matches the key inside the app.&lt;/p&gt;
 
 
 
@@ -83,7 +83,8 @@
 &lt;p&gt;Someone who could change the website could announce an update. They could not sign it.&lt;/p&gt;
 
 &lt;h2 id=&quot;cost&quot;&gt;What it costs us&lt;/h2&gt;
-&lt;p&gt;We do not know how many people use the app, which hosts they connect or where they get stuck. We learn about a crash when somebody writes to us. For a tool that holds deploy keys, that is the right way round: you should not have to trust a promise about data that never needed to leave your Mac.&lt;/p&gt;
+&lt;p&gt;We do not learn from the update check how many people use the app, which hosts they connect or where they get stuck. We learn about a crash when somebody writes to us. For a tool that holds deploy keys, that is the right way round: you should not have to trust a promise about data that never needed to leave your Mac.&lt;/p&gt;
+&lt;p&gt;The license key is separate from the update check: the Mac app from our download sends our license server the key and a few details about the Mac, so we do see which Macs are activated. The &lt;a href=&quot;https://deploycenter.app/privacy.html&quot;&gt;privacy policy&lt;/a&gt; lists them.&lt;/p&gt;
 
 &lt;h2 id=&quot;yourself&quot;&gt;Check it yourself&lt;/h2&gt;
 &lt;ul&gt;

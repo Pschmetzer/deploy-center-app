@@ -1,8 +1,8 @@
 <!-- https://deploycenter.app/de/blog/updates-ohne-telemetrie-und-ohne-server/ · 2026-12-30 · made by scripts/build-docs.py -->
 
-# Keine Telemetrie, kein Server: wie die Update-Prüfung läuft
+# Keine Telemetrie: wie die Update-Prüfung läuft
 
-Einmal am Tag liest Deploy Center eine statische Datei, `deploycenter.app/appcast.xml`, und vergleicht die Version darin mit der eigenen. Es gibt keinen Server von uns, der dich zählen könnte, kein Konto und kein Systemprofil in der Anfrage. Eine neue Version kommt von GitHub Releases und wird nur installiert, wenn ihre Signatur zum Schlüssel in der App passt.
+Einmal am Tag liest Deploy Center eine statische Datei, `deploycenter.app/appcast.xml`, und vergleicht die Version darin mit der eigenen. Die Anfrage geht an GitHub Pages, nicht an einen Server von uns, ohne Konto und ohne Systemprofil. Eine neue Version kommt von GitHub Releases und wird nur installiert, wenn ihre Signatur zum Schlüssel in der App passt.
 
 ## Was die Prüfung fragt
 
@@ -25,7 +25,9 @@ Wer die Website ändern könnte, könnte ein Update ankündigen. Signieren könn
 
 ## Was uns das kostet
 
-Wir wissen nicht, wie viele die App nutzen, welche Anbieter sie verbinden oder wo sie hängen bleiben. Von einem Absturz erfahren wir, wenn uns jemand schreibt. Für ein Werkzeug, das Deploy-Schlüssel hält, ist das richtig herum: Du sollst keinem Versprechen über Daten trauen müssen, die deinen Mac nie verlassen mussten.
+Aus der Update-Prüfung erfahren wir nicht, wie viele die App nutzen, welche Anbieter sie verbinden oder wo sie hängen bleiben. Von einem Absturz erfahren wir, wenn uns jemand schreibt. Für ein Werkzeug, das Deploy-Schlüssel hält, ist das richtig herum: Du sollst keinem Versprechen über Daten trauen müssen, die deinen Mac nie verlassen mussten.
+
+Der Lizenzschlüssel ist von der Update-Prüfung getrennt: Die Mac-App aus unserem Download sendet unserem Lizenzserver den Schlüssel und wenige Angaben zum Mac, wir sehen also, welche Macs aktiviert sind. Die [Datenschutzerklärung](https://deploycenter.app/datenschutz.html) nennt sie.
 
 ## Prüf es selbst
 

@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wBdtWdXsHnAU2DdByySW4LlXFAScrBvmBgkXtydwJdg='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What Deploy Center reads, stores and sends · Deploy Center</title>
-<meta name="description" content="No server, no account, no telemetry: Deploy Center runs as you with your own logins. Where your keys live, what leaves your Mac, what it never does on its own.">
+<meta name="description" content="No account, no telemetry: Deploy Center runs as you with your own logins. Where your keys live, what leaves your Mac, what it never does on its own.">
 <meta name="author" content="Deploy Center">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="color-scheme" content="dark light">
@@ -22,7 +22,7 @@
 <meta property="article:modified_time" content="2026-12-30">
 <meta property="article:published_time" content="2026-12-13">
 <meta property="og:title" content="What Deploy Center reads, stores and sends · Deploy Center">
-<meta property="og:description" content="No server, no account, no telemetry: Deploy Center runs as you with your own logins. Where your keys live, what leaves your Mac, what it never does on its own.">
+<meta property="og:description" content="No account, no telemetry: Deploy Center runs as you with your own logins. Where your keys live, what leaves your Mac, what it never does on its own.">
 <meta property="og:url" content="https://deploycenter.app/guides/what-deploy-center-reads-stores-and-sends/">
 <meta property="og:image" content="https://deploycenter.app/img/og-guides.png">
 <meta property="og:image:type" content="image/png">
@@ -31,7 +31,7 @@
 <meta property="og:image:alt" content="Deploy Center guides: stop builds nobody asked for. Vercel, Render, Netlify, Cloudflare and more.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="What Deploy Center reads, stores and sends · Deploy Center">
-<meta name="twitter:description" content="No server, no account, no telemetry: Deploy Center runs as you with your own logins. Where your keys live, what leaves your Mac, what it never does on its own.">
+<meta name="twitter:description" content="No account, no telemetry: Deploy Center runs as you with your own logins. Where your keys live, what leaves your Mac, what it never does on its own.">
 <meta name="twitter:image" content="https://deploycenter.app/img/og-guides.png">
 <meta name="twitter:image:alt" content="Deploy Center guides: stop builds nobody asked for. Vercel, Render, Netlify, Cloudflare and more.">
 <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
@@ -50,7 +50,7 @@
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "What Deploy Center reads, stores and sends",
-  "description": "No server, no account, no telemetry: Deploy Center runs as you with your own logins. Where your keys live, what leaves your Mac, what it never does on its own.",
+  "description": "No account, no telemetry: Deploy Center runs as you with your own logins. Where your keys live, what leaves your Mac, what it never does on its own.",
   "url": "https://deploycenter.app/guides/what-deploy-center-reads-stores-and-sends/",
   "mainEntityOfPage": "https://deploycenter.app/guides/what-deploy-center-reads-stores-and-sends/",
   "datePublished": "2026-12-13",
@@ -98,7 +98,7 @@
     "name": "Does Deploy Center have a server or an account?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "No. It talks to your hosts, GitHub and GitLab directly with your own logins. There is no server of its own and no telemetry."
+     "text": "A server, only for license keys; no account. The app talks to your hosts, GitHub and GitLab directly with your own logins. The only server of ours checks license keys; projects, logins and code are not sent to it. There is no telemetry."
     }
    },
    {
@@ -147,7 +147,7 @@
   "@context": "https://schema.org",
   "@type": "HowTo",
   "name": "What Deploy Center reads, stores and sends",
-  "description": "No server, no account, no telemetry: Deploy Center runs as you with your own logins. Where your keys live, what leaves your Mac, what it never does on its own.",
+  "description": "No account, no telemetry: Deploy Center runs as you with your own logins. Where your keys live, what leaves your Mac, what it never does on its own.",
   "step": [
    {
     "@type": "HowToStep",
@@ -194,7 +194,7 @@
 <main id="main" class="wrap narrow"><article>
 <p class="crumbs"><a href="/">Home</a> › <a href="/guides/">Guides</a></p>
 <h1>What Deploy Center reads, stores and sends, and where your keys live</h1>
-<p class="answer">Deploy Center is a Mac app and a bash script that run as you, with your own host logins. It has no server, no account and no telemetry. Keys live in the macOS keychain and go to <code>curl</code> on stdin, never onto a command line. What leaves the Mac goes to your hosts, GitHub or GitLab and, only for features you use, to Anthropic, OpenAI and a few public services named below.</p>
+<p class="answer">Deploy Center is a Mac app and a bash script that run as you, with your own host logins. It has no account and no telemetry; our only server checks license keys. Keys live in the macOS keychain and go to <code>curl</code> on stdin, never onto a command line. What leaves the Mac goes to your hosts, GitHub or GitLab and, only for features you use, to Anthropic, OpenAI and a few public services named below.</p>
 <p class="meta">Last updated <time datetime="2026-12-30">30 December 2026</time> · by Patrick Schmetzer, author of Deploy Center</p>
 <p class="langnote"><a href="/de/anleitungen/was-deploy-center-liest-speichert-und-sendet/" hreflang="de" lang="de">Deutsche Fassung</a></p>
 
@@ -208,6 +208,7 @@
   <li>Keys for the iPhone: only when you turn that on, in your iCloud Keychain or a QR code.</li>
 </ul>
 <h2 id="sends">3. What it sends, and where</h2>
+<p>The Mac app from our download sends our license server, run on Cloudflare, the license key, a device ID (a hash), the computer name, the model and the app version; the <a href="/privacy.html">privacy policy</a> says when and what is stored.</p>
 <p>To your hosts, the calls you would make in their dashboards. To GitHub and GitLab, the calls for commits, pull requests and checks. Once a day an update check to <code>deploycenter.app</code>, with no system profile, which you can turn off. To Anthropic, a masked log excerpt or commit titles, only after you set up Claude with your own key or routine; code too, if you turn on conflict resolution or start a bug scan with Claude. Masking is a help, not a guarantee.</p>
 <p><code>deploys codex</code> has the Codex CLI read your repo code, which sends it to OpenAI. <code>deploys domains-expiry</code> asks <code>rdap.org</code> about your domain names; with the iPhone link on, the Mac app also runs it once a day. <code>deploys new-deps</code> asks <code>registry.npmjs.org</code> about new package names, and the security check asks <code>api.osv.dev</code> about your dependencies. The app and <code>deploys provider-status</code> read the public status pages of hosts, GitHub and GitLab.</p>
 <h2 id="never">4. What it does not do on its own</h2>
@@ -224,7 +225,7 @@ deploys readonly on   # observer mode: this Mac only looks</code></pre>
 <p>Make keys just for Deploy Center and revoke them when you uninstall. Verify a download before you open it. Observer mode stops slips; it is not access control. The full threat model is in <a href="https://deploycenter.app/docs/" rel="noopener">SECURITY.md</a>, and the <a href="/docs/security-model/">security model</a> page lists every destination.</p>
 
 <h2 id="faq">Questions</h2>
-  <details><summary>Does Deploy Center have a server or an account?</summary><p>No. It talks to your hosts, GitHub and GitLab directly with your own logins. There is no server of its own and no telemetry.</p></details>
+  <details><summary>Does Deploy Center have a server or an account?</summary><p>A server, only for license keys; no account. The app talks to your hosts, GitHub and GitLab directly with your own logins. The only server of ours checks license keys; projects, logins and code are not sent to it. There is no telemetry.</p></details>
   <details><summary>Can my keys end up in a log?</summary><p>They are never passed as an argument or printed, and error texts in the journal are masked. Build logs are masked before anything goes to Claude, but masking is a help, not a guarantee.</p></details>
   <details><summary>How do I report a security problem?</summary><p>Through a private security advisory on GitHub, not a public issue.</p></details>
 

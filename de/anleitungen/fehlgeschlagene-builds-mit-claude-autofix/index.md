@@ -79,7 +79,7 @@ Autofix selbst mergt nie, aber bei eingeschaltetem Auto-Merge für Pull Requests
 
 ### Wird mein Build-Log irgendwohin gesendet?
 
-An Claude unter deinem eigenen Konto, erkannte Secrets maskiert: an die claude-CLI auf deinem Mac, oder an deine Claude-Code-Routine, wenn du die Cloud gewählt hast. Deploy Center hat keinen eigenen Server.
+An Claude unter deinem eigenen Konto, erkannte Secrets maskiert: an die claude-CLI auf deinem Mac, oder an deine Claude-Code-Routine, wenn du die Cloud gewählt hast. An einen Server von uns geht das Log nicht.
 
 ### Geht das auch mit Render?
 

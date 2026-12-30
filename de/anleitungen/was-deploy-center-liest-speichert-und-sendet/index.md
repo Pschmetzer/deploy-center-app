@@ -2,7 +2,7 @@
 
 # Was Deploy Center liest, speichert und sendet, und wo deine Schlüssel liegen
 
-Deploy Center ist eine Mac-App und ein Bash-Skript, die als du laufen, mit deinen eigenen Anbieter-Anmeldungen. Es hat keinen Server, kein Konto und keine Telemetrie. Schlüssel liegen im macOS-Schlüsselbund und gehen über stdin an `curl`, nie auf eine Befehlszeile. Was den Mac verlässt, geht an deine Anbieter, an GitHub oder GitLab und, nur für Funktionen, die du nutzt, an Anthropic, OpenAI und ein paar öffentliche Dienste, die unten stehen.
+Deploy Center ist eine Mac-App und ein Bash-Skript, die als du laufen, mit deinen eigenen Anbieter-Anmeldungen. Es hat kein Konto und keine Telemetrie; unser einziger Server prüft Lizenzschlüssel. Schlüssel liegen im macOS-Schlüsselbund und gehen über stdin an `curl`, nie auf eine Befehlszeile. Was den Mac verlässt, geht an deine Anbieter, an GitHub oder GitLab und, nur für Funktionen, die du nutzt, an Anthropic, OpenAI und ein paar öffentliche Dienste, die unten stehen.
 
 ## 1. Was es liest
 
@@ -16,6 +16,8 @@ Projektlisten, Deploys, Build-Logs und die Auto-Deploy-Einstellung von deinen An
 - Schlüssel fürs iPhone: nur wenn du das einschaltest, in deinem iCloud-Schlüsselbund oder einem QR-Code.
 
 ## 3. Was es sendet, und wohin
+
+Die Mac-App aus unserem Download sendet an unseren Lizenzserver bei Cloudflare den Lizenzschlüssel, eine Gerätekennung (ein Hash), den Computernamen, das Modell und die App-Version; wann und was gespeichert wird, steht in der [Datenschutzerklärung](https://deploycenter.app/datenschutz.html).
 
 An deine Anbieter die Aufrufe, die du in ihren Dashboards machen würdest. An GitHub und GitLab die Aufrufe für Commits, Pull Requests und Checks. Einmal am Tag eine Update-Prüfung an `deploycenter.app`, ohne Systemprofil, abschaltbar. An Anthropic einen maskierten Log-Ausschnitt oder Commit-Titel, nur nachdem du Claude mit deinem eigenen Schlüssel oder deiner Routine eingerichtet hast; auch Code, wenn du die Konfliktlösung einschaltest oder eine Fehlersuche mit Claude startest. Maskieren ist eine Hilfe, keine Garantie.
 
@@ -42,7 +44,7 @@ Leg Schlüssel nur für Deploy Center an und widerruf sie beim Entfernen. Prüf 
 
 ### Hat Deploy Center einen Server oder ein Konto?
 
-Nein. Es spricht direkt mit deinen Anbietern, GitHub und GitLab, mit deinen eigenen Anmeldungen. Es gibt keinen eigenen Server und keine Telemetrie.
+Einen Server, nur für Lizenzschlüssel; kein Konto. Die App spricht direkt mit deinen Anbietern, GitHub und GitLab, mit deinen eigenen Anmeldungen. Unser einziger Server prüft Lizenzschlüssel; Projekte, Logins und Code gehen nicht an ihn. Telemetrie gibt es nicht.
 
 ### Können meine Schlüssel in einem Log landen?
 

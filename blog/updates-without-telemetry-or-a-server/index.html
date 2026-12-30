@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wBdtWdXsHnAU2DdByySW4LlXFAScrBvmBgkXtydwJdg='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>No telemetry, no server: how our updates work</title>
-<meta name="description" content="Deploy Center has no server and no telemetry, yet it updates itself. What the daily check sends, what GitHub sees, how a download is verified, how to stop it.">
+<title>No telemetry: how our updates work</title>
+<meta name="description" content="Deploy Center sends no telemetry, and it updates itself. What the daily check sends, what GitHub sees, how a download is verified, how to stop it.">
 <meta name="author" content="Deploy Center">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="color-scheme" content="dark light">
@@ -22,8 +22,8 @@
 <meta property="article:author" content="https://deploycenter.app/">
 <meta property="article:modified_time" content="2026-12-30">
 <meta property="article:published_time" content="2026-12-24">
-<meta property="og:title" content="No telemetry, no server: how our updates work">
-<meta property="og:description" content="Deploy Center has no server and no telemetry, yet it updates itself. What the daily check sends, what GitHub sees, how a download is verified, how to stop it.">
+<meta property="og:title" content="No telemetry: how our updates work">
+<meta property="og:description" content="Deploy Center sends no telemetry, and it updates itself. What the daily check sends, what GitHub sees, how a download is verified, how to stop it.">
 <meta property="og:url" content="https://deploycenter.app/blog/updates-without-telemetry-or-a-server/">
 <meta property="og:image" content="https://deploycenter.app/img/og-blog.png">
 <meta property="og:image:type" content="image/png">
@@ -31,8 +31,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Deploy Center blog: deploying on purpose. Builds, coding agents, freezes and rollbacks.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="No telemetry, no server: how our updates work">
-<meta name="twitter:description" content="Deploy Center has no server and no telemetry, yet it updates itself. What the daily check sends, what GitHub sees, how a download is verified, how to stop it.">
+<meta name="twitter:title" content="No telemetry: how our updates work">
+<meta name="twitter:description" content="Deploy Center sends no telemetry, and it updates itself. What the daily check sends, what GitHub sees, how a download is verified, how to stop it.">
 <meta name="twitter:image" content="https://deploycenter.app/img/og-blog.png">
 <meta name="twitter:image:alt" content="Deploy Center blog: deploying on purpose. Builds, coding agents, freezes and rollbacks.">
 <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
@@ -51,8 +51,8 @@
  {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "No telemetry, no server: how the update check works",
-  "description": "Deploy Center has no server and no telemetry, yet it updates itself. What the daily check sends, what GitHub sees, how a download is verified, how to stop it.",
+  "headline": "No telemetry: how the update check works",
+  "description": "Deploy Center sends no telemetry, and it updates itself. What the daily check sends, what GitHub sees, how a download is verified, how to stop it.",
   "url": "https://deploycenter.app/blog/updates-without-telemetry-or-a-server/",
   "mainEntityOfPage": "https://deploycenter.app/blog/updates-without-telemetry-or-a-server/",
   "datePublished": "2026-12-24",
@@ -110,7 +110,7 @@
    {
     "@type": "ListItem",
     "position": 3,
-    "name": "No telemetry, no server: how updates work",
+    "name": "No telemetry: how updates work",
     "item": "https://deploycenter.app/blog/updates-without-telemetry-or-a-server/"
    }
   ]
@@ -127,8 +127,8 @@
 
 <main id="main" class="wrap narrow"><article>
 <p class="crumbs"><a href="/">Home</a> › <a href="/blog/">Blog</a></p>
-<h1>No telemetry, no server: how the update check works</h1>
-<p class="answer">Once a day Deploy Center reads one static file, <code>deploycenter.app/appcast.xml</code>, and compares the version in it with its own. There is no server of ours that could count you, no account and no system profile in the request. A new version comes from GitHub Releases and is installed only when its signature matches the key inside the app.</p>
+<h1>No telemetry: how the update check works</h1>
+<p class="answer">Once a day Deploy Center reads one static file, <code>deploycenter.app/appcast.xml</code>, and compares the version in it with its own. The request goes to GitHub Pages, not to a server of ours, with no account and no system profile. A new version comes from GitHub Releases and is installed only when its signature matches the key inside the app.</p>
 <p class="meta">Last updated <time datetime="2026-12-30">30 December 2026</time> · by Patrick Schmetzer, author of Deploy Center</p>
 <p class="langnote"><a href="/de/blog/updates-ohne-telemetrie-und-ohne-server/" hreflang="de" lang="de">Deutsche Fassung</a></p>
 
@@ -150,7 +150,8 @@
 <p>Someone who could change the website could announce an update. They could not sign it.</p>
 
 <h2 id="cost">What it costs us</h2>
-<p>We do not know how many people use the app, which hosts they connect or where they get stuck. We learn about a crash when somebody writes to us. For a tool that holds deploy keys, that is the right way round: you should not have to trust a promise about data that never needed to leave your Mac.</p>
+<p>We do not learn from the update check how many people use the app, which hosts they connect or where they get stuck. We learn about a crash when somebody writes to us. For a tool that holds deploy keys, that is the right way round: you should not have to trust a promise about data that never needed to leave your Mac.</p>
+<p>The license key is separate from the update check: the Mac app from our download sends our license server the key and a few details about the Mac, so we do see which Macs are activated. The <a href="/privacy.html">privacy policy</a> lists them.</p>
 
 <h2 id="yourself">Check it yourself</h2>
 <ul>

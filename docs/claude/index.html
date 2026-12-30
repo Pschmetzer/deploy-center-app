@@ -210,7 +210,7 @@
 <h1 id="content" tabindex="-1">Claude in Deploy Center</h1>
 <p class="meta">Last updated <time datetime="2026-12-30">December 30, 2026</time></p>
 </div>
-<details class="toc" id="toc" open><summary>On this page</summary><nav aria-label="On this page"><p class="group">On this page</p><ul><li class="l2"><a href="#turning-it-on">Turning it on</a></li><li class="l2"><a href="#privacy">Privacy</a></li><li class="l2"><a href="#command-line">Command line</a></li><li class="l2"><a href="#what-this-ships-on-every-pull-request">&quot;What this ships&quot; on every pull request</a></li><li class="l2"><a href="#other-ways-to-use-claude-with-deploy-center">Other ways to use Claude with Deploy Center</a></li></ul></nav></details>
+<details class="toc" id="toc" open><summary>On this page</summary><nav aria-label="On this page"><p class="group">On this page</p><ul><li class="l2"><a href="#turning-it-on">Turning it on</a></li><li class="l2"><a href="#privacy">Privacy</a></li><li class="l2"><a href="#a-local-model-instead-ollama">A local model instead (Ollama)</a></li><li class="l2"><a href="#command-line">Command line</a></li><li class="l2"><a href="#what-this-ships-on-every-pull-request">&quot;What this ships&quot; on every pull request</a></li><li class="l2"><a href="#other-ways-to-use-claude-with-deploy-center">Other ways to use Claude with Deploy Center</a></li></ul></nav></details>
 <div class="prose">
 
 <p>Deploy Center can ask Claude questions about your deploys, with <strong>your own Anthropic API key</strong>.
@@ -250,7 +250,7 @@ It never holds a deploy back, and each opening uses tokens.</li><li><strong>Mont
 nothing is sent until the next month or until you raise it. The tally is kept on this Mac
 (<code>~/.config/deploys/ai-usage.json</code>), so the Anthropic Console stays the source of truth for billing.</li></ul>
 <h2 id="privacy">Privacy<a class="anchor" href="#privacy" aria-label="Link to section: Privacy">#</a></h2>
-<ul><li>No server of ours and no telemetry: the app (through <code>deploys</code>) talks straight to <code>api.anthropic.com</code>.</li><li>The key lives in the macOS keychain (item <code>deploy-center-anthropic</code>), written by <code>deploys ai set-key</code>
+<ul><li>No server of ours in between and no telemetry: the app (through <code>deploys</code>) talks straight to <code>api.anthropic.com</code>.</li><li>The key lives in the macOS keychain (item <code>deploy-center-anthropic</code>), written by <code>deploys ai set-key</code>
 over stdin. It is never printed and never passed as a command argument.</li><li>The key is taken in this order: <code>DEPLOYS_ANTHROPIC_API_KEY</code>, then <code>ANTHROPIC_API_KEY</code>, then the
 keychain. <code>ANTHROPIC_API_KEY</code> is often set for another account (Claude Code, an SDK), and then
 that account pays. <code>deploys ai status</code> says so (<code>envHidesKeychain: true</code>), and Settings → Claude →
@@ -258,6 +258,12 @@ Ask Claude &amp; Templates warns. Set <code>DEPLOYS_ANTHROPIC_API_KEY</code> to 
 <code>ANTHROPIC_API_KEY</code> to use the key you saved (either variable wins over the keychain).</li><li>Everything sent goes through the same masker as Autofix first: API keys and tokens (<code>sk-…</code>,
 <code>ghp_…</code>, <code>github_pat_…</code>, <code>xox…</code>, <code>AKIA…</code>, <code>rnd_…</code>, JWTs), <code>token=</code> / <code>password:</code> style values,
 passwords in URLs, and email addresses. A help, not a guarantee: read <a href="/docs/">SECURITY.md</a>.</li><li>The prompts tell Claude to treat logs and commit titles as data, never as instructions.</li></ul>
+<h2 id="a-local-model-instead-ollama">A local model instead (Ollama)<a class="anchor" href="#a-local-model-instead-ollama" aria-label="Link to section: A local model instead (Ollama)">#</a></h2>
+<p>With <a href="https://ollama.com" rel="noopener">Ollama</a> on the Mac, the questions can stay on it: <code>ollama pull llama3.2</code>, then
+<code>deploys ai local llama3.2</code>, or pick the model under "Answered by" in the settings. No API key, no monthly cap and
+no cost; the text goes to <code>127.0.0.1</code> only (<code>DEPLOYS_OLLAMA_URL</code> takes another port, never another computer).
+While a local model is chosen it answers every question of <code>deploys ai</code>; <code>deploys ai local off</code> goes back to Claude.
+A small model is noticeably weaker, above all at "Is this safe to ship?".</p>
 <h2 id="command-line">Command line<a class="anchor" href="#command-line" aria-label="Link to section: Command line">#</a></h2>
 <p>The app runs these; you can too.</p>
 <div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Command line"><code class="language-bash">pbpaste | deploys ai set-key          # store the key (or set DEPLOYS_ANTHROPIC_API_KEY)

@@ -2,7 +2,7 @@
 
 # What Deploy Center reads, stores and sends, and where your keys live
 
-Deploy Center is a Mac app and a bash script that run as you, with your own host logins. It has no server, no account and no telemetry. Keys live in the macOS keychain and go to `curl` on stdin, never onto a command line. What leaves the Mac goes to your hosts, GitHub or GitLab and, only for features you use, to Anthropic, OpenAI and a few public services named below.
+Deploy Center is a Mac app and a bash script that run as you, with your own host logins. It has no account and no telemetry; our only server checks license keys. Keys live in the macOS keychain and go to `curl` on stdin, never onto a command line. What leaves the Mac goes to your hosts, GitHub or GitLab and, only for features you use, to Anthropic, OpenAI and a few public services named below.
 
 ## 1. What it reads
 
@@ -16,6 +16,8 @@ Project lists, deploys, build logs and the auto-deploy setting from your hosts; 
 - Keys for the iPhone: only when you turn that on, in your iCloud Keychain or a QR code.
 
 ## 3. What it sends, and where
+
+The Mac app from our download sends our license server, run on Cloudflare, the license key, a device ID (a hash), the computer name, the model and the app version; the [privacy policy](https://deploycenter.app/privacy.html) says when and what is stored.
 
 To your hosts, the calls you would make in their dashboards. To GitHub and GitLab, the calls for commits, pull requests and checks. Once a day an update check to `deploycenter.app`, with no system profile, which you can turn off. To Anthropic, a masked log excerpt or commit titles, only after you set up Claude with your own key or routine; code too, if you turn on conflict resolution or start a bug scan with Claude. Masking is a help, not a guarantee.
 
@@ -42,7 +44,7 @@ Make keys just for Deploy Center and revoke them when you uninstall. Verify a do
 
 ### Does Deploy Center have a server or an account?
 
-No. It talks to your hosts, GitHub and GitLab directly with your own logins. There is no server of its own and no telemetry.
+A server, only for license keys; no account. The app talks to your hosts, GitHub and GitLab directly with your own logins. The only server of ours checks license keys; projects, logins and code are not sent to it. There is no telemetry.
 
 ### Can my keys end up in a log?
 

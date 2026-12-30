@@ -1,8 +1,8 @@
 <!-- https://deploycenter.app/blog/updates-without-telemetry-or-a-server/ · 2026-12-30 · made by scripts/build-docs.py -->
 
-# No telemetry, no server: how the update check works
+# No telemetry: how the update check works
 
-Once a day Deploy Center reads one static file, `deploycenter.app/appcast.xml`, and compares the version in it with its own. There is no server of ours that could count you, no account and no system profile in the request. A new version comes from GitHub Releases and is installed only when its signature matches the key inside the app.
+Once a day Deploy Center reads one static file, `deploycenter.app/appcast.xml`, and compares the version in it with its own. The request goes to GitHub Pages, not to a server of ours, with no account and no system profile. A new version comes from GitHub Releases and is installed only when its signature matches the key inside the app.
 
 ## What the check asks
 
@@ -25,7 +25,9 @@ Someone who could change the website could announce an update. They could not si
 
 ## What it costs us
 
-We do not know how many people use the app, which hosts they connect or where they get stuck. We learn about a crash when somebody writes to us. For a tool that holds deploy keys, that is the right way round: you should not have to trust a promise about data that never needed to leave your Mac.
+We do not learn from the update check how many people use the app, which hosts they connect or where they get stuck. We learn about a crash when somebody writes to us. For a tool that holds deploy keys, that is the right way round: you should not have to trust a promise about data that never needed to leave your Mac.
+
+The license key is separate from the update check: the Mac app from our download sends our license server the key and a few details about the Mac, so we do see which Macs are activated. The [privacy policy](https://deploycenter.app/privacy.html) lists them.
 
 ## Check it yourself
 

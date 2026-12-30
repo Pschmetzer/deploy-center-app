@@ -114,7 +114,7 @@
     "name": "Wird mein Build-Log irgendwohin gesendet?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "An Claude unter deinem eigenen Konto, erkannte Secrets maskiert: an die claude-CLI auf deinem Mac, oder an deine Claude-Code-Routine, wenn du die Cloud gewählt hast. Deploy Center hat keinen eigenen Server."
+     "text": "An Claude unter deinem eigenen Konto, erkannte Secrets maskiert: an die claude-CLI auf deinem Mac, oder an deine Claude-Code-Routine, wenn du die Cloud gewählt hast. An einen Server von uns geht das Log nicht."
     }
    },
    {
@@ -231,7 +231,7 @@ deploys autofix routine trig_XXXXXXXX</code></pre>
 <h2 id="fragen">Fragen</h2>
   <details><summary>Wie repariere ich einen fehlgeschlagenen Vercel-Build mit KI?</summary><p>Gib dem Agenten die Fehlerzeilen aus dem Build-Log und den Commit. Deploy Center macht das für dich: „Für Claude kopieren“ für einen einzelnen Fehler oder Autofix, das fehlgeschlagene Builds an Claude gibt und einen Fix-PR öffnet.</p></details>
   <details><summary>Merged oder deployt Autofix selbst?</summary><p>Autofix selbst mergt nie, aber bei eingeschaltetem Auto-Merge für Pull Requests mergt Deploy Center den Fix-PR ohne Review. Ist sein Fix-PR gemergt und der Build noch rot, deployt Deploy Center genau diesen Commit selbst.</p></details>
-  <details><summary>Wird mein Build-Log irgendwohin gesendet?</summary><p>An Claude unter deinem eigenen Konto, erkannte Secrets maskiert: an die claude-CLI auf deinem Mac, oder an deine Claude-Code-Routine, wenn du die Cloud gewählt hast. Deploy Center hat keinen eigenen Server.</p></details>
+  <details><summary>Wird mein Build-Log irgendwohin gesendet?</summary><p>An Claude unter deinem eigenen Konto, erkannte Secrets maskiert: an die claude-CLI auf deinem Mac, oder an deine Claude-Code-Routine, wenn du die Cloud gewählt hast. An einen Server von uns geht das Log nicht.</p></details>
   <details><summary>Geht das auch mit Render?</summary><p>Ja. Fehlgeschlagene Builds, Pre-Deploy-Befehle und Updates werden übergeben (build_failed, pre_deploy_failed, update_failed); abgebrochene Deploys nicht.</p></details>
 
 <div class="ctabox">

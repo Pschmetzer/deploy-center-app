@@ -207,7 +207,7 @@
 <h1 id="content" tabindex="-1">Claude in Deploy Center</h1>
 <p class="meta">Zuletzt geändert <time datetime="2026-12-30">30. Dezember 2026</time></p>
 </div>
-<details class="toc" id="toc" open><summary>Auf dieser Seite</summary><nav aria-label="Auf dieser Seite"><p class="group">Auf dieser Seite</p><ul><li class="l2"><a href="#einschalten">Einschalten</a></li><li class="l2"><a href="#datenschutz">Datenschutz</a></li><li class="l2"><a href="#kommandozeile">Kommandozeile</a></li><li class="l2"><a href="#what-this-ships-bei-jedem-pull-request">„What this ships“ bei jedem Pull Request</a></li><li class="l2"><a href="#weitere-wege-claude-mit-deploy-center-zu-nutzen">Weitere Wege, Claude mit Deploy Center zu nutzen</a></li></ul></nav></details>
+<details class="toc" id="toc" open><summary>Auf dieser Seite</summary><nav aria-label="Auf dieser Seite"><p class="group">Auf dieser Seite</p><ul><li class="l2"><a href="#einschalten">Einschalten</a></li><li class="l2"><a href="#datenschutz">Datenschutz</a></li><li class="l2"><a href="#stattdessen-ein-lokales-modell-ollama">Stattdessen ein lokales Modell (Ollama)</a></li><li class="l2"><a href="#kommandozeile">Kommandozeile</a></li><li class="l2"><a href="#what-this-ships-bei-jedem-pull-request">„What this ships“ bei jedem Pull Request</a></li><li class="l2"><a href="#weitere-wege-claude-mit-deploy-center-zu-nutzen">Weitere Wege, Claude mit Deploy Center zu nutzen</a></li></ul></nav></details>
 <div class="prose">
 
 <p>Die deutsche Fassung von <a href="/docs/claude/">Claude in the app</a>. Verlinkte Seiten ohne eigene deutsche Fassung sind englisch.</p>
@@ -237,7 +237,7 @@ wenn der Schalter an ist und ein Key gespeichert ist.</p>
 wird nichts mehr gesendet, bis der nächste Monat beginnt oder du es erhöhst. Die Zählung liegt auf diesem Mac
 (<code>~/.config/deploys/ai-usage.json</code>); für die Abrechnung bleibt die Anthropic Console maßgeblich.</li></ul>
 <h2 id="datenschutz">Datenschutz<a class="anchor" href="#datenschutz" aria-label="Link zum Abschnitt: Datenschutz">#</a></h2>
-<ul><li>Kein Server von uns und keine Telemetrie: Die App (über <code>deploys</code>) spricht direkt mit <code>api.anthropic.com</code>.</li><li>Der Key liegt im macOS-Schlüsselbund (Eintrag <code>deploy-center-anthropic</code>), geschrieben von <code>deploys ai set-key</code>
+<ul><li>Kein Server von uns dazwischen und keine Telemetrie: Die App (über <code>deploys</code>) spricht direkt mit <code>api.anthropic.com</code>.</li><li>Der Key liegt im macOS-Schlüsselbund (Eintrag <code>deploy-center-anthropic</code>), geschrieben von <code>deploys ai set-key</code>
 über stdin. Er wird nie ausgegeben und nie als Befehlsargument übergeben.</li><li>Der Key wird in dieser Reihenfolge genommen: <code>DEPLOYS_ANTHROPIC_API_KEY</code>, dann <code>ANTHROPIC_API_KEY</code>, dann der
 Schlüsselbund. <code>ANTHROPIC_API_KEY</code> ist oft für ein anderes Konto gesetzt (Claude Code, ein SDK), und dann
 zahlt dieses Konto. <code>deploys ai status</code> sagt das (<code>envHidesKeychain: true</code>), und Einstellungen → Claude →
@@ -245,6 +245,13 @@ Claude fragen &amp; Vorlagen warnt. Setze <code>DEPLOYS_ANTHROPIC_API_KEY</code>
 <code>ANTHROPIC_API_KEY</code> beide auf, um den Key zu nutzen, den du gespeichert hast (jede der beiden Variablen gilt vor dem Schlüsselbund).</li><li>Alles, was gesendet wird, läuft zuerst durch denselben Maskierer wie bei Autofix: API-Keys und Tokens (<code>sk-…</code>,
 <code>ghp_…</code>, <code>github_pat_…</code>, <code>xox…</code>, <code>AKIA…</code>, <code>rnd_…</code>, JWTs), Werte der Art <code>token=</code> / <code>password:</code>,
 Passwörter in URLs und E-Mail-Adressen. Eine Hilfe, keine Garantie: Lies <a href="/docs/">SECURITY.md</a>.</li><li>Die Prompts sagen Claude, Logs und Commit-Titel als Daten zu behandeln, nie als Anweisungen.</li></ul>
+<h2 id="stattdessen-ein-lokales-modell-ollama">Stattdessen ein lokales Modell (Ollama)<a class="anchor" href="#stattdessen-ein-lokales-modell-ollama" aria-label="Link zum Abschnitt: Stattdessen ein lokales Modell (Ollama)">#</a></h2>
+<p>Mit <a href="https://ollama.com" rel="noopener">Ollama</a> auf dem Mac können die Fragen dort bleiben: <code>ollama pull llama3.2</code>, dann
+<code>deploys ai local llama3.2</code>, oder das Modell in den Einstellungen unter „Es antwortet“ wählen. Kein API-Schlüssel,
+kein Monatslimit, keine Kosten; der Text geht nur an <code>127.0.0.1</code> (<code>DEPLOYS_OLLAMA_URL</code> nimmt einen anderen Port,
+nie einen anderen Rechner). Solange ein lokales Modell gewählt ist, beantwortet es jede Frage von <code>deploys ai</code>;
+<code>deploys ai local off</code> wechselt zurück zu Claude. Ein kleines Modell ist spürbar schwächer, vor allem bei
+„Kann das live gehen?“.</p>
 <h2 id="kommandozeile">Kommandozeile<a class="anchor" href="#kommandozeile" aria-label="Link zum Abschnitt: Kommandozeile">#</a></h2>
 <p>Die App führt diese aus; du kannst es auch.</p>
 <div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Kommandozeile"><code class="language-bash">pbpaste | deploys ai set-key          # den Key speichern (oder DEPLOYS_ANTHROPIC_API_KEY setzen)
