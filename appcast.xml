@@ -11,7 +11,7 @@
       <sparkle:version>0.19.0</sparkle:version>
       <sparkle:shortVersionString>0.19.0</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-      <sparkle:fullReleaseNotesLink>https://github.com/Pschmetzer/deploy-center/releases/tag/v0.19.0</sparkle:fullReleaseNotesLink>
+      <sparkle:fullReleaseNotesLink>https://deploycenter.app/docs/changelog/</sparkle:fullReleaseNotesLink>
       <description sparkle:format="markdown">### Highlights
 
 - A chat that hands out the work: write what should be done, paste a picture, and the sessions start by themselves, shared out over all your Claude accounts.
@@ -20,8 +20,8 @@
 - A video editor with export for Reels, TikTok, Shorts and YouTube.
 - Your list: everything that waits for a person, to tick off in one window.
 
-[All changes](https://github.com/Pschmetzer/deploy-center/releases/tag/v0.19.0)</description>
-      <enclosure url="https://github.com/Pschmetzer/deploy-center/releases/download/v0.19.0/DeployCenter-0.19.0-universal.zip" length="66010638" type="application/octet-stream" sparkle:edSignature="qBQEt1+LVFyo7jESNjfNOZzfGNROC5chWUCqyy52mKmsq8vJSqrJW1eHfxIgdC05qcjDJtdzcIRsOvcD7aovCQ==" />
+[All changes](https://deploycenter.app/docs/changelog/)</description>
+      <enclosure url="https://github.com/Pschmetzer/deploy-center-app/releases/download/v0.19.0/DeployCenter-0.19.0-universal.zip" length="66010638" type="application/octet-stream" sparkle:edSignature="qBQEt1+LVFyo7jESNjfNOZzfGNROC5chWUCqyy52mKmsq8vJSqrJW1eHfxIgdC05qcjDJtdzcIRsOvcD7aovCQ==" />
     </item>
   </channel>
 </rss>
