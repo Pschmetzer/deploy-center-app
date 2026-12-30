@@ -193,8 +193,7 @@
 <p class="langnote"><a href="/guides/deploy-status-on-a-linux-desktop-waybar-rofi-and-tmux/" hreflang="en" lang="en">English version</a></p>
 
 <h2 id="cli">1. Die CLI installieren und ihr die Keys geben</h2>
-<pre tabindex="0" role="region" aria-label="Die deploys-CLI installieren"><code class="language-bash">curl -fsSL https://deploycenter.app/install.sh | sh
-deploys doctor</code></pre>
+<p>Die CLI <code>deploys</code> kommt mit der Mac-App: <a href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Deploy Center laden</a>.</p>
 <p>Sie braucht bash, <code>curl</code> und <code>jq</code>. Linux hat keinen macOS-Schlüsselbund, also kommt jeder Key aus seiner Variable oder aus einem Befehl, der ihn ausgibt: <code>RENDER_API_KEY_CMD='pass show render/api-key'</code> oder <code>secret-tool lookup service render</code> hält ihn aus deinen Shell-Dateien heraus. Vercel nutzt die Anmeldung der <code>vercel</code>-CLI. <code>deploys creds</code> zeigt, woher jeder Key kommt, ohne ihn zu zeigen.</p>
 <h2 id="bar">2. Eine Zahl in Waybar, Polybar oder i3blocks</h2>
 <pre tabindex="0" role="region" aria-label="Das Waybar-Modul kopieren"><code class="language-json">"custom/deploys": {
@@ -225,11 +224,10 @@ PS1='$(~/.local/bin/deploys-prompt.sh) '"$PS1"</code></pre>
 
 <div class="ctabox">
   <h2>Du nutzt Vercel oder Render?</h2>
-  <p>Deploy Center schaltet Auto-Deploy bei Vercel und Render mit einem Klick ab, Netlify und andere Anbieter sind optional, und es deployt, was sich geändert hat, wenn du es entscheidest. Kostenlos und Open Source für macOS.</p>
+  <p>Deploy Center schaltet Auto-Deploy bei Vercel und Render mit einem Klick ab, Netlify und andere Anbieter sind optional, und es deployt, was sich geändert hat, wenn du es entscheidest. Für macOS, Zugang derzeit auf Einladung.</p>
   <div class="cta">
     <a class="btn primary" href="/de/docs/install-cli/">CLI installieren</a>
     <a class="btn" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Deploy Center für Mac laden</a>
-    <a class="btn" href="https://github.com/Pschmetzer/deploy-center-app">Quellcode ansehen</a>
   </div>
 </div>
 
@@ -280,7 +278,7 @@ PS1='$(~/.local/bin/deploys-prompt.sh) '"$PS1"</code></pre>
       <li><a href="/datenschutz.html">Datenschutz</a></li>
     </ul></div>
   </div>
-  <p class="fine">Deploy Center · kostenlos und Open Source (MIT) · nicht verbunden mit Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab oder Anthropic. Claude ist eine Marke von Anthropic.</p>
+  <p class="fine">Deploy Center · Zugang derzeit auf Einladung · nicht verbunden mit Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab oder Anthropic. Claude ist eine Marke von Anthropic.</p>
 </div></footer>
 <script src="/js/site.js" defer></script>
 </body>

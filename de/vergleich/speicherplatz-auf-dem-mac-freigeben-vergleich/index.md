@@ -13,7 +13,7 @@ Der Bereich Speicher in den Systemeinstellungen zeigt die großen Kategorien und
 | Build-Ordner alter Worktrees | Nein | Von Hand, Ordner für Ordner | Ja (`deploys clean`): nur in Worktrees, in denen niemand arbeitet |
 | Was Daten hält | Dateien, die du selbst wählst | Was der Befehl entfernt, auch Volumes, wenn du es verlangst | Docker-Volumes, Backups, Archive und Modelle nur per Klick oder `--yes`, mit Plan vorab |
 | Läuft von selbst | Wahlweise: Papierkorb nach 30 Tagen leeren | Nein, außer du schreibst ein Skript | Aus, bis du es einschaltest; dann unter einer Grenze für freien Platz, die du setzt, höchstens alle 6 Stunden, mit Mitteilung und Journaleintrag |
-| Was es kostet | In macOS eingebaut | Kostenlos | Kostenlos, MIT; die CLI und das Fenster „Speicher freigeben“ der App |
+| Was es kostet | In macOS eingebaut | Kostenlos | Nur auf Einladung; die CLI und das Fenster „Speicher freigeben“ der App |
 
 ## Was du nimmst
 

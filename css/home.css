@@ -113,22 +113,9 @@ h3.mid{font-size:17px;margin:28px 0 10px}
 .steps li b{display:block;color:var(--text);font-size:15px}
 @media (max-width:640px){.steps{gap:6px}.steps li{padding:8px 12px}.steps li b{display:inline;margin-right:6px}}
 /* push counter */
-.pushes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media (max-width:640px){.pushes{grid-template-columns:1fr}}
-.lane{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;min-height:176px;position:relative;overflow:hidden}
-.lane h3{margin:0;font-size:15px}
-.lane .meta{color:var(--muted);font-size:13px;margin-bottom:10px}
-.ticks{display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start;padding-bottom:46px}
-.tick{font:11px ui-monospace,Menlo,monospace;padding:2px 6px;border-radius:5px;background:color-mix(in srgb,var(--red) 16%,transparent);color:color-mix(in srgb,var(--red) 75%,var(--text));animation:pop .35s ease}
-.tick.ok{background:color-mix(in srgb,var(--green) 16%,transparent);color:color-mix(in srgb,var(--green) 75%,var(--text))}
-.tick.wait{background:color-mix(in srgb,var(--accent) 14%,transparent);color:color-mix(in srgb,var(--accent) 75%,var(--text))}
 @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
-.bill{position:absolute;right:16px;bottom:12px;font-size:22px;font-weight:700;letter-spacing:-.02em;text-align:right;line-height:1.1}
-.bill small{display:block;font-size:11px;color:var(--muted);font-weight:500}
 .bad .bill{color:var(--red)}.good .bill{color:var(--green)}
-.simbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-top:10px;color:var(--muted);font-size:13px}
-.simbar button{all:unset;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--text);padding:4px 10px;border-radius:8px;font-size:13px}
-.simbar button:focus-visible{outline:2px solid var(--accent)}
 /* two columns */
 .two{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
 .two > *{min-width:0}

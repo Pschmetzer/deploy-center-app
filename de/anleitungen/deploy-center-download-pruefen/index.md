@@ -6,10 +6,7 @@ Jedes Release enthält die App als ein Zip, mit einer Developer ID signiert, von
 
 ## 1. Die Prüfsumme passt
 
-```
-shasum -a 256 ~/Downloads/DeployCenter-<version>-universal.zip
-gh release view v<version> --repo Pschmetzer/deploy-center --json body -q .body | grep SHA-256
-```
+Der Quellcode ist nicht öffentlich. Zugang derzeit auf Einladung.
 
 Vergleich das Ergebnis mit der Zeile `SHA-256 of the zip:` in den Release-Notes. Das Homebrew-Cask trägt denselben Wert, und `brew` prüft ihn für dich.
 

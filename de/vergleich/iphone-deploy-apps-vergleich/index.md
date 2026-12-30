@@ -14,12 +14,12 @@ Geprüft am 28. Dezember 2026. Preise und Funktionen ändern sich; maßgeblich s
 | Deploy starten | In dem Gelesenen nicht genannt | Ja, mit Abo | Ja, nach Face ID |
 | Zurückrollen | Ja | Nicht erwähnt | Ja, nach Face ID |
 | Build-Logs | Ja | Render und Vercel | Ja, bei fehlgeschlagenen Builds, Keys maskiert |
-| Preis | Kostenlos, optionales Abo | Abo für eigene Konten | Kostenlos, MIT |
+| Preis | Kostenlos, optionales Abo | Abo für eigene Konten | Nur auf Einladung |
 | Bezug | App Store | App Store | Selbst mit Xcode bauen |
 
 ## Was die anderen besser können
 
-- **In einer Minute installiert.** Beide sind im App Store. Die iPhone-App von Deploy Center musst du aus dem Quellcode bauen.
+- **In einer Minute installiert.** Beide sind im App Store. Die iPhone-App von Deploy Center gibt es derzeit nur auf Einladung.
 - **Netlify.** Netli.fyi ist für Netlify gemacht und läuft auch auf Android. Die iPhone-App von Deploy Center deckt Netlify nicht ab.
 - **Mehr zu Netlify.** Netli.fyi nennt auch Traffic, Domains und Deploy-Previews.
 - **Neustart und Live-Logs.** RenDeploy nennt Live-Logs und Neustart mit einem Tipp, bei drei Anbietern.
@@ -40,7 +40,7 @@ Alle Namen und Marken gehören ihren Inhabern. Deploy Center ist mit diesen Apps
 
 ### Kann ich kostenlos vom iPhone deployen?
 
-Deploy Center ist kostenlos und Open Source, die App baust du aber selbst. Die anderen Apps haben eigene Preise; sieh im App Store nach.
+Deploy Center ist derzeit nur auf Einladung zugänglich. Die anderen Apps haben eigene Preise; sieh im App Store nach.
 
 ### Deckt die iPhone-App von Deploy Center Netlify ab?
 

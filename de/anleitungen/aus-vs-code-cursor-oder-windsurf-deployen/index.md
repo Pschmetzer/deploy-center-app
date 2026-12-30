@@ -6,12 +6,7 @@ Die Deploy-Center-Erweiterung für VS Code, Cursor und Windsurf zeigt `⏳ 7 Com
 
 ## 1. Installieren
 
-```
-git clone https://github.com/Pschmetzer/deploy-center-app
-cd deploy-center/integrations/vscode
-npm ci && npm run package          # deploy-center-<version>.vsix
-# dann im Editor: Extensions: Install from VSIX…
-```
+Der Quellcode ist nicht öffentlich. Zugang derzeit auf Einladung.
 
 Die Erweiterung ruft die `deploys`-CLI auf, die mit der Mac-App kommt: Sie sucht in der Einstellung `deployCenter.cliPath`, dann in der App unter `/Applications` oder `~/Applications`, dann im `PATH`. Ohne sie sagt die Statusleiste `deploys not found`. In einem SSH-, WSL- oder Dev-Container-Fenster läuft sie auf deinem eigenen Rechner, wo die App und deine Logins sind, und zeigt jedes Projekt.
 

@@ -47,4 +47,4 @@ No. It has no parallel workspaces and no diff review.
 
 ### Is Deploy Center made by Conductor or Anthropic?
 
-No. It is an independent open-source project.
+No. It is an independent project.

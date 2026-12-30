@@ -25,12 +25,12 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Deploy Center: stop paying for a build on every push. Free Mac app for Vercel and Render.">
+<meta property="og:image:alt" content="Deploy Center: stop paying for a build on every push. Mac app for Vercel and Render.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Deploy Center + Claude Code: let the agent push, you decide what ships">
 <meta name="twitter:description" content="Works with Claude Code: Claude pushes small commits, Deploy Center batches them into one deploy, and Autofix hands failed builds back to Claude.">
 <meta name="twitter:image" content="https://deploycenter.app/img/og.png">
-<meta name="twitter:image:alt" content="Deploy Center: stop paying for a build on every push. Free Mac app for Vercel and Render.">
+<meta name="twitter:image:alt" content="Deploy Center: stop paying for a build on every push. Mac app for Vercel and Render.">
 <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
 <link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/img/icon-64.png" sizes="64x64" type="image/png">
@@ -106,7 +106,7 @@
     "name": "Is Deploy Center made by Anthropic?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "No. Deploy Center is an independent open-source project. Claude is a trademark of Anthropic; Deploy Center is not affiliated with Anthropic."
+     "text": "No. Deploy Center is an independent project. Claude is a trademark of Anthropic; Deploy Center is not affiliated with Anthropic."
     }
    }
   ]
@@ -146,7 +146,7 @@
 <p class="meta">Last updated <time datetime="2026-12-30">30 December 2026</time> · by Patrick Schmetzer, author of Deploy Center</p>
 <p class="langnote"><a href="/de/claude-code/" hreflang="de" lang="de">Deutsche Fassung</a></p>
 
-<p><b>Claude writes and pushes the code. Deploy Center is the other half: you decide what ships, and Claude fixes what breaks.</b> Deploy Center is a free, open-source Mac app that works with Claude Code.</p>
+<p><b>Claude writes and pushes the code. Deploy Center is the other half: you decide what ships, and Claude fixes what breaks.</b> Deploy Center is a Mac app that works with Claude Code.</p>
 
 <h2 id="autofix">A failed build fixes itself (almost)</h2>
 <ol class="flowline" aria-label="Autofix flow">
@@ -174,8 +174,7 @@
 <p>The MCP server in <a href="https://deploycenter.app/docs/"><code>integrations/mcp</code></a> lets Claude Code ask Deploy Center what is waiting to go live, read release notes and build logs, and, only if you turn it on, deploy one project after you said yes. It is read-only by default, and there is no “deploy everything” tool.</p>
 <p><b>In one click:</b> in the app, <b>Settings → Claude → Connection &amp; Approvals</b> connects Claude Desktop and Claude Code to the MCP server that comes with the app (it needs Node.js 22 or newer). Deploys stay off unless you allow them there.</p>
 <p><b>The Claude Code plugin</b> brings the MCP server, skills, commands and hooks: after a push it says what is waiting, before a deploy it asks you first (with the risk and the deploy window), after a failed deploy it points to the diagnosis, and it writes a session heartbeat for Deploy Center when you turn on <code>session_control</code> (off by default). In a Claude Code session:</p>
-<pre tabindex="0" role="region" aria-label="Plugin install commands"><code class="language-text">/plugin marketplace add Pschmetzer/deploy-center
-/plugin install deploy-center@deploy-center</code></pre>
+<p>The Claude Code plugin is not publicly available at the moment. Access is invite-only for now.</p>
 <p>Then run <code>/deploy-center:deploys-waiting</code>, or see <a href="https://deploycenter.app/docs/">what the plugin contains</a>.</p>
 <p>The plugin's commands. Each reads only, except <code>deploys-fix</code>, which edits code, and <code>deploys-ship</code>, <code>deploys-rollback</code> and <code>deploys-sessions</code>, which act only after you answer yes:</p>
 <ul>
@@ -220,14 +219,13 @@ deploys autofix schedule on            # check every 10 minutes</code></pre>
   <details><summary>Does Deploy Center work with Claude Code?</summary><p>Yes. Claude Code pushes to GitHub as usual; Deploy Center turns off the automatic Vercel and Render builds, shows what is waiting, and deploys it when you decide. Autofix hands failed builds to Claude.</p></details>
   <details><summary>How do I stop Claude Code from triggering a Vercel build on every push?</summary><p>Turn off auto-deploy for the project, either in Vercel's Git settings or for all projects at once in Deploy Center. Claude keeps pushing; nothing builds until you deploy.</p></details>
   <details><summary>Can Claude deploy by itself?</summary><p>No. Autofix never merges. If its fix PR is merged and the build is still red, Deploy Center deploys exactly that commit itself. The MCP server is read-only by default; with deploys allowed, it deploys one project at a time and <span data-default="mcp.confirm" data-value="ask">only after you confirm</span>.</p></details>
-  <details><summary>Is Deploy Center made by Anthropic?</summary><p>No. Deploy Center is an independent open-source project. Claude is a trademark of Anthropic; Deploy Center is not affiliated with Anthropic.</p></details>
+  <details><summary>Is Deploy Center made by Anthropic?</summary><p>No. Deploy Center is an independent project. Claude is a trademark of Anthropic; Deploy Center is not affiliated with Anthropic.</p></details>
 
 <div class="ctabox">
   <h2>Works with Claude Code.</h2>
-  <p>Let the agent push. Deploy Center decides what ships, and Claude fixes what breaks. Free and open source for macOS.</p>
+  <p>Let the agent push. Deploy Center decides what ships, and Claude fixes what breaks. For macOS, invite-only for now.</p>
   <div class="cta">
     <a class="btn primary" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Download Deploy Center for Mac</a>
-    <a class="btn" href="https://github.com/Pschmetzer/deploy-center-app">View source</a>
   </div>
 </div>
 
@@ -286,7 +284,7 @@ deploys autofix schedule on            # check every 10 minutes</code></pre>
       <li><a href="/privacy.html">Privacy</a></li>
     </ul></div>
   </div>
-  <p class="fine">Deploy Center · free and open source (MIT) · not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Koyeb, Northflank, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</p>
+  <p class="fine">Deploy Center · invite-only for now · not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Koyeb, Northflank, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</p>
 </div></footer>
 <script src="/js/site.js" defer></script>
 </body>

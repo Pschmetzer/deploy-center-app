@@ -6,11 +6,7 @@ Copy the example workflow `claude-pr-ship-check.yml` into your app's repo. On ea
 
 ## 1. Add the workflow
 
-```
-mkdir -p .github/workflows
-curl -fsSL https://raw.githubusercontent.com/Pschmetzer/deploy-center/main/examples/claude-pr-ship-check.yml \
-  -o .github/workflows/claude-pr-ship-check.yml
-```
+The source code is not public. Access is invite-only for now.
 
 Or copy it by hand from [examples/claude-pr-ship-check.yml](https://deploycenter.app/docs/). It pins its actions to a release tag or a commit.
 

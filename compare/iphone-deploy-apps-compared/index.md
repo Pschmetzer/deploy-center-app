@@ -14,8 +14,8 @@ Checked on 28 December 2026. Prices and features change; follow the sources belo
 | Start a deploy | Not stated in what we read | Yes, with the subscription | Yes, after Face ID |
 | Roll back | Yes | Not mentioned | Yes, after Face ID |
 | Build logs | Yes | Render and Vercel | Yes, for failed builds, keys masked |
-| Price | Free, optional subscription | Subscription for your own accounts | Free, MIT |
-| How you get it | App Store | App Store | Build it yourself with Xcode |
+| Price | Free, optional subscription | Subscription for your own accounts | Invite-only |
+| How you get it | App Store | App Store | Invite-only for now |
 
 ## What the others do better
 
@@ -40,7 +40,7 @@ All names and trademarks belong to their owners. Deploy Center is not affiliated
 
 ### Can I deploy from my iPhone for free?
 
-Deploy Center is free and open source, but you build the app yourself. The other apps have their own prices; check the App Store.
+Deploy Center is invite-only for now. The other apps have their own prices; check the App Store.
 
 ### Does Deploy Center's iPhone app cover Netlify?
 

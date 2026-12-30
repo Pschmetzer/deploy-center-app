@@ -187,10 +187,7 @@
 <p class="langnote"><a href="/guides/see-and-deploy-from-vs-code-cursor-or-windsurf/" hreflang="en" lang="en">English version</a></p>
 
 <h2 id="install">1. Installieren</h2>
-<pre tabindex="0" role="region" aria-label="Codebeispiel: Installieren"><code class="language-bash">git clone https://github.com/Pschmetzer/deploy-center-app
-cd deploy-center/integrations/vscode
-npm ci &amp;&amp; npm run package          # deploy-center-&lt;version&gt;.vsix
-# dann im Editor: Extensions: Install from VSIX…</code></pre>
+<p>Der Quellcode ist nicht öffentlich. Zugang derzeit auf Einladung.</p>
 <p>Die Erweiterung ruft die <code>deploys</code>-CLI auf, die mit der Mac-App kommt: Sie sucht in der Einstellung <code>deployCenter.cliPath</code>, dann in der App unter <code>/Applications</code> oder <code>~/Applications</code>, dann im <code>PATH</code>. Ohne sie sagt die Statusleiste <code>deploys not found</code>. In einem SSH-, WSL- oder Dev-Container-Fenster läuft sie auf deinem eigenen Rechner, wo die App und deine Logins sind, und zeigt jedes Projekt.</p>
 <h2 id="waits">2. Sehen, was wartet, und deployen</h2>
 <p>Die Statusleiste zählt die Commits, die gemergt, aber nicht live sind, dazu fehlgeschlagene und bauende Projekte. Der Explorer bekommt zwei Ansichten: <b>Wartende Commits</b>, jedes wartende Projekt mit seinem neuesten Commit und den Pull Requests, und <b>Deploy Center</b>, jedes Projekt mit seinem Stand. <b>Wartende Projekte dieses Repos deployen</b> deployt jedes wartende Projekt dieses Repos nach einer Rückfrage. Vor der Frage liest die Erweiterung <code>deploys preview</code>, also nennt der Dialog auch das Risiko, ein geschlossenes Deploy-Fenster, eine Halte-Regel, das Budget und deine Checkliste. Ein Deploy nimmt dieselbe Startsperre von einer Minute wie die App, ein Doppelklick startet also keine zwei Builds.</p>
@@ -204,10 +201,9 @@ npm ci &amp;&amp; npm run package          # deploy-center-&lt;version&gt;.vsix
 
 <div class="ctabox">
   <h2>Du nutzt Vercel oder Render?</h2>
-  <p>Deploy Center schaltet Auto-Deploy bei Vercel und Render mit einem Klick ab, Netlify und andere Anbieter sind optional, und es deployt, was sich geändert hat, wenn du es entscheidest. Kostenlos und Open Source für macOS.</p>
+  <p>Deploy Center schaltet Auto-Deploy bei Vercel und Render mit einem Klick ab, Netlify und andere Anbieter sind optional, und es deployt, was sich geändert hat, wenn du es entscheidest. Für macOS, Zugang derzeit auf Einladung.</p>
   <div class="cta">
     <a class="btn primary" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Deploy Center für Mac laden</a>
-    <a class="btn" href="https://github.com/Pschmetzer/deploy-center-app">Quellcode ansehen</a>
   </div>
   <p class="cli">Linux, WSL oder CI? <a href="/de/docs/install-cli/">CLI installieren</a></p>
 </div>
@@ -261,7 +257,7 @@ npm ci &amp;&amp; npm run package          # deploy-center-&lt;version&gt;.vsix
       <li><a href="/datenschutz.html">Datenschutz</a></li>
     </ul></div>
   </div>
-  <p class="fine">Deploy Center · kostenlos und Open Source (MIT) · nicht verbunden mit Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab oder Anthropic. Claude ist eine Marke von Anthropic.</p>
+  <p class="fine">Deploy Center · Zugang derzeit auf Einladung · nicht verbunden mit Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab oder Anthropic. Claude ist eine Marke von Anthropic.</p>
 </div></footer>
 <script src="/js/site.js" defer></script>
 </body>

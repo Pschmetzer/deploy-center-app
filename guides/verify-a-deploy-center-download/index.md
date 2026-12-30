@@ -6,10 +6,7 @@ Each release holds the app as one zip, signed with a Developer ID, notarized by 
 
 ## 1. The checksum matches
 
-```
-shasum -a 256 ~/Downloads/DeployCenter-<version>-universal.zip
-gh release view v<version> --repo Pschmetzer/deploy-center --json body -q .body | grep SHA-256
-```
+The source code is not public. Access is invite-only for now.
 
 Compare the result with the line `SHA-256 of the zip:` in the release notes. The Homebrew cask carries the same value, and `brew` checks it for you.
 

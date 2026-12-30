@@ -10,38 +10,9 @@ Turn off auto-deploy on Vercel, Render and more. Deploy what changed with one cl
 
 ### Install
 
-```
-brew tap pschmetzer/tap && { brew trust pschmetzer/tap 2>/dev/null; brew install --cask deploy-center; }
-```
+Download the zip, unzip it and drag Deploy Center to Applications. Invite-only for now, signed and notarized by Apple. Website: deploycenter.app.
 
-Or download the zip, unzip it and drag
-Deploy Center to Applications. Free, MIT, signed and notarized by Apple. Website: deploycenter.app.
-
-Only the CLI (macOS, Linux, WSL, CI; no app): deploys on its own, checked against the
-release's SHA-256, into ~/.local/bin without sudo. Or with Homebrew on macOS and Linux:
-
-```
-curl -fsSL https://deploycenter.app/install.sh | sh
-brew install pschmetzer/tap/deploys
-```
-
-Docker, CI keys and first steps: Install the CLI.
-
-#### Homebrew notes and requirements
-
-Homebrew 6 asks you to trust a third-party tap once (brew trust). Without admin rights, add
---appdir="$HOME/Applications". Updates: the app updates itself (Check for Updates … in the app menu); brew upgrade --cask --greedy deploy-center also works.
-
-What | Needed for | Install | 
-macOS 15 or newer, Apple silicon or Intel | the app |  | 
-jq | everything (the app asks for it if it is missing) | brew install jq | 
-Vercel CLI, which needs Node.js | Vercel | npm i -g vercel, then vercel login | 
-Render API key | Render | dashboard.render.com → Account Settings → API Keys | 
-GitHub CLI gh | optional: what is waiting (New changes, commits and PRs) | brew install gh, then gh auth login | 
-GitLab CLI glab | optional: the same for repos on GitLab | brew install glab, then glab auth login | 
-
-The app finds vercel from nvm, volta or fnm only if your login shell sets them up (~/.zprofile, not only ~/.zshrc).
-See Troubleshooting.
+The deploys CLI ships with the app. It needs jq (brew install jq); depending on your hosts also the Vercel CLI, a Render API key or gh.
 
 ### How it works
 
@@ -317,58 +288,11 @@ deploys turns off auto-deploy on Vercel and Render (and, opt-in, on Netlify, Clo
 AWS Amplify, DigitalOcean App Platform, Coolify, Fly.io, Railway, Heroku, Firebase Hosting,
 GitHub Pages, Dokploy, Google Cloud Build, Sevalla, Koyeb, Northflank, Scalingo, Azure Static Web Apps, Cloud Run, Clever Cloud, Platform.sh, Argo CD, Cloudflare Workers, Deno Deploy and any deploy hook), then deploys by hand: what
 changed, when you say so. It is the same script the Mac app runs, and it works on its own on macOS, Linux,
-WSL and in CI. MIT licensed. Website: deploycenter.app.
+WSL and in CI. Proprietary license. Website: deploycenter.app.
 
 ### Install
 
-Script (macOS, Linux, WSL): downloads the latest release, checks its SHA-256 against the
-release's checksums.txt, and installs into ~/.local/bin. No sudo.
-
-```
-curl -fsSL https://deploycenter.app/install.sh | sh
-```
-
-Options go after sh -s --:
-
-```
-curl -fsSL https://deploycenter.app/install.sh | sh -s -- --prefix /usr/local     # /usr/local/bin; asks for sudo only if needed, and says so
-curl -fsSL https://deploycenter.app/install.sh | sh -s -- --version <x.y.z>       # a given release
-curl -fsSL https://deploycenter.app/install.sh | sh -s -- --uninstall             # remove it again (config stays)
-```
-
-To read the script first: curl -fsSLO https://deploycenter.app/install.sh, then sh install.sh --help.
-In CI, fetch a copy that is pinned to one release and installs that release by default: curl -fsSL https://deploycenter.app/install/<x.y.z>.sh | sh (a release's copy is the script as of its tag; --version latest still asks for the newest). Add --sha256 <hash> to pin the tarball too.
-Two environment variables, for CI: DEPLOYS_INSTALL_BASE downloads from a mirror instead of the GitHub releases, DEPLOYS_REQUIRE_DEPS=1 makes a missing required tool fail the install (exit 3).
-It installs the files into <prefix>/lib/deploys/ and a small launcher into <prefix>/bin/deploys,
-then lists what is missing (jq, gh, vercel, …) with the install command for your system.
-
-Homebrew (macOS and Linux):
-
-```
-brew install pschmetzer/tap/deploys
-```
-
-Homebrew 6 asks you to trust a third-party tap once: brew trust pschmetzer/tap. The Mac app
-(brew install --cask deploy-center) has its own copy of the CLI inside; you do not need both.
-
-Nix (Linux and macOS, with flakes on): nix run github:Pschmetzer/deploy-center -- changed, or
-nix profile install github:Pschmetzer/deploy-center. For oh-my-zsh there is a small plugin.
-
-Docker (CI, or nothing installed locally): the image has bash, jq, curl, git, gh and a pinned
-Vercel CLI. Build it from a checkout:
-
-```
-docker build -f integrations/docker/Dockerfile -t deploys .
-docker run --rm -e VERCEL_TOKEN -e RENDER_API_KEY -e GH_TOKEN -v "$PWD/deploys-config:/config" deploys changed --json
-```
-
-See integrations/docker. For GitHub Actions there is also
-an action.
-
-By hand: download deploys-cli-<version>.tar.gz and checksums.txt from
-Releases, run sha256sum -c checksums.txt --ignore-missing (macOS: shasum -a 256 -c checksums.txt --ignore-missing),
-unpack, and put the folder anywhere; run deploys from inside it (it reads VERSION and
-providers/ next to itself).
+The deploys CLI ships with the Mac app (download); the app offers to set it up as a command. Access is invite-only for now. There is no public download of the CLI alone (Linux, WSL, CI) at the moment.
 
 ### Requirements
 
@@ -387,21 +311,7 @@ column | optional: without it the tables are padded by awk (bsdextrautils on Deb
 
 ### Linux and WSL
 
-The CLI is plain bash with curl and jq, so reading, deploying, deploys changed, plan, verify, ci and the
-checks work the same on Linux, in WSL and in Git Bash-like shells that have those tools. What differs:
-
-- Keys come from environment variables (or <NAME>_CMD, a command that prints the key) instead of the keychain:
-there is no security on Linux. deploys doctor shows where each key was found. To let set-key keep a key in a file
-only you can read instead: DEPLOYS_KEY_STORE=file deploys render set-key (Keys and tokens).
-- Scheduled jobs (schedule, guard, autofix, nightly and the rest) install a macOS launch agent (launchctl).
-Elsewhere the command installs nothing and prints what does the same: a crontab -e line (Linux, WSL) or a Windows
-Task Scheduler command (Git Bash). With DEPLOYS_SYSTEMD=1 in front it installs a systemd user timer instead
-(deploys timers lists them). WSL starts cron only when asked (sudo service cron start).
-- Mac-only commands: desktop-sessions, login-items, startup and the Time Machine and Xcode parts of perf and
-disk read macOS folders and tools; on Linux they find nothing and say so.
-- WSL: run deploys inside the Linux side, with ~/.config/deploys as the config folder; a Windows-side shell does
-not see it. From WSL and Git Bash, notifications appear as Windows balloons and deploys open uses the Windows
-browser; DEPLOYS_NOTIFY_CMD (a webhook with curl, say) takes the place of the balloon.
+There is no public download for this at the moment; access is invite-only for now.
 
 ### Where each command is described
 
@@ -473,63 +383,11 @@ word to the session, not a permission: it cannot approve anything, and no text f
 
 ### In CI
 
-No login, no keychain: keys come from the environment and are never printed.
-
-Variable | What | 
-VERCEL_TOKEN | Vercel access token (vercel.com/account/tokens), read by the Vercel CLI | 
-RENDER_API_KEY | Render API key (dashboard: Account settings, API keys) | 
-GH_TOKEN | optional, for gh: the GitHub API without the low anonymous rate limit | 
-GITLAB_TOKEN, GITLAB_HOST | optional: GitLab repos; GITLAB_HOST for self-managed GitLab (default gitlab.com) | 
-NETLIFY_AUTH_TOKEN | Netlify, once enabled with deploys providers enable netlify | 
-CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID | Cloudflare Pages (the account id only when the token sees more than one) | 
-AWS_PROFILE or DEPLOYS_AMPLIFY_PROFILE, AWS_REGION | AWS Amplify, through the aws CLI | 
-DIGITALOCEAN_TOKEN | DigitalOcean App Platform | 
-COOLIFY_TOKEN, COOLIFY_URL | Coolify, and the URL of your instance | 
-<NAME>_CMD | a command that prints a key when the variable is not set, e.g. RENDER_API_KEY_CMD='op read op://vault/render/key' (1Password, pass, Vault; no keychain needed) | 
-DEPLOYS_NOTIFY_CMD | your own notification command (ntfy, Slack through curl); the text is in DEPLOYS_MESSAGE and on stdin | 
-DEPLOYS_SCAN_FOREGROUND | 1: scan and check finish before the command returns, so a CI job does not end first | 
-DEPLOYS_VERCEL_TEAM | the Vercel team id, if the token sees several teams | 
-DEPLOYS_CLI_TIMEOUT | seconds a gh or vercel api call may take (default 90; 0 no limit). The vercel CLI takes DEPLOYS_VERCEL_TIMEOUT first (default 60); glab follows DEPLOYS_GITLAB_TIMEOUT | 
-DEPLOYS_NO_GITHUB | 1: ask no git host (nothing counts as changed then) | 
-DEPLOYS_CONFIG | config folder (default ~/.config/deploys); keep vercel-repos.json there between runs | 
-
-The opt-in hosts are off until deploys providers enable <name>; see Adding a host.
-
-In CI, pin the release you tested with --version: runs stay reproducible, and a new release
-(good or bad) reaches your pipeline only when you raise the number.
-
-Vercel needs two things in CI that a Mac has already: the Vercel CLI, and vercel-repos.json
-(where each disconnected project deploys from). Without the CLI, Vercel is not set up and is left
-out; without the file, no Vercel project is deployable. Keep the config folder between runs:
-
-```
-- run: curl -fsSL https://deploycenter.app/install.sh | sh -s -- --version <x.y.z>   # pin a release, see the Releases page
-- run: echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-- run: npm i -g vercel
-- uses: actions/cache@v4
-  with:
-    path: deploys-config
-    key: deploys-config-${{ github.run_id }}
-    restore-keys: deploys-config-
-- run: deploys deploy-changed --yes
-  env:
-    DEPLOYS_CONFIG: ${{ github.workspace }}/deploys-config
-    VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-    RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
-    GH_TOKEN: ${{ github.token }}
-```
-
-Team mode: when a shared deploy-center.json lists observers, deploys must know who runs it,
-and refuses to deploy otherwise. The Actions github.token cannot read /user: use a token
-that can (a fine-grained personal access token) as GH_TOKEN there.
-
-The first time, create deploys-config/vercel-repos.json with deploys vercel map <project> <owner/repo> <branch> (or copy it from ~/.config/deploys on your Mac).
+There is no public download for this at the moment; access is invite-only for now.
 
 ### Update and uninstall
 
-Run the install command again for the newest release, or brew upgrade deploys. To remove:
-… | sh -s -- --uninstall (same --prefix as the install), or brew uninstall deploys. Your
-config in ~/.config/deploys stays; delete it by hand if you want it gone.
+The CLI is updated with the app, and removed with it.
 
 ### Start-up time and speed
 
@@ -1023,7 +881,7 @@ deploys status                          # what is building now, and what failed 
 deploys status --watch [--interval 10]  # redraw every 10 s in place (or --interval, or DEPLOYS_WATCH_EVERY); GitHub is asked about every 100 s; Ctrl-C ends it
 deploys streak [--days 90] [--project <name>] [--json]   # deploys in a row without a failure per project: now and longest, and the round number (10, 25, 50, 100 …) it just reached (from the journal; reads only)
 deploys stuck-checks [--json] [--min N] [--pid N] [--yes]  # vitest, tsc, playwright ... of your Claude sessions that run too long; ends them only with --yes
-deploys subs [add <name> <amount> month|year [--renews <date>]|remove <name>] [--json]   # the services you pay for, per month and by renewal date
+deploys subs [add <name> <amount>|? month|year [--currency EUR] [--renews <date>] [--note <text>]|remove <name>] [--json]   # the services you pay for, per month and by renewal date
 deploys subs --ics [--out renewals.ics]   # a calendar of renewals, domain registrations, certificates and expiring credit (same entry ids every time, so it updates instead of doubling); with --out, a source that could not be read leaves the old file. Nothing is published
 deploys suggest-checks [<dir>] [--max 8] [--save <platform:project>] [--json]   # paths and texts to check after a deploy, read from the routes in the code; --save keeps the health route for `verify`
 deploys sys-watch [--json] [--top N] [--root <folder>]  # disk, memory, swap, battery, containers, the biggest node_modules; suggests, deletes nothing
@@ -9750,10 +9608,7 @@ what ships. Auto-deploy stays off, so a push costs nothing until you deploy.
 and/or add your Render key, and turn auto-deploy off for your projects. Check it with
 deploys doctor and deploys changed in a terminal.
 - Add the plugin in a Claude Code session:
-
-```
-/plugin marketplace add Pschmetzer/deploy-center
-```
+The Claude Code plugin is not publicly available at the moment; access is invite-only for now.
 
 ```
 /plugin install deploy-center@deploy-center
@@ -12689,9 +12544,7 @@ The file holds rules, window, budget, groups, prices, the remembered Vercel repo
 
 ### 2. On the new Mac: install and look
 
-```
-brew tap pschmetzer/tap && { brew trust pschmetzer/tap 2>/dev/null; brew install --cask deploy-center; }
-```
+Download Deploy Center, unzip it and drag it to Applications.
 
 Open the app once; the first-start tour can be skipped. For the deploys commands below, click Settings → Help → Install the deploys command.
 
@@ -14124,14 +13977,14 @@ URL: https://deploycenter.app/docs/security-questionnaire/
 
 The questions a vendor security review (CAIQ-lite, SIG-lite or a company's own sheet) usually asks, answered for the
 Deploy Center iPhone app and, where it differs, for the Mac app and the CLI. Copy the answers you need; the linked pages
-hold the details. Deploy Center is open source (MIT), so every answer can be checked in the code.
+hold the details. The source of Deploy Center is not public.
 
 ### Company and product
 
 Question | Answer | 
 What is it? | A Mac app, a bash CLI and an iPhone/iPad app to see and start deploys on Vercel, Render and other hosts, with the person's own keys | 
 Hosted service? | No. There is no server of ours, no account and no tenant; everything runs on the person's devices | 
-Source code | Public on GitHub, MIT licence | 
+Source code | Private, proprietary licence | 
 Certifications | None. Deploy Center is a tool, not a service; see Compliance (SOC 2, ISO 27001) for how it helps with your controls | 
 Sub-processors | None. The hosts you connect (Vercel, Render, GitHub) are your own suppliers | 
 
@@ -14371,10 +14224,10 @@ With allowShareSheet off nothing is shared from the app. When sharing is on, set
 
 ### Distribution
 
-Through Apple Business Manager: buy the free app in Apps and Books and assign it by device or user, or ask for it as a Custom App for your organization. Managed distribution lets the MDM install, update and remove the app and send the configuration above.
+Through Apple Business Manager: get the app in Apps and Books and assign it by device or user, or ask for it as a Custom App for your organization. Managed distribution lets the MDM install, update and remove the app and send the configuration above.
 
-- App Store app with volume purchase (VPP). The usual way: in Apps and Books "buy" the free app for the number of licenses you need, sync the location token to your MDM and assign the app to devices (no Apple Account needed on the phone) or to Managed Apple Accounts. Updates come with the App Store; minimumAppVersion holds back an app that is too old.
-- Custom App. Worth it only when your organization needs a build of its own (an own name, an own icon, settings fixed at build time). It is private to your Apple Business Manager organization, built from this repository (MIT), signed with your team and uploaded by you; you then also ship its updates. Most companies do not need it: the managed configuration above covers the settings.
+- App Store app with volume purchase (VPP). The usual way: in Apps and Books "buy" the app for the number of licenses you need, sync the location token to your MDM and assign the app to devices (no Apple Account needed on the phone) or to Managed Apple Accounts. Updates come with the App Store; minimumAppVersion holds back an app that is too old.
+- Custom App. Worth it only when your organization needs a build of its own (an own name, an own icon, settings fixed at build time). It is private to your Apple Business Manager organization, built from the source code, signed with your team and uploaded by you; you then also ship its updates. Most companies do not need it: the managed configuration above covers the settings.
 - TestFlight for a pilot group. For a new version before everyone: a build you upload yourself (a Custom App) goes to TestFlight testers by e-mail or public link; testers need the TestFlight app and their own Apple Account, and a TestFlight build ends after 90 days. Managed configuration does not reach TestFlight builds on every MDM; test the policy keys with the App Store app on a test device.
 - Supported versions. The app runs on iOS and iPadOS 18 and newer (the Xcode project's deployment target). A new major iOS raises the minimum at the earliest a year after its release; the release notes say so in advance. Set minimumOSVersion to ask for more.
 - Security updates. Releases that fix something security-relevant are listed in a feed of their own: deploycenter.app/security.xml (Atom). The app itself fetches nothing for it; subscribe in your feed reader or ticket system, then raise minimumAppVersion.
@@ -18934,7 +18787,7 @@ URL: https://deploycenter.app/docs/faq/
 
 ### What does it cost?
 
-Nothing. Deploy Center is free and open source (MIT). You pay your hosts (Vercel, Render, and the opt-in ones: Netlify, Cloudflare Pages, AWS Amplify, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Firebase Hosting, GitHub Pages, Dokploy, Google Cloud Build, Sevalla, Koyeb, Northflank, Scalingo, Azure Static Web Apps, Cloud Run, Clever Cloud, Platform.sh, Deno Deploy) for the builds you start, and fewer of them.
+Nothing. Access to Deploy Center is invite-only for now. You pay your hosts (Vercel, Render, and the opt-in ones: Netlify, Cloudflare Pages, AWS Amplify, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Firebase Hosting, GitHub Pages, Dokploy, Google Cloud Build, Sevalla, Koyeb, Northflank, Scalingo, Azure Static Web Apps, Cloud Run, Clever Cloud, Platform.sh, Deno Deploy) for the builds you start, and fewer of them.
 deploys simulate estimates what auto-deploy would cost you a month, deploys ledger what turning it off saved: Savings: simulate and ledger.
 
 ### Does it deploy anything by itself?
@@ -19252,17 +19105,13 @@ hooks.d: <file> … was not run | The script is writable by its group or others,
 
 Homebrew 6 asks once before it installs from a third-party tap. Trust it, then install:
 
-```
-brew tap pschmetzer/tap && { brew trust pschmetzer/tap 2>/dev/null; brew install --cask deploy-center; }
-```
+Download Deploy Center, unzip it and drag it to Applications.
 
 #### No admin rights
 
 /Applications needs an admin password. Install into your own Applications folder instead:
 
-```
-brew install --cask deploy-center --appdir="$HOME/Applications"
-```
+Download the zip and drag the app to ~/Applications.
 
 By hand: unzip the release and drag Deploy Center into ~/Applications. The built-in updater (Sparkle) replaces the app where it is, so updates need no admin rights either.
 
@@ -23378,9 +23227,11 @@ and runs that with your arguments, unchanged.
 - An explicit VERCEL_TOKEN wins: the keychain is not read.
 - Without a keychain entry, or on Linux (no security command), the CLI runs as it is.
 - It deploys nothing on its own: it runs exactly the vercel command you typed.
+- With the approval lock on (Deploy Center: Settings > Vercel projects), a command that would create, build or put live a project you have not approved is refused, and the project waits there for your approval. An env, link, dev or build in a folder that is linked to no project counts as creating one.
 
 Setting |  | 
 VERCEL_REAL_BIN | The real CLI, when the search in PATH finds the wrong one. | 
+VERCEL_APPROVAL_GUARD | The path of lib/vercel-approval.py (default: next to the deploys in PATH). | 
 VERCEL_KEYCHAIN | The keychain service (default deploy-center-vercel, what deploys vercel set-key writes). | 
 DEPLOY_CENTER_VERCEL_SHIMS | Set by the shim itself: the shims a run went through. A shim that meets itself again stops with exit 127 and a message instead of calling itself forever. | 
 

@@ -6,12 +6,9 @@ Das Deploy-Center-Plugin für Claude Code bringt Claude bei, wie die `deploys`-C
 
 ## 1. Installieren
 
-```
-/plugin marketplace add Pschmetzer/deploy-center
-/plugin install deploy-center@deploy-center
-```
+Das Claude-Code-Plugin ist zurzeit nicht öffentlich verfügbar. Zugang derzeit auf Einladung.
 
-Tipp beide Zeilen in einer Claude-Code-Sitzung; neuere Versionen nehmen auch `/plugin install deploy-center --marketplace Pschmetzer/deploy-center` in einer Zeile. Du brauchst die `deploys`-CLI, die mit der Mac-App kommt; das Plugin findet sie in der App, ein `PATH`-Eintrag ist also nicht nötig.
+Du brauchst die `deploys`-CLI, die mit der Mac-App kommt; das Plugin findet sie in der App, ein `PATH`-Eintrag ist also nicht nötig.
 
 ## 2. Was Claude damit tut
 

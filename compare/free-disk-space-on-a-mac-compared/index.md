@@ -13,7 +13,7 @@ The Storage pane in System Settings shows the big categories and empties the Tra
 | Build folders of old worktrees | No | By hand, per folder | Yes (`deploys clean`): only in worktrees nobody works in |
 | What holds data | Your own choice of files | Whatever the command removes, volumes included if you ask | Docker volumes, backups, archives and models only by click or `--yes`, with a plan first |
 | Runs by itself | Optional: empty the Trash after 30 days | No, unless you write a script | Off until you switch it on; then below a free-space line you set, at most every 6 hours, with a notification and a journal entry |
-| What it costs | Built into macOS | Free | Free, MIT; the CLI and the app's "Free Disk Space" window |
+| What it costs | Built into macOS | Free | Invite-only; the CLI and the app's "Free Disk Space" window |
 
 ## Which to pick
 

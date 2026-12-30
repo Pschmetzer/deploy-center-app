@@ -6,11 +6,7 @@ Kopier den Beispiel-Workflow `claude-pr-ship-check.yml` in das Repo deiner App. 
 
 ## 1. Den Workflow hinzufügen
 
-```
-mkdir -p .github/workflows
-curl -fsSL https://raw.githubusercontent.com/Pschmetzer/deploy-center/main/examples/claude-pr-ship-check.yml \
-  -o .github/workflows/claude-pr-ship-check.yml
-```
+Der Quellcode ist nicht öffentlich. Zugang derzeit auf Einladung.
 
 Oder kopier ihn von Hand aus [examples/claude-pr-ship-check.yml](https://deploycenter.app/docs/). Er pinnt seine Actions auf ein Release-Tag oder einen Commit.
 

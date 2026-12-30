@@ -16,13 +16,13 @@
 #
 # The tarball is checked against the release's checksums.txt (SHA-256) before anything is
 # written. sudo is used only when the prefix is not writable, and the script says so first.
-# Source: https://deploycenter.app/docs/ (MIT)
+# Docs: https://deploycenter.app/docs/
 #
 # Everything below is functions; nothing runs until `main` on the last line. If the download is
 # cut off halfway (curl … | sh), sh never reaches that line, and nothing is installed.
 set -eu
 
-REPO="Pschmetzer/deploy-center"
+REPO="Pschmetzer/deploy-center-app"
 # Where releases are downloaded from: <base>/latest/download/<file> and
 # <base>/download/v<version>/<file>. A mirror, or a local folder (file://…) for tests.
 BASE="${DEPLOYS_INSTALL_BASE:-https://github.com/$REPO/releases}"

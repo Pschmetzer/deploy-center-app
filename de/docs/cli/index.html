@@ -56,7 +56,7 @@
     <ul id="results" hidden></ul>
   </div>
   <a class="nav" href="/de/anleitungen/">Anleitungen</a>
-  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub</a>
   <button class="theme" type="button" aria-label="Zum hellen Modus wechseln" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
   <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Herunterladen</a>
 </div></header>
@@ -674,7 +674,7 @@ deploys status                          # was gerade baut und was zuletzt fehlsc
 deploys status --watch [--interval 10]  # alle 10 s an Ort und Stelle neu zeichnen (oder --interval, oder DEPLOYS_WATCH_EVERY); GitHub wird etwa alle 100 s gefragt; Strg-C beendet es
 deploys streak [--days 90] [--project &lt;name&gt;] [--json]   # Deploys in Folge ohne Fehlschlag je Projekt: jetzt und am längsten, und die runde Zahl (10, 25, 50, 100 …), die es gerade erreicht hat (aus dem Journal; nur lesend)
 deploys stuck-checks [--json] [--min N] [--pid N] [--yes]   # zu lange laufende vitest/tsc/playwright-Läufe deiner Claude-Sitzungen; beendet nur mit --yes
-deploys subs [add &lt;name&gt; &lt;amount&gt; month|year [--renews &lt;date&gt;]|remove &lt;name&gt;] [--json]   # die Dienste, die du bezahlst, je Monat und nach Verlängerungsdatum
+deploys subs [add &lt;name&gt; &lt;amount&gt;|? month|year [--currency EUR] [--renews &lt;date&gt;] [--note &lt;text&gt;]|remove &lt;name&gt;] [--json]   # die Dienste, die du bezahlst, je Monat und nach Verlängerungsdatum
 deploys subs --ics [--out verlaengerungen.ics]   # ein Kalender mit Verlängerungen, Domain-Registrierungen, Zertifikaten und ablaufendem Guthaben (jedes Mal dieselben Eintrags-IDs, er aktualisiert statt zu doppeln); mit --out bleibt die alte Datei, wenn eine Quelle nicht lesbar war. Nichts wird veröffentlicht
 deploys suggest-checks [&lt;dir&gt;] [--max 8] [--save &lt;platform:project&gt;] [--json]   # Pfade und Texte für die Prüfung nach dem Deploy, aus den Routen im Code gelesen; --save merkt die Health-Route für `verify`
 deploys sys-watch [--json] [--top N] [--root &lt;folder&gt;]   # Platte, RAM/Swap, Akku, Container, die größten node_modules; macht Vorschläge, löscht nichts
@@ -1406,7 +1406,7 @@ Auto-Deploy ausgeschaltet wird. Behalte sie: sie ist die einzige Aufzeichnung, w
 </main>
 </div>
 <footer><div class="bar">
-  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span>Deploy Center · <a href="/">deploycenter.app</a></span>
   <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> </span>
   <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
 </div></footer>

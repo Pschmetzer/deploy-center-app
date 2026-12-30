@@ -1,0 +1,71 @@
+/* Home page: the playable demo, the quick calculator, the day scrubber, the folds and the feature search. */
+.play{margin:28px auto 0;max-width:720px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 30px 90px -40px color-mix(in srgb,var(--accent) 80%,#000),0 0 0 1px var(--line)}
+.play-head{display:flex;align-items:center;gap:12px;padding:9px 14px;border-bottom:1px solid var(--line);background:var(--bg2)}
+.play-head .lights{display:flex;gap:6px}.play-head i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.play-tag{margin-left:auto;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);border:1px solid currentColor;border-radius:999px;padding:1px 9px}
+.play-rows{list-style:none;margin:0;padding:6px 14px}
+.play-rows li{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.play-rows li:last-child{border:0}
+.play-rows span{color:var(--muted);font-size:13px}
+.play-rows em{margin-left:auto;font-style:normal;font-size:12px;font-weight:600;color:var(--accent)}
+.play-rows li[data-s="run"] em{color:var(--orange)}.play-rows li[data-s="ok"] em{color:var(--green)}.play-rows li[data-s="bad"] em{color:var(--red)}
+.play-bar{display:flex;justify-content:flex-end;padding:0 14px 10px}
+.play-bar button{cursor:pointer;font-family:inherit}.play-bar button:disabled{opacity:.55;cursor:default}
+.play-log{margin:0;padding:10px 14px;height:112px;overflow:auto;background:var(--bg);border-top:1px solid var(--line);font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:16px 32px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.calc .small{grid-column:1/-1;margin:0}
+.calc h3{margin:0 0 6px}
+.calc label{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-top:8px}
+.calc input[type=range]{width:100%;accent-color:var(--accent)}
+.calc input[type=number]{font:inherit;width:100px;padding:4px 8px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px}
+.calc-out{display:flex;flex-direction:column;justify-content:center;gap:14px}
+.calc-out p{margin:0;display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:0 8px}
+.calc-out b{font-size:28px;font-variant-numeric:tabular-nums}.calc-out .bad b{color:var(--red)}.calc-out .good b{color:var(--green)}
+.calc-out small{color:var(--muted);grid-column:2;justify-self:end}
+.calc-out i{grid-column:1/-1;height:8px;border-radius:4px;background:var(--red);width:100%;transition:width .25s}
+.calc-out .good i{background:var(--green);width:5%}
+.day-slider{display:block}.day-slider[hidden]{display:none}
+.day-slider input{width:100%;accent-color:var(--accent);height:32px;cursor:pointer}
+.day-hours{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.day-hours i{font-style:normal}
+.day-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.day-list li{display:grid;grid-template-columns:64px 1fr;gap:2px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.day-list li[hidden]{display:none}
+.day-list time{grid-row:span 3;font:700 16px ui-monospace,Menlo,monospace;color:var(--accent)}
+.day-list span{color:var(--muted)}
+.day-list code{font-size:12px;overflow-wrap:anywhere}
+.day.on .day-list li{min-height:118px;align-content:center;border-color:color-mix(in srgb,var(--accent) 50%,var(--line));box-shadow:0 16px 50px -30px var(--accent);font-size:18px}
+.fold>summary{cursor:pointer;padding:16px 0;border-top:1px solid var(--line);font-weight:650;font-size:18px;list-style:none;background:var(--bg2)}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary .wrap{display:block}.fold>summary .wrap::after{content:"+";float:right;color:var(--accent)}
+.fold[open]>summary .wrap::after{content:"\2212"}
+.find-btn{all:unset;cursor:pointer;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:3px 9px;font-size:13px;flex:none;white-space:nowrap}
+.find-btn:hover{color:var(--text)}.find-btn:focus-visible{outline:2px solid var(--accent)}
+.find{width:min(560px,calc(100vw - 24px));padding:0;margin-top:10vh;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:14px;box-shadow:0 30px 90px -20px rgba(0,0,0,.6)}
+.find::backdrop{background:rgba(0,0,0,.55)}
+.find input{box-sizing:border-box;width:100%;font:inherit;font-size:17px;padding:14px 16px;background:transparent;color:var(--text);border:0;border-bottom:1px solid var(--line)}
+.find ul{list-style:none;margin:0;padding:6px;max-height:50vh;overflow:auto}
+.find a{display:flex;justify-content:space-between;gap:12px;padding:8px 10px;border-radius:8px;color:var(--text)}
+.find a small{color:var(--muted);text-align:right}
+.find a[aria-current],.find a:hover{background:var(--bg2);text-decoration:none}
+@media (max-width:700px){.calc{grid-template-columns:1fr;padding:14px}.day-list li{grid-template-columns:1fr}.day-list time{grid-row:auto}}
+@media (max-width:420px){.find-btn kbd{display:none}}
+.steps.row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+@media (max-width:700px){.steps.row{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.calc-out i{transition:none}}
+nav .find-btn{margin-left:auto}
+nav .find-btn~.links,nav .find-btn~.mobile-tools{margin-left:0}
+.day-list code{justify-self:start}
+@media (min-width:1100px){
+  .hero>.wrap{max-width:1240px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:40px;justify-items:start;text-align:left;align-content:start}
+  .hero>.wrap>*{grid-column:1}
+  .hero .stage{grid-column:2;grid-row:1/span 8;align-self:center;width:100%}
+  .hero .platforms{grid-column:1/-1;justify-self:center;text-align:center}
+  .hero h1{font-size:50px;margin-left:0}
+  .hero .lead{margin-left:0}
+  .hero .cta,.hero .trust,.hero .tabs{justify-content:flex-start}
+  .hero .play{margin-top:0}
+  .hero .stage .caption{text-align:center}
+  .hero .play-log{height:180px}
+}
+@media (min-width:1100px){.hero>.wrap>*{min-width:0}.hero>.wrap>.lead,.hero>.wrap>h1,.hero>.wrap>.install{max-width:100%}.hero>.wrap>.pill{border-radius:14px}}
+@media (min-width:1100px){.hero>.wrap>.stage{margin:0;max-width:none;perspective:none}}

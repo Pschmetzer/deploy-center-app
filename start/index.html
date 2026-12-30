@@ -25,12 +25,12 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Deploy Center: stop paying for a build on every push. Free Mac app for Vercel and Render.">
+<meta property="og:image:alt" content="Deploy Center: stop paying for a build on every push. Mac app for Vercel and Render.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Start here: Mac app, CLI, Claude Code, GitHub Action, Docker">
 <meta name="twitter:description" content="Pick your setup: Mac app, CLI on Linux, WSL or in CI, Claude Code plugin, GitHub Action or Docker. One sentence, one command and the next step for each.">
 <meta name="twitter:image" content="https://deploycenter.app/img/og.png">
-<meta name="twitter:image:alt" content="Deploy Center: stop paying for a build on every push. Free Mac app for Vercel and Render.">
+<meta name="twitter:image:alt" content="Deploy Center: stop paying for a build on every push. Mac app for Vercel and Render.">
 <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
 <link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/img/icon-64.png" sizes="64x64" type="image/png">
@@ -111,28 +111,21 @@
 
 <h2 id="mac">Mac app</h2>
 <p>A window with every project, what waits to go live and one button to deploy it. The CLI is inside. Needs macOS 15 or later.</p>
-<pre tabindex="0" role="region" aria-label="Install the Mac app"><code class="language-bash">brew tap pschmetzer/tap &amp;&amp; { brew trust pschmetzer/tap 2&gt;/dev/null; brew install --cask deploy-center; }</code></pre>
-<p><b>Next:</b> <a href="/docs/first-start/">the first start</a>, which connects your hosts and turns auto-deploy off when you say so. Without Homebrew: <a href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">download the zip</a>.</p>
+
+<p><b>Next:</b> <a href="/docs/first-start/">the first start</a>, which connects your hosts and turns auto-deploy off when you say so. <a href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">download the zip</a>.</p>
 
 <h2 id="cli">CLI on Linux, WSL, macOS or in CI</h2>
 <p>The same commands the app runs, as one bash script. The installer checks the download against its SHA-256 and needs no sudo.</p>
-<pre tabindex="0" role="region" aria-label="Install the CLI"><code class="language-bash">curl -fsSL https://deploycenter.app/install.sh | sh
-deploys doctor     # what is connected, reads only
-deploys changed    # what waits to go live, reads only</code></pre>
+<p>The <code>deploys</code> CLI comes with the Mac app: <a href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">download Deploy Center</a>.</p>
 <p><b>Next:</b> <a href="/docs/install-cli/">keys and other ways to install</a>, then <a href="/docs/cli/">every command</a>.</p>
 
 <h2 id="claude">Claude Code plugin</h2>
 <p>For when an agent writes the code: after a push Claude says what waits, and it asks before every deploy. It needs the CLI from above.</p>
-<pre tabindex="0" role="region" aria-label="Install the Claude Code plugin"><code class="language-bash">claude plugin install deploy-center --marketplace Pschmetzer/deploy-center</code></pre>
-<p>That line needs Claude Code v2.1.292 or later; <a href="/docs/integrations/claude-code/">the plugin page</a> has the way for older ones. <b>Next:</b> <a href="/guides/claude-code-plugin-deploy-only-after-your-yes/">what the plugin does, with examples</a>.</p>
+<p>It is not publicly available at the moment. Access is invite-only for now. <b>Next:</b> <a href="/guides/claude-code-plugin-deploy-only-after-your-yes/">what the plugin does, with examples</a>.</p>
 
 <h2 id="action">GitHub Action</h2>
 <p>Reports on a runner what waits, as outputs and in the job summary. It deploys only with <code>deploy: true</code>.</p>
-<pre tabindex="0" role="region" aria-label="Workflow step"><code class="language-yaml">- uses: Pschmetzer/deploy-center/integrations/action@&lt;tag or commit SHA&gt;
-  with:
-    vercel-token: ${{ secrets.VERCEL_TOKEN }}
-    render-api-key: ${{ secrets.RENDER_API_KEY }}</code></pre>
-<p>Leave out the key of a host you do not use. <b>Next:</b> <a href="/docs/integrations/action/">all inputs</a>; Vercel projects without a Git connection need <code>repos-json</code>.</p>
+<p>It is not publicly available at the moment. Access is invite-only for now. <b>Next:</b> <a href="/docs/integrations/action/">all inputs</a>; Vercel projects without a Git connection need <code>repos-json</code>.</p>
 
 <h2 id="docker">Docker</h2>
 <p>The CLI with everything it needs, for a server or a CI that is not GitHub. Build it from a clone of the repo; keys come from the environment and are never written into the image.</p>
@@ -182,7 +175,7 @@ docker run --rm -e VERCEL_TOKEN -e RENDER_API_KEY -e GH_TOKEN \
       <li><a href="/privacy.html">Privacy</a></li>
     </ul></div>
   </div>
-  <p class="fine">Deploy Center · free and open source (MIT) · not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Koyeb, Northflank, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</p>
+  <p class="fine">Deploy Center · invite-only for now · not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Koyeb, Northflank, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</p>
 </div></footer>
 <script src="/js/site.js" defer></script>
 </body>

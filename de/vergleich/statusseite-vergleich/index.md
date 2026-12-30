@@ -14,7 +14,7 @@ Die Statusseite von Deploy Center ist eine statische Momentaufnahme dessen, was 
 | Verfügbarkeit über die Zeit | Nein. Die optionale Seitenprüfung ist eine Anfrage, wenn die Seite entsteht | Dienste dieser Art überwachen typischerweise laufend; prüfe, was deiner tut |
 | Abonnenten und Störungsmeldungen | Ein Atom-Feed der Deploys; keine E-Mail oder SMS | Typischerweise vorhanden; prüfe deinen Dienst |
 | Was deinen Rechner verlässt | Nur die Projekte der Allowlist; nie Repositories, Commit-SHAs, Fehlertexte oder Check-URLs | Was du sendest oder verbindest |
-| Kosten | Kostenlos und Open Source (MIT) | Je nach Anbieter und Tarif verschieden |
+| Kosten | Zugang derzeit auf Einladung | Je nach Anbieter und Tarif verschieden |
 
 ## Wann du welche nimmst
 

@@ -6,11 +6,7 @@ Lade Deploy Center, zieh es nach **Programme**, melde dich bei Vercel oder Rende
 
 ## 1. Die App installieren
 
-Die App braucht macOS 15 oder neuer, auf Apple-Chips oder Intel. Entweder du [lädst das Zip](https://github.com/Pschmetzer/deploy-center-app/releases/latest), entpackst es und ziehst **Deploy Center** nach *Programme*, oder du nimmst Homebrew:
-
-```
-brew tap pschmetzer/tap && { brew trust pschmetzer/tap 2>/dev/null; brew install --cask deploy-center; }
-```
+Die App braucht macOS 15 oder neuer, auf Apple-Chips oder Intel. Entweder du [lädst das Zip](https://github.com/Pschmetzer/deploy-center-app/releases/latest), entpackst es und ziehst **Deploy Center** nach *Programme*.
 
 Außerdem braucht sie `jq` (`brew install jq`); fehlt es, sagt die App das.
 
@@ -63,4 +59,4 @@ Nein. Eine Plattform genügt, weitere Anbieter kannst du später dazunehmen.
 
 ### Kostet es etwas?
 
-Nein. Deploy Center ist kostenlos und Open Source unter der MIT-Lizenz. Dein Anbieter berechnet Builds wie bisher.
+Nein. Der Zugang zu Deploy Center ist derzeit auf Einladung. Dein Anbieter berechnet Builds wie bisher.

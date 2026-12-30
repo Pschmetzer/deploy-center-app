@@ -25,12 +25,12 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Deploy Center: nicht mehr bei jedem Push für einen Build zahlen. Kostenlose Mac-App für Vercel und Render.">
+<meta property="og:image:alt" content="Deploy Center: nicht mehr bei jedem Push für einen Build zahlen. Mac-App für Vercel und Render.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Alle Funktionen · Deploy Center">
 <meta name="twitter:description" content="Alle Funktionen von Deploy Center in einfachen Worten: Deploys, Kosten, Pull Requests, Autofix, Claude-Sitzungen, Seitenprüfungen, iPhone, Video.">
 <meta name="twitter:image" content="https://deploycenter.app/img/og.png">
-<meta name="twitter:image:alt" content="Deploy Center: nicht mehr bei jedem Push für einen Build zahlen. Kostenlose Mac-App für Vercel und Render.">
+<meta name="twitter:image:alt" content="Deploy Center: nicht mehr bei jedem Push für einen Build zahlen. Mac-App für Vercel und Render.">
 <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
 <link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/img/icon-64.png" sizes="64x64" type="image/png">
@@ -95,7 +95,7 @@
 <main id="main" class="wrap narrow"><article>
 <p class="crumbs"><a href="/de/">Start</a></p>
 <h1>Alles, was Deploy Center kann</h1>
-<p class="answer">Deploy Center ist eine kostenlose Mac-App mit Kommandozeile, um gezielt statt bei jedem Push zu deployen. Inzwischen kann sie viel mehr: Diese Seite zählt auf, was sie tut, wofür das gut ist und wo du es findest. Das meiste neben dem Deployen ist aus, bis du es einschaltest.</p>
+<p class="answer">Deploy Center ist eine Mac-App mit Kommandozeile, um gezielt statt bei jedem Push zu deployen. Inzwischen kann sie viel mehr: Diese Seite zählt auf, was sie tut, wofür das gut ist und wo du es findest. Das meiste neben dem Deployen ist aus, bis du es einschaltest.</p>
 <p class="langnote"><a href="/features/" hreflang="en" lang="en">English version</a></p>
 <details class="toc" open><summary>Inhalt</summary><ul>
 <li><a href="#deploy">Deployen</a></li>
@@ -188,6 +188,7 @@
 <h3>Watchdog</h3>
 <p>Merkt, wenn das Bauen stillsteht, repariert es und meldet sich erst, wenn es nicht geht. <code>deploys watchdog</code>.</p>
 <p>Außerdem: <code>deploys flaky</code>, <code>deploys repeat-failures</code>, <code>deploys error-kind</code>, <code>deploys runbook</code>.</p>
+<img class="shot" src="/img/feat-fix-en.webp" width="1120" height="694" loading="lazy" alt="Autofix-Einstellungen in der App (englische Oberfläche): Claude-Routine, API-Token und Prüfung alle 10 Minuten">
 <h2 id="claude">Claude-Chat, Sitzungen und Konten</h2>
 <p>Claude-Code-Arbeit aus der App steuern: schreiben, was zu tun ist, und zusehen.</p>
 <h3>Chat, der Arbeit verteilt</h3>
@@ -207,6 +208,7 @@
 <h3>Verbrauch und Kosten der Sitzungen</h3>
 <p>Token und geschätzte Kosten pro Sitzung, Projekt, Modell und Tag, ein Tagesbericht und Hinweise, wenn das Modell nicht zur Aufgabe passt. <code>deploys claude-usage</code>, <code>deploys claude-report</code>, <code>deploys model-check</code>.</p>
 <p>Außerdem: <code>deploys recall</code>, <code>deploys done-check</code>, <code>deploys session-proof</code>, <code>deploys session-actions</code>. Mehr auf der <a href="/de/claude-code/">Seite zu Claude Code</a>.</p>
+<img class="shot" src="/img/feat-claude-en.webp" width="1120" height="740" loading="lazy" alt="Claude-Einstellungen (englische Oberfläche): verbunden, Autofix an, und Claude deployt nur mit Rückfrage">
 <h2 id="mac">Sitzungen und Leistung auf dem Mac</h2>
 <p>Den Mac benutzbar halten, während viele Sitzungen darauf arbeiten.</p>
 <h3>Sitzungs-Steuerung</h3>
@@ -273,11 +275,12 @@
 <p>Eine Mitteilung auf dem Mac, ein Push-Webhook oder eine Nachricht in Slack, Teams oder Discord zu Deploys und Fehlschlägen. Aus, bis du es einrichtest. <code>deploys notify</code>, <code>deploys team-chat</code>.</p>
 <p>Außerdem: Mehr auf der <a href="/de/teams/">Seite für Teams</a>.</p>
 <h2 id="iphone">iPhone, iPad und Fernsteuerung</h2>
-<p>Die iPhone- und iPad-App baust du heute aus dem Quellcode, im App Store kommt sie noch. Mehr auf der <a href="/de/iphone/">iPhone-Seite</a>.</p>
+<p>Die iPhone- und iPad-App gibt es derzeit nur auf Einladung, im App Store kommt sie noch. Mehr auf der <a href="/de/iphone/">iPhone-Seite</a>.</p>
 <h3>Vom Telefon deployen</h3>
 <p>Was auf Vercel und Render wartet, baut und gescheitert ist, deployen oder zurückrollen nach Face ID, mit Mitteilungen, Live-Aktivitäten, Widgets und Siri. iPhone und iPad.</p>
 <h3>Den Mac aus der Ferne steuern</h3>
 <p>Signierte Befehle vom gekoppelten iPhone schicken: einer Sitzung schreiben oder Pull Requests mergen. Jede Befehlsklasse schaltest du am Mac ein oder aus; Deployen, ein Terminal und der Mac-Bildschirm sind aus, bis du sie erlaubst. <code>deploys remote</code>.</p>
+<img class="shot" src="/img/feat-iphone-de.webp" width="660" height="1434" loading="lazy" alt="iPhone-App mit Demodaten: Fehler, laufende Builds und wartende Projekte">
 <h2 id="media">Video, Stimme und Anzeigen</h2>
 <p>Extras rund um ein Produkt. Manche brauchen einen eigenen Dienst.</p>
 <h3>Video-Editor</h3>
@@ -290,6 +293,7 @@
 <p>Liest aus einer PerchAds-Installation, was deine Kampagnen kosten und bringen, und sagt, wo du eingreifen solltest. Gestartet, pausiert oder geändert wird nichts. Fenster „Anzeigen“, <code>deploys ads</code>.</p>
 <h3>WhatsApp-Nachrichten</h3>
 <p>Vom eigenen WhatsApp-Konto Nachrichten senden, die App wird einmal per QR-Code verbunden, und dort Hinweise bekommen, etwa zu Builds. <code>deploys whatsapp</code>.</p>
+<img class="shot" src="/img/feat-media-en.webp" width="1140" height="804" loading="lazy" alt="Video-Editor (englische Oberfläche) mit erfundener Produkttour auf der Zeitleiste">
 <h2 id="tools">Kommandozeile und Integrationen</h2>
 <p>Alles Wichtige geht auch ohne die App.</p>
 <h3>Der Befehl <code>deploys</code></h3>
@@ -340,7 +344,7 @@
       <li><a href="/datenschutz.html">Datenschutz</a></li>
     </ul></div>
   </div>
-  <p class="fine">Deploy Center · kostenlos und Open Source (MIT) · nicht verbunden mit Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab oder Anthropic. Claude ist eine Marke von Anthropic.</p>
+  <p class="fine">Deploy Center · Zugang derzeit auf Einladung · nicht verbunden mit Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab oder Anthropic. Claude ist eine Marke von Anthropic.</p>
 </div></footer>
 <script src="/js/site.js" defer></script>
 <script src="/js/explorer.js" defer></script>

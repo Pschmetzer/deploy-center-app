@@ -1,6 +1,6 @@
 # Deploy Center
 
-> Free, open-source (MIT) Mac app, Mac widgets and bash CLI that turns off Git auto-deploy on Vercel, Render and other hosts, so you stop paying for a build on every push. It shows the commits and pull requests waiting to go live and the build costs, and deploys what changed when you decide. Made for AI coding: the agent pushes as often as it likes, you deploy once; Autofix hands a failed build to a Claude Code routine that opens a fix PR; Claude in the app explains failures, writes release notes and checks if a change is safe to ship; Claude Desktop and Claude Code connect through an MCP server and a Claude Code plugin.
+> Invite-only Mac app, Mac widgets and bash CLI that turns off Git auto-deploy on Vercel, Render and other hosts, so you stop paying for a build on every push. It shows the commits and pull requests waiting to go live and the build costs, and deploys what changed when you decide. Made for AI coding: the agent pushes as often as it likes, you deploy once; Autofix hands a failed build to a Claude Code routine that opens a fix PR; Claude in the app explains failures, writes release notes and checks if a change is safe to ship; Claude Desktop and Claude Code connect through an MCP server and a Claude Code plugin.
 
 - Version: 0.19.0 (macOS app and `deploys` CLI).
 - Hosts: Vercel and Render on by default; Netlify, Cloudflare Pages, AWS Amplify, DigitalOcean App Platform, Coolify, Fly.io, Railway, Heroku, Firebase Hosting, GitHub Pages, Dokploy, Google Cloud Build, Sevalla, Koyeb, Northflank, Scalingo, Azure Static Web Apps, Cloud Run, Clever Cloud, Platform.sh, Argo CD, Cloudflare Workers, Deno Deploy and any deploy hook opt-in (26 providers in all). Sources: GitHub and GitLab.
@@ -9,8 +9,8 @@
 - Everywhere: window, menu bar, Dock badge, Mac widgets, command palette (Cmd-K); an iPhone and iPad app with Face ID is on its way to the App Store.
 - Teams: a shared deploy-center.json per repo, observer mode, and an optional two-person rule, without a server.
 - Integrations: VS Code/Cursor/Windsurf extension, Neovim plugin, Emacs package, Raycast, Alfred, SwiftBar and xbar, shell prompt and tmux segment, MCP server, Claude Code plugin, GitHub Action, badges, daily summary to Slack/Discord/Telegram/ntfy, agent digest, status page, pre-push hook, vercel shim, Docker image.
-- Not to be confused with: "Deployment Center" in Microsoft Azure App Service, AWS deployment tools, or the deploy dashboards of the hosts themselves. Deploy Center is an independent open-source project and runs on your own Mac or CI.
-- Requirements: macOS 15 or later (app, universal); the `deploys` CLI is bash and installs on macOS, Linux, WSL and CI (`curl -fsSL https://deploycenter.app/install.sh | sh`).
+- Not to be confused with: "Deployment Center" in Microsoft Azure App Service, AWS deployment tools, or the deploy dashboards of the hosts themselves. Deploy Center is an independent project and runs on your own Mac or CI.
+- Requirements: macOS 15 or later (app, universal); the `deploys` CLI is bash and comes with the Mac app.
 - Privacy: no account, no telemetry, no server of its own. Your own logins and keys in the macOS keychain. Claude features are opt-in: Claude in the app uses your own Anthropic key; Autofix, bug scans, daily tasks and pull request conflict fixes use your Claude account and send masked text or code to Anthropic.
 - Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Google Cloud Build, Sevalla, Koyeb, Northflank, Scalingo, Clever Cloud, Platform.sh, Scalingo, Azure Static Web Apps, Cloud Run, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.
 - Plain text: every guide, blog post and comparison is also there as Markdown at its address plus `index.md`; all docs pages in one file: https://deploycenter.app/docs/llms-full.txt. Version and what each host can do, as data: https://deploycenter.app/docs/facts.json
@@ -30,7 +30,6 @@
 - [Video editor](https://deploycenter.app/docs/video-editor/): the editor for OpenMontage cuts: opening it, keys, sound, picture, subtitles, export, versions and what is saved.
 - [Local session counter](https://deploycenter.app/docs/local-sessions/): counts and archives finished Claude Code sessions on this Mac.
 - [Download (GitHub releases)](https://github.com/Pschmetzer/deploy-center-app/releases/latest): Signed and notarized Mac app.
-- [Source code](https://github.com/Pschmetzer/deploy-center-app): MIT-licensed repository with README and docs.
 - [Changelog](https://deploycenter.app/docs/changelog/): every release, newest first.
 
 ## Guides
@@ -293,7 +292,7 @@
 - [Daily ideas](https://deploycenter.app/docs/daily-ideas/): `deploys ideas` looks for improvements every day; choose repos and their ideas go to the dispatch queue by themselves.
 - [Tasks](https://deploycenter.app/docs/tasks/)
 - [GitLab as a source](https://deploycenter.app/docs/gitlab/)
-- [Install the CLI](https://deploycenter.app/docs/install-cli/): install script, Homebrew, Docker, CI variables.
+- [Install the CLI](https://deploycenter.app/docs/install-cli/): Docker, CI variables.
 - [Vercel](https://deploycenter.app/docs/vercel/)
 - [Render](https://deploycenter.app/docs/render/)
 - [Netlify](https://deploycenter.app/docs/netlify/)

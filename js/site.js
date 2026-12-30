@@ -215,24 +215,6 @@
   });
 })();
 
-// Guides, blog posts and comparisons: a link to the page's source on GitHub, so a reader who finds a mistake can fix it.
-(function () {
-  var path = location.pathname;
-  if (!/^\/(de\/)?(guides|anleitungen|blog|compare|vergleich)\/[a-z0-9-]+\/$/.test(path)) return;
-  var art = document.querySelector('main article');
-  if (!art || art.querySelector('.edit-on-github')) return;
-  var de = path.indexOf('/de/') === 0;
-  var p = document.createElement('p');
-  p.className = 'meta edit-on-github';
-  p.appendChild(document.createTextNode(de ? 'Etwas falsch oder veraltet? ' : 'Something wrong or out of date? '));
-  var a = document.createElement('a');
-  a.href = 'https://deploycenter.app/docs/' + path + 'index.html';
-  a.rel = 'noopener';
-  a.textContent = de ? 'Diese Seite auf GitHub bearbeiten' : 'Edit this page on GitHub';
-  p.appendChild(a);
-  art.appendChild(p);
-})();
-
 // Long guides, posts and comparisons: a link on every heading and, from five headings on, a folded table of contents above
 // the first one. Made here from the headings' own ids, so it cannot differ from the page.
 (function () {

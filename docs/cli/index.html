@@ -56,7 +56,7 @@
     <ul id="results" hidden></ul>
   </div>
   <a class="nav" href="/guides/">Guides</a>
-  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub</a>
   <button class="theme" type="button" aria-label="Switch to light mode" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
   <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Download</a>
 </div></header>
@@ -677,7 +677,7 @@ deploys status                          # what is building now, and what failed 
 deploys status --watch [--interval 10]  # redraw every 10 s in place (or --interval, or DEPLOYS_WATCH_EVERY); GitHub is asked about every 100 s; Ctrl-C ends it
 deploys streak [--days 90] [--project &lt;name&gt;] [--json]   # deploys in a row without a failure per project: now and longest, and the round number (10, 25, 50, 100 …) it just reached (from the journal; reads only)
 deploys stuck-checks [--json] [--min N] [--pid N] [--yes]  # vitest, tsc, playwright ... of your Claude sessions that run too long; ends them only with --yes
-deploys subs [add &lt;name&gt; &lt;amount&gt; month|year [--renews &lt;date&gt;]|remove &lt;name&gt;] [--json]   # the services you pay for, per month and by renewal date
+deploys subs [add &lt;name&gt; &lt;amount&gt;|? month|year [--currency EUR] [--renews &lt;date&gt;] [--note &lt;text&gt;]|remove &lt;name&gt;] [--json]   # the services you pay for, per month and by renewal date
 deploys subs --ics [--out renewals.ics]   # a calendar of renewals, domain registrations, certificates and expiring credit (same entry ids every time, so it updates instead of doubling); with --out, a source that could not be read leaves the old file. Nothing is published
 deploys suggest-checks [&lt;dir&gt;] [--max 8] [--save &lt;platform:project&gt;] [--json]   # paths and texts to check after a deploy, read from the routes in the code; --save keeps the health route for `verify`
 deploys sys-watch [--json] [--top N] [--root &lt;folder&gt;]  # disk, memory, swap, battery, containers, the biggest node_modules; suggests, deletes nothing
@@ -1409,7 +1409,7 @@ auto-deploy is turned off. Keep it: it is the only record of where a disconnecte
 </main>
 </div>
 <footer><div class="bar">
-  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span>Deploy Center · <a href="/">deploycenter.app</a></span>
   <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/privacy.html">Privacy</a> </span>
   <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
 </div></footer>

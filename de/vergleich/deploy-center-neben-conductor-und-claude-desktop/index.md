@@ -47,4 +47,4 @@ Nein. Es hat keine parallelen Workspaces und keine Diff-Prüfung.
 
 ### Stammt Deploy Center von Conductor oder Anthropic?
 
-Nein. Es ist ein unabhängiges Open-Source-Projekt.
+Nein. Es ist ein unabhängiges Projekt.

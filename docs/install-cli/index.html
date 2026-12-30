@@ -27,7 +27,7 @@
 <meta property="og:image:alt" content="Deploy Center docs: the app, the CLI and every host.">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-11-10">
-<meta property="article:modified_time" content="2026-12-29">
+<meta property="article:modified_time" content="2026-12-30">
 <meta property="article:author" content="https://deploycenter.app/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="deploys: the Deploy Center CLI">
@@ -41,7 +41,7 @@
 <link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.xml">
 <link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "deploys: the Deploy Center CLI", "name": "deploys: the Deploy Center CLI", "description": "Install the deploys CLI alone on macOS, Linux, WSL or in CI: the install script, Homebrew, Docker, and the variables CI needs.", "url": "https://deploycenter.app/docs/install-cli/", "mainEntityOfPage": "https://deploycenter.app/docs/install-cli/", "inLanguage": "en", "datePublished": "2026-11-10", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://deploycenter.app/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://deploycenter.app/docs/"}, {"@type": "ListItem", "position": 3, "name": "Install the CLI", "item": "https://deploycenter.app/docs/install-cli/"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "deploys: the Deploy Center CLI", "name": "deploys: the Deploy Center CLI", "description": "Install the deploys CLI alone on macOS, Linux, WSL or in CI: the install script, Homebrew, Docker, and the variables CI needs.", "url": "https://deploycenter.app/docs/install-cli/", "mainEntityOfPage": "https://deploycenter.app/docs/install-cli/", "inLanguage": "en", "datePublished": "2026-11-10", "dateModified": "2026-12-30", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://deploycenter.app/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://deploycenter.app/docs/"}, {"@type": "ListItem", "position": 3, "name": "Install the CLI", "item": "https://deploycenter.app/docs/install-cli/"}]}]</script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -56,7 +56,7 @@
     <ul id="results" hidden></ul>
   </div>
   <a class="nav" href="/guides/">Guides</a>
-  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub</a>
   <button class="theme" type="button" aria-label="Switch to light mode" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
   <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Download</a>
 </div></header>
@@ -208,7 +208,7 @@
 <div class="head">
 <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li> <li><a href="/docs/">Docs</a></li> <li aria-current="page">Install the CLI</li></ol></nav>
 <h1 id="content" tabindex="-1">deploys: the Deploy Center CLI</h1>
-<p class="meta">Last updated <time datetime="2026-12-29">December 29, 2026</time></p>
+<p class="meta">Last updated <time datetime="2026-12-30">December 30, 2026</time></p>
 </div>
 <details class="toc" id="toc" open><summary>On this page</summary><nav aria-label="On this page"><p class="group">On this page</p><ul><li class="l2"><a href="#install">Install</a></li><li class="l2"><a href="#requirements">Requirements</a></li><li class="l2"><a href="#linux-and-wsl">Linux and WSL</a></li><li class="l2"><a href="#where-each-command-is-described">Where each command is described</a></li><li class="l2"><a href="#first-steps">First steps</a></li><li class="l2"><a href="#claude-code-sessions">Claude Code sessions</a></li><li class="l2"><a href="#in-ci">In CI</a></li><li class="l2"><a href="#update-and-uninstall">Update and uninstall</a></li><li class="l2"><a href="#start-up-time-and-speed">Start-up time and speed</a></li></ul></nav></details>
 <div class="prose">
@@ -217,50 +217,13 @@
 AWS Amplify, DigitalOcean App Platform, Coolify, Fly.io, Railway, Heroku, Firebase Hosting,
 GitHub Pages, Dokploy, Google Cloud Build, Sevalla, Koyeb, Northflank, Scalingo, Azure Static Web Apps, Cloud Run, Clever Cloud, Platform.sh, Argo CD, Cloudflare Workers, Deno Deploy and any deploy hook), then deploys by hand: what
 changed, when you say so. It is the same script the Mac app runs, and it works on its own on macOS, Linux,
-WSL and in CI. MIT licensed. Website: <a href="https://deploycenter.app/">deploycenter.app</a>.</p>
+WSL and in CI. Proprietary license. Website: <a href="https://deploycenter.app/">deploycenter.app</a>.</p>
 <h2 id="install">Install<a class="anchor" href="#install" aria-label="Link to section: Install">#</a></h2>
-<p><strong>Script</strong> (macOS, Linux, WSL): downloads the latest release, checks its SHA-256 against the
-release's <code>checksums.txt</code>, and installs into <code>~/.local/bin</code>. No sudo.</p>
-<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Install"><code class="language-bash">curl -fsSL https://deploycenter.app/install.sh | sh</code></pre></div>
-<p>Options go after <code>sh -s --</code>:</p>
-<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Install (2)"><code class="language-bash">curl -fsSL https://deploycenter.app/install.sh | sh -s -- --prefix /usr/local     # /usr/local/bin; asks for sudo only if needed, and says so
-curl -fsSL https://deploycenter.app/install.sh | sh -s -- --version &lt;x.y.z&gt;       # a given release
-curl -fsSL https://deploycenter.app/install.sh | sh -s -- --uninstall             # remove it again (config stays)</code></pre></div>
-<p>To read the script first: <code>curl -fsSLO https://deploycenter.app/install.sh</code>, then <code>sh install.sh --help</code>.
-In CI, fetch a copy that is pinned to one release and installs that release by default: <code>curl -fsSL https://deploycenter.app/install/&lt;x.y.z&gt;.sh | sh</code> (a release's copy is the script as of its tag; <code>--version latest</code> still asks for the newest). Add <code>--sha256 &lt;hash&gt;</code> to pin the tarball too.
-Two environment variables, for CI: <code>DEPLOYS_INSTALL_BASE</code> downloads from a mirror instead of the GitHub releases, <code>DEPLOYS_REQUIRE_DEPS=1</code> makes a missing required tool fail the install (exit 3).
-It installs the files into <code>&lt;prefix&gt;/lib/deploys/</code> and a small launcher into <code>&lt;prefix&gt;/bin/deploys</code>,
-then lists what is missing (<code>jq</code>, <code>gh</code>, <code>vercel</code>, …) with the install command for your system.</p>
-<p><strong>Homebrew</strong> (macOS and Linux):</p>
-<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Install (3)"><code class="language-bash">brew install pschmetzer/tap/deploys</code></pre></div>
-<p>Homebrew 6 asks you to trust a third-party tap once: <code>brew trust pschmetzer/tap</code>. The Mac app
-(<code>brew install --cask deploy-center</code>) has its own copy of the CLI inside; you do not need both.</p>
-<p><strong>Nix</strong> (Linux and macOS, with flakes on): <code>nix run github:Pschmetzer/deploy-center -- changed</code>, or
-<code>nix profile install github:Pschmetzer/deploy-center</code>. For oh-my-zsh there is a small <a href="/docs/integrations/oh-my-zsh/">plugin</a>.</p>
-<p><strong>Docker</strong> (CI, or nothing installed locally): the image has bash, jq, curl, git, gh and a pinned
-Vercel CLI. Build it from a checkout:</p>
-<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Install (4)"><code class="language-bash">docker build -f integrations/docker/Dockerfile -t deploys .
-docker run --rm -e VERCEL_TOKEN -e RENDER_API_KEY -e GH_TOKEN -v "$PWD/deploys-config:/config" deploys changed --json</code></pre></div>
-<p>See <a href="/docs/integrations/docker/">integrations/docker</a>. For GitHub Actions there is also
-<a href="/docs/integrations/action/">an action</a>.</p>
-<p><strong>By hand:</strong> download <code>deploys-cli-&lt;version&gt;.tar.gz</code> and <code>checksums.txt</code> from
-<a href="https://github.com/Pschmetzer/deploy-center/releases" rel="noopener">Releases</a>, run <code>sha256sum -c checksums.txt --ignore-missing</code> (macOS: <code>shasum -a 256 -c checksums.txt --ignore-missing</code>),
-unpack, and put the folder anywhere; run <code>deploys</code> from inside it (it reads <code>VERSION</code> and
-<code>providers/</code> next to itself).</p>
+<p>The <code>deploys</code> CLI ships with the Mac app (<a href="https://github.com/Pschmetzer/deploy-center-app/releases/latest" rel="noopener">download</a>); the app offers to set it up as a command. Access is invite-only for now. There is no public download of the CLI alone (Linux, WSL, CI) at the moment.</p>
 <h2 id="requirements">Requirements<a class="anchor" href="#requirements" aria-label="Link to section: Requirements">#</a></h2>
 <div class="tablewrap" role="region" aria-label="Table: Requirements" tabindex="0"><table><thead><tr><th scope="col">Tool</th><th scope="col">Needed for</th></tr></thead><tbody><tr><td><code>bash</code> (3.2 or newer), <code>curl</code></td><td>everything</td></tr><tr><td><code>jq</code> (1.6 or newer)</td><td>everything</td></tr><tr><td>Vercel CLI (<code>npm i -g vercel</code>)</td><td>Vercel projects</td></tr><tr><td>GitHub CLI <code>gh</code></td><td>optional: what is waiting to deploy (commits, PRs) on GitHub</td></tr><tr><td>GitLab CLI <code>glab</code>, or <code>GITLAB_TOKEN</code></td><td>optional: the same for repos on GitLab (<a href="/docs/gitlab/">GitLab as a source</a>)</td></tr><tr><td><code>aws</code> CLI</td><td>only for AWS Amplify</td></tr><tr><td><code>openssl</code></td><td>only for <code>deploys certs</code> (TLS certificate dates)</td></tr><tr><td><code>git</code></td><td>only for <code>deploys hooks install</code></td></tr><tr><td><code>perl</code></td><td><code>autofix</code> and <code>ai</code> (masking keys in logs), <code>check</code>, and the time limit on <code>gh</code>/<code>vercel</code> calls; on every Mac, and in most Linux images</td></tr><tr><td><code>security</code> (macOS)</td><td>the keychain; on Linux and in CI the keys come from environment variables instead (below)</td></tr><tr><td><code>column</code></td><td>optional: without it the tables are padded by awk (<code>bsdextrautils</code> on Debian/Ubuntu)</td></tr></tbody></table></div>
 <h2 id="linux-and-wsl">Linux and WSL<a class="anchor" href="#linux-and-wsl" aria-label="Link to section: Linux and WSL">#</a></h2>
-<p>The CLI is plain bash with <code>curl</code> and <code>jq</code>, so reading, deploying, <code>deploys changed</code>, <code>plan</code>, <code>verify</code>, <code>ci</code> and the
-checks work the same on Linux, in WSL and in Git Bash-like shells that have those tools. What differs:</p>
-<ul><li><strong>Keys</strong> come from environment variables (or <code>&lt;NAME&gt;_CMD</code>, a command that prints the key) instead of the keychain:
-there is no <code>security</code> on Linux. <code>deploys doctor</code> shows where each key was found. To let <code>set-key</code> keep a key in a file
-only you can read instead: <code>DEPLOYS_KEY_STORE=file deploys render set-key</code> (<a href="/docs/keys/">Keys and tokens</a>).</li><li><strong>Scheduled jobs</strong> (<code>schedule</code>, <code>guard</code>, <code>autofix</code>, <code>nightly</code> and the rest) install a macOS launch agent (<code>launchctl</code>).
-Elsewhere the command installs nothing and prints what does the same: a <code>crontab -e</code> line (Linux, WSL) or a Windows
-Task Scheduler command (Git Bash). With <code>DEPLOYS_SYSTEMD=1</code> in front it installs a systemd user timer instead
-(<code>deploys timers</code> lists them). WSL starts cron only when asked (<code>sudo service cron start</code>).</li><li><strong>Mac-only commands</strong>: <code>desktop-sessions</code>, <code>login-items</code>, <code>startup</code> and the Time Machine and Xcode parts of <code>perf</code> and
-<code>disk</code> read macOS folders and tools; on Linux they find nothing and say so.</li><li><strong>WSL</strong>: run <code>deploys</code> inside the Linux side, with <code>~/.config/deploys</code> as the config folder; a Windows-side shell does
-not see it. From WSL and Git Bash, notifications appear as Windows balloons and <code>deploys open</code> uses the Windows
-browser; <code>DEPLOYS_NOTIFY_CMD</code> (a webhook with <code>curl</code>, say) takes the place of the balloon.</li></ul>
+<p>There is no public download for this at the moment; access is invite-only for now.</p>
 <h2 id="where-each-command-is-described">Where each command is described<a class="anchor" href="#where-each-command-is-described" aria-label="Link to section: Where each command is described">#</a></h2>
 <p><code>deploys --help</code> lists all of them. The full reference is <a href="/docs/cli/">CLI reference</a> (<a href="https://deploycenter.app/docs/cli/">online</a>); the manual page is installed with the script and with Homebrew (<code>man deploys</code>).</p>
 <div class="tablewrap" role="region" aria-label="Table: Where each command is described" tabindex="0"><table><thead><tr><th scope="col">Commands</th><th scope="col">Page</th></tr></thead><tbody><tr><td><code>list</code>, <code>changed</code>, <code>deploy</code>, <code>deploy-changed</code>, <code>watch</code>, <code>logs</code>, <code>rollback</code>, <code>cancel</code>, <code>open</code>, <code>diff</code>, <code>notes</code>, <code>history</code>, <code>explain</code></td><td><a href="/docs/cli/">CLI reference</a></td></tr><tr><td><code>plan</code>, <code>ci</code>, <code>window</code>, <code>verify</code>, <code>readonly</code>, <code>rules</code>, <code>risk</code>, <code>simulate</code>, <code>idle</code>, <code>status</code></td><td><a href="/docs/safe-deploy/">Safe deploys</a></td></tr><tr><td><code>guard</code>, <code>autodeploy allow|allowed|revoke</code></td><td><a href="/docs/guard/">Auto-deploy guard</a></td></tr><tr><td><code>autofix</code>, <code>ai</code></td><td><a href="/docs/autofix/">Autofix</a>, <a href="/docs/claude/">Claude in the app</a></td></tr><tr><td><code>scan</code>, <code>check</code></td><td><a href="/docs/scan/">Bug scan and security check</a></td></tr><tr><td><code>costs</code>, <code>ledger</code>, <code>price</code>, <code>budget</code></td><td><a href="/docs/savings/">Savings: simulate and ledger</a>, <a href="/docs/cli/">CLI reference</a></td></tr><tr><td><code>journal</code>, <code>triggers</code>, <code>certs</code>, <code>metrics</code>, <code>creds</code>, <code>schedule</code>, <code>watch</code></td><td><a href="/docs/cli/">CLI reference</a>, <a href="/docs/journal/">The deploy journal</a></td></tr><tr><td><code>team</code>, <code>config</code></td><td><a href="/docs/team/">Team mode</a></td></tr><tr><td><code>providers</code>, <code>netlify</code>, <code>cloudflare</code>, <code>amplify</code>, <code>coolify</code>, <code>fly</code>, <code>railway</code>, <code>heroku</code>, <code>firebase</code>, <code>ghpages</code>, <code>dokploy</code>, <code>cloudbuild</code>, <code>sevalla</code>, <code>koyeb</code>, <code>northflank</code>, <code>scalingo</code>, <code>azureswa</code>, <code>cloudrun</code>, <code>clevercloud</code>, <code>platformsh</code>, <code>argocd</code>, <code>workers</code>, <code>deno</code>, <code>hook</code></td><td><a href="/docs/providers/">Adding a host</a>, <a href="/docs/hosts/">Hosts and what they can do</a></td></tr><tr><td><code>gitlab</code></td><td><a href="/docs/gitlab/">GitLab as a source</a></td></tr><tr><td><code>hooks install</code> (a Git hook in one repo) and the <code>hooks.d</code> folder (scripts around a deploy)</td><td><a href="/docs/cli/">CLI reference</a></td></tr><tr><td><code>control</code> (Claude Code sessions: list, send, abort, clean)</td><td><a href="#claude-code-sessions">Claude Code sessions</a> below</td></tr><tr><td><code>prs</code> (pull request upkeep, <code>speed</code> for backlogs)</td><td><a href="/docs/prs/">Pull request upkeep</a></td></tr><tr><td><code>perf</code> (performance guard: Mac status, Docker, simulator and cache cleanup)</td><td><a href="/docs/perf/">Performance guard</a></td></tr><tr><td><code>sys-watch</code>, <code>stuck-checks</code>, <code>notify</code> (disk, memory, battery and big caches; hung test runs of your Claude sessions; a notice on the Mac and a push webhook)</td><td><a href="/docs/cli/">CLI reference</a>, scheduled templates in <a href="/docs/">examples/scheduled/</a></td></tr><tr><td><code>repos</code> (checkouts, clean-up, rescue into draft PRs)</td><td><a href="/docs/repos/">Repo upkeep</a></td></tr><tr><td><code>local-sessions</code>, <code>desktop-sessions</code></td><td><a href="/docs/local-sessions/">Local session counter</a></td></tr><tr><td><code>tasks</code> (your prompts for a Claude routine on a schedule)</td><td><a href="/docs/tasks/">Tasks</a></td></tr><tr><td><code>disk</code> (what is taking space, what can come back)</td><td><a href="/docs/cli/#disk-what-is-gone-for-good-what-can-come-back">CLI reference</a></td></tr><tr><td><code>site-check</code> (fifteen checks of the production sites) and <code>repo-check</code> (the GitHub repos), each also one check at a time</td><td><a href="/docs/cli/">CLI reference</a></td></tr><tr><td><code>settings</code> (this Mac's settings as one file for another Mac, dated backups, <code>diff</code>), <code>export</code> (journal and Vercel costs as CSV or JSON)</td><td><a href="/docs/cli/">CLI reference</a>, <a href="https://deploycenter.app/guides/move-deploy-center-to-a-new-mac/">moving to a new Mac</a></td></tr></tbody></table></div>
@@ -295,43 +258,16 @@ one session works there. Limits: an idle session (waiting for you) reads a messa
 step. Cloud sessions cannot be reached, because their files are not on this Mac. A message is your
 word to the session, not a permission: it cannot approve anything, and no text from it is run.</p>
 <h2 id="in-ci">In CI<a class="anchor" href="#in-ci" aria-label="Link to section: In CI">#</a></h2>
-<p>No login, no keychain: keys come from the environment and are never printed.</p>
-<div class="tablewrap" role="region" aria-label="Table: In CI" tabindex="0"><table><thead><tr><th scope="col">Variable</th><th scope="col">What</th></tr></thead><tbody><tr><td><code>VERCEL_TOKEN</code></td><td>Vercel access token (vercel.com/account/tokens), read by the Vercel CLI</td></tr><tr><td><code>RENDER_API_KEY</code></td><td>Render API key (dashboard: Account settings, API keys)</td></tr><tr><td><code>GH_TOKEN</code></td><td>optional, for <code>gh</code>: the GitHub API without the low anonymous rate limit</td></tr><tr><td><code>GITLAB_TOKEN</code>, <code>GITLAB_HOST</code></td><td>optional: GitLab repos; <code>GITLAB_HOST</code> for self-managed GitLab (default gitlab.com)</td></tr><tr><td><code>NETLIFY_AUTH_TOKEN</code></td><td>Netlify, once enabled with <code>deploys providers enable netlify</code></td></tr><tr><td><code>CLOUDFLARE_API_TOKEN</code>, <code>CLOUDFLARE_ACCOUNT_ID</code></td><td>Cloudflare Pages (the account id only when the token sees more than one)</td></tr><tr><td><code>AWS_PROFILE</code> or <code>DEPLOYS_AMPLIFY_PROFILE</code>, <code>AWS_REGION</code></td><td>AWS Amplify, through the <code>aws</code> CLI</td></tr><tr><td><code>DIGITALOCEAN_TOKEN</code></td><td>DigitalOcean App Platform</td></tr><tr><td><code>COOLIFY_TOKEN</code>, <code>COOLIFY_URL</code></td><td>Coolify, and the URL of your instance</td></tr><tr><td><code>&lt;NAME&gt;_CMD</code></td><td>a command that prints a key when the variable is not set, e.g. <code>RENDER_API_KEY_CMD=&#x27;op read op://vault/render/key&#x27;</code> (1Password, pass, Vault; no keychain needed)</td></tr><tr><td><code>DEPLOYS_NOTIFY_CMD</code></td><td>your own notification command (ntfy, Slack through <code>curl</code>); the text is in <code>DEPLOYS_MESSAGE</code> and on stdin</td></tr><tr><td><code>DEPLOYS_SCAN_FOREGROUND</code></td><td><code>1</code>: <code>scan</code> and <code>check</code> finish before the command returns, so a CI job does not end first</td></tr><tr><td><code>DEPLOYS_VERCEL_TEAM</code></td><td>the Vercel team id, if the token sees several teams</td></tr><tr><td><code>DEPLOYS_CLI_TIMEOUT</code></td><td>seconds a <code>gh</code> or <code>vercel api</code> call may take (default 90; <code>0</code> no limit). The <code>vercel</code> CLI takes <code>DEPLOYS_VERCEL_TIMEOUT</code> first (default 60); <code>glab</code> follows <code>DEPLOYS_GITLAB_TIMEOUT</code></td></tr><tr><td><code>DEPLOYS_NO_GITHUB</code></td><td><code>1</code>: ask no git host (nothing counts as changed then)</td></tr><tr><td><code>DEPLOYS_CONFIG</code></td><td>config folder (default <code>~/.config/deploys</code>); keep <code>vercel-repos.json</code> there between runs</td></tr></tbody></table></div>
-<p>The opt-in hosts are off until <code>deploys providers enable &lt;name&gt;</code>; see <a href="/docs/providers/">Adding a host</a>.</p>
-<p>In CI, pin the release you tested with <code>--version</code>: runs stay reproducible, and a new release
-(good or bad) reaches your pipeline only when you raise the number.</p>
-<p>Vercel needs two things in CI that a Mac has already: the Vercel CLI, and <code>vercel-repos.json</code>
-(where each disconnected project deploys from). Without the CLI, Vercel is not set up and is left
-out; without the file, no Vercel project is deployable. Keep the config folder between runs:</p>
-<div class="code" data-lang="yaml"><pre tabindex="0" role="region" aria-label="Code example: In CI"><code class="language-yaml">- run: curl -fsSL https://deploycenter.app/install.sh | sh -s -- --version &lt;x.y.z&gt;   # pin a release, see the Releases page
-- run: echo "$HOME/.local/bin" &gt;&gt; "$GITHUB_PATH"
-- run: npm i -g vercel
-- uses: actions/cache@v4
-  with:
-    path: deploys-config
-    key: deploys-config-${{ github.run_id }}
-    restore-keys: deploys-config-
-- run: deploys deploy-changed --yes
-  env:
-    DEPLOYS_CONFIG: ${{ github.workspace }}/deploys-config
-    VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-    RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
-    GH_TOKEN: ${{ github.token }}</code></pre></div>
-<p>Team mode: when a shared <code>deploy-center.json</code> lists observers, <code>deploys</code> must know who runs it,
-and refuses to deploy otherwise. The Actions <code>github.token</code> cannot read <code>/user</code>: use a token
-that can (a fine-grained personal access token) as <code>GH_TOKEN</code> there.</p>
-<p>The first time, create <code>deploys-config/vercel-repos.json</code> with <code>deploys vercel map &lt;project&gt; &lt;owner/repo&gt; &lt;branch&gt;</code> (or copy it from <code>~/.config/deploys</code> on your Mac).</p>
+<p>There is no public download for this at the moment; access is invite-only for now.</p>
 <h2 id="update-and-uninstall">Update and uninstall<a class="anchor" href="#update-and-uninstall" aria-label="Link to section: Update and uninstall">#</a></h2>
-<p>Run the install command again for the newest release, or <code>brew upgrade deploys</code>. To remove:
-<code>… | sh -s -- --uninstall</code> (same <code>--prefix</code> as the install), or <code>brew uninstall deploys</code>. Your
-config in <code>~/.config/deploys</code> stays; delete it by hand if you want it gone.</p>
+<p>The CLI is updated with the app, and removed with it.</p>
 <h2 id="start-up-time-and-speed">Start-up time and speed<a class="anchor" href="#start-up-time-and-speed" aria-label="Link to section: Start-up time and speed">#</a></h2>
 <p><code>scripts/bench-cli.sh</code> measures the start and the number of programs and API calls each command starts; <code>deploys timing &lt;command&gt;</code> shows both for one command on your Mac. <code>DEPLOYS_PARALLEL</code> sets how many platforms are read at once, <code>DEPLOYS_CLI_TIMEOUT</code> how long a <code>gh</code> or <code>vercel api</code> call may take, <code>DEPLOYS_FOLLOW_EVERY</code> how often <code>logs --follow</code> reads again.</p>
 </div>
 </main>
 </div>
 <footer><div class="bar">
-  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span>Deploy Center · <a href="/">deploycenter.app</a></span>
   <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/privacy.html">Privacy</a> </span>
   <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
 </div></footer>

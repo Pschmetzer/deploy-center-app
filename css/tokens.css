@@ -11,3 +11,23 @@
 }
 :root[data-theme="light"]{color-scheme:light;--bg:#fbfbfd;--bg2:#f3f4f7;--card:#ffffff;--line:#e3e5ec;--text:#14161c;--muted:#535a6b;--accent:#2f5fe8;--accent2:#7c3aed;--btn-a:#2f5fe8;--btn-b:#7c3aed;--green:#177a2e;--red:#d93025;--orange:#a35600}
 :root[data-theme="dark"]{color-scheme:dark}
+
+/* Shared finish for every page: larger headings with a gradient on h1, accent glow, lift on hover, entry on scroll. */
+body h1{letter-spacing:-.035em;text-wrap:balance}
+body h2{text-wrap:balance}
+main h1{background:linear-gradient(100deg,var(--text) 45%,var(--accent) 75%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+main h1 .grad,main h1 .strike{-webkit-text-fill-color:initial}
+body{background-image:radial-gradient(1100px 420px at 50% -160px,color-mix(in srgb,var(--accent) 16%,transparent),transparent);background-repeat:no-repeat}
+main .btn,main .card,main .list>li,main .day-list li,main .calc,main .xp-tile,main table{transition:transform .2s,box-shadow .2s,border-color .2s}
+@media (hover:hover){
+  main .btn:hover,main .card:hover,main .xp-tile:hover{transform:translateY(-2px);box-shadow:0 14px 34px -20px var(--accent);border-color:color-mix(in srgb,var(--accent) 60%,var(--line))}
+  main .list>li:hover{transform:translateY(-2px)}
+}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    main section h2,main article h2,main .list>li,main .stats>li,main .calc,main .day{animation:enter linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+  }
+}
+@keyframes enter{from{opacity:.25;translate:0 18px}to{opacity:1;translate:0 0}}
+@media (prefers-reduced-motion:reduce){main *{transition:none!important}}
+@media (forced-colors:active){main h1{background:none;color:CanvasText;-webkit-text-fill-color:CanvasText}}

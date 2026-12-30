@@ -164,7 +164,7 @@
 
 <h2 id="setup">Einrichten</h2>
 <pre tabindex="0" role="region" aria-label="Codebeispiel: Einrichten"><code class="language-bash">claude mcp add deploys -- node /path/to/deploy-center/integrations/mcp/server.mjs</code></pre>
-<p>Ersetze den Pfad durch den Ort deines Klons; der Server braucht Node 22 oder neuer und die <code>deploys</code>-CLI. In Claude Code kannst du stattdessen das Plugin hinzufügen (<code>/plugin marketplace add Pschmetzer/deploy-center</code>); es bringt Skills und Slash-Befehle mit (darunter <code>/deploys-fix</code>, <code>/deploys-incident</code> und <code>/deploys-rollback</code>; <a href="https://deploycenter.app/docs/">die ganze Liste</a>) sowie Hooks; einer davon gibt nach einem Push eine Zeile dazu aus, was wartet.</p>
+<p>Ersetze den Pfad durch den Ort deines Klons; der Server braucht Node 22 oder neuer und die <code>deploys</code>-CLI. In Claude Code kannst du stattdessen das Plugin hinzufügen; es bringt Skills und Slash-Befehle mit (darunter <code>/deploys-fix</code>, <code>/deploys-incident</code> und <code>/deploys-rollback</code>; <a href="https://deploycenter.app/docs/">die ganze Liste</a>) sowie Hooks; einer davon gibt nach einem Push eine Zeile dazu aus, was wartet.</p>
 <h2 id="loop">Der Ablauf</h2>
 <ol><li>Claude pusht. Auto-Deploy ist aus, also baut nichts.</li><li>Es ruft <code>deploys_changed</code> auf und sagt dir in einer Zeile, was wartet.</li><li>Du fragst nach Notizen: <code>deploys_notes</code>, <code>deploys_risk</code>. Der Prompt <code>ship-check</code> macht das und antwortet: jetzt deployen, erst prüfen oder warten.</li><li>Du sagst deploy. Erst dann gibt es ein Deploy-Werkzeug, und nur wenn der Server mit <code>DEPLOYS_MCP_ALLOW_DEPLOY=1</code> gestartet wurde.</li></ol>
 <h2 id="safety">Wo die Bremsen sind</h2>
@@ -180,10 +180,9 @@
 
 <div class="ctabox">
   <h2>Du nutzt Vercel oder Render?</h2>
-  <p>Deploy Center schaltet Auto-Deploy bei Vercel und Render mit einem Klick ab, Netlify und andere Anbieter sind optional, und es deployt, was sich geändert hat, wenn du es entscheidest. Kostenlos und Open Source für macOS.</p>
+  <p>Deploy Center schaltet Auto-Deploy bei Vercel und Render mit einem Klick ab, Netlify und andere Anbieter sind optional, und es deployt, was sich geändert hat, wenn du es entscheidest. Für macOS, Zugang derzeit auf Einladung.</p>
   <div class="cta">
     <a class="btn primary" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Deploy Center für den Mac laden</a>
-    <a class="btn" href="https://github.com/Pschmetzer/deploy-center-app">Quellcode ansehen</a>
   </div>
   <p class="cli">Linux, WSL oder CI? <a href="/de/docs/install-cli/">CLI installieren</a></p>
 </div>
@@ -235,7 +234,7 @@
       <li><a href="/datenschutz.html">Datenschutz</a></li>
     </ul></div>
   </div>
-  <p class="fine">Deploy Center · kostenlos und Open Source (MIT) · nicht verbunden mit Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab oder Anthropic. Claude ist eine Marke von Anthropic.</p>
+  <p class="fine">Deploy Center · Zugang derzeit auf Einladung · nicht verbunden mit Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab oder Anthropic. Claude ist eine Marke von Anthropic.</p>
 </div></footer>
 <script src="/js/site.js" defer></script>
 </body>

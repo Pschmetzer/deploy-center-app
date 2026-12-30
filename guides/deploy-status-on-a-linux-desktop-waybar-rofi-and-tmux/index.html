@@ -193,8 +193,7 @@
 <p class="langnote"><a href="/de/anleitungen/deploy-status-auf-dem-linux-desktop-waybar-rofi-und-tmux/" hreflang="de" lang="de">Deutsche Fassung</a></p>
 
 <h2 id="cli">1. Install the CLI and give it your keys</h2>
-<pre tabindex="0" role="region" aria-label="Install the deploys CLI"><code class="language-bash">curl -fsSL https://deploycenter.app/install.sh | sh
-deploys doctor</code></pre>
+<p>The <code>deploys</code> CLI comes with the Mac app: <a href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">download Deploy Center</a>.</p>
 <p>It needs bash, <code>curl</code> and <code>jq</code>. There is no macOS keychain on Linux, so each key comes from its variable, or from a command that prints it: <code>RENDER_API_KEY_CMD='pass show render/api-key'</code> or <code>secret-tool lookup service render</code> keeps it out of your shell files. Vercel uses the login of the <code>vercel</code> CLI. <code>deploys creds</code> shows where each key comes from without showing the key.</p>
 <h2 id="bar">2. A count in Waybar, Polybar or i3blocks</h2>
 <pre tabindex="0" role="region" aria-label="Copy the Waybar module"><code class="language-json">"custom/deploys": {
@@ -225,11 +224,10 @@ PS1='$(~/.local/bin/deploys-prompt.sh) '"$PS1"</code></pre>
 
 <div class="ctabox">
   <h2>Use Vercel or Render too?</h2>
-  <p>Deploy Center turns off auto-deploy on Vercel and Render in one click, Netlify and other hosts opt-in, and deploys what changed when you decide. Free and open source for macOS.</p>
+  <p>Deploy Center turns off auto-deploy on Vercel and Render in one click, Netlify and other hosts opt-in, and deploys what changed when you decide. For macOS, invite-only for now.</p>
   <div class="cta">
     <a class="btn primary" href="/docs/install-cli/">Install the CLI</a>
     <a class="btn" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Download Deploy Center for Mac</a>
-    <a class="btn" href="https://github.com/Pschmetzer/deploy-center-app">View source</a>
   </div>
 </div>
 
@@ -280,7 +278,7 @@ PS1='$(~/.local/bin/deploys-prompt.sh) '"$PS1"</code></pre>
       <li><a href="/privacy.html">Privacy</a></li>
     </ul></div>
   </div>
-  <p class="fine">Deploy Center · free and open source (MIT) · not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Koyeb, Northflank, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</p>
+  <p class="fine">Deploy Center · invite-only for now · not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Koyeb, Northflank, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</p>
 </div></footer>
 <script src="/js/site.js" defer></script>
 </body>

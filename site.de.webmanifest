@@ -2,7 +2,7 @@
   "id": "/de/",
   "name": "Deploy Center",
   "short_name": "Deploy Center",
-  "description": "Kostenlose Mac-App und CLI: Auto-Deploy bei Vercel, Render und anderen Hosts abschalten und deployen, was sich geändert hat, wann du willst.",
+  "description": "Mac-App und CLI: Auto-Deploy bei Vercel, Render und anderen Hosts abschalten und deployen, was sich geändert hat, wann du willst.",
   "lang": "de",
   "dir": "ltr",
   "start_url": "/de/",

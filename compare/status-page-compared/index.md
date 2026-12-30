@@ -14,7 +14,7 @@ Deploy Center's status page is a static snapshot of what shipped when, made from
 | Uptime over time | No. The optional site check is one request when the page is made | Services of this kind typically monitor continuously; check what yours does |
 | Subscribers and incident posts | An Atom feed of deploys; no email or SMS | Typically offered; check your service |
 | What leaves your machine | Only the allowlisted projects; never repositories, commit SHAs, error texts or check URLs | Whatever you send or connect |
-| Cost | Free and open source (MIT) | Varies by vendor and plan |
+| Cost | Invite-only for now | Varies by vendor and plan |
 
 ## When to use which
 

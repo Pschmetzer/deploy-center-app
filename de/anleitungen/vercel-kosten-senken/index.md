@@ -60,4 +60,4 @@ Mit Spend Management legst du einen Betrag fest, wirst benachrichtigt und kannst
 
 ### Ersetzt Deploy Center Vercel?
 
-Nein. Es ist eine kostenlose Mac-App, die steuert, wann deine Projekte bei Vercel und Render deployen. Deine Projekte bleiben, wo sie sind.
+Nein. Es ist eine Mac-App, die steuert, wann deine Projekte bei Vercel und Render deployen. Deine Projekte bleiben, wo sie sind.

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/Pschmetzer/deploy-center/main/docs/deploy-center.schema.json",
+  "$id": "https://deploycenter.app/schema/deploy-center.schema.json",
   "title": "deploy-center.json",
   "description": "The shared Deploy Center config at the root of a repo (also read as .deploy-center.json), from its default branch. Each Mac merges it below its own files: repo file < ~/.config/deploys. See docs/TEAM.md.",
   "type": "object",

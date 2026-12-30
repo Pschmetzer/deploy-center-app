@@ -187,10 +187,7 @@
 <p class="langnote"><a href="/de/anleitungen/aus-vs-code-cursor-oder-windsurf-deployen/" hreflang="de" lang="de">Deutsche Fassung</a></p>
 
 <h2 id="install">1. Install it</h2>
-<pre tabindex="0" role="region" aria-label="Code example: Install it"><code class="language-bash">git clone https://github.com/Pschmetzer/deploy-center-app
-cd deploy-center/integrations/vscode
-npm ci &amp;&amp; npm run package          # deploy-center-&lt;version&gt;.vsix
-# then in the editor: Extensions: Install from VSIX…</code></pre>
+<p>The source code is not public. Access is invite-only for now.</p>
 <p>The extension calls the <code>deploys</code> CLI that comes with the Mac app: it looks in the setting <code>deployCenter.cliPath</code>, then in the app in <code>/Applications</code> or <code>~/Applications</code>, then on <code>PATH</code>. Without it the status bar says <code>deploys not found</code>. In an SSH, WSL or Dev Container window it runs on your own machine, where the app and your logins are, and shows every project.</p>
 <h2 id="waits">2. See what waits, and deploy it</h2>
 <p>The status bar counts the commits that are merged but not live, plus failed and building projects. The Explorer gets two views: <b>Waiting Commits</b>, each waiting project with its newest commit and pull requests, and <b>Deploy Center</b>, every project with its state. <b>Deploy Waiting for This Repo</b> deploys every waiting project of this repo after one confirmation. Before the question the extension reads <code>deploys preview</code>, so the dialog also names the risk, a closed deploy window, a hold rule, the budget and your checklist. A deploy takes the same one-minute start lock as the app, so a double click cannot start two builds.</p>
@@ -204,10 +201,9 @@ npm ci &amp;&amp; npm run package          # deploy-center-&lt;version&gt;.vsix
 
 <div class="ctabox">
   <h2>Use Vercel or Render too?</h2>
-  <p>Deploy Center turns off auto-deploy on Vercel and Render in one click, Netlify and other hosts opt-in, and deploys what changed when you decide. Free and open source for macOS.</p>
+  <p>Deploy Center turns off auto-deploy on Vercel and Render in one click, Netlify and other hosts opt-in, and deploys what changed when you decide. For macOS, invite-only for now.</p>
   <div class="cta">
     <a class="btn primary" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Download Deploy Center for Mac</a>
-    <a class="btn" href="https://github.com/Pschmetzer/deploy-center-app">View source</a>
   </div>
   <p class="cli">Linux, WSL or CI? <a href="/docs/install-cli/">Install the CLI</a></p>
 </div>
@@ -261,7 +257,7 @@ npm ci &amp;&amp; npm run package          # deploy-center-&lt;version&gt;.vsix
       <li><a href="/privacy.html">Privacy</a></li>
     </ul></div>
   </div>
-  <p class="fine">Deploy Center · free and open source (MIT) · not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Koyeb, Northflank, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</p>
+  <p class="fine">Deploy Center · invite-only for now · not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Koyeb, Northflank, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</p>
 </div></footer>
 <script src="/js/site.js" defer></script>
 </body>

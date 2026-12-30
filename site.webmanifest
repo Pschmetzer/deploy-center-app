@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Deploy Center",
   "short_name": "Deploy Center",
-  "description": "Free Mac app and CLI: turn off auto-deploy on Vercel, Render and other hosts, and deploy what changed when you decide.",
+  "description": "Mac app and CLI: turn off auto-deploy on Vercel, Render and other hosts, and deploy what changed when you decide.",
   "lang": "en",
   "dir": "ltr",
   "start_url": "/",

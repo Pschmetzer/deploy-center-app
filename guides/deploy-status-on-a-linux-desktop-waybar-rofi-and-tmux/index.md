@@ -6,10 +6,7 @@ The Deploy Center app is for macOS, but the `deploys` CLI is bash and runs on Li
 
 ## 1. Install the CLI and give it your keys
 
-```
-curl -fsSL https://deploycenter.app/install.sh | sh
-deploys doctor
-```
+The `deploys` CLI comes with the Mac app: [download Deploy Center](https://github.com/Pschmetzer/deploy-center-app/releases/latest).
 
 It needs bash, `curl` and `jq`. There is no macOS keychain on Linux, so each key comes from its variable, or from a command that prints it: `RENDER_API_KEY_CMD='pass show render/api-key'` or `secret-tool lookup service render` keeps it out of your shell files. Vercel uses the login of the `vercel` CLI. `deploys creds` shows where each key comes from without showing the key.
 

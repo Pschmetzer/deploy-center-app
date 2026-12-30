@@ -55,3 +55,4 @@ main.xp-main{max-width:1280px}
   .xp-tiles,.is-wide .xp-tiles{grid-template-columns:minmax(0,1fr)}
   .bento{grid-template-columns:minmax(0,1fr)}
 }
+.xp-shots img[src*="iphone"]{max-height:440px;width:auto;margin-inline:auto}

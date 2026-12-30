@@ -10,7 +10,7 @@ Claude Code kann den Code schreiben, pushen und lesen, was auf den Live-Gang war
 claude mcp add deploys -- node /path/to/deploy-center/integrations/mcp/server.mjs
 ```
 
-Ersetze den Pfad durch den Ort deines Klons; der Server braucht Node 22 oder neuer und die `deploys`-CLI. In Claude Code kannst du stattdessen das Plugin hinzufügen (`/plugin marketplace add Pschmetzer/deploy-center`); es bringt Skills und Slash-Befehle mit (darunter `/deploys-fix`, `/deploys-incident` und `/deploys-rollback`; [die ganze Liste](https://deploycenter.app/docs/)) sowie Hooks; einer davon gibt nach einem Push eine Zeile dazu aus, was wartet.
+Ersetze den Pfad durch den Ort deines Klons; der Server braucht Node 22 oder neuer und die `deploys`-CLI. In Claude Code kannst du stattdessen das Plugin hinzufügen; es bringt Skills und Slash-Befehle mit (darunter `/deploys-fix`, `/deploys-incident` und `/deploys-rollback`; [die ganze Liste](https://deploycenter.app/docs/)) sowie Hooks; einer davon gibt nach einem Push eine Zeile dazu aus, was wartet.
 
 ## Der Ablauf
 
