@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YJrc1vPmfvT9VNg2a2pwLmfM4jtl/dF7Vg+tgK970bs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Der Auto-Deploy-Wächter und Auto-Deploy für eine Weile…</title>
+<meta name="description" content="Der Wächter schaltet Auto-Deploy wieder aus, wenn jemand es einschaltet, und lässt es für eine Weile zu, wenn du es willst.">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/de/docs/guard/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/docs/guard/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/docs/guard/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/docs/guard/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:title" content="Der Auto-Deploy-Wächter und Auto-Deploy für eine Weile erlauben">
+<meta property="og:description" content="Der Wächter schaltet Auto-Deploy wieder aus, wenn jemand es einschaltet, und lässt es für eine Weile zu, wenn du es willst.">
+<meta property="og:url" content="https://deploycenter.app/de/docs/guard/">
+<meta property="og:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<meta property="og:locale" content="de_DE">
+<meta property="article:published_time" content="2026-11-19">
+<meta property="article:modified_time" content="2026-12-28">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Der Auto-Deploy-Wächter und Auto-Deploy für eine Weile erlauben">
+<meta name="twitter:description" content="Der Wächter schaltet Auto-Deploy wieder aus, wenn jemand es einschaltet, und lässt es für eine Weile zu, wenn du es willst.">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta name="twitter:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.de.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.de.xml">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Der Auto-Deploy-Wächter und Auto-Deploy für eine Weile erlauben", "name": "Der Auto-Deploy-Wächter und Auto-Deploy für eine Weile erlauben", "description": "Der Wächter schaltet Auto-Deploy wieder aus, wenn jemand es einschaltet, und lässt es für eine Weile zu, wenn du es willst.", "url": "https://deploycenter.app/de/docs/guard/", "mainEntityOfPage": "https://deploycenter.app/de/docs/guard/", "inLanguage": "de", "datePublished": "2026-11-19", "dateModified": "2026-12-28", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://deploycenter.app/de/"}, {"@type": "ListItem", "position": 2, "name": "Doku", "item": "https://deploycenter.app/de/docs/"}, {"@type": "ListItem", "position": 3, "name": "Der Auto-Deploy-Wächter und Auto-Deploy für eine Weile erlauben", "item": "https://deploycenter.app/de/docs/guard/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#content">Zum Inhalt springen</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="/de/"><img src="/img/icon-64.png" alt="" width="26" height="26">Deploy Center</a>
+  <a class="section" href="/de/docs/">Doku</a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Die Doku durchsuchen</label>
+    <input id="q" type="search" placeholder="Doku durchsuchen" autocomplete="off" spellcheck="false" aria-controls="results">
+    <div class="sr" id="rstatus" role="status" aria-live="polite"></div>
+    <kbd>/</kbd>
+    <ul id="results" hidden></ul>
+  </div>
+  <a class="nav" href="/de/anleitungen/">Anleitungen</a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <button class="theme" type="button" aria-label="Zum hellen Modus wechseln" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Herunterladen</a>
+</div></header>
+<div class="layout">
+<aside class="side"><details id="sidenav" open><summary>Doku-Menü</summary>
+<nav aria-label="Doku">
+<p class="group"><a href="/de/docs/">Doku-Start</a></p>
+<p class="group">Start</p><ul>
+<li><a href="/de/docs/getting-started/">Erste Schritte</a></li>
+<li><a href="/de/docs/howto/">Anleitungen nach Aufgabe</a></li>
+<li><a href="/de/docs/safe-start/">Sicher ausprobieren</a></li>
+<li><a href="/de/docs/first-start/">Erster Start</a></li>
+<li><a href="/de/docs/install-cli/">deploys</a></li>
+<li><a href="/de/docs/cli/">Kommandozeile</a></li>
+<li><a href="/de/docs/cheat-sheet/">Spickzettel</a></li>
+<li><a href="/de/docs/migrating/">Von Auto-Deploy auf Deploys per Hand umsteigen</a></li>
+</ul>
+<p class="group">Benutzen</p><ul>
+<li><a href="/de/docs/deploy-from-app/">Aus der App deployen</a></li>
+<li><a href="/de/docs/journal/">Das Deploy-Journal</a></li>
+<li><a href="/de/docs/search/">Suche und gespeicherte Suchen</a></li>
+<li><a href="/de/docs/auto-deploy/">Auto-Deploy ausschalten und wieder einschalten</a></li>
+<li><a href="/de/docs/autofix/">Autofix</a></li>
+<li><a href="/de/docs/state/">Projekt-Gedächtnis</a></li>
+<li><a href="/de/docs/worklog/">Arbeitsprotokoll eines Pull Requests</a></li>
+<li><a href="/de/docs/tasks/">Aufgaben</a></li>
+<li><a href="/de/docs/daily-ideas/">Tägliche Ideen</a></li>
+<li><a href="/de/docs/scan/">Bug-Scan</a></li>
+<li><a href="/de/docs/ads/">Anzeigen</a></li>
+<li><a href="/de/docs/live-errors/">Live-Fehler</a></li>
+<li><a href="/de/docs/iphone/">Die iPhone-App</a></li>
+<li><a href="/de/docs/remote/">Den Mac vom iPhone steuern</a></li>
+<li><a href="/de/docs/widgets-ios/">Widgets und die iOS-App</a></li>
+<li><a href="/de/docs/safe-deploy/">Sichere Deploys</a></li>
+<li><a href="/de/docs/guard/" aria-current="page">Der Auto-Deploy-Wächter und Auto-Deploy für eine Weile erlauben</a></li>
+<li><a href="/de/docs/test-logins/">Test-Logins</a></li>
+<li><a href="/de/docs/perf/">Leistungswächter</a></li>
+<li><a href="/de/docs/video-editor/">Video-Editor</a></li>
+<li><a href="/de/docs/local-sessions/">Sitzungszähler</a></li>
+<li><a href="/de/docs/claude-watch/">Claude-Code-Sitzungen im Blick</a></li>
+<li><a href="/de/docs/watchdog/">Wächter</a></li>
+<li><a href="/de/docs/prs/">Pull Requests pflegen</a></li>
+<li><a href="/de/docs/extras/">Zusatzbefehle</a></li>
+<li><a href="/de/docs/repos/">Repo-Pflege</a></li>
+<li><a href="/de/docs/savings/">Ersparnis</a></li>
+<li><a href="/de/docs/team/">Team-Modus</a></li>
+<li><a href="/de/docs/change-management/">Change-Management mit Deploy Center</a></li>
+<li><a href="/de/docs/keys/">Schlüssel und Tokens</a></li>
+<li><a href="/de/docs/enterprise/">Deploy Center im Unternehmen</a></li>
+<li><a href="/de/docs/policy/">Regeln</a></li>
+<li><a href="/de/docs/claude/">Claude in Deploy Center</a></li>
+<li><a href="/de/docs/chat/">Der Chat in der Mac-App</a></li>
+<li><a href="/de/docs/claude-code/">Deploy Center mit Claude Code</a></li>
+<li><a href="/de/docs/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/gitlab/">GitLab als Quelle</a></li>
+<li><a href="/de/docs/ci/">Beispiele</a></li>
+<li><a href="/de/docs/new-mac/">Deploy Center auf einem neuen Mac einrichten</a></li>
+<li><a href="/de/docs/uninstall/">Deinstallieren</a></li>
+<li><a href="/de/docs/upgrading/">Aktualisieren</a></li>
+<li><a href="/de/docs/recipes/">Rezepte</a></li>
+</ul>
+<p class="group">Hosts</p><ul>
+<li><a href="/de/docs/deploy-hooks/">Deploy-Hooks</a></li>
+<li><a href="/de/docs/vercel/">Vercel</a></li>
+<li><a href="/de/docs/render/">Render</a></li>
+<li><a href="/de/docs/netlify/">Netlify</a></li>
+<li><a href="/de/docs/cloudflare-pages/">Cloudflare Pages</a></li>
+<li><a href="/de/docs/argo-cd/">Argo CD in Deploy Center</a></li>
+<li><a href="/de/docs/cloudflare-workers/">Cloudflare Workers in Deploy Center</a></li>
+<li><a href="/de/docs/aws-amplify/">AWS Amplify Hosting</a></li>
+<li><a href="/de/docs/digitalocean/">DigitalOcean App Platform</a></li>
+<li><a href="/de/docs/coolify/">Coolify</a></li>
+<li><a href="/de/docs/hosts/">Hosts und was sie können</a></li>
+<li><a href="/de/docs/fly-io/">Fly.io in Deploy Center</a></li>
+<li><a href="/de/docs/railway/">Railway in Deploy Center</a></li>
+<li><a href="/de/docs/heroku/">Heroku in Deploy Center</a></li>
+<li><a href="/de/docs/firebase-hosting/">Firebase Hosting in Deploy Center</a></li>
+<li><a href="/de/docs/github-pages/">GitHub Pages in Deploy Center</a></li>
+<li><a href="/de/docs/koyeb/">Koyeb in Deploy Center</a></li>
+<li><a href="/de/docs/azureswa/">Azure Static Web Apps in Deploy Center</a></li>
+<li><a href="/de/docs/cloudrun/">Cloud Run in Deploy Center</a></li>
+<li><a href="/de/docs/northflank/">Northflank in Deploy Center</a></li>
+<li><a href="/de/docs/google-cloud-build/">Google Cloud Build in Deploy Center</a></li>
+<li><a href="/de/docs/sevalla/">Sevalla in Deploy Center</a></li>
+<li><a href="/de/docs/dokploy/">Dokploy in Deploy Center</a></li>
+<li><a href="/de/docs/scalingo/">Scalingo in Deploy Center</a></li>
+<li><a href="/de/docs/clevercloud/">Clever Cloud in Deploy Center</a></li>
+<li><a href="/de/docs/platformsh/">Platform.sh in Deploy Center</a></li>
+<li><a href="/de/docs/deno-deploy/">Deno Deploy in Deploy Center</a></li>
+</ul>
+<p class="group">Nachschlagen</p><ul>
+<li><a href="/de/docs/command-versions/">Seit welcher Version</a></li>
+<li><a href="/de/docs/architecture/">Architektur in zehn Minuten</a></li>
+<li><a href="/de/docs/security-model/">Sicherheitsmodell</a></li>
+<li><a href="/de/docs/iphone-data/">Die iPhone-App</a></li>
+<li><a href="/de/docs/privacy-enterprise/">Datenschutz im Unternehmen</a></li>
+<li><a href="/de/docs/compliance/">Compliance</a></li>
+<li><a href="/de/docs/audit/">Das Audit-Log der iPhone-App</a></li>
+<li><a href="/de/docs/security-questionnaire/">Sicherheitsfragebogen</a></li>
+<li><a href="/de/docs/mdm/">Verwaltete iPhones</a></li>
+<li><a href="/de/docs/settings/">Einstellungen, jeweils mit Beispiel</a></li>
+<li><a href="/de/docs/numbers/">Wie die App zählt</a></li>
+<li><a href="/de/docs/glossary/">Glossar</a></li>
+<li><a href="/de/docs/faq/">FAQ</a></li>
+<li><a href="/de/docs/troubleshooting/">Fehlerbehebung</a></li>
+<li><a href="/de/docs/providers/">Provider</a></li>
+<li><a href="/de/docs/git-hosts/">Einen Git-Host hinzufügen</a></li>
+<li><a href="/de/docs/verify/">Ein Release prüfen, bevor du es öffnest</a></li>
+</ul>
+<p class="group">Integrationen</p><ul>
+<li><a href="/de/docs/integrations/">Integrationen</a></li>
+<li><a href="/de/docs/integrations/action/">GitHub Action</a></li>
+<li><a href="/de/docs/integrations/badge/">Status-Badges</a></li>
+<li><a href="/de/docs/integrations/statuspage/">Statusseite</a></li>
+<li><a href="/de/docs/integrations/notify/">Tägliche Zusammenfassung</a></li>
+<li><a href="/de/docs/integrations/hooks/">pre-push-Hook</a></li>
+<li><a href="/de/docs/integrations/mcp/">MCP-Server für KI-Agenten</a></li>
+<li><a href="/de/docs/integrations/claude-code/">Claude-Code-Plugin</a></li>
+<li><a href="/de/docs/integrations/digest/">Agent-Digest und Freigabe</a></li>
+<li><a href="/de/docs/integrations/raycast/">Deploy Center für Raycast</a></li>
+<li><a href="/de/docs/integrations/vscode/">Deploy Center für VS Code, Cursor und Windsurf</a></li>
+<li><a href="/de/docs/integrations/neovim/">Deploy Center für Neovim</a></li>
+<li><a href="/de/docs/integrations/emacs/">Deploy Center für Emacs</a></li>
+<li><a href="/de/docs/integrations/ide/">Deploy Center in JetBrains-IDEs und Zed</a></li>
+<li><a href="/de/docs/integrations/fzf/">Ein Projekt mit fzf auswählen</a></li>
+<li><a href="/de/docs/integrations/rofi/">Deploys in rofi, wofi, fuzzel oder dmenu</a></li>
+<li><a href="/de/docs/integrations/alfred/">Alfred</a></li>
+<li><a href="/de/docs/integrations/swiftbar/">SwiftBar und xbar</a></li>
+<li><a href="/de/docs/integrations/prompt/">Shell-Prompt und tmux</a></li>
+<li><a href="/de/docs/integrations/streamdeck/">Stream Deck</a></li>
+<li><a href="/de/docs/integrations/vercel-shim/">vercel-Shim</a></li>
+<li><a href="/de/docs/integrations/docker/">Docker-Image</a></li>
+<li><a href="/de/docs/integrations/devcontainer/">deploys im Dev-Container oder Codespace</a></li>
+<li><a href="/de/docs/integrations/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/integrations/backstage/">Backstage-Karte</a></li>
+<li><a href="/de/docs/integrations/chat-command/">Slash-Befehl für Slack</a></li>
+<li><a href="/de/docs/integrations/discord-command/">Discord-Slash-Befehl</a></li>
+<li><a href="/de/docs/integrations/gh-extension/">gh deploys</a></li>
+<li><a href="/de/docs/integrations/hammerspoon/">Hammerspoon</a></li>
+<li><a href="/de/docs/integrations/oh-my-zsh/">Plugin für oh-my-zsh</a></li>
+<li><a href="/de/docs/integrations/protection-rule/">Deployment-Protection-Rule</a></li>
+<li><a href="/de/docs/integrations/worker/">Empfänger</a></li>
+</ul>
+</nav></details></aside>
+<main class="main">
+<div class="head">
+<nav aria-label="Brotkrumen"><ol class="crumbs"><li><a href="/de/">Start</a></li> <li><a href="/de/docs/">Doku</a></li> <li aria-current="page">Der Auto-Deploy-Wächter und Auto-Deploy für eine Weile erlauben</li></ol></nav>
+<h1 id="content" tabindex="-1">Der Auto-Deploy-Wächter und Auto-Deploy für eine Weile erlauben</h1>
+<p class="meta">Zuletzt geändert <time datetime="2026-12-28">28. Dezember 2026</time></p>
+</div>
+<details class="toc" id="toc" open><summary>Auf dieser Seite</summary><nav aria-label="Auf dieser Seite"><p class="group">Auf dieser Seite</p><ul><li class="l2"><a href="#befehle">Befehle</a></li><li class="l2"><a href="#so-funktioniert-es">So funktioniert es</a></li><li class="l2"><a href="#dateien">Dateien</a></li><li class="l2"><a href="#json-für-die-app">JSON für die App</a></li><li class="l2"><a href="#exit-codes">Exit-Codes</a></li></ul></nav></details>
+<div class="prose">
+
+<p>Die deutsche Fassung von <a href="/docs/guard/">Auto-deploy guard</a>. Verlinkte Seiten ohne eigene deutsche Fassung sind englisch.</p>
+<p>Deploy Center schaltet Auto-Deploy aus, damit nichts ohne Klick baut. Es kann von selbst wiederkommen: jemand verbindet Git im Vercel-Dashboard neu, ein Render-Blueprint-Sync setzt <code>autoDeployTrigger</code> zurück, ein Teammitglied schaltet es um. Der Wächter bemerkt das und schaltet es wieder aus.</p>
+<p>Willst du, dass Pushes bauen (ein hektischer Nachmittag, ein Vorfall), gib eine <strong>Freigabe</strong>: Auto-Deploy für 1 bis 168 Stunden an. Der Wächter lässt es an, bis die Freigabe endet, und schaltet es dann aus.</p>
+<blockquote><p>Solange Auto-Deploy erlaubt ist, baut jeder Push und kostet Geld. Auch jeder gemergte Autofix-PR: Bei eingeschaltetem Auto-Deploy deployt schon der Merge selbst.</p></blockquote>
+<h2 id="befehle">Befehle<a class="anchor" href="#befehle" aria-label="Link zum Abschnitt: Befehle">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Befehle"><code class="language-bash">deploys vercel autodeploy-on my-project       # Git wieder verbinden aus dem gemerkten Repo (oder --all)
+deploys render autodeploy-on my-service       # Auto-Deploy wieder „On Commit“ (oder --all)
+
+deploys autodeploy allow vercel my-project 4  # 4 Stunden an, dann schaltet der Wächter es aus
+deploys autodeploy allow render --all 1       # jeder Render-Dienst, 1 Stunde
+deploys autodeploy allow all --all 24         # alles, 24 Stunden
+deploys autodeploy allow vercel my-project once      # für genau einen Build: endet, sobald ein Build startete (spätestens nach 24 h)
+deploys autodeploy allow vercel cheap-site forever   # dauerhafte Ausnahme: bleibt an, bis du sie zurücknimmst
+deploys autodeploy allowed [--json]           # laufende Freigaben
+deploys autodeploy revoke vercel my-project   # jetzt zurücknehmen (und ausschalten, was nichts anderes erlaubt)
+
+deploys guard --dry-run                       # was er ausschalten würde; ändert nichts
+deploys guard                                 # ein Lauf
+deploys guard schedule on|off                 # alle 30 Minuten über launchd
+deploys guard schedule on --every 10          # oder alle 10, 15 oder 60 Minuten
+deploys guard status [--json]                 # an/aus, letzter Lauf, was er tat, Freigaben
+deploys build-machines --watch                # was sich an den Build-Einstellungen bei Vercel geändert hat
+deploys guard report [--days N] [--json]       # wie oft der Wächter eingegriffen hat (Standard 7 Tage), je Projekt und Grund</code></pre></div>
+<p>In der App hat <strong>Einstellungen → Automatik &amp; Regeln → Auto-Deploy-Wächter</strong> dasselbe: den Schalter, den letzten Lauf, laufende Freigaben mit Restzeit und <strong>Jetzt widerrufen</strong> sowie <strong>Auto-Deploy erlauben …</strong> für ein Projekt oder alle, für 1, 2, 4, 8 oder 24 Stunden.</p>
+<p><code>guard report --json</code> hat auch <code>events</code>: jedes Abschalten einzeln (<code>at</code>, <code>platform</code>, <code>project</code>, <code>reason</code>), neueste
+zuerst, höchstens 100. Die App listet sie unter <strong>Wieder abgeschaltet, letzte 30 Tage</strong>, mit Link auf das Protokoll des
+Hosts (Vercel: Activity, Render: die Seite des Dienstes). Wer Auto-Deploy eingeschaltet hatte, weiß der Wächter nicht.</p>
+<h2 id="so-funktioniert-es">So funktioniert es<a class="anchor" href="#so-funktioniert-es" aria-label="Link zum Abschnitt: So funktioniert es">#</a></h2>
+<ul><li><code>autodeploy-on</code>, Vercel: <code>POST /v9/projects/&lt;p&gt;/link</code> mit <code>{&quot;type&quot;:&quot;github&quot;,&quot;repo&quot;:&quot;&lt;org&gt;/&lt;repo&gt;&quot;}</code> aus <code>~/.config/deploys/vercel-repos.json</code>. Ein Projekt, dessen Repo dort nicht bekannt ist, bricht mit einem Fehler ab; setze es mit <code>deploys vercel map &lt;p&gt; &lt;owner/repo&gt; [branch]</code>. Prüfe nach dem Einschalten, dass <strong>Settings → Git → Production Branch</strong> zum <code>ref</code> in dieser Datei passt.</li><li><code>autodeploy-on</code>, Render: <code>PATCH /services/&lt;id&gt;</code> mit <code>{&quot;autoDeployTrigger&quot;:&quot;commit&quot;}</code>.</li><li><code>autodeploy allow</code> schreibt zuerst die Freigabe und schaltet dann Auto-Deploy ein. Ein Lauf des Wächters dazwischen sieht sie schon. Schlägt das Einschalten für ein einzelnes Projekt fehl, wird die Freigabe wieder zurückgenommen. Mit <code>--all</code> bleiben Vercel-Projekte, deren Repo unbekannt ist, manuell (in der Ausgabe gezählt).</li><li>Der Wächter liest jedes Projekt jedes Hosts, den er ansieht (unten). Wo Auto-Deploy an ist und keine laufende Freigabe es deckt, schaltet er es aus: bei Vercel wird vorher das Repo gemerkt (wie bei <code>autodeploy-off</code>), bei Render geht der Trigger auf <code>off</code>, bei den anderen Hosts läuft ihr eigener Schalter, und der Stand wird nachgelesen. Dann sendet er eine Mitteilung (macOS; unter Linux <code>DEPLOYS_NOTIFY_CMD</code> setzen, siehe <a href="/de/docs/cli/">CLI reference</a>).
+Die Mitteilung sagt, warum: <code>turned auto-deploy off for vercel web (its allowance ended), render api (auto-deploy was on and no allowance covers it)</code>.
+Ein Fehler nennt auch den ersten Fehlertext (kurz, Wörter, die wie Token aussehen, maskiert), und gemeldet wird er nur, wenn sich die Menge der fehlschlagenden Projekte ändert.</li><li>Vor jedem Umschalten nimmt der Wächter eine Sperre, die er mit <code>allow</code> und <code>revoke</code> teilt, und liest die Freigaben noch einmal. Eine Freigabe von eben gewinnt.</li><li>Abgelaufene Freigaben werden zu Beginn jedes Laufs entfernt (nicht im Probelauf).</li><li>Eine Plattform, die sich nicht lesen lässt, ist ein Fehler (Exit 1, Mitteilung), nie „nichts ist an“. Die andere Plattform wird trotzdem geprüft. Ein Projekt, das sich nicht umschalten lässt, stoppt den Rest nicht.</li><li>Der erste Lauf nach <code>guard schedule on</code> ist ein Probelauf: eine Mitteilung sagt, was er ausschalten würde, ab dem nächsten Lauf tut er es. Der Job läuft alle 30 Minuten (oder im Abstand, den du mit <code>--every</code> wählst), solange dieser Mac wach ist; Log: <code>~/Library/Logs/DeployCenter-guard.log</code>.</li><li><code>revoke</code> ist nie ein Probelauf: Es entfernt die Freigabe und schaltet aus, was es allein angelassen hat. Wer <code>vercel my-project</code> zurücknimmt, während eine <code>all --all</code>-Freigabe läuft, lässt das Projekt an.</li></ul>
+<p>Plattformen, die der Wächter ansieht: Vercel, wenn die <code>vercel</code>-CLI da ist (oder Projekte gemerkt sind), Render, wenn ein Schlüssel gesetzt ist, und jeder andere Host, den du zugeschaltet hast (<code>deploys providers</code>), der eingerichtet ist und Auto-Deploy ausschalten kann: Netlify, Cloudflare Pages, Cloudflare Workers, AWS Amplify, DigitalOcean, Coolify, Argo CD, Google Cloud Build, Dokploy, Railway, Scalingo und Sevalla. Hosts ohne einen solchen Schalter (Fly.io, Heroku, Firebase Hosting, GitHub Pages, Koyeb, Northflank, Azure Static Web Apps, Cloud Run, Clever Cloud, Platform.sh, Deno Deploy, Deploy-Hooks) sieht er nicht an. Netlify braucht zuerst eine Zeile in <code>netlify.toml</code>; bis sie da ist, zählt das Ausschalten als fehlgeschlagen. Die Zeile wird nur gesucht, bis sie einmal gefunden ist: Nimmt sie später jemand heraus, gilt die Site weiter als aus, und der Wächter sieht es nicht. Schau nach Änderungen an <code>netlify.toml</code> selbst nach. <code>deploys list --json</code> zeigt je Projekt das Feld <code>auto</code>.</p>
+<ul><li>Jeder echte Lauf sieht sich auch die Build-Einstellungen bei Vercel an (<code>deploys build-machines --watch</code>): eine
+geänderte Build-Maschine (etwa standard auf turbo), ein- oder ausgeschaltete On-Demand-Builds oder ein neues Projekt
+mit teurer Einstellung wird einmal gemeldet, mit altem und neuem Wert und der Einstellungsseite. Bei Vercel wird
+nichts umgestellt. Der erste Blick merkt sich nur den Stand.</li></ul>
+<h2 id="dateien">Dateien<a class="anchor" href="#dateien" aria-label="Link zum Abschnitt: Dateien">#</a></h2>
+<p><code>~/.config/deploys/autodeploy-allow.json</code>: die Freigaben, Schlüssel → Ablauf (Unix-Sekunden).</p>
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Codebeispiel: Dateien"><code class="language-json">{ "vercel:my-project": 1794300000, "render:*": 1794290000, "*": 1794280000 }</code></pre></div>
+<p><code>&lt;platform&gt;:&lt;name&gt;</code> ist ein Projekt (Render: der Dienstname, nicht die <code>srv-</code>-ID), <code>&lt;platform&gt;:*</code> jedes Projekt einer Plattform, <code>*</code> alles.</p>
+<p><code>~/.config/deploys/guard.json</code>: der letzte Lauf (<code>lastRun</code>, <code>lastDry</code>, <code>lastActions</code>) und <code>firstRunPending</code>.</p>
+<h2 id="json-für-die-app">JSON für die App<a class="anchor" href="#json-für-die-app" aria-label="Link zum Abschnitt: JSON für die App">#</a></h2>
+<p><code>deploys autodeploy allowed --json</code>:</p>
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Codebeispiel: JSON für die App"><code class="language-json">[
+  {"platform": "render", "project": "*", "expiresAt": 4102444800, "once": false},
+  {"platform": "vercel", "project": "my-project", "expiresAt": 4102531200, "once": false}
+]</code></pre></div>
+<p><code>platform</code> ist eine Host-ID (<code>vercel</code>, <code>render</code>, <code>netlify</code> …) oder <code>all</code>, <code>project</code> ein Name oder <code>*</code>; sortiert nach <code>expiresAt</code>.</p>
+<p><code>deploys guard status --json</code>:</p>
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Codebeispiel: JSON für die App (2)"><code class="language-json">{
+  "enabled": true,
+  "everyMinutes": 30,
+  "lastRun": 1794290000,
+  "lastDry": false,
+  "firstRunPending": false,
+  "lastActions": [
+    {"at": 1794290000, "platform": "render", "project": "api", "action": "off", "error": null, "reason": "auto-deploy was on and no allowance covers it"},
+    {"at": 1794290000, "platform": "vercel", "project": null, "action": "error", "error": "vercel: not logged in"}
+  ],
+  "notOffable": [],
+  "allowances": [{"platform": "render", "project": "*", "expiresAt": 4102444800, "once": false}, {"platform": "vercel", "project": "my-project", "expiresAt": 4102531200, "once": false}],
+  "pathMissing": []
+}</code></pre></div>
+<p><code>action</code> ist <code>off</code> (ausgeschaltet), <code>wouldOff</code> (Probelauf), <code>failed</code> (ließ sich nicht umschalten; <code>error</code> sagt warum) oder <code>error</code> (die Plattform ließ sich nicht lesen; <code>project</code> ist null). <code>reason</code> (bei <code>off</code> und <code>wouldOff</code>, sonst null): <code>its allowance ended</code> (die Freigabe ist abgelaufen) oder <code>auto-deploy was on and no allowance covers it</code> (Auto-Deploy war an, und keine Freigabe deckt es). <code>lastRun</code> ist vor dem ersten Lauf null. <code>everyMinutes</code>: in welchem Abstand der Job läuft. <code>notOffable</code>: Hosts, die bei einem Push bauen und hier keinen Schalter haben. <code>pathMissing</code>: Werkzeuge, die der Job nicht mehr findet.</p>
+<h2 id="exit-codes">Exit-Codes<a class="anchor" href="#exit-codes" aria-label="Link zum Abschnitt: Exit-Codes">#</a></h2>
+<p><code>guard</code>: 0 erledigt, 1 eine Plattform ließ sich nicht lesen oder ein Umschalten schlug fehl (der Rest ist erledigt).
+<code>autodeploy allow</code>: 0 erledigt, 1 falsche Eingabe oder etwas ließ sich nicht einschalten.
+<code>autodeploy revoke</code>: 0 erledigt, 1 etwas ließ sich nicht ausschalten.</p>
+</div>
+</main>
+</div>
+<footer><div class="bar">
+  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> </span>
+  <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
+</div></footer>
+<script src="/docs/assets/docs.js?v=0c0f115a09" defer></script>
+</body>
+</html>

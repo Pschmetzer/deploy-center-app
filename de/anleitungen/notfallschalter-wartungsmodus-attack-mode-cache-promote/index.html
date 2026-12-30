@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wBdtWdXsHnAU2DdByySW4LlXFAScrBvmBgkXtydwJdg='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notfallschalter: Wartungsmodus, Attack-Mode, Cache, Promote</title>
+<meta name="description" content="Wartungsmodus, Vercel-Attack-Mode, Cache leeren, Promote und Redeploy im Terminal: was jeder in der Produktion ändert und wie du es zurücknimmst.">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/de/anleitungen/notfallschalter-wartungsmodus-attack-mode-cache-promote/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/guides/emergency-switches-maintenance-attack-mode-purge-promote/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/anleitungen/notfallschalter-wartungsmodus-attack-mode-cache-promote/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/guides/emergency-switches-maintenance-attack-mode-purge-promote/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:locale" content="de_DE">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta property="article:modified_time" content="2026-12-30">
+<meta property="article:published_time" content="2026-12-26">
+<meta property="og:title" content="Notfallschalter: Wartungsmodus, Attack-Mode, Cache, Promote">
+<meta property="og:description" content="Wartungsmodus, Vercel-Attack-Mode, Cache leeren, Promote und Redeploy im Terminal: was jeder in der Produktion ändert und wie du es zurücknimmst.">
+<meta property="og:url" content="https://deploycenter.app/de/anleitungen/notfallschalter-wartungsmodus-attack-mode-cache-promote/">
+<meta property="og:image" content="https://deploycenter.app/img/og-guides-de.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center Anleitungen: Builds stoppen, die keiner wollte. Vercel, Render, Netlify, Cloudflare und mehr.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Notfallschalter: Wartungsmodus, Attack-Mode, Cache, Promote">
+<meta name="twitter:description" content="Wartungsmodus, Vercel-Attack-Mode, Cache leeren, Promote und Redeploy im Terminal: was jeder in der Produktion ändert und wie du es zurücknimmst.">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-guides-de.png">
+<meta name="twitter:image:alt" content="Deploy Center Anleitungen: Builds stoppen, die keiner wollte. Vercel, Render, Netlify, Cloudflare und mehr.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/img/icon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="alternate" type="text/markdown" href="/de/anleitungen/notfallschalter-wartungsmodus-attack-mode-cache-promote/index.md">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.de.xml">
+<link rel="manifest" href="/site.de.webmanifest">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/site.css">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Notfallschalter: Wartungsmodus, Attack-Mode, Cache leeren und Promote",
+  "description": "Wartungsmodus, Vercel-Attack-Mode, Cache leeren, Promote und Redeploy im Terminal: was jeder in der Produktion ändert und wie du es zurücknimmst.",
+  "url": "https://deploycenter.app/de/anleitungen/notfallschalter-wartungsmodus-attack-mode-cache-promote/",
+  "mainEntityOfPage": "https://deploycenter.app/de/anleitungen/notfallschalter-wartungsmodus-attack-mode-cache-promote/",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-30",
+  "inLanguage": "de",
+  "image": "https://deploycenter.app/img/og-guides-de.png",
+  "author": {
+   "@type": "Person",
+   "name": "Patrick Schmetzer",
+   "url": "https://github.com/Pschmetzer/deploy-center-app"
+  },
+  "publisher": {
+   "@type": "Organization",
+   "name": "Deploy Center",
+   "url": "https://deploycenter.app/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://deploycenter.app/img/icon-512.png"
+   }
+  },
+  "about": {
+   "@type": "SoftwareApplication",
+   "name": "Deploy Center",
+   "url": "https://deploycenter.app/"
+  },
+  "isPartOf": {
+   "@type": "CollectionPage",
+   "name": "Deploy Center: Anleitungen",
+   "url": "https://deploycenter.app/de/anleitungen/"
+  },
+  "speakable": {
+   "@type": "SpeakableSpecification",
+   "cssSelector": [
+    "h1",
+    ".answer"
+   ]
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Starten diese Schalter einen Build?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Nur deploys redeploy. Wartungsmodus, Attack-Mode, Cache leeren und Promote starten keinen; ein Render-Job führt deinen Befehl im vorhandenen Image aus."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Kann ein Skript oder Agent sie aus Versehen umlegen?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Ohne Terminal verweigert jeder von ihnen, wenn der Befehl kein --yes trägt. Im Terminal fragt er vorher."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Stehen sie im Journal?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Attack-Mode und Render-Jobs stehen im Deploy-Journal. Der Befehl eines Jobs fehlt dort, weil er ein Geheimnis enthalten kann."
+    }
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Startseite",
+    "item": "https://deploycenter.app/de/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Anleitungen",
+    "item": "https://deploycenter.app/de/anleitungen/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Notfallschalter",
+    "item": "https://deploycenter.app/de/anleitungen/notfallschalter-wartungsmodus-attack-mode-cache-promote/"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<nav class="top" aria-label="Hauptmenü"><div class="wrap">
+  <a class="brand" href="/de/"><img src="/img/icon-64.png" width="24" height="24" alt=""><span>Deploy Center</span></a>
+  <div class="links"><a href="/de/docs/">Doku</a><a href="/de/anleitungen/">Anleitungen</a><a href="/de/vercel-build-kosten-rechner/">Rechner</a><a class="opt" href="https://github.com/Pschmetzer/deploy-center-app">GitHub</a><a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Download</a></div>
+</div></nav>
+
+<main id="main" class="wrap narrow"><article>
+<p class="crumbs"><a href="/de/">Startseite</a> › <a href="/de/anleitungen/">Anleitungen</a></p>
+<h1>Notfallschalter: Wartungsmodus, Attack-Mode, Cache leeren und Promote</h1>
+<p class="answer">Eine laufende Seite hat ein Problem, und du brauchst einen Schalter, keinen neuen Commit. Deploy Center hat dafür fünf in der CLI, und jeder fragt, bevor er etwas ändert.</p>
+<p class="meta">Zuletzt aktualisiert am <time datetime="2026-12-30">30. Dezember 2026</time> · von Patrick Schmetzer, Autor von Deploy Center</p>
+<p class="langnote"><a href="/guides/emergency-switches-maintenance-attack-mode-purge-promote/" hreflang="en" lang="en">English version</a></p>
+
+<p>Alle wirken auf die Produktion. Ohne Terminal brauchen sie <code>--yes</code>, damit ein Skript sie nicht aus Versehen umlegt. Wie du auf einen früheren Deploy zurückgehst, steht in der Rollback-Anleitung unter Verwandt.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Tabelle"><div class="tablewrap" tabindex="0" role="region" aria-label="Tabelle: Welcher Schalter für welches Problem"><table>
+<tr><th scope="col">Problem</th><th scope="col">Befehl</th><th scope="col">Wo</th></tr>
+<tr><td>Der Dienst soll nicht antworten, während du ihn reparierst</td><td><code>deploys maintenance</code></td><td>Webdienste bei Render</td></tr>
+<tr><td>Eine Flut von Anfragen oder Bots</td><td><code>deploys attack-mode</code></td><td>Vercel</td></tr>
+<tr><td>Besucher sehen alte Inhalte</td><td><code>deploys purge</code></td><td>Vercel</td></tr>
+<tr><td>Ein fertiger Build ist noch nicht live</td><td><code>deploys vercel promote</code></td><td>Vercel</td></tr>
+<tr><td>Der laufende Stand muss neu gebaut werden</td><td><code>deploys redeploy</code></td><td>Anbieter, die einen bestimmten Commit bauen können</td></tr>
+</table></div></div>
+
+<h2 id="maintenance">Wartungsmodus (Render)</h2>
+<pre tabindex="0" role="region" aria-label="Codebeispiel: Wartungsmodus (Render)"><code class="language-bash">deploys maintenance example-api                 # an oder aus, und welche Seite
+deploys maintenance example-api on              # Besucher sehen die Wartungsseite
+deploys maintenance example-api on --url https://status.example.com
+deploys maintenance example-api off</code></pre>
+<p>Ohne <code>--url</code> bleibt die bei Render eingestellte Seite. Ausschalten ist der Weg zurück.</p>
+
+<h2 id="attack">Attack Challenge Mode (Vercel)</h2>
+<pre tabindex="0" role="region" aria-label="Codebeispiel: Attack Challenge Mode (Vercel)"><code class="language-bash">deploys attack-mode example-web on --hours 2    # Besucher sehen erst eine Prüfseite
+deploys attack-mode example-web status
+deploys attack-mode example-web off</code></pre>
+<p>Er hat immer ein Ende: eine Stunde, wenn du nichts anderes sagst, höchstens eine Woche. Dann schaltet Vercel ihn selbst ab.</p>
+
+<h2 id="purge">Cache leeren (Vercel)</h2>
+<pre tabindex="0" role="region" aria-label="Codebeispiel: Cache leeren (Vercel)"><code class="language-bash">deploys purge example-web                       # CDN-, Runtime- und Data-Cache
+deploys purge example-web --type cdn</code></pre>
+<p>Zurücknehmen lässt sich das nicht: Der Cache füllt sich mit den nächsten Anfragen neu, die dabei langsamer sind. Laut Vercel wird in manchen Tarifen ein gemeinsamer Cache für alle Projekte des Teams geleert. Der Befehl braucht die Vercel-CLI und startet keinen Deploy.</p>
+
+<h2 id="promote">Einen fertigen Build promoten (Vercel)</h2>
+<pre tabindex="0" role="region" aria-label="Codebeispiel: Einen fertigen Build promoten (Vercel)"><code class="language-bash">deploys vercel promote example-web --dry-run    # zeigt, welcher Build live ginge
+deploys vercel promote example-web</code></pre>
+<p>Das stellt einen Build, der fertig, aber nicht live ist, in die Produktion. Ein Deploy-Freeze oder Zeitfenster gilt wie bei einem Deploy. Zurück geht es mit einem Rollback.</p>
+
+<h2 id="redeploy">Den laufenden Commit neu bauen</h2>
+<pre tabindex="0" role="region" aria-label="Codebeispiel: Den laufenden Commit neu bauen"><code class="language-bash">deploys redeploy example-web --dry-run
+deploys redeploy example-web
+deploys redeploy example-api --no-cache         # nur Render und Coolify</code></pre>
+<p>Das <b>startet einen Build</b>, den dein Anbieter berechnen kann. Freeze, Team-Regeln und Journal gelten wie bei jedem Start. Anbieter, die nur den neuesten Commit bauen können, werden abgelehnt.</p>
+
+<h2 id="job">Einen Befehl auf einem Render-Dienst ausführen</h2>
+<pre tabindex="0" role="region" aria-label="Codebeispiel: Einen Befehl auf einem Render-Dienst ausführen"><code class="language-bash">deploys render-job example-api "npm run repair-index"</code></pre>
+<p>Render führt den Befehl einmal im Image des Dienstes aus und berechnet den Job. Deploy Center kann einen Job nicht zurücknehmen, also lies den Befehl zweimal. Schreib nie ein Passwort oder einen Schlüssel hinein.</p>
+
+<h2 id="faq">Fragen</h2>
+  <details><summary>Starten diese Schalter einen Build?</summary><p>Nur <code>deploys redeploy</code>. Wartungsmodus, Attack-Mode, Cache leeren und Promote starten keinen; ein Render-Job führt deinen Befehl im vorhandenen Image aus.</p></details>
+  <details><summary>Kann ein Skript oder Agent sie aus Versehen umlegen?</summary><p>Ohne Terminal verweigert jeder von ihnen, wenn der Befehl kein <code>--yes</code> trägt. Im Terminal fragt er vorher.</p></details>
+  <details><summary>Stehen sie im Journal?</summary><p>Attack-Mode und Render-Jobs stehen im Deploy-Journal. Der Befehl eines Jobs fehlt dort, weil er ein Geheimnis enthalten kann.</p></details>
+
+<div class="ctabox">
+  <h2>Mach es für jedes Projekt mit einem Klick.</h2>
+  <p>Deploy Center ist eine kostenlose Open-Source-App für den Mac. Sie schaltet Auto-Deploy bei Vercel, Render, Netlify, Cloudflare Pages und weiteren ab, zeigt die Commits und PRs, die darauf warten, live zu gehen, und deployt, was sich geändert hat, wenn du es entscheidest.</p>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Deploy Center für Mac laden</a>
+    <a class="btn" href="https://github.com/Pschmetzer/deploy-center-app">Quellcode ansehen</a>
+  </div>
+  <p class="cli">Linux, WSL oder CI? <a href="/de/docs/install-cli/">CLI installieren</a></p>
+</div>
+
+<p class="reference"><b>Nachschlagen:</b> <a href="/de/docs/cli/">Alle Befehle</a></p>
+
+<div class="related"><h2>Verwandt</h2><ul>
+  <li><a href="/de/anleitungen/deploy-zurueckrollen-vercel-render/">Einen schlechten Deploy bei Vercel oder Render zurückrollen</a></li>
+  <li><a href="/de/anleitungen/umgebungsvariablen-im-terminal-aendern/">Umgebungsvariablen der Produktion im Terminal ändern</a></li>
+  <li><a href="/de/anleitungen/deploy-freeze-freitag/">Einen Deploy-Freeze für Freitagnachmittag einrichten</a></li>
+</ul></div>
+</article></main>
+
+<footer class="site"><div class="wrap">
+  <div class="cols">
+    <div><h2>Anleitungen</h2><ul>
+      <li><a href="/de/anleitungen/vercel-auto-deploy-abschalten/">Vercel-Auto-Deploy abschalten</a></li>
+      <li><a href="/de/anleitungen/vercel-bei-jedem-push-nicht-bauen/">Vercel nicht bei jedem Push bauen</a></li>
+      <li><a href="/de/anleitungen/vercel-ignored-build-step/">Vercel Ignored Build Step</a></li>
+      <li><a href="/de/anleitungen/render-auto-deploy-abschalten/">Render-Auto-Deploy abschalten</a></li>
+      <li><a href="/de/anleitungen/netlify-builds-stoppen/">Netlify-Builds stoppen</a></li>
+      <li><a href="/de/anleitungen/build-minuten-sparen/">Build-Minuten sparen</a></li>
+      <li><a href="/de/anleitungen/vercel-aus-github-actions-deployen/">Aus GitHub Actions auf Vercel deployen</a></li>
+      <li><a href="/de/anleitungen/ignored-build-step-oder-auto-deploy-aus/">Ignored Build Step oder Auto-Deploy aus</a></li>
+      <li><a href="/de/anleitungen/cloudflare-pages-builds-stoppen/">Cloudflare-Pages-Builds stoppen</a></li>
+      <li><a href="/de/anleitungen/aws-amplify-auto-build-abschalten/">AWS Amplify Auto-Build abschalten</a></li>
+      <li><a href="/de/anleitungen/digitalocean-app-platform-builds-stoppen/">DigitalOcean-App-Platform-Builds stoppen</a></li>
+      <li><a href="/de/anleitungen/coolify-auto-deploy-aus/">Coolify: Auto Deploy aus</a></li>
+      <li><a href="/de/anleitungen/deploy-zurueckrollen-vercel-render/">Deploy bei Vercel oder Render zurückrollen</a></li>
+      <li><a href="/de/anleitungen/vercel-kosten-senken/">Vercel-Kosten senken</a></li>
+      <li><a href="/de/anleitungen/fehlgeschlagene-builds-mit-claude-autofix/">Fehlgeschlagene Builds mit Claude fixen</a></li>
+      <li><a href="/de/anleitungen/deploy-hooks-fuer-jeden-hoster/">Deploy-Hooks für jeden Anbieter</a></li>
+      <li><a href="/de/claude-code/">Deploy Center + Claude Code</a></li>
+      <li><a href="/de/vercel-build-kosten-rechner/">Build-Kosten-Rechner</a></li>
+      <li><a href="/de/blog/ki-agenten-und-die-build-rechnung/">KI-Agenten und die Build-Rechnung</a></li>
+      <li><a href="/de/anleitungen/">Alle Anleitungen</a></li>
+    </ul></div>
+    <div><h2>Deploy Center</h2><ul>
+      <li><a href="/de/">Startseite</a></li>
+      <li><a href="/de/blog/">Blog</a></li>
+      <li><a href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Download für den Mac</a></li>
+      <li><a href="https://github.com/Pschmetzer/deploy-center-app">GitHub</a></li>
+      <li><a href="https://deploycenter.app/docs/" lang="en">Changelog</a></li>
+      <li><a href="/llms.txt">llms.txt</a></li>
+    </ul></div>
+    <div><h2>Rechtliches</h2><ul>
+      <li><a href="/impressum.html">Impressum</a></li>
+      <li><a href="/datenschutz.html">Datenschutz</a></li>
+    </ul></div>
+  </div>
+  <p class="fine">Deploy Center · kostenlos und Open Source (MIT) · nicht verbunden mit Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab oder Anthropic. Claude ist eine Marke von Anthropic.</p>
+</div></footer>
+<script src="/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YJrc1vPmfvT9VNg2a2pwLmfM4jtl/dF7Vg+tgK970bs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shell prompt and tmux · Deploy Center docs</title>
+<meta name="description" content="Failed, building and waiting projects in your prompt, tmux, WezTerm, SketchyBar, Hammerspoon, Waybar or the Xfce panel, read from a cache so the prompt stays…">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/docs/integrations/prompt/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/docs/integrations/prompt/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/docs/integrations/prompt/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/docs/integrations/prompt/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:title" content="Shell prompt and tmux">
+<meta property="og:description" content="Failed, building and waiting projects in your prompt, tmux, WezTerm, SketchyBar, Hammerspoon, Waybar or the Xfce panel, read from a cache so the prompt stays…">
+<meta property="og:url" content="https://deploycenter.app/docs/integrations/prompt/">
+<meta property="og:image" content="https://deploycenter.app/img/og-docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center docs: the app, the CLI and every host.">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-13">
+<meta property="article:modified_time" content="2026-12-22">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shell prompt and tmux">
+<meta name="twitter:description" content="Failed, building and waiting projects in your prompt, tmux, WezTerm, SketchyBar, Hammerspoon, Waybar or the Xfce panel, read from a cache so the prompt stays…">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-docs.png">
+<meta name="twitter:image:alt" content="Deploy Center docs: the app, the CLI and every host.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.xml">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Shell prompt and tmux", "name": "Shell prompt and tmux", "description": "Failed, building and waiting projects in your prompt, tmux, WezTerm, SketchyBar, Hammerspoon, Waybar or the Xfce panel, read from a cache so the prompt stays…", "url": "https://deploycenter.app/docs/integrations/prompt/", "mainEntityOfPage": "https://deploycenter.app/docs/integrations/prompt/", "inLanguage": "en", "datePublished": "2026-12-13", "dateModified": "2026-12-22", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://deploycenter.app/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://deploycenter.app/docs/"}, {"@type": "ListItem", "position": 3, "name": "Integrations", "item": "https://deploycenter.app/docs/integrations/"}, {"@type": "ListItem", "position": 4, "name": "Shell prompt and tmux", "item": "https://deploycenter.app/docs/integrations/prompt/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="/"><img src="/img/icon-64.png" alt="" width="26" height="26">Deploy Center</a>
+  <a class="section" href="/docs/">Docs</a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Search the docs</label>
+    <input id="q" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-controls="results">
+    <div class="sr" id="rstatus" role="status" aria-live="polite"></div>
+    <kbd>/</kbd>
+    <ul id="results" hidden></ul>
+  </div>
+  <a class="nav" href="/guides/">Guides</a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <button class="theme" type="button" aria-label="Switch to light mode" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Download</a>
+</div></header>
+<div class="layout">
+<aside class="side"><details id="sidenav" open><summary>Docs menu</summary>
+<nav aria-label="Docs">
+<p class="group"><a href="/docs/">Docs home</a></p>
+<p class="group">Start</p><ul>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/howto/">How to, by task</a></li>
+<li><a href="/docs/safe-start/">Try it safely</a></li>
+<li><a href="/docs/first-start/">First start</a></li>
+<li><a href="/docs/install-cli/">Install the CLI</a></li>
+<li><a href="/docs/cli/">CLI reference</a></li>
+<li><a href="/docs/cheat-sheet/">Cheat sheet</a></li>
+<li><a href="/docs/migrating/">Moving from auto-deploy</a></li>
+</ul>
+<p class="group">Using it</p><ul>
+<li><a href="/docs/deploy-from-app/">Deploying from the app</a></li>
+<li><a href="/docs/journal/">The deploy journal</a></li>
+<li><a href="/docs/search/">Search and saved searches</a></li>
+<li><a href="/docs/auto-deploy/">Auto-deploy off and on</a></li>
+<li><a href="/docs/autofix/">Autofix</a></li>
+<li><a href="/docs/state/">Project memory</a></li>
+<li><a href="/docs/worklog/">Worklog of a pull request</a></li>
+<li><a href="/docs/tasks/">Tasks</a></li>
+<li><a href="/docs/daily-ideas/">Daily ideas</a></li>
+<li><a href="/docs/scan/">Bug scan and security check</a></li>
+<li><a href="/docs/ads/">Ads</a></li>
+<li><a href="/docs/live-errors/">Live errors</a></li>
+<li><a href="/docs/iphone/">The iPhone app</a></li>
+<li><a href="/docs/remote/">Control the Mac from the iPhone</a></li>
+<li><a href="/docs/widgets-ios/">Widgets and iPhone app</a></li>
+<li><a href="/docs/safe-deploy/">Safe deploys</a></li>
+<li><a href="/docs/guard/">Auto-deploy guard</a></li>
+<li><a href="/docs/test-logins/">Test logins</a></li>
+<li><a href="/docs/perf/">Performance guard</a></li>
+<li><a href="/docs/video-editor/">Video editor</a></li>
+<li><a href="/docs/local-sessions/">Local session counter</a></li>
+<li><a href="/docs/claude-watch/">Watching Claude Code sessions</a></li>
+<li><a href="/docs/watchdog/">Watchdog</a></li>
+<li><a href="/docs/prs/">Pull request upkeep</a></li>
+<li><a href="/docs/extras/">Extra commands</a></li>
+<li><a href="/docs/repos/">Repo upkeep</a></li>
+<li><a href="/docs/savings/">Savings: simulate and ledger</a></li>
+<li><a href="/docs/team/">Team mode</a></li>
+<li><a href="/docs/change-management/">Change management</a></li>
+<li><a href="/docs/keys/">Keys and tokens</a></li>
+<li><a href="/docs/enterprise/">Deploy Center in a company</a></li>
+<li><a href="/docs/policy/">Policy: why a deploy goes ahead</a></li>
+<li><a href="/docs/claude/">Claude in the app</a></li>
+<li><a href="/docs/chat/">Chat in the app</a></li>
+<li><a href="/docs/claude-code/">Claude Code</a></li>
+<li><a href="/docs/agent-rules/">Rules for coding agents</a></li>
+<li><a href="/docs/gitlab/">GitLab as a source</a></li>
+<li><a href="/docs/ci/">Deploy from CI</a></li>
+<li><a href="/docs/new-mac/">Set up a new Mac</a></li>
+<li><a href="/docs/uninstall/">Uninstall</a></li>
+<li><a href="/docs/upgrading/">Upgrading</a></li>
+<li><a href="/docs/recipes/">Recipes</a></li>
+<li><a href="/docs/answers/">Answers for forums</a></li>
+<li><a href="/docs/missing-guides/">Guides that are missing</a></li>
+</ul>
+<p class="group">Hosts</p><ul>
+<li><a href="/docs/deploy-hooks/">Deploy hooks (any host)</a></li>
+<li><a href="/docs/vercel/">Vercel</a></li>
+<li><a href="/docs/render/">Render</a></li>
+<li><a href="/docs/netlify/">Netlify</a></li>
+<li><a href="/docs/cloudflare-pages/">Cloudflare Pages</a></li>
+<li><a href="/docs/argo-cd/">Argo CD</a></li>
+<li><a href="/docs/cloudflare-workers/">Cloudflare Workers</a></li>
+<li><a href="/docs/aws-amplify/">AWS Amplify</a></li>
+<li><a href="/docs/digitalocean/">DigitalOcean App Platform</a></li>
+<li><a href="/docs/coolify/">Coolify</a></li>
+<li><a href="/docs/hosts/">Hosts and what they can do</a></li>
+<li><a href="/docs/fly-io/">Fly.io</a></li>
+<li><a href="/docs/railway/">Railway</a></li>
+<li><a href="/docs/heroku/">Heroku</a></li>
+<li><a href="/docs/firebase-hosting/">Firebase Hosting</a></li>
+<li><a href="/docs/github-pages/">GitHub Pages</a></li>
+<li><a href="/docs/koyeb/">Koyeb</a></li>
+<li><a href="/docs/azureswa/">Azure Static Web Apps</a></li>
+<li><a href="/docs/cloudrun/">Cloud Run</a></li>
+<li><a href="/docs/northflank/">Northflank</a></li>
+<li><a href="/docs/google-cloud-build/">Google Cloud Build</a></li>
+<li><a href="/docs/sevalla/">Sevalla</a></li>
+<li><a href="/docs/dokploy/">Dokploy</a></li>
+<li><a href="/docs/scalingo/">Scalingo</a></li>
+<li><a href="/docs/clevercloud/">Clever Cloud</a></li>
+<li><a href="/docs/platformsh/">Platform.sh</a></li>
+<li><a href="/docs/deno-deploy/">Deno Deploy</a></li>
+</ul>
+<p class="group">Reference</p><ul>
+<li><a href="/docs/command-versions/">Since which version</a></li>
+<li><a href="/docs/architecture/">Architecture in ten minutes</a></li>
+<li><a href="/docs/security-model/">Security model</a></li>
+<li><a href="/docs/iphone-data/">iPhone app: data and network</a></li>
+<li><a href="/docs/privacy-enterprise/">Data protection in a company</a></li>
+<li><a href="/docs/compliance/">Compliance (SOC 2, ISO 27001)</a></li>
+<li><a href="/docs/audit/">iPhone audit log</a></li>
+<li><a href="/docs/security-questionnaire/">Security questionnaire</a></li>
+<li><a href="/docs/mdm/">Managed iPhones (MDM)</a></li>
+<li><a href="/docs/settings/">Settings with examples</a></li>
+<li><a href="/docs/numbers/">Numbers explained</a></li>
+<li><a href="/docs/glossary/">Glossary</a></li>
+<li><a href="/docs/changelog/">Changelog</a></li>
+<li><a href="/docs/faq/">FAQ</a></li>
+<li><a href="/docs/troubleshooting/">Troubleshooting</a></li>
+<li><a href="/docs/providers/">Adding a host</a></li>
+<li><a href="/docs/git-hosts/">Adding a git host</a></li>
+<li><a href="/docs/verify/">Verify a release</a></li>
+</ul>
+<p class="group">Integrations</p><ul>
+<li><a href="/docs/integrations/">Overview</a></li>
+<li><a href="/docs/integrations/action/">GitHub Action</a></li>
+<li><a href="/docs/integrations/badge/">Status badges</a></li>
+<li><a href="/docs/integrations/statuspage/">Status page</a></li>
+<li><a href="/docs/integrations/notify/">Daily summary</a></li>
+<li><a href="/docs/integrations/hooks/">pre-push hook</a></li>
+<li><a href="/docs/integrations/mcp/">MCP server</a></li>
+<li><a href="/docs/integrations/claude-code/">Claude Code plugin</a></li>
+<li><a href="/docs/integrations/digest/">Agent digest</a></li>
+<li><a href="/docs/integrations/raycast/">Raycast extension</a></li>
+<li><a href="/docs/integrations/vscode/">VS Code extension</a></li>
+<li><a href="/docs/integrations/neovim/">Neovim plugin</a></li>
+<li><a href="/docs/integrations/emacs/">Emacs package</a></li>
+<li><a href="/docs/integrations/ide/">JetBrains IDEs and Zed</a></li>
+<li><a href="/docs/integrations/fzf/">fzf picker</a></li>
+<li><a href="/docs/integrations/rofi/">rofi, wofi and dmenu</a></li>
+<li><a href="/docs/integrations/alfred/">Alfred workflow</a></li>
+<li><a href="/docs/integrations/swiftbar/">SwiftBar and xbar</a></li>
+<li><a href="/docs/integrations/prompt/" aria-current="page">Shell prompt and tmux</a></li>
+<li><a href="/docs/integrations/streamdeck/">Stream Deck</a></li>
+<li><a href="/docs/integrations/vercel-shim/">vercel shim</a></li>
+<li><a href="/docs/integrations/docker/">Docker image</a></li>
+<li><a href="/docs/integrations/devcontainer/">Dev container feature</a></li>
+<li><a href="/docs/integrations/agent-rules/">agent-rules</a></li>
+<li><a href="/docs/integrations/backstage/">backstage</a></li>
+<li><a href="/docs/integrations/chat-command/">chat-command</a></li>
+<li><a href="/docs/integrations/discord-command/">discord-command</a></li>
+<li><a href="/docs/integrations/gh-extension/">gh-extension</a></li>
+<li><a href="/docs/integrations/hammerspoon/">hammerspoon</a></li>
+<li><a href="/docs/integrations/oh-my-zsh/">oh-my-zsh</a></li>
+<li><a href="/docs/integrations/protection-rule/">protection-rule</a></li>
+<li><a href="/docs/integrations/worker/">worker</a></li>
+</ul>
+</nav></details></aside>
+<main class="main">
+<div class="head">
+<nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li> <li><a href="/docs/">Docs</a></li> <li><a href="/docs/integrations/">Integrations</a></li> <li aria-current="page">Shell prompt and tmux</li></ol></nav>
+<h1 id="content" tabindex="-1">Shell prompt and tmux</h1>
+<p class="meta">Last updated <time datetime="2026-12-22">December 22, 2026</time></p>
+</div>
+<details class="toc" id="toc" open><summary>On this page</summary><nav aria-label="On this page"><p class="group">On this page</p><ul><li class="l2"><a href="#starship">Starship</a></li><li class="l2"><a href="#zsh-and-bash">zsh and bash</a></li><li class="l2"><a href="#fish">fish</a></li><li class="l2"><a href="#nushell">Nushell</a></li><li class="l2"><a href="#claude-code-status-line">Claude Code status line</a></li><li class="l3"><a href="#the-load-of-the-mac">The load of the Mac</a></li><li class="l2"><a href="#tmux">tmux</a></li><li class="l2"><a href="#zellij">Zellij</a></li><li class="l2"><a href="#wezterm">WezTerm</a></li><li class="l2"><a href="#waybar-polybar-and-i3blocks-linux">Waybar, Polybar and i3blocks (Linux)</a></li><li class="l2"><a href="#xfce-kde-and-gnome-panels-linux">Xfce, KDE and GNOME panels (Linux)</a></li><li class="l2"><a href="#sketchybar-macos">SketchyBar (macOS)</a></li><li class="l2"><a href="#hammerspoon-macos">Hammerspoon (macOS)</a></li><li class="l2"><a href="#übersicht-macos">Übersicht (macOS)</a></li><li class="l2"><a href="#prometheus-node_exporter">Prometheus (node_exporter)</a></li><li class="l2"><a href="#settings">Settings</a></li><li class="l2"><a href="#safety">Safety</a></li></ul></nav></details>
+<div class="prose">
+
+<p><a href="/de/docs/integrations/prompt/">Deutsch</a></p>
+<p>A walk-through with examples: <a href="https://deploycenter.app/guides/deploys-in-raycast-alfred-swiftbar-and-your-prompt/">Deploys in Raycast, Alfred, SwiftBar and your prompt</a>. On Linux: <a href="https://deploycenter.app/guides/deploy-status-on-a-linux-desktop-waybar-rofi-and-tmux/">Deploy status on Linux: Waybar, rofi and tmux</a>.</p>
+<p>A short segment for your shell prompt or the tmux status line: <code>✗1 ⚙1 ⏳3</code> (newest deploy failed, building, commits
+waiting; a count that is 0 is left out), nothing when everything is live. For people who live in the terminal. The
+same counts go into a status bar: SketchyBar on the Mac, Waybar, Polybar or i3blocks on Linux (see below). It
+deploys nothing.</p>
+<p><code>deploys-prompt.sh</code> never makes the prompt wait: it prints what the last refresh found, from a small cache file, and
+when that is older than 5 minutes it starts one refresh in the background. The refresh reads
+<code>deploys status --json --no-github</code> and <code>deploys changed --json</code> (ignored and snoozed projects do not count), the
+same as the SwiftBar plugin and the Alfred filter.</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Shell prompt and tmux"><code class="language-bash">integrations/prompt/deploys-prompt.sh             # the segment from the cache; refreshes it in the background when old
+integrations/prompt/deploys-prompt.sh --refresh   # read the CLI now (a few seconds), then print
+integrations/prompt/deploys-prompt.sh --tmux      # with tmux colours: red when something failed
+integrations/prompt/deploys-prompt.sh --prometheus  # the counts as Prometheus metrics (see below)</code></pre></div>
+<p>Copy the file somewhere on your machine first, for example <code>~/.local/bin/deploys-prompt.sh</code>, and make it executable.</p>
+<h2 id="starship">Starship<a class="anchor" href="#starship" aria-label="Link to section: Starship">#</a></h2>
+<div class="code" data-lang="toml"><pre tabindex="0" role="region" aria-label="Code example: Starship"><code class="language-toml">[custom.deploys]
+command = "~/.local/bin/deploys-prompt.sh"
+when = true
+format = "[$output]($style) "
+style = "yellow"</code></pre></div>
+<h2 id="zsh-and-bash">zsh and bash<a class="anchor" href="#zsh-and-bash" aria-label="Link to section: zsh and bash">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: zsh and bash"><code class="language-bash"># zsh, in ~/.zshrc: on the right of the prompt
+setopt PROMPT_SUBST
+RPROMPT='$(~/.local/bin/deploys-prompt.sh)'</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: zsh and bash (2)"><code class="language-bash"># bash, in ~/.bashrc
+PS1='$(~/.local/bin/deploys-prompt.sh) '"$PS1"</code></pre></div>
+<h2 id="fish">fish<a class="anchor" href="#fish" aria-label="Link to section: fish">#</a></h2>
+<div class="code" data-lang="fish"><pre tabindex="0" role="region" aria-label="Code example: fish"><code class="language-fish"># ~/.config/fish/functions/fish_right_prompt.fish
+function fish_right_prompt
+    ~/.local/bin/deploys-prompt.sh
+end</code></pre></div>
+<h2 id="nushell">Nushell<a class="anchor" href="#nushell" aria-label="Link to section: Nushell">#</a></h2>
+<div class="code" data-lang="nu"><pre tabindex="0" role="region" aria-label="Code example: Nushell"><code class="language-nu"># in config.nu: on the right of the prompt
+$env.PROMPT_COMMAND_RIGHT = {|| run-external $"($env.HOME)/.local/bin/deploys-prompt.sh" }</code></pre></div>
+<h2 id="claude-code-status-line">Claude Code status line<a class="anchor" href="#claude-code-status-line" aria-label="Link to section: Claude Code status line">#</a></h2>
+<p>Claude Code runs a command for its status line and shows the first line it prints; the session's details come in as
+JSON on stdin. Save this as <code>~/.claude/deploys-statusline.sh</code> (executable): the model's name, then the segment.</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Claude Code status line"><code class="language-bash">#!/bin/bash
+model="$(jq -r '.model.display_name // empty' 2&gt;/dev/null)"
+printf '%s %s\n' "$model" "$(~/.local/bin/deploys-prompt.sh)"</code></pre></div>
+<p>and in <code>~/.claude/settings.json</code>:</p>
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Code example: Claude Code status line (2)"><code class="language-json">{ "statusLine": { "type": "command", "command": "~/.claude/deploys-statusline.sh" } }</code></pre></div>
+<p>The script answers from the cache at once, so the status line never waits for a platform.</p>
+<h3 id="the-load-of-the-mac">The load of the Mac<a class="anchor" href="#the-load-of-the-mac" aria-label="Link to section: The load of the Mac">#</a></h3>
+<p><code>--mac</code> prints "Mac yellow, load 2.1" (load per core) while this Mac is yellow or red, and nothing while it is green. It reads
+the status the perf agent writes every minute (<code>deploys perf install --yes</code>) and measures nothing itself; a status older than
+5 minutes is not shown. <code>DEPLOYS_LANG=de</code> for German. In the status line of Claude Code, next to the counts:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: The load of the Mac"><code class="language-bash">printf '%s %s %s\n' "$model" "$(~/.local/bin/deploys-prompt.sh)" "$(~/.local/bin/deploys-prompt.sh --mac)"</code></pre></div>
+<h2 id="tmux">tmux<a class="anchor" href="#tmux" aria-label="Link to section: tmux">#</a></h2>
+<div class="code"><pre tabindex="0" role="region" aria-label="Code example: tmux"><code class="language-text"># ~/.tmux.conf
+set -g status-right '#(~/.local/bin/deploys-prompt.sh --tmux) %H:%M'
+set -g status-interval 60</code></pre></div>
+<h2 id="zellij">Zellij<a class="anchor" href="#zellij" aria-label="Link to section: Zellij">#</a></h2>
+<p>With the <a href="https://github.com/dj95/zjstatus" rel="noopener">zjstatus</a> plugin, a command widget puts the counts in Zellij's status bar.
+zjstatus runs the command without a shell, so <code>bash -c</code> expands the <code>~</code>. Grant the plugin the permission to run
+commands when Zellij asks.</p>
+<div class="code" data-lang="kdl"><pre tabindex="0" role="region" aria-label="Code example: Zellij"><code class="language-kdl">// in the zjstatus plugin block of your layout
+format_right               "{command_deploys}"
+command_deploys_command    "bash -c '~/.local/bin/deploys-prompt.sh'"
+command_deploys_format     "{stdout}"
+command_deploys_interval   "60"
+command_deploys_rendermode "static"</code></pre></div>
+<h2 id="wezterm">WezTerm<a class="anchor" href="#wezterm" aria-label="Link to section: WezTerm">#</a></h2>
+<p>The same counts on the right of WezTerm's tab bar. WezTerm updates the status every second; the script answers from its
+cache, so that costs nothing.</p>
+<div class="code" data-lang="lua"><pre tabindex="0" role="region" aria-label="Code example: WezTerm"><code class="language-lua">-- ~/.wezterm.lua (next to your config; it starts with: local wezterm = require 'wezterm')
+wezterm.on('update-right-status', function(window, pane)
+  local ok, out = wezterm.run_child_process({ wezterm.home_dir .. '/.local/bin/deploys-prompt.sh' })
+  window:set_right_status(ok and out:gsub('%s+$', '') or '')
+end)</code></pre></div>
+<h2 id="waybar-polybar-and-i3blocks-linux">Waybar, Polybar and i3blocks (Linux)<a class="anchor" href="#waybar-polybar-and-i3blocks-linux" aria-label="Link to section: Waybar, Polybar and i3blocks (Linux)">#</a></h2>
+<p>The CLI runs on Linux too. For Waybar, <code>--waybar</code> prints one JSON line: the counts as <code>text</code>, a tooltip in words, and a
+<code>class</code> (<code>failed</code>, <code>building</code>, <code>waiting</code>, <code>live</code>, <code>unknown</code>) to colour it. The module hides itself while everything is
+live.</p>
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Code example: Waybar, Polybar and i3blocks (Linux)"><code class="language-json">"custom/deploys": {
+  "exec": "~/.local/bin/deploys-prompt.sh --waybar",
+  "return-type": "json",
+  "interval": 60
+}</code></pre></div>
+<div class="code" data-lang="css"><pre tabindex="0" role="region" aria-label="Code example: Waybar, Polybar and i3blocks (Linux) (2)"><code class="language-css">#custom-deploys.failed { color: #e5534b; }</code></pre></div>
+<p>Polybar (<code>type = custom/script</code>, <code>exec = ~/.local/bin/deploys-prompt.sh</code>, <code>interval = 60</code>) and i3blocks
+(<code>command=~/.local/bin/deploys-prompt.sh</code>, <code>interval=60</code>) take the plain segment. <code>DEPLOYS_LANG=de</code> gives the Waybar
+tooltip in German.</p>
+<h2 id="xfce-kde-and-gnome-panels-linux">Xfce, KDE and GNOME panels (Linux)<a class="anchor" href="#xfce-kde-and-gnome-panels-linux" aria-label="Link to section: Xfce, KDE and GNOME panels (Linux)">#</a></h2>
+<p>For the Xfce panel, add a <strong>Generic Monitor</strong> item with the command <code>~/.local/bin/deploys-prompt.sh --genmon</code> and a
+period of 60 seconds. <code>--genmon</code> prints the counts in <code>&lt;txt&gt;</code> (red when something failed), the same tooltip as Waybar
+in <code>&lt;tool&gt;</code>, and nothing while everything is live. To open the <a href="/docs/integrations/rofi/">rofi menu</a> on a click, set
+<code>DEPLOYS_GENMON_CLICK</code> in the command: <code>env DEPLOYS_GENMON_CLICK=&quot;$HOME/.local/bin/deploys-rofi.sh --menu&quot; ~/.local/bin/deploys-prompt.sh --genmon</code>. KDE's <strong>Command Output</strong> widget and GNOME extensions such as Executor take
+the plain segment.</p>
+<h2 id="sketchybar-macos">SketchyBar (macOS)<a class="anchor" href="#sketchybar-macos" aria-label="Link to section: SketchyBar (macOS)">#</a></h2>
+<p><code>sketchybar-deploys.sh</code> is a <a href="https://felixkratz.github.io/SketchyBar/" rel="noopener">SketchyBar</a> plugin built on the same cache: the
+counts as the item's label, red when something failed, yellow while something builds, blue when only commits wait. The
+item hides itself while everything is live. Copy it next to <code>deploys-prompt.sh</code> (it looks there first, then on PATH).</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: SketchyBar (macOS)"><code class="language-bash"># ~/.config/sketchybar/sketchybarrc
+sketchybar --add item deploys right \
+           --set deploys update_freq=60 script="$HOME/.local/bin/sketchybar-deploys.sh" \
+                         click_script="open -a 'Deploy Center'"</code></pre></div>
+<p>The colours are yours to set; see Settings below.</p>
+<h2 id="hammerspoon-macos">Hammerspoon (macOS)<a class="anchor" href="#hammerspoon-macos" aria-label="Link to section: Hammerspoon (macOS)">#</a></h2>
+<p>A menu bar item from <a href="https://www.hammerspoon.org/" rel="noopener">Hammerspoon</a> with the same counts, ✓ while everything is live; a
+click opens Deploy Center.</p>
+<div class="code" data-lang="lua"><pre tabindex="0" role="region" aria-label="Code example: Hammerspoon (macOS)"><code class="language-lua">-- ~/.hammerspoon/init.lua
+local deploys = hs.menubar.new()
+local function refreshDeploys()
+  local out = hs.execute(os.getenv("HOME") .. "/.local/bin/deploys-prompt.sh") or ""
+  out = out:gsub("%s+$", "")
+  deploys:setTitle(out ~= "" and out or "✓")
+end
+deploys:setClickCallback(function() hs.application.launchOrFocus("Deploy Center") end)
+refreshDeploys()
+deploysTimer = hs.timer.doEvery(60, refreshDeploys)   -- global, so it is not collected</code></pre></div>
+<h2 id="übersicht-macos">Übersicht (macOS)<a class="anchor" href="#übersicht-macos" aria-label="Link to section: Übersicht (macOS)">#</a></h2>
+<p>The same counts on the desktop with <a href="https://tracesof.net/uebersicht/" rel="noopener">Übersicht</a>, ✓ while everything is live. Save
+the file in Übersicht's widgets folder (menu bar icon → Open Widgets Folder):</p>
+<div class="code" data-lang="jsx"><pre tabindex="0" role="region" aria-label="Code example: Übersicht (macOS)"><code class="language-jsx">// ~/Library/Application Support/Übersicht/widgets/deploys.jsx
+export const command = "$HOME/.local/bin/deploys-prompt.sh"
+export const refreshFrequency = 60000   // ms
+export const className = `
+  right: 16px; bottom: 12px; padding: 4px 10px; border-radius: 8px;
+  font: 13px -apple-system, sans-serif; color: #fff; background: rgba(0, 0, 0, .45);
+`
+export const render = ({ output }) =&gt; &lt;div&gt;{(output || "").trim() || "✓"}&lt;/div&gt;</code></pre></div>
+<h2 id="prometheus-node_exporter">Prometheus (node_exporter)<a class="anchor" href="#prometheus-node_exporter" aria-label="Link to section: Prometheus (node_exporter)">#</a></h2>
+<p>For the full set per project (waiting commits and their age, failures, auto-deploy) use <code>deploys metrics --out &lt;file&gt;</code>,
+see <a href="https://deploycenter.app/guides/prometheus-metrics-for-deploys/">Deploy metrics in Grafana</a>. <code>--prometheus</code> is the lighter one: it prints the counts as Prometheus metrics for node_exporter's
+<a href="https://github.com/prometheus/node_exporter#textfile-collector" rel="noopener">textfile collector</a>: one gauge per state, whether the
+waiting count could be read, and when the counts were read. No project names. Before the first read it prints nothing.
+Point node_exporter at the folder with <code>--collector.textfile.directory</code>.</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Prometheus (node_exporter)"><code class="language-bash"># crontab -e: every 5 minutes, written atomically so node_exporter never reads half a file
+*/5 * * * * ~/.local/bin/deploys-prompt.sh --refresh --prometheus &gt; /var/lib/node_exporter/deploys.prom.tmp &amp;&amp; mv /var/lib/node_exporter/deploys.prom.tmp /var/lib/node_exporter/deploys.prom</code></pre></div>
+<div class="code"><pre tabindex="0" role="region" aria-label="Code example: Prometheus (node_exporter) (2)"><code class="language-text">deploycenter_prompt_projects{state="failed"} 1
+deploycenter_prompt_projects{state="building"} 0
+deploycenter_prompt_projects{state="waiting"} 3
+deploycenter_prompt_waiting_known 1
+deploycenter_prompt_read_timestamp_seconds 1765700000</code></pre></div>
+<p>An alert on <code>deploycenter_prompt_projects{state=&quot;failed&quot;} &gt; 0</code>, or on <code>time() - deploycenter_prompt_read_timestamp_seconds &gt; 1800</code> when the
+reads stop, goes wherever your Alertmanager sends.</p>
+<h2 id="settings">Settings<a class="anchor" href="#settings" aria-label="Link to section: Settings">#</a></h2>
+<div class="tablewrap" role="region" aria-label="Table: Settings" tabindex="0"><table><thead><tr><th scope="col">Variable</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>DEPLOYS</code></td><td>The CLI to run. Default: the one inside Deploy Center.app, then <code>deploys</code> on PATH.</td></tr><tr><td><code>DEPLOYS_PROMPT_TTL</code></td><td>Seconds before the cache counts as old and a refresh starts. Default 300.</td></tr><tr><td><code>DEPLOYS_PROMPT_DIR</code></td><td>Where the cache (<code>prompt.json</code>) lives. Default <code>${XDG_CACHE_HOME:-~/.cache}/deploy-center</code>.</td></tr><tr><td><code>DEPLOYS_LANG</code></td><td><code>de</code>: the <code>--waybar</code> and <code>--genmon</code> tooltip in German.</td></tr><tr><td><code>DEPLOYS_GENMON_CLICK</code></td><td>A command for <code>--genmon</code> to run when the panel item is clicked, for example <code>deploys-rofi.sh --menu</code>.</td></tr><tr><td><code>DEPLOYS_SKETCHYBAR_COLOR_FAILED</code>, <code>DEPLOYS_SKETCHYBAR_COLOR_BUILDING</code>, <code>DEPLOYS_SKETCHYBAR_COLOR_WAITING</code></td><td>The SketchyBar label colours as <code>0xAARRGGBB</code>. Default red, yellow and blue.</td></tr><tr><td><code>DEPLOYS_PROMPT_SCRIPT</code></td><td>The <code>deploys-prompt.sh</code> the SketchyBar plugin runs. Default: the one next to it, then on PATH.</td></tr></tbody></table></div>
+<p>The cache holds only the three counts and the time; no project names. A refresh that cannot read the projects writes
+nothing, so the prompt keeps the last counts and tries again at the next prompt. Two prompts at once start one refresh
+(a lock folder next to the cache). When the cache is older than three times <code>DEPLOYS_PROMPT_TTL</code>, the Waybar and Xfce
+genmon tooltips say how old the numbers are.</p>
+<h2 id="safety">Safety<a class="anchor" href="#safety" aria-label="Link to section: Safety">#</a></h2>
+<p>It only reads. It never starts a build, a deploy or a rollback. Tests: <code>integrations/tests/run.sh</code> (a stand-in
+<code>deploys</code>, no network).</p>
+</div>
+</main>
+</div>
+<footer><div class="bar">
+  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/privacy.html">Privacy</a> </span>
+  <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
+</div></footer>
+<script src="/docs/assets/docs.js?v=0c0f115a09" defer></script>
+</body>
+</html>

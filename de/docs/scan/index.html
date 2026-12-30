@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YJrc1vPmfvT9VNg2a2pwLmfM4jtl/dF7Vg+tgK970bs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bug-Scan: Claude durchsucht ein Repo und öffnet einen Fix-PR</title>
+<meta name="description" content="Der Bug-Scan lässt Claude ein Repo durchsuchen und einen Fix-Pull-Request öffnen. Auch der nächtliche Sicherheitscheck.">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/de/docs/scan/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/docs/scan/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/docs/scan/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/docs/scan/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:title" content="Bug-Scan: Claude durchsucht ein Repo und öffnet einen Fix-PR">
+<meta property="og:description" content="Der Bug-Scan lässt Claude ein Repo durchsuchen und einen Fix-Pull-Request öffnen. Auch der nächtliche Sicherheitscheck.">
+<meta property="og:url" content="https://deploycenter.app/de/docs/scan/">
+<meta property="og:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<meta property="og:locale" content="de_DE">
+<meta property="article:published_time" content="2026-11-23">
+<meta property="article:modified_time" content="2026-12-30">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bug-Scan: Claude durchsucht ein Repo und öffnet einen Fix-PR">
+<meta name="twitter:description" content="Der Bug-Scan lässt Claude ein Repo durchsuchen und einen Fix-Pull-Request öffnen. Auch der nächtliche Sicherheitscheck.">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta name="twitter:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.de.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.de.xml">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Bug-Scan: Claude durchsucht ein Repo und öffnet einen Fix-PR", "name": "Bug-Scan: Claude durchsucht ein Repo und öffnet einen Fix-PR", "description": "Der Bug-Scan lässt Claude ein Repo durchsuchen und einen Fix-Pull-Request öffnen. Auch der nächtliche Sicherheitscheck.", "url": "https://deploycenter.app/de/docs/scan/", "mainEntityOfPage": "https://deploycenter.app/de/docs/scan/", "inLanguage": "de", "datePublished": "2026-11-23", "dateModified": "2026-12-30", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://deploycenter.app/de/"}, {"@type": "ListItem", "position": 2, "name": "Doku", "item": "https://deploycenter.app/de/docs/"}, {"@type": "ListItem", "position": 3, "name": "Bug-Scan", "item": "https://deploycenter.app/de/docs/scan/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#content">Zum Inhalt springen</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="/de/"><img src="/img/icon-64.png" alt="" width="26" height="26">Deploy Center</a>
+  <a class="section" href="/de/docs/">Doku</a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Die Doku durchsuchen</label>
+    <input id="q" type="search" placeholder="Doku durchsuchen" autocomplete="off" spellcheck="false" aria-controls="results">
+    <div class="sr" id="rstatus" role="status" aria-live="polite"></div>
+    <kbd>/</kbd>
+    <ul id="results" hidden></ul>
+  </div>
+  <a class="nav" href="/de/anleitungen/">Anleitungen</a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <button class="theme" type="button" aria-label="Zum hellen Modus wechseln" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Herunterladen</a>
+</div></header>
+<div class="layout">
+<aside class="side"><details id="sidenav" open><summary>Doku-Menü</summary>
+<nav aria-label="Doku">
+<p class="group"><a href="/de/docs/">Doku-Start</a></p>
+<p class="group">Start</p><ul>
+<li><a href="/de/docs/getting-started/">Erste Schritte</a></li>
+<li><a href="/de/docs/howto/">Anleitungen nach Aufgabe</a></li>
+<li><a href="/de/docs/safe-start/">Sicher ausprobieren</a></li>
+<li><a href="/de/docs/first-start/">Erster Start</a></li>
+<li><a href="/de/docs/install-cli/">deploys</a></li>
+<li><a href="/de/docs/cli/">Kommandozeile</a></li>
+<li><a href="/de/docs/cheat-sheet/">Spickzettel</a></li>
+<li><a href="/de/docs/migrating/">Von Auto-Deploy auf Deploys per Hand umsteigen</a></li>
+</ul>
+<p class="group">Benutzen</p><ul>
+<li><a href="/de/docs/deploy-from-app/">Aus der App deployen</a></li>
+<li><a href="/de/docs/journal/">Das Deploy-Journal</a></li>
+<li><a href="/de/docs/search/">Suche und gespeicherte Suchen</a></li>
+<li><a href="/de/docs/auto-deploy/">Auto-Deploy ausschalten und wieder einschalten</a></li>
+<li><a href="/de/docs/autofix/">Autofix</a></li>
+<li><a href="/de/docs/state/">Projekt-Gedächtnis</a></li>
+<li><a href="/de/docs/worklog/">Arbeitsprotokoll eines Pull Requests</a></li>
+<li><a href="/de/docs/tasks/">Aufgaben</a></li>
+<li><a href="/de/docs/daily-ideas/">Tägliche Ideen</a></li>
+<li><a href="/de/docs/scan/" aria-current="page">Bug-Scan</a></li>
+<li><a href="/de/docs/ads/">Anzeigen</a></li>
+<li><a href="/de/docs/live-errors/">Live-Fehler</a></li>
+<li><a href="/de/docs/iphone/">Die iPhone-App</a></li>
+<li><a href="/de/docs/remote/">Den Mac vom iPhone steuern</a></li>
+<li><a href="/de/docs/widgets-ios/">Widgets und die iOS-App</a></li>
+<li><a href="/de/docs/safe-deploy/">Sichere Deploys</a></li>
+<li><a href="/de/docs/guard/">Der Auto-Deploy-Wächter und Auto-Deploy für eine Weile erlauben</a></li>
+<li><a href="/de/docs/test-logins/">Test-Logins</a></li>
+<li><a href="/de/docs/perf/">Leistungswächter</a></li>
+<li><a href="/de/docs/video-editor/">Video-Editor</a></li>
+<li><a href="/de/docs/local-sessions/">Sitzungszähler</a></li>
+<li><a href="/de/docs/claude-watch/">Claude-Code-Sitzungen im Blick</a></li>
+<li><a href="/de/docs/watchdog/">Wächter</a></li>
+<li><a href="/de/docs/prs/">Pull Requests pflegen</a></li>
+<li><a href="/de/docs/extras/">Zusatzbefehle</a></li>
+<li><a href="/de/docs/repos/">Repo-Pflege</a></li>
+<li><a href="/de/docs/savings/">Ersparnis</a></li>
+<li><a href="/de/docs/team/">Team-Modus</a></li>
+<li><a href="/de/docs/change-management/">Change-Management mit Deploy Center</a></li>
+<li><a href="/de/docs/keys/">Schlüssel und Tokens</a></li>
+<li><a href="/de/docs/enterprise/">Deploy Center im Unternehmen</a></li>
+<li><a href="/de/docs/policy/">Regeln</a></li>
+<li><a href="/de/docs/claude/">Claude in Deploy Center</a></li>
+<li><a href="/de/docs/chat/">Der Chat in der Mac-App</a></li>
+<li><a href="/de/docs/claude-code/">Deploy Center mit Claude Code</a></li>
+<li><a href="/de/docs/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/gitlab/">GitLab als Quelle</a></li>
+<li><a href="/de/docs/ci/">Beispiele</a></li>
+<li><a href="/de/docs/new-mac/">Deploy Center auf einem neuen Mac einrichten</a></li>
+<li><a href="/de/docs/uninstall/">Deinstallieren</a></li>
+<li><a href="/de/docs/upgrading/">Aktualisieren</a></li>
+<li><a href="/de/docs/recipes/">Rezepte</a></li>
+</ul>
+<p class="group">Hosts</p><ul>
+<li><a href="/de/docs/deploy-hooks/">Deploy-Hooks</a></li>
+<li><a href="/de/docs/vercel/">Vercel</a></li>
+<li><a href="/de/docs/render/">Render</a></li>
+<li><a href="/de/docs/netlify/">Netlify</a></li>
+<li><a href="/de/docs/cloudflare-pages/">Cloudflare Pages</a></li>
+<li><a href="/de/docs/argo-cd/">Argo CD in Deploy Center</a></li>
+<li><a href="/de/docs/cloudflare-workers/">Cloudflare Workers in Deploy Center</a></li>
+<li><a href="/de/docs/aws-amplify/">AWS Amplify Hosting</a></li>
+<li><a href="/de/docs/digitalocean/">DigitalOcean App Platform</a></li>
+<li><a href="/de/docs/coolify/">Coolify</a></li>
+<li><a href="/de/docs/hosts/">Hosts und was sie können</a></li>
+<li><a href="/de/docs/fly-io/">Fly.io in Deploy Center</a></li>
+<li><a href="/de/docs/railway/">Railway in Deploy Center</a></li>
+<li><a href="/de/docs/heroku/">Heroku in Deploy Center</a></li>
+<li><a href="/de/docs/firebase-hosting/">Firebase Hosting in Deploy Center</a></li>
+<li><a href="/de/docs/github-pages/">GitHub Pages in Deploy Center</a></li>
+<li><a href="/de/docs/koyeb/">Koyeb in Deploy Center</a></li>
+<li><a href="/de/docs/azureswa/">Azure Static Web Apps in Deploy Center</a></li>
+<li><a href="/de/docs/cloudrun/">Cloud Run in Deploy Center</a></li>
+<li><a href="/de/docs/northflank/">Northflank in Deploy Center</a></li>
+<li><a href="/de/docs/google-cloud-build/">Google Cloud Build in Deploy Center</a></li>
+<li><a href="/de/docs/sevalla/">Sevalla in Deploy Center</a></li>
+<li><a href="/de/docs/dokploy/">Dokploy in Deploy Center</a></li>
+<li><a href="/de/docs/scalingo/">Scalingo in Deploy Center</a></li>
+<li><a href="/de/docs/clevercloud/">Clever Cloud in Deploy Center</a></li>
+<li><a href="/de/docs/platformsh/">Platform.sh in Deploy Center</a></li>
+<li><a href="/de/docs/deno-deploy/">Deno Deploy in Deploy Center</a></li>
+</ul>
+<p class="group">Nachschlagen</p><ul>
+<li><a href="/de/docs/command-versions/">Seit welcher Version</a></li>
+<li><a href="/de/docs/architecture/">Architektur in zehn Minuten</a></li>
+<li><a href="/de/docs/security-model/">Sicherheitsmodell</a></li>
+<li><a href="/de/docs/iphone-data/">Die iPhone-App</a></li>
+<li><a href="/de/docs/privacy-enterprise/">Datenschutz im Unternehmen</a></li>
+<li><a href="/de/docs/compliance/">Compliance</a></li>
+<li><a href="/de/docs/audit/">Das Audit-Log der iPhone-App</a></li>
+<li><a href="/de/docs/security-questionnaire/">Sicherheitsfragebogen</a></li>
+<li><a href="/de/docs/mdm/">Verwaltete iPhones</a></li>
+<li><a href="/de/docs/settings/">Einstellungen, jeweils mit Beispiel</a></li>
+<li><a href="/de/docs/numbers/">Wie die App zählt</a></li>
+<li><a href="/de/docs/glossary/">Glossar</a></li>
+<li><a href="/de/docs/faq/">FAQ</a></li>
+<li><a href="/de/docs/troubleshooting/">Fehlerbehebung</a></li>
+<li><a href="/de/docs/providers/">Provider</a></li>
+<li><a href="/de/docs/git-hosts/">Einen Git-Host hinzufügen</a></li>
+<li><a href="/de/docs/verify/">Ein Release prüfen, bevor du es öffnest</a></li>
+</ul>
+<p class="group">Integrationen</p><ul>
+<li><a href="/de/docs/integrations/">Integrationen</a></li>
+<li><a href="/de/docs/integrations/action/">GitHub Action</a></li>
+<li><a href="/de/docs/integrations/badge/">Status-Badges</a></li>
+<li><a href="/de/docs/integrations/statuspage/">Statusseite</a></li>
+<li><a href="/de/docs/integrations/notify/">Tägliche Zusammenfassung</a></li>
+<li><a href="/de/docs/integrations/hooks/">pre-push-Hook</a></li>
+<li><a href="/de/docs/integrations/mcp/">MCP-Server für KI-Agenten</a></li>
+<li><a href="/de/docs/integrations/claude-code/">Claude-Code-Plugin</a></li>
+<li><a href="/de/docs/integrations/digest/">Agent-Digest und Freigabe</a></li>
+<li><a href="/de/docs/integrations/raycast/">Deploy Center für Raycast</a></li>
+<li><a href="/de/docs/integrations/vscode/">Deploy Center für VS Code, Cursor und Windsurf</a></li>
+<li><a href="/de/docs/integrations/neovim/">Deploy Center für Neovim</a></li>
+<li><a href="/de/docs/integrations/emacs/">Deploy Center für Emacs</a></li>
+<li><a href="/de/docs/integrations/ide/">Deploy Center in JetBrains-IDEs und Zed</a></li>
+<li><a href="/de/docs/integrations/fzf/">Ein Projekt mit fzf auswählen</a></li>
+<li><a href="/de/docs/integrations/rofi/">Deploys in rofi, wofi, fuzzel oder dmenu</a></li>
+<li><a href="/de/docs/integrations/alfred/">Alfred</a></li>
+<li><a href="/de/docs/integrations/swiftbar/">SwiftBar und xbar</a></li>
+<li><a href="/de/docs/integrations/prompt/">Shell-Prompt und tmux</a></li>
+<li><a href="/de/docs/integrations/streamdeck/">Stream Deck</a></li>
+<li><a href="/de/docs/integrations/vercel-shim/">vercel-Shim</a></li>
+<li><a href="/de/docs/integrations/docker/">Docker-Image</a></li>
+<li><a href="/de/docs/integrations/devcontainer/">deploys im Dev-Container oder Codespace</a></li>
+<li><a href="/de/docs/integrations/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/integrations/backstage/">Backstage-Karte</a></li>
+<li><a href="/de/docs/integrations/chat-command/">Slash-Befehl für Slack</a></li>
+<li><a href="/de/docs/integrations/discord-command/">Discord-Slash-Befehl</a></li>
+<li><a href="/de/docs/integrations/gh-extension/">gh deploys</a></li>
+<li><a href="/de/docs/integrations/hammerspoon/">Hammerspoon</a></li>
+<li><a href="/de/docs/integrations/oh-my-zsh/">Plugin für oh-my-zsh</a></li>
+<li><a href="/de/docs/integrations/protection-rule/">Deployment-Protection-Rule</a></li>
+<li><a href="/de/docs/integrations/worker/">Empfänger</a></li>
+</ul>
+</nav></details></aside>
+<main class="main">
+<div class="head">
+<nav aria-label="Brotkrumen"><ol class="crumbs"><li><a href="/de/">Start</a></li> <li><a href="/de/docs/">Doku</a></li> <li aria-current="page">Bug-Scan</li></ol></nav>
+<h1 id="content" tabindex="-1">Bug-Scan: Claude durchsucht ein Repo und öffnet einen Fix-PR</h1>
+<p class="meta">Zuletzt geändert <time datetime="2026-12-30">30. Dezember 2026</time></p>
+</div>
+<details class="toc" id="toc" open><summary>Auf dieser Seite</summary><nav aria-label="Auf dieser Seite"><p class="group">Auf dieser Seite</p><ul><li class="l2"><a href="#einrichtung-einmalig">Einrichtung (einmalig)</a></li><li class="l2"><a href="#regeln">Regeln</a></li><li class="l2"><a href="#einstellungen-umgebung">Einstellungen (Umgebung)</a></li><li class="l2"><a href="#befehle">Befehle</a></li><li class="l2"><a href="#sicherheits-check-osv-scanner-gitleaks-und-semgrep">Sicherheits-Check: OSV-Scanner, gitleaks und Semgrep</a></li><li class="l2"><a href="#funde-was-offen-ist-und-seit-wann">Funde: was offen ist und seit wann</a></li><li class="l2"><a href="#nächtliche-prüfung-jedes-repo-nur-was-neu-ist">Nächtliche Prüfung: jedes Repo, nur was neu ist</a></li><li class="l3"><a href="#nächtlicher-volltest-je-repo-eine-cloud-session">Nächtlicher Volltest: je Repo eine Cloud-Session</a></li><li class="l3"><a href="#wöchentliche-prüfung-der-änderungen-der-woche">Wöchentliche Prüfung der Änderungen der Woche</a></li></ul></nav></details>
+<div class="prose">
+
+<p>Die deutsche Fassung von <a href="/docs/scan/">Bug scan and security check</a>. Verlinkte Seiten ohne eigene deutsche Fassung sind englisch.</p>
+<p>„Mit Claude nach Bugs suchen“ (Rechtsklick auf eine Zeile oder in den Details des Projekts) führt die Claude-Code-CLI <strong>auf diesem Mac</strong> gegen das Repository des Projekts aus. Claude sucht nach echten Bugs, behebt bis zu fünf, führt Build und Tests aus, und Deploy Center öffnet einen Pull Request mit einem Bericht. Nichts wird von selbst gemergt oder deployt. Es braucht keine Routine und nichts in claude.ai.</p>
+<div class="code"><pre tabindex="0" role="region" aria-label="Codebeispiel: Bug-Scan: Claude durchsucht ein Repo und öffnet einen Fix-PR"><code>click ──&gt; deploys scan start &lt;owner/repo&gt; &lt;branch&gt;   (returns at once)
+            └─ fresh worktree of the repo, branch claude/scan-&lt;repo&gt;-&lt;sha7&gt;
+                 └─ claude -p (its own login), edits + build/test commands only
+                      ├─ no change   ──&gt; "nothing to fix"
+                      └─ changes     ──&gt; commit, push, gh pr create (report as the PR body)</code></pre></div>
+<h2 id="einrichtung-einmalig">Einrichtung (einmalig)<a class="anchor" href="#einrichtung-einmalig" aria-label="Link zum Abschnitt: Einrichtung (einmalig)">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Einrichtung (einmalig)"><code class="language-bash">npm i -g @anthropic-ai/claude-code
+claude login</code></pre></div>
+<p>Der Scan nutzt die eigene Anmeldung der CLI, zum Beispiel ein Claude-Abo. Ein <code>ANTHROPIC_API_KEY</code> in der Umgebung wird bei Scans ignoriert, damit nicht versehentlich pro Token abgerechnet wird. <code>gh</code> muss angemeldet sein, denn es klont und öffnet den PR.</p>
+<h2 id="regeln">Regeln<a class="anchor" href="#regeln" aria-label="Link zum Abschnitt: Regeln">#</a></h2>
+<ul><li><strong>Nur Bugs.</strong> Keine Stiländerungen, Refactorings, Umbenennungen oder neuen Abhängigkeiten. Alles, bei dem Claude sich nicht sicher ist, steht im PR unter „Not changed“, statt geändert zu werden.</li><li><strong>Nur deine eigenen Repos.</strong> Der Scan führt Build- und Test-Befehle des Repos (<code>npm run</code>, <code>npm install</code>, <code>pytest</code>, …) auf diesem Mac aus, mit deinen Rechten. Scanne nur Repos, denen du vertraust, so wie du es vor einem <code>npm install</code> darin tun würdest. Die eigenen Claude-Einstellungen, Hooks und MCP-Server des Repos werden ignoriert (<code>claude --restricted --strict-mcp-config</code>), Datei-Werkzeuge bleiben im Worktree des Scans, und nur geänderte Dateien und neue Testdateien kommen in den PR.</li><li><strong>Keine Installationsskripte.</strong> <code>npm ci</code>, <code>npm install</code> und die Entsprechungen von pnpm, yarn und bun führen im Bug-Scan weder <code>postinstall</code> noch andere Installationsskripte aus. Build und Tests führen weiterhin Code des Repos und seiner Pakete mit deinen Rechten aus, und eine <code>pnpm-workspace.yaml</code> des Repos mit <code>ignoreScripts: false</code> schaltet die eigenen Skripte bei pnpm wieder ein. Ein Projekt, das ohne seine Installationsskripte nicht baut, bleibt ungeprüft, und der Bericht sagt das.</li><li><strong>Begrenzte Werkzeuge.</strong> Lesen, Suchen und Bearbeiten, dazu Build-, Test- und Lint-Befehle und Git nur lesend. Kein Push, kein <code>rm</code>, keine Netzwerk-Werkzeuge. Committen, Pushen und das Öffnen des PR erledigt <code>deploys</code>, nicht Claude. Ein Scan wird nach 90 Minuten beendet (<code>DEPLOYS_SCAN_TIMEOUT</code>).</li><li><strong>Einer nach dem anderen.</strong> Kein zweiter Scan eines Repos, solange einer läuft oder ein Scan-PR davon offen ist. Höchstens 4 Scans pro 24 Stunden (<code>DEPLOYS_SCAN_PER_DAY</code>).</li><li><strong>Der Mac muss wach sein.</strong> Ein Scan dauert 10 bis 30 Minuten. Einer, dessen Prozess weg ist (Neustart, Ruhezustand), wird als fehlgeschlagen markiert.</li><li><strong>Mergt nie, deployt nie.</strong> Du prüfst den PR. Nach dem Merge deployst du wie gewohnt.</li><li><strong>Eine Mitteilung nur, wenn es etwas zu sehen gibt</strong>: ein Fix-PR. Ein Scan ohne Fund steht in der App und in <code>deploys scan status</code>, wird aber nicht gemeldet; ebenso ein Sicherheits-Check ohne Funde, bei dem kein Werkzeug fehlschlug.</li></ul>
+<h2 id="einstellungen-umgebung">Einstellungen (Umgebung)<a class="anchor" href="#einstellungen-umgebung" aria-label="Link zum Abschnitt: Einstellungen (Umgebung)">#</a></h2>
+<div class="tablewrap" role="region" aria-label="Tabelle: Einstellungen (Umgebung)" tabindex="0"><table><thead><tr><th scope="col">Variable</th><th scope="col">Standard</th><td></td></tr></thead><tbody><tr><td><code>DEPLOYS_SCAN_MODEL</code></td><td><code>claude-haiku-5-5</code></td><td>Modell, das an <code>claude --model</code> übergeben wird</td></tr><tr><td><code>DEPLOYS_SCAN_MAX_FIXES</code></td><td><code>5</code></td><td>Fixes pro Scan</td></tr><tr><td><code>DEPLOYS_SCAN_PER_DAY</code></td><td><code>4</code></td><td>Scans pro 24 Stunden</td></tr><tr><td><code>DEPLOYS_SCAN_TIMEOUT</code></td><td><code>5400</code></td><td>Sekunden, bis ein Scan beendet wird</td></tr><tr><td><code>DEPLOYS_SCAN_DIR</code></td><td><code>~/.config/deploys/scan</code></td><td>Klone, Worktrees, Berichte</td></tr><tr><td><code>DEPLOYS_SCAN_FOREGROUND</code></td><td>nicht gesetzt</td><td><code>1</code>: <code>scan start</code> und <code>check start</code> laufen im Vordergrund statt als Hintergrundprozess. Setze es in CI, sonst kann der Job enden, bevor der Scan fertig ist</td></tr></tbody></table></div>
+<h2 id="befehle">Befehle<a class="anchor" href="#befehle" aria-label="Link zum Abschnitt: Befehle">#</a></h2>
+<div class="code"><pre tabindex="0" role="region" aria-label="Codebeispiel: Befehle"><code>deploys scan start &lt;owner/repo&gt; [branch]
+deploys scan status --json      installed, logged in, the newest scans
+deploys scan list               the same as a table
+deploys scan log &lt;id&gt;           Claude's report of one scan</code></pre></div>
+<p>Ohne Branch nehmen <code>scan start</code> und <code>check start</code> den Standard-Branch des Repos (<code>main</code>, wenn GitHub nicht antwortet).
+Die Fix-PR enthält nie Änderungen unter <code>.github/</code>, <code>.gitlab-ci.yml</code>, <code>.circleci/</code> oder <code>.husky/</code>: CI und Git-Hooks
+bleiben, wie sie sind, auch wenn Claude sie angefasst hat.</p>
+<h2 id="sicherheits-check-osv-scanner-gitleaks-und-semgrep">Sicherheits-Check: OSV-Scanner, gitleaks und Semgrep<a class="anchor" href="#sicherheits-check-osv-scanner-gitleaks-und-semgrep" aria-label="Link zum Abschnitt: Sicherheits-Check: OSV-Scanner, gitleaks und Semgrep">#</a></h2>
+<p>„Sicherheits-Check“ (Rechtsklick auf eine Zeile oder in den Details des Projekts) führt drei kostenlose Werkzeuge auf einer frischen Kopie des Repos aus, auf diesem Mac:</p>
+<p>Er liest GitHub-Repos (<code>owner/repo</code>, mit <code>gh</code> geklont; mit reinem <code>git</code>, wenn <code>gh</code> fehlt oder ablehnt) und GitLab-Repos (<code>gitlab.com/gruppe/name</code> oder ein Host aus <code>DEPLOYS_GITLAB_HOSTS</code>, mit <code>git</code> und dem <a href="/de/docs/gitlab/">GitLab</a>-Token geklont, sonst mit deinem Git-Credential-Helper). Der Bug-Scan selbst bleibt bei GitHub.</p>
+<div class="tablewrap" role="region" aria-label="Tabelle: Sicherheits-Check: OSV-Scanner, gitleaks und Semgrep" tabindex="0"><table><thead><tr><th scope="col">Werkzeug</th><th scope="col">Findet</th><td></td></tr></thead><tbody><tr><td>OSV-Scanner</td><td>Pakete mit bekannten Schwachstellen (Lockfiles, requirements)</td><td>kostenlos, Open Source; fragt <code>api.osv.dev</code> mit den Paketnamen und Versionen</td></tr><tr><td>gitleaks</td><td>Keys und Passwörter im Code und im Git-Verlauf</td><td>kostenlos, offline</td></tr><tr><td>Semgrep CE</td><td>Bug- und Sicherheitsmuster im Code (<code>p/default</code>, Metriken aus)</td><td>kostenlose CLI; lädt die <code>p/default</code>-Regeln aus der Semgrep-Registry</td></tr><tr><td>oxlint (optional)</td><td>JavaScript und TypeScript: ein vergessenes <code>await</code>, ein Schlüssel doppelt im Objekt, immer falsche Vergleiche</td><td>kostenlos, Open Source, offline</td></tr><tr><td>ruff (optional)</td><td>Python: undefinierte Namen, eine Schleifenvariable in einer Funktion, ein Schlüssel doppelt im Dict</td><td>kostenlos, Open Source, offline</td></tr><tr><td>fallow (optional)</td><td>JavaScript und TypeScript: Exporte und Pakete, die nichts nutzt, Importe ins Leere; unbenutzte Dateien, Typen und Dev-Pakete werden nur angezeigt</td><td>kostenlos, Open Source, offline</td></tr><tr><td>shellcheck (optional)</td><td>Shell-Skripte: nur Fehler, kein Stil</td><td>kostenlos, Open Source, offline</td></tr></tbody></table></div>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Sicherheits-Check: OSV-Scanner, gitleaks und Semgrep"><code class="language-bash">brew install osv-scanner gitleaks semgrep
+npm install -g oxlint oxlint-tsgolint        # optional; oxlint-tsgolint findet das vergessene await
+brew install ruff fallow shellcheck          # optional</code></pre></div>
+<p>oxlint und ruff laufen mit einer eigenen kurzen Regelliste von Deploy Center, die nur Fehler nennt, keinen Stil, und lesen keine Konfiguration des Repos. Ihre Funde stehen bei den Code-Funden neben denen von Semgrep (<code>oxlint/…</code>, <code>ruff/…</code>); Tests, Build-Ausgaben und fremde Dateien bleiben außen vor. Die erste nächtliche Prüfung mit einem neuen Linter ist sein Ausgangsstand: Nur was später dazukommt, zählt als neu. Ein vergessenes <code>await</code> ist eine Warnung, die die nächtliche Prüfung nicht an Claude gibt.</p>
+<p>gitleaks, oxlint und ruff arbeiten ganz offline. OSV-Scanner sendet die Namen und Versionen deiner Abhängigkeiten an <code>api.osv.dev</code>, und Semgrep holt seine Regeln von <code>semgrep.dev</code>; kein Quellcode und kein Secret verlässt den Mac (<a href="/docs/">SECURITY.md</a>). Ein fehlendes Werkzeug (die App bietet den Installationsbefehl unter Einstellungen → Claude → Autofix &amp; Nachtprüfung an) wird als fehlend angezeigt; die anderen laufen trotzdem. Der Check führt <strong>keinen Code des Repos</strong> aus und ist deshalb auf jedem Repo sicher.</p>
+<p><strong>„Mit Claude beheben“</strong> neben dem Ergebnis startet einen Bug-Scan (oben) mit den Funden von OSV und Semgrep: Regel, Datei, Zeile und Meldung, so viele, wie in einen Prompt passen, keine Code-Ausschnitte. Bei einem verwundbaren Paket darf der Scan dieses Paket auf eine behobene Version anheben, die einzige Ausnahme von „keine neuen Abhängigkeiten“.</p>
+<p><strong>Secrets bleiben auf diesem Mac.</strong> gitleaks läuft mit <code>--redact</code>; nur Regel, Datei, Zeile und Commit werden behalten, nie der Wert. Funde von Secrets (gitleaks und die Secret-Regeln von Semgrep) werden nie an Claude weitergegeben und nie in einen PR geschrieben: Bei einem öffentlichen Repo würde dieser PR auf das Leck zeigen, und ein Commit entfernt einen Key ohnehin nicht aus dem Verlauf. Die App listet sie als „diese Keys erneuern“.</p>
+<div class="code"><pre tabindex="0" role="region" aria-label="Codebeispiel: Sicherheits-Check: OSV-Scanner, gitleaks und Semgrep (2)"><code>deploys check start &lt;owner/repo&gt; [branch]
+deploys export --format sarif --check &lt;id&gt;       dieselben Funde als SARIF für GitHub Code Scanning
+deploys check show &lt;id&gt;                          findings (secrets redacted)
+deploys scan start &lt;owner/repo&gt; [branch] --findings &lt;id&gt;</code></pre></div>
+<div class="tablewrap" role="region" aria-label="Tabelle: Sicherheits-Check: OSV-Scanner, gitleaks und Semgrep (2)" tabindex="0"><table><thead><tr><th scope="col">Variable</th><th scope="col">Standard</th><td></td></tr></thead><tbody><tr><td><code>DEPLOYS_SEMGREP_CONFIG</code></td><td><code>p/default</code></td><td>Semgrep-Regeln</td></tr><tr><td><code>DEPLOYS_CHECK_TIMEOUT</code></td><td><code>900</code></td><td>Sekunden pro Werkzeug; Semgrep prüft ein großes Repo in Teilen, dann pro Teil</td></tr><tr><td><code>DEPLOYS_SEMGREP_PART</code></td><td><code>3000</code></td><td>Dateien pro Teil</td></tr></tbody></table></div>
+<p><strong>SARIF.</strong> <code>deploys export --format sarif --check &lt;id&gt; --out check.sarif</code> schreibt die Funde von OSV-Scanner, Semgrep und den Lintern dieses Checks für <a href="https://docs.github.com/en/code-security/code-scanning/integrating-with-code-scanning/uploading-a-sarif-file-to-github" rel="noopener">GitHub Code Scanning</a> (Action <code>upload-sarif</code> oder die API <code>code-scanning/sarifs</code>); deploys lädt selbst nichts hoch. Funde von Geheimnissen stehen nicht in der Datei, und ein Werkzeug, das nicht alles geprüft hat, bleibt weg, damit seine offenen Alerts nicht geschlossen werden.</p>
+<h2 id="funde-was-offen-ist-und-seit-wann">Funde: was offen ist und seit wann<a class="anchor" href="#funde-was-offen-ist-und-seit-wann" aria-label="Link zum Abschnitt: Funde: was offen ist und seit wann">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Funde: was offen ist und seit wann"><code class="language-bash">deploys findings owner/repo --all        # mit Fingerabdruck, seit wann und was daraus wurde</code></pre></div>
+<ul><li><strong>Fingerabdrücke</strong> bleiben, wenn Zeilen und Meldungen wandern: <code>osv|Datei|Ökosystem|Paket|Version</code>, <code>sg|Regel|Datei</code>, <code>lk|Regel|Datei</code> (Secrets), <code>cx|Datei|Wörter des Titels</code> (Codex; ein umformulierter Titel ist ein neuer). Mehrere Treffer einer Regel in einer Datei sind ein Fund mit allen Zeilen.</li><li><strong>Offen, in Arbeit und behoben werden berechnet</strong>, nicht gespeichert: Ein Fund ist behoben, wenn ein vollständiger Check ihn nicht mehr hat, und in Arbeit, solange der Pull Request seines Scans offen ist. Ein Check, dessen Werkzeug scheiterte, erledigt nichts. Kommt ein Fund zurück, ist er wieder offen und neu.</li><li><strong>Deine Urteile</strong> zu Secrets (<code>deploys leaks mark</code>) und Codex-Funden (<code>deploys codex mark</code>) stehen hier als <code>accepted</code> oder <code>falsePositive</code>. <code>deploys findings set owner/repo &#x27;&lt;Fingerabdruck&gt;&#x27; ignored|falsePositive|accepted [--note &lt;warum&gt;]</code> entscheidet einen Paket- oder Code-Fund (den Fingerabdruck in Anführungszeichen setzen); <code>open</code> nimmt es zurück. <code>findings-state.json</code> hält diese Entscheidungen und den Branch eines Fixes.</li><li><strong><code>deploys overview --json</code></strong> nennt je Repo eine Dringlichkeit mit Gründen: <code>critical</code> (ein Secret im heutigen Code, das kein Test oder Beispiel ist, ein neues Secret der letzten Nachtprüfung, ein Paket mit CVSS ab 9), <code>high</code> (ein hoher Fund der letzten sieben Tage, den der erste Check noch nicht hatte, ein Paket mit CVSS ab 7), <code>medium</code> (andere hohe Funde, verwundbare Pakete, Secrets nur in der Historie), <code>low</code> und <code>none</code>. <code>neverChecked</code> und <code>stale</code> (seit 14 Tagen kein Check) sind eigene Kennzeichen.</li><li><strong><code>deploys overview refresh</code></strong> speichert einen neuen Blick in zwei Schritten: was auf diesem Mac liegt, dann die Pull Requests; antwortet GitHub nicht, bleiben die letzten samt ihrer Zeit (<code>prsAt</code>). Jede Änderung ist eine Zeile in <code>history/overview/&lt;Tag&gt;.jsonl</code>; Tage, die über 31 Tage alt sind, werden mit gzip gepackt, keiner wird gelöscht.</li><li>Checks stehen 30 Tage in der Liste, der neueste je Repo dauerhaft; ältere Einträge wandern nach <code>scan/checks-archive/</code>.</li></ul>
+<h2 id="nächtliche-prüfung-jedes-repo-nur-was-neu-ist">Nächtliche Prüfung: jedes Repo, nur was neu ist<a class="anchor" href="#nächtliche-prüfung-jedes-repo-nur-was-neu-ist" aria-label="Link zum Abschnitt: Nächtliche Prüfung: jedes Repo, nur was neu ist">#</a></h2>
+<p>Einstellungen → Claude → Autofix &amp; Nachtprüfung oder <code>deploys nightly schedule on</code> führt den Sicherheits-Check von oben einmal pro Nacht (standardmäßig 03:00) auf jedem Repo deiner Projekte aus, eins nach dem anderen, über launchd. Ein Mac, der schläft, führt ihn beim Aufwachen aus. Beide Schalter sind standardmäßig <strong>aus</strong>.</p>
+<ul><li><strong>Die erste Prüfung eines Repos ist sein Ausgangspunkt.</strong> Was schon da ist, wird vermerkt, nicht gemeldet und nicht an Claude geschickt; nutze dafür „Mit Claude beheben“ bei einem Check.</li><li><strong>Nur neue Funde zählen.</strong> Jeder Fund bekommt einen Fingerabdruck (OSV: Datei, Ökosystem, Paket und Version, und ein neuer Hinweis zu einem bekannten Paket zählt auch als neu; Semgrep: Regel und Datei, ohne Zeile und Meldung, da beide wandern). Ein Fund wird einmal gemeldet, nicht jede Nacht.</li><li><strong>„Claude behebt neue Funde“</strong> (<code>deploys nightly fix on</code>): Neue verwundbare Pakete und neue Semgrep-Funde mit Schweregrad <code>ERROR</code> (oder <code>CRITICAL</code>, <code>HIGH</code>) gehen an einen Bug-Scan (oben) mit <strong>nur diesen Funden</strong>, höchstens 2 pro Nacht (<code>DEPLOYS_NIGHTLY_MAX_SCANS</code>) und innerhalb der täglichen Scan-Obergrenze. Ein Scan, der abgelehnt wird (ein offener Scan-PR des Repos, die Obergrenze), lässt seine Funde für die nächste Nacht neu bleiben. Er öffnet einen PR; er mergt und deployt nie.</li><li><strong>In der Cloud beheben</strong> (<code>deploys nightly fix cloud</code>, oder „In der Cloud“ in der App): Die Scanner laufen weiter auf deinem Mac, ein Scan mit Claude nicht. Die neuen Funde eines Laufs gehen an den Dispatcher (<code>deploys dispatch start --each</code>), eine Aufgabe je Repo, alle Repos in einem Aufruf, für Claude-Sitzungen in der Cloud. Eine Aufgabe nennt Datei, Zeile, Regel, Schweregrad und bei einem Paket die behobenen Versionen aus OSV; nie die Meldung oder einen Wert aus deinem Code. Ein geleakter Schlüssel oder ein Geheimnis-Fund wird nur mit Datei und Regel genannt, und die Sitzung soll beides nicht in den Pull Request schreiben. Ein Repo mit offenem Pull Request, der die Marke des Funds (<code>nightly-finding:…</code>) oder dessen Advisory-Nummern trägt, wird nicht erneut geschickt. Ein Fund gilt erst als übergeben, wenn der Dispatcher ihn angenommen hat; sonst wird er in der nächsten Nacht wieder angeboten. Was der Dispatcher noch nicht starten kann, wartet in seiner Liste (<code>deploys dispatch waiting</code>; es geht mit einem Takt hinaus, lass also <code>dispatch schedule</code> oder den Aufgaben-Zeitplan an). Die nächtliche Scan-Grenze gilt dafür nicht.</li><li><strong>Ohne Grenze:</strong> Mit <code>deploys nightly limit off</code> startet eine Nacht für jedes Repo mit Funden einen Scan (<code>limit 5</code>: höchstens 5); die tägliche Scan-Obergrenze gilt für die nächtliche Prüfung dann nicht.</li><li><strong>Was vorher schon da war</strong> (<code>deploys nightly backlog on</code>, zusammen mit <code>fix on</code>): Jeder Scan wird bis 15 Funde mit alten aufgefüllt, die Claude noch nie hatte, verwundbare Pakete zuerst, toter Code zuletzt. Jeder geht einmal an Claude; was Claude stehen lässt, kommt nicht noch einmal.</li><li><strong>Geleakte Keys werden nur gemeldet</strong>, wie beim manuellen Check: erneuere sie.</li><li><strong>Eine Mitteilung</strong> am Ende, und keine, wenn nichts neu ist. Ein Fund steht einmal in einer Mitteilung, auch während er auf einen Scan wartet; ein Check, der immer wieder fehlschlägt, wird gemeldet, wenn er anfängt zu scheitern.</li><li>Pausierte und ignorierte Projekte bleiben außen vor, ebenso ein Repo, das du auslässt (<code>deploys nightly skip &lt;owner/repo&gt;</code> oder „Auslassen“ in der App). Nur GitHub-Repos.</li><li>Build-, Typ- und Testfehler (tsc, ESLint, die Testsuite) gehören nicht zur nächtlichen Prüfung: Sie brauchen <code>npm install</code>, und das führt unbeaufsichtigt Code des Repos aus. Der Bug-Scan führt sie aus, wenn er etwas behebt.</li></ul>
+<p>Der Stand wird nach jedem Repo gespeichert; ein abgebrochener Lauf gibt Claude also nicht noch einmal dieselben Funde, und was noch nicht gemeldet war, kommt mit der nächsten Meldung. Ein Fix-Scan, der fehlschlägt, wird in der nächsten Nacht noch einmal versucht.</p>
+<h3 id="nächtlicher-volltest-je-repo-eine-cloud-session">Nächtlicher Volltest: je Repo eine Cloud-Session<a class="anchor" href="#nächtlicher-volltest-je-repo-eine-cloud-session" aria-label="Link zum Abschnitt: Nächtlicher Volltest: je Repo eine Cloud-Session">#</a></h3>
+<p>Die nächtliche Prüfung oben baut und testet nicht. <code>deploys nightly-tests</code> (auch <code>deploys nightly tests</code>) tut das, in der Cloud: jede Nacht checkt je Repo eine Claude-Code-Cloud-Session den Branch aus, lässt die eigenen Befehle des Projekts laufen (Lint, Typecheck, Test, Build; mit Turborepo <code>turbo run lint typecheck test build</code>), behebt echte Fehler an der Ursache und öffnet <strong>einen</strong> Pull Request <code>nightly-fix/&lt;Datum&gt;</code>. Ein grüner Branch bekommt keinen. Ein Fehler, der nur aus der Cloud-Umgebung kommt (fehlendes Secret, Netz), wird genannt, nicht „behoben“.</p>
+<ul><li><strong>Dieselben Repos</strong> wie die nächtliche Prüfung (<code>deploys nightly list</code>): pausierte, ignorierte und übersprungene bleiben draußen.</li><li><strong>Je Repo aus</strong>, bis du es einschaltest: <code>deploys nightly-tests on &lt;owner/repo&gt;</code> (oder <code>--all</code>), <code>off</code> genauso. <code>on</code> nimmt jedes GitHub-Repo, das du lesen kannst, auch eins ohne gehostetes Projekt (eine Mac-App, eine Bibliothek), mit seinem Standardzweig. <code>deploys nightly-tests</code> listet jedes Repo mit Uhrzeit und dem Ergebnis des letzten Tests.</li><li><strong>Über die Nacht verteilt</strong>: die Zeiten liegen gleichmäßig zwischen 00:00 und 06:00, nach Repo sortiert, damit nicht alle Sessions zugleich starten. <code>deploys nightly-tests window 01:00-05:00</code> ändert das Fenster; <code>sync</code> verteilt neu (auch für neue Repos).</li><li><strong>Ein Konto mit Platz</strong>: Jedes Repo ist eine tägliche Aufgabe <code>nt-&lt;repo&gt;</code> von <a href="/de/docs/tasks/"><code>deploys tasks</code></a> mit dem Baustein <code>nightly-full-test</code>. Der lokale Job von <code>deploys tasks schedule on</code> sendet sie zu ihrer Zeit an das Konto mit dem meisten Platz; nächtliche Volltests gehen vor anderen fälligen Aufgaben raus. Ein Mac, der geschlafen hat, sendet eine verpasste Zeit beim Aufwachen (höchstens 6 Stunden zu spät).</li><li><strong>Nichts Neues, nichts gesendet</strong>: Hat der Branch seit dem letzten fertigen Test keinen neuen Commit, fällt die Nacht aus und wird als „nichts Neues“ vermerkt.</li><li><strong>Stille Sessions</strong>: Eine Cloud-Session kann angelegt werden und nie starten (viele zugleich auf einem Konto). Der Tasks-Tick schickt ihr 10, 25 und 60 Minuten nach dem Versand eine Nachricht (höchstens 3 Sessions je Tick). Nach 2 Stunden immer noch ohne Zeichen: sie geht in derselben Nacht einmal neu raus, auf ein anderes Konto mit Platz, dann nicht mehr. Diese Sends zählen für die Grenze <code>accountParallel</code> des Dispatchers.</li><li><strong>Aufträge mit Liste</strong>: Ein Auftrag, der seine Liste nennt (<code>docs/ideas/&lt;name&gt;.md</code> in seinem Repo), ist erst fertig, wenn dort jeder Punkt abgehakt ist, nicht mit dem ersten Merge. Die Seite von <code>deploys dispatch page</code> zeigt, wie viele fertig sind. Hört die Session mit offenen Punkten auf (oder legte sie die Liste nie an), bekommt sie nach 45 Minuten eine Nachricht, weiterzumachen; bleibt sie weitere 2 Stunden still, oder sofort, wenn ihr Konto verbraucht ist, geht der Rest als neuer Auftrag auf ein Konto mit Platz. Schluss ist, wenn eine neue Session keinen der offenen Punkte gebaut hat.</li><li><strong>Die letzte Nacht</strong>: <code>deploys nightly-tests status</code> (auch <code>--json</code>) nennt, wie viele gesendet wurden, grün sind, mit Pull Request behoben wurden, ohne Fix rot sind oder kein Lebenszeichen gaben. Eine Meldung kommt am nächsten Morgen (4 Stunden nach dem Fenster) nur, wenn ein Repo stumm blieb, rot ist oder nicht gesendet werden konnte.</li><li><strong>Was rauskam</strong>: <code>deploys nightly-tests</code> und die App zeigen je Repo <strong>grün</strong>, <strong>Pull Request</strong> (mit Link), <strong>läuft noch</strong>, <strong>nicht gestartet</strong> oder <strong>nicht fertig geworden</strong>. Die Sitzung meldet sich mit dem Commit-Status <code>deploy-center/nightly-full-test</code> auf dem getesteten Commit (pending, dann success, failure oder error) und mit ihrem <code>nightly-fix/…</code>-Pull-Request; „nicht gestartet“ heißt, zwei Stunden nach dem Versand war beides nicht da.</li><li>Nichts wird gemergt oder deployt. <code>deploys nightly-tests prompt</code> zeigt den Text, den jede Session bekommt.</li></ul>
+<h3 id="wöchentliche-prüfung-der-änderungen-der-woche">Wöchentliche Prüfung der Änderungen der Woche<a class="anchor" href="#wöchentliche-prüfung-der-änderungen-der-woche" aria-label="Link zum Abschnitt: Wöchentliche Prüfung der Änderungen der Woche">#</a></h3>
+<p><code>deploys nightly review on [1-7]</code> (oder „Claude prüft die Änderungen der Woche“ in der App, standardmäßig aus) fügt dem nächtlichen Lauf einmal pro Woche eine Prüfung hinzu (standardmäßig Sonntag; 1 ist Montag). Für jedes Repo, dessen Branch sich seit der letzten Prüfung bewegt hat, bekommt Claude einen Bug-Scan mit dem Auftrag, <code>git diff &lt;last reviewed commit&gt;..HEAD</code> zu lesen und nur nach Bugs zu suchen, die diese Änderungen gebracht haben. Beim ersten Mal ist die Basis der letzte Commit, der älter als eine Woche ist.</p>
+<ul><li><strong>In der Cloud</strong> (<code>deploys nightly review cloud</code>): Die Prüfung ist eine Aufgabe für den Dispatcher statt eines Scans auf deinem Mac, im selben Aufruf wie die Funde. Der Commit gilt als geprüft, sobald der Dispatcher die Aufgabe angenommen hat.</li><li>Geänderte Dateien kommen aus dem Klon, den die nächtliche Prüfung geholt hat; Lockfiles, Doku und Bilder zählen nicht, und eine Woche, in der sich nur sie geändert haben, startet keinen Scan. Keine Commit-Nachrichten kommen in den Prompt.</li><li>Sie <strong>teilt sich das nächtliche Limit</strong> (<code>DEPLOYS_NIGHTLY_MAX_SCANS</code>, 2) mit den Fixes, Fixes zuerst. Prüfungen, die nicht mehr passen, warten auf die nächsten Nächte; bei vielen Repos braucht eine Prüfwoche also mehrere Nächte.</li><li>Der geprüfte Commit rückt erst weiter, wenn der Scan gelaufen ist (ein PR oder „nothing to fix“). Ein abgelehnter Scan wartet; ein fehlschlagender wird zweimal versucht und wartet dann auf die nächste Woche. Kein Repo wird innerhalb von fünf Tagen zweimal geprüft.</li></ul>
+<div class="code"><pre tabindex="0" role="region" aria-label="Codebeispiel: Wöchentliche Prüfung der Änderungen der Woche"><code>deploys nightly schedule on [HH:MM] | off     the launchd job (log: ~/Library/Logs/DeployCenter-nightly.log)
+deploys nightly fix on | off | cloud          new findings to a Claude bug scan here, or to cloud sessions
+deploys nightly backlog on | off              also what was there before, 15 per repo and night
+deploys nightly limit &lt;N&gt; | off               scans one night may start
+deploys nightly history [--limit N]           what the last runs did (90 are kept)
+deploys nightly review on | cloud [1-7] | off the weekly review of the week's changes
+deploys nightly skip | unskip &lt;owner/repo&gt;
+deploys nightly list                          the repos a run checks
+deploys nightly run | start                   one run now (start: in the background)
+deploys nightly status --json                 settings and the last run per repo (no finding text)</code></pre></div>
+</div>
+</main>
+</div>
+<footer><div class="bar">
+  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> </span>
+  <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
+</div></footer>
+<script src="/docs/assets/docs.js?v=0c0f115a09" defer></script>
+</body>
+</html>

@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wBdtWdXsHnAU2DdByySW4LlXFAScrBvmBgkXtydwJdg='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build cost calculator for Vercel and Render · Deploy Center</title>
+<meta name="description" content="Estimate what auto-deploy costs a month on Vercel or Render: projects × pushes × cost per build, compared with deploying by hand. Free, runs in your browser.">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/vercel-build-cost-calculator/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/vercel-build-cost-calculator/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/vercel-build-kosten-rechner/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/vercel-build-cost-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Build cost calculator for Vercel and Render · Deploy Center">
+<meta property="og:description" content="Estimate what auto-deploy costs a month on Vercel or Render: projects × pushes × cost per build, compared with deploying by hand. Free, runs in your browser.">
+<meta property="og:url" content="https://deploycenter.app/vercel-build-cost-calculator/">
+<meta property="og:image" content="https://deploycenter.app/img/og-calculator.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Build cost calculator: what does auto-deploy cost you?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Build cost calculator for Vercel and Render · Deploy Center">
+<meta name="twitter:description" content="Estimate what auto-deploy costs a month on Vercel or Render: projects × pushes × cost per build, compared with deploying by hand. Free, runs in your browser.">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-calculator.png">
+<meta name="twitter:image:alt" content="Build cost calculator: what does auto-deploy cost you?">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/img/icon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="alternate" type="application/json+oembed" title="Deploy Center" href="https://deploycenter.app/oembed/calculator.json">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.xml">
+<link rel="manifest" href="/site.webmanifest">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/site.css">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "headline": "Vercel build cost calculator",
+  "description": "Estimate what auto-deploy costs a month on Vercel or Render: projects × pushes × cost per build, compared with deploying by hand. Free, runs in your browser.",
+  "url": "https://deploycenter.app/vercel-build-cost-calculator/",
+  "mainEntityOfPage": "https://deploycenter.app/vercel-build-cost-calculator/",
+  "datePublished": "2026-11-10",
+  "dateModified": "2026-12-30",
+  "inLanguage": "en",
+  "image": "https://deploycenter.app/img/og-calculator.png",
+  "author": {
+   "@type": "Person",
+   "name": "Patrick Schmetzer",
+   "url": "https://github.com/Pschmetzer/deploy-center-app"
+  },
+  "publisher": {
+   "@type": "Organization",
+   "name": "Deploy Center",
+   "url": "https://deploycenter.app/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://deploycenter.app/img/icon-512.png"
+   }
+  },
+  "about": {
+   "@type": "SoftwareApplication",
+   "name": "Deploy Center",
+   "url": "https://deploycenter.app/"
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "How much does a Vercel build cost?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "It depends on your plan, the build machine and how long the build runs. Divide last month's build cost on your usage page by the number of builds to get your own number."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Why compare with deploying by hand?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Most pushes do not need to go live on their own. If one deploy at the end of the day ships all of them, you pay for one build instead of one per push."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Does this work for Render?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Yes. The formula is the same; use Render's build minutes and price for the cost per build."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Is anything sent to a server?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No. The calculator runs in your browser. The share button opens a post with your numbers only if you click it."
+    }
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "https://deploycenter.app/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Calculator",
+    "item": "https://deploycenter.app/vercel-build-cost-calculator/"
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Vercel build cost calculator",
+  "url": "https://deploycenter.app/vercel-build-cost-calculator/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any (web browser)",
+  "offers": {
+   "@type": "Offer",
+   "price": "0",
+   "priceCurrency": "USD"
+  },
+  "author": {
+   "@type": "Person",
+   "name": "Patrick Schmetzer",
+   "url": "https://github.com/Pschmetzer/deploy-center-app"
+  }
+ }
+]
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top" aria-label="Main"><div class="wrap">
+  <a class="brand" href="/"><img src="/img/icon-64.png" width="24" height="24" alt=""><span>Deploy Center</span></a>
+  <div class="links"><a href="/docs/getting-started/">Docs</a><a href="/guides/">Guides</a><a href="/vercel-build-cost-calculator/" aria-current="page">Calculator</a><a class="opt" href="https://github.com/Pschmetzer/deploy-center-app">GitHub</a><a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Download</a></div>
+</div></nav>
+
+<main id="main" class="wrap narrow"><article>
+<p class="crumbs"><a href="/">Home</a></p>
+<h1>Vercel build cost calculator</h1>
+<p class="answer">Auto-deploy costs roughly <b>projects × pushes per day × cost per build × working days</b> a month. Deploying by hand costs the same formula with your number of deploys instead of your number of pushes; move the sliders to see both with your numbers.</p>
+<p class="meta">Last updated <time datetime="2026-12-30">30 December 2026</time> · by Patrick Schmetzer, author of Deploy Center</p>
+
+<div class="calc">
+  <div class="card">
+    <div class="presets" role="group" aria-label="Example scenarios">
+      <span class="hint">Examples to start from (assumptions, not measurements):</span>
+      <button class="btn" type="button" data-scenario="3,5,1">Solo developer</button>
+      <button class="btn" type="button" data-scenario="12,8,1">Small team</button>
+      <button class="btn" type="button" data-scenario="20,30,2">Coding agents pushing all day</button>
+    </div>
+    <div class="field"><div class="fh"><label for="p">Projects connected to Git</label><input class="num" id="pn" type="number" inputmode="numeric" step="1" aria-label="Projects connected to Git, as a number"></div><input id="p" type="range" min="1" max="500" value="20"></div>
+    <div class="field"><div class="fh"><label for="u">Pushes per project per working day</label><input class="num" id="un" type="number" inputmode="numeric" step="1" aria-label="Pushes per project per working day, as a number"></div><input id="u" type="range" min="1" max="200" value="8"><div class="hint">Count each push, not each commit. AI coding agents often push after every step.</div></div>
+    <div class="field"><div class="fh"><label for="as">Or: agent sessions per project per day</label><input class="num" id="as" type="text" inputmode="decimal" autocomplete="off" aria-label="Agent sessions per project per day"></div><div class="fh"><label for="ap">Pushes per session</label><input class="num" id="ap" type="text" inputmode="decimal" autocomplete="off" aria-label="Pushes per agent session"></div>
+      <div class="presets" role="group" aria-label="Agent presets"><span class="hint">Agent presets (assumptions, not measurements: check your own sessions):</span>
+      <button class="btn" type="button" data-agent="4,5">Claude Code (assumed: 4 sessions, 5 pushes)</button>
+      <button class="btn" type="button" data-agent="3,4">Cursor (assumed: 3 sessions, 4 pushes)</button>
+      <button class="btn" type="button" data-agent="6,8">Lovable (assumed: 6 sessions, 8 pushes)</button></div>
+      <div class="hint">Optional: sessions times pushes fills the pushes per project per day above. The presets are guesses to start from, not what these tools do.</div></div>
+    <div class="field"><div class="fh"><label for="c">Average cost per build</label><input class="num" id="cn" type="number" inputmode="numeric" step="1" aria-label="Average cost per build in cents, as a number"></div><input id="c" type="range" min="1" max="100" value="6"><div class="hint">In cents. Your real number: last month's build cost divided by the number of builds, on your Vercel or Render usage page.</div></div>
+    <div class="field"><div class="fh"><label for="bm">Or: minutes per build</label><input class="num" id="bm" type="text" inputmode="decimal" autocomplete="off" aria-label="Minutes per build"></div><div class="fh"><label for="br">Price per build minute, in cents</label><input class="num" id="br" type="text" inputmode="decimal" autocomplete="off" aria-label="Price per build minute in cents"></div><div class="hint">Optional, for any host that bills build minutes (Vercel, Render, Netlify ...): minutes times cents per minute fills the cost per build above. Take the price per minute from your host's pricing page; this page does not know any price.</div></div>
+    <div class="field"><div class="fh"><label for="d">Deploys by hand per project per day</label><input class="num" id="dn" type="number" inputmode="numeric" step="1" aria-label="Deploys by hand per project per day, as a number"></div><input id="d" type="range" min="1" max="5" value="1"><div class="hint"><label><input type="checkbox" id="dweek"> Per week instead of per day (a deploy on Fridays is 1)</label></div></div>
+    <div class="field"><div class="fh"><label for="w">Working days a month</label><input class="num" id="wn" type="number" inputmode="numeric" step="1" aria-label="Working days a month, as a number"></div><input id="w" type="range" min="5" max="31" value="22"></div>
+    <details class="field" id="real"><summary>Use my real numbers</summary>
+      <p class="hint">Run <code>deploys simulate --json</code> in your terminal and paste what it prints. It is read in this browser and sent nowhere; project names are neither shown nor put into the link.</p>
+      <textarea id="sim" rows="4" spellcheck="false" autocomplete="off" aria-label="Output of deploys simulate --json"></textarea>
+      <button class="btn" id="simbtn" type="button">Take over</button>
+      <p class="hint" id="simsay" role="status"></p></details>
+  </div>
+  <div class="card result">
+    <p class="sr" id="said" aria-live="polite"></p>
+    <div class="hint">You would save about</div>
+    <div class="big" id="save">–</div>
+    <div class="hint">a month (<span id="wd">22</span> working days)</div>
+    <p class="next"><a class="btn primary" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest" target="_blank" rel="noopener">Stop paying this: get Deploy Center (free)</a> <a class="byhand" href="/guides/disable-vercel-auto-deploy/">Or turn auto-deploy off by hand</a></p>
+    <div class="row"><span>With auto-deploy</span><b id="now">–</b></div>
+    <div class="row"><span>Deploying by hand</span><b id="after">–</b></div>
+    <div class="share"><a class="btn" id="tweet" target="_blank" rel="noopener">Share on X</a> <a class="btn" id="bsky" target="_blank" rel="noopener">Share on Bluesky</a> <a class="btn" id="linkedin" target="_blank" rel="noopener">Share on LinkedIn</a> <button class="btn" id="copylink" type="button">Copy link</button> <button class="btn" id="resetbtn" type="button">Reset</button> <button class="btn" id="sharebtn" type="button" hidden>Share …</button> <button class="btn" id="mdbtn" type="button">Copy report (Markdown)</button> <button class="btn" id="csvbtn" type="button">Download CSV</button> <button class="btn" id="pngbtn" type="button">Download picture</button> <button class="btn" id="bossbtn" type="button">Copy text for your team</button></div>
+  </div>
+</div>
+
+<noscript>
+<h2>Three examples without JavaScript</h2>
+<p>The calculator needs JavaScript. These are the same scenarios as the buttons, with 6 cents per build and 22 working days (assumptions, not measurements):</p>
+<table>
+<caption>Three example scenarios</caption>
+<thead><tr><th scope="col">Scenario</th><th scope="col">With auto-deploy</th><th scope="col">Deploying by hand</th><th scope="col">Saving</th></tr></thead>
+<tbody>
+<tr><th scope="row">Solo developer: 3 projects, 5 pushes a day, 1 deploy</th><td>$19.80</td><td>$3.96</td><td>$15.84</td></tr>
+<tr><th scope="row">Small team: 12 projects, 8 pushes a day, 1 deploy</th><td>$126.72</td><td>$15.84</td><td>$110.88</td></tr>
+<tr><th scope="row">Coding agents: 20 projects, 30 pushes a day, 2 deploys</th><td>$792.00</td><td>$52.80</td><td>$739.20</td></tr>
+</tbody>
+</table>
+</noscript>
+
+<h2>How it is calculated</h2>
+<pre tabindex="0" role="region" aria-label="Code example: How it is calculated"><code>with auto-deploy   = projects × pushes per day × cost per build × working days
+deploying by hand  = projects × min(deploys, pushes) × cost per build × working days
+saving             = with auto-deploy − deploying by hand</code></pre>
+<ul>
+  <li><b>22 working days</b> a month as the starting value; you can change it above. Weekend pushes add to the first line. <code>deploys simulate</code> does not use this assumption: it counts the pushes you really made in the last days and scales them to 30 days, so its number can differ from this page.</li>
+  <li><b>One build per project per push.</b> If several projects are connected to one repository, a push builds each of them; count them as separate projects.</li>
+  <li><b>Minutes instead of cents.</b> If your host bills build minutes, enter the minutes of an average build and the price per minute in cents (from the host's pricing page): the page multiplies them into the cost per build and adds <code>m</code> and <code>r</code> to the share link. It works the same for Render, Netlify and any other host; the page itself knows no prices.</li>
+  <li><b>Previews count.</b> Pushes to any branch build a preview on Vercel. Include them, or set the sliders for production only.</li>
+  <li><b>Included allowance is not subtracted.</b> Build minutes included in your plan (for example on Vercel Pro) are not deducted, so the numbers are an upper bound. Use only the part you really pay in the cost per build.</li>
+  <li><b>Nothing leaves your browser.</b> The numbers stay on this page, the output of <code>deploys simulate --json</code> you paste and the picture you download included; the share link only contains the numbers and settings you chose on this page.</li>
+</ul>
+
+<h2>Find your cost per build</h2>
+<ol>
+  <li>On Vercel, open the team's <b>Usage</b> page and read the build cost for the last month. On Render, read the build minutes on the <b>Billing</b> page.</li>
+  <li>Count the builds in the same period in the Deployments list.</li>
+  <li>Divide the cost by the number of builds.</li>
+</ol>
+<p><a href="/">Deploy Center</a> shows the Vercel build spend of the last 7 days and the monthly pace in its window, so you can check the estimate against real numbers.</p>
+
+<div class="note"><p><b>What this does not include.</b> Function, image and bandwidth costs do not change when you deploy less often. Plans that include some build time make the first builds of a month free. The result is an estimate, not a quote.</p></div>
+
+<h2 id="embed">Put the calculator on your own page</h2>
+<p>Copy this into a page, a blog post or a newsletter archive. The calculator runs inside the frame, in the reader's browser, and links back here.</p>
+<pre tabindex="0" role="region" aria-label="Code example: Put the calculator on your own page"><code>&lt;iframe id="dc-calc" src="https://deploycenter.app/vercel-build-cost-calculator/?embed=1"
+  title="Vercel build cost calculator" width="100%" height="620"
+  loading="lazy" allow="clipboard-write; web-share" style="border:0"&gt;&lt;/iframe&gt;
+&lt;script&gt;
+addEventListener("message", function (e) {
+  if (e.origin === "https://deploycenter.app" &amp;&amp; e.data &amp;&amp; e.data.deploycenterCalculatorHeight)
+    document.getElementById("dc-calc").style.height = e.data.deploycenterCalculatorHeight + "px";
+});
+&lt;/script&gt;</code></pre>
+<p>The frame reports its height, so it does not need scroll bars at any width; without the script it stays 620 pixels high. Add <code>&amp;p=12&amp;u=8&amp;c=6&amp;d=1&amp;w=22</code> to start with your own numbers (projects, pushes, cents per build, deploys by hand, working days).
+Some pages remove frames (newsletter archives, for example). This version keeps a link to the calculator:</p>
+<pre tabindex="0" role="region" aria-label="Code example: Put the calculator on your own page (2)"><code>&lt;iframe src="https://deploycenter.app/vercel-build-cost-calculator/?embed=1"
+  title="Vercel build cost calculator" width="100%" height="620"
+  loading="lazy" allow="clipboard-write; web-share" style="border:0"&gt;&lt;/iframe&gt;
+&lt;p&gt;Source: &lt;a href="https://deploycenter.app/vercel-build-cost-calculator/"&gt;Deploy Center cost calculator&lt;/a&gt;&lt;/p&gt;</code></pre>
+<p> A German version: <a href="/de/vercel-build-kosten-rechner/" hreflang="de" lang="de">Vercel-Build-Kosten-Rechner</a>.</p>
+
+<h2 id="faq">Questions</h2>
+  <details><summary>How much does a Vercel build cost?</summary><p>It depends on your plan, the build machine and how long the build runs. Divide last month's build cost on your usage page by the number of builds to get your own number.</p></details>
+  <details><summary>Why compare with deploying by hand?</summary><p>Most pushes do not need to go live on their own. If one deploy at the end of the day ships all of them, you pay for one build instead of one per push.</p></details>
+  <details><summary>Does this work for Render?</summary><p>Yes. The formula is the same; use Render's build minutes and price for the cost per build.</p></details>
+  <details><summary>Is anything sent to a server?</summary><p>No. The calculator runs in your browser. The share button opens a post with your numbers only if you click it.</p></details>
+
+<div class="ctabox">
+  <h2>Pay for one build a day, not one per push.</h2>
+  <p>Deploy Center turns off auto-deploy on Vercel, Render, Netlify, Cloudflare Pages and more in one click, shows what is waiting, and deploys what changed when you decide. Free and open source for macOS.</p>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Download Deploy Center for Mac</a>
+    <a class="btn" href="https://github.com/Pschmetzer/deploy-center-app">View source</a>
+  </div>
+</div>
+
+<div class="related"><h2>Related</h2><ul>
+  <li><a href="/tools/">All tools</a></li>
+  <li><a href="/shutdown-script-generator/">Shut-off script generator</a></li>
+  <li><a href="/guides/disable-vercel-auto-deploy/">Disable Vercel auto-deploy</a></li>
+  <li><a href="/guides/stop-vercel-building-every-push/">Stop Vercel building every push</a></li>
+  <li><a href="/guides/vercel-ignored-build-step/">Vercel Ignored Build Step</a></li>
+  <li><a href="/guides/render-auto-deploy-off/">Turn off Render auto-deploy</a></li>
+  <li><a href="/guides/netlify-stop-builds/">Stop Netlify builds</a></li>
+  <li><a href="/guides/save-build-minutes/">Save build minutes</a></li>
+  <li><a href="/guides/deploy-to-vercel-from-github-actions/">Deploy to Vercel from GitHub Actions</a></li>
+  <li><a href="/guides/cloudflare-pages-stop-builds/">Stop Cloudflare Pages builds</a></li>
+  <li><a href="/guides/aws-amplify-disable-auto-build/">Disable AWS Amplify auto-build</a></li>
+  <li><a href="/guides/digitalocean-app-platform-deploy-on-push/">Stop DigitalOcean App Platform builds</a></li>
+  <li><a href="/guides/coolify-auto-deploy-off/">Coolify: Auto Deploy off</a></li>
+  <li><a href="/guides/roll-back-vercel-render-deployment/">Roll back a Vercel or Render deploy</a></li>
+</ul></div>
+</article></main>
+<p class="embed-credit"><a href="https://deploycenter.app/vercel-build-cost-calculator/" target="_blank" rel="noopener">Vercel build cost calculator · Deploy Center</a></p>
+
+<footer class="site"><div class="wrap">
+  <div class="cols">
+    <div><h2>Guides</h2><ul>
+      <li><a href="/guides/disable-vercel-auto-deploy/">Disable Vercel auto-deploy</a></li>
+      <li><a href="/guides/stop-vercel-building-every-push/">Stop Vercel building every push</a></li>
+      <li><a href="/guides/vercel-ignored-build-step/">Vercel Ignored Build Step</a></li>
+      <li><a href="/guides/render-auto-deploy-off/">Turn off Render auto-deploy</a></li>
+      <li><a href="/guides/netlify-stop-builds/">Stop Netlify builds</a></li>
+      <li><a href="/guides/save-build-minutes/">Save build minutes</a></li>
+      <li><a href="/guides/deploy-to-vercel-from-github-actions/">Deploy to Vercel from GitHub Actions</a></li>
+      <li><a href="/guides/ignored-build-step-or-auto-deploy-off/">Ignored Build Step or auto-deploy off</a></li>
+      <li><a href="/guides/cloudflare-pages-stop-builds/">Stop Cloudflare Pages builds</a></li>
+      <li><a href="/guides/aws-amplify-disable-auto-build/">Disable AWS Amplify auto-build</a></li>
+      <li><a href="/guides/digitalocean-app-platform-deploy-on-push/">Stop DigitalOcean App Platform builds</a></li>
+      <li><a href="/guides/coolify-auto-deploy-off/">Coolify: Auto Deploy off</a></li>
+      <li><a href="/guides/roll-back-vercel-render-deployment/">Roll back a Vercel or Render deploy</a></li>
+      <li><a href="/guides/reduce-vercel-costs/">Reduce Vercel costs</a></li>
+      <li><a href="/guides/auto-fix-failed-vercel-builds-with-claude/">Auto-fix failed builds with Claude</a></li>
+      <li><a href="/guides/deploy-hooks/">Deploy hooks for any host</a></li>
+      <li><a href="/claude-code/">Deploy Center + Claude Code</a></li>
+      <li><a href="/vercel-build-cost-calculator/">Build cost calculator</a></li>
+      <li><a href="/blog/ai-coding-agents-build-bill/">AI coding agents and your build bill</a></li>
+      <li><a href="/guides/">All guides</a></li>
+    </ul></div>
+    <div><h2>Deploy Center</h2><ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/blog/">Blog</a></li>
+      <li><a href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Download for Mac</a></li>
+      <li><a href="https://github.com/Pschmetzer/deploy-center-app">GitHub</a></li>
+      <li><a href="/docs/changelog/">Changelog</a></li>
+      <li><a href="/llms.txt">llms.txt</a></li>
+    </ul></div>
+    <div><h2>Legal</h2><ul>
+      <li><a href="/impressum.html">Impressum</a></li>
+      <li><a href="/privacy.html">Privacy</a></li>
+    </ul></div>
+  </div>
+  <p class="fine">Deploy Center · free and open source (MIT) · not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Koyeb, Northflank, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</p>
+</div></footer>
+<script src="/js/calculator.js" defer></script>
+<script src="/js/site.js" defer></script>
+</body>
+</html>

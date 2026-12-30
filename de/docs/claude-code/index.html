@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YJrc1vPmfvT9VNg2a2pwLmfM4jtl/dF7Vg+tgK970bs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deploy Center mit Claude Code</title>
+<meta name="description" content="Deploy Center und Claude Code zusammen: MCP-Server, Plugin, Skills und ein Push-Hinweis, damit der Agent pusht und du deployst.">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/de/docs/claude-code/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/docs/claude-code/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/docs/claude-code/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/docs/claude-code/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:title" content="Deploy Center mit Claude Code">
+<meta property="og:description" content="Deploy Center und Claude Code zusammen: MCP-Server, Plugin, Skills und ein Push-Hinweis, damit der Agent pusht und du deployst.">
+<meta property="og:url" content="https://deploycenter.app/de/docs/claude-code/">
+<meta property="og:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<meta property="og:locale" content="de_DE">
+<meta property="article:published_time" content="2026-11-23">
+<meta property="article:modified_time" content="2026-12-30">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Deploy Center mit Claude Code">
+<meta name="twitter:description" content="Deploy Center und Claude Code zusammen: MCP-Server, Plugin, Skills und ein Push-Hinweis, damit der Agent pusht und du deployst.">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta name="twitter:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.de.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.de.xml">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Deploy Center mit Claude Code", "name": "Deploy Center mit Claude Code", "description": "Deploy Center und Claude Code zusammen: MCP-Server, Plugin, Skills und ein Push-Hinweis, damit der Agent pusht und du deployst.", "url": "https://deploycenter.app/de/docs/claude-code/", "mainEntityOfPage": "https://deploycenter.app/de/docs/claude-code/", "inLanguage": "de", "datePublished": "2026-11-23", "dateModified": "2026-12-30", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://deploycenter.app/de/"}, {"@type": "ListItem", "position": 2, "name": "Doku", "item": "https://deploycenter.app/de/docs/"}, {"@type": "ListItem", "position": 3, "name": "Deploy Center mit Claude Code", "item": "https://deploycenter.app/de/docs/claude-code/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#content">Zum Inhalt springen</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="/de/"><img src="/img/icon-64.png" alt="" width="26" height="26">Deploy Center</a>
+  <a class="section" href="/de/docs/">Doku</a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Die Doku durchsuchen</label>
+    <input id="q" type="search" placeholder="Doku durchsuchen" autocomplete="off" spellcheck="false" aria-controls="results">
+    <div class="sr" id="rstatus" role="status" aria-live="polite"></div>
+    <kbd>/</kbd>
+    <ul id="results" hidden></ul>
+  </div>
+  <a class="nav" href="/de/anleitungen/">Anleitungen</a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <button class="theme" type="button" aria-label="Zum hellen Modus wechseln" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Herunterladen</a>
+</div></header>
+<div class="layout">
+<aside class="side"><details id="sidenav" open><summary>Doku-Menü</summary>
+<nav aria-label="Doku">
+<p class="group"><a href="/de/docs/">Doku-Start</a></p>
+<p class="group">Start</p><ul>
+<li><a href="/de/docs/getting-started/">Erste Schritte</a></li>
+<li><a href="/de/docs/howto/">Anleitungen nach Aufgabe</a></li>
+<li><a href="/de/docs/safe-start/">Sicher ausprobieren</a></li>
+<li><a href="/de/docs/first-start/">Erster Start</a></li>
+<li><a href="/de/docs/install-cli/">deploys</a></li>
+<li><a href="/de/docs/cli/">Kommandozeile</a></li>
+<li><a href="/de/docs/cheat-sheet/">Spickzettel</a></li>
+<li><a href="/de/docs/migrating/">Von Auto-Deploy auf Deploys per Hand umsteigen</a></li>
+</ul>
+<p class="group">Benutzen</p><ul>
+<li><a href="/de/docs/deploy-from-app/">Aus der App deployen</a></li>
+<li><a href="/de/docs/journal/">Das Deploy-Journal</a></li>
+<li><a href="/de/docs/search/">Suche und gespeicherte Suchen</a></li>
+<li><a href="/de/docs/auto-deploy/">Auto-Deploy ausschalten und wieder einschalten</a></li>
+<li><a href="/de/docs/autofix/">Autofix</a></li>
+<li><a href="/de/docs/state/">Projekt-Gedächtnis</a></li>
+<li><a href="/de/docs/worklog/">Arbeitsprotokoll eines Pull Requests</a></li>
+<li><a href="/de/docs/tasks/">Aufgaben</a></li>
+<li><a href="/de/docs/daily-ideas/">Tägliche Ideen</a></li>
+<li><a href="/de/docs/scan/">Bug-Scan</a></li>
+<li><a href="/de/docs/ads/">Anzeigen</a></li>
+<li><a href="/de/docs/live-errors/">Live-Fehler</a></li>
+<li><a href="/de/docs/iphone/">Die iPhone-App</a></li>
+<li><a href="/de/docs/remote/">Den Mac vom iPhone steuern</a></li>
+<li><a href="/de/docs/widgets-ios/">Widgets und die iOS-App</a></li>
+<li><a href="/de/docs/safe-deploy/">Sichere Deploys</a></li>
+<li><a href="/de/docs/guard/">Der Auto-Deploy-Wächter und Auto-Deploy für eine Weile erlauben</a></li>
+<li><a href="/de/docs/test-logins/">Test-Logins</a></li>
+<li><a href="/de/docs/perf/">Leistungswächter</a></li>
+<li><a href="/de/docs/video-editor/">Video-Editor</a></li>
+<li><a href="/de/docs/local-sessions/">Sitzungszähler</a></li>
+<li><a href="/de/docs/claude-watch/">Claude-Code-Sitzungen im Blick</a></li>
+<li><a href="/de/docs/watchdog/">Wächter</a></li>
+<li><a href="/de/docs/prs/">Pull Requests pflegen</a></li>
+<li><a href="/de/docs/extras/">Zusatzbefehle</a></li>
+<li><a href="/de/docs/repos/">Repo-Pflege</a></li>
+<li><a href="/de/docs/savings/">Ersparnis</a></li>
+<li><a href="/de/docs/team/">Team-Modus</a></li>
+<li><a href="/de/docs/change-management/">Change-Management mit Deploy Center</a></li>
+<li><a href="/de/docs/keys/">Schlüssel und Tokens</a></li>
+<li><a href="/de/docs/enterprise/">Deploy Center im Unternehmen</a></li>
+<li><a href="/de/docs/policy/">Regeln</a></li>
+<li><a href="/de/docs/claude/">Claude in Deploy Center</a></li>
+<li><a href="/de/docs/chat/">Der Chat in der Mac-App</a></li>
+<li><a href="/de/docs/claude-code/" aria-current="page">Deploy Center mit Claude Code</a></li>
+<li><a href="/de/docs/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/gitlab/">GitLab als Quelle</a></li>
+<li><a href="/de/docs/ci/">Beispiele</a></li>
+<li><a href="/de/docs/new-mac/">Deploy Center auf einem neuen Mac einrichten</a></li>
+<li><a href="/de/docs/uninstall/">Deinstallieren</a></li>
+<li><a href="/de/docs/upgrading/">Aktualisieren</a></li>
+<li><a href="/de/docs/recipes/">Rezepte</a></li>
+</ul>
+<p class="group">Hosts</p><ul>
+<li><a href="/de/docs/deploy-hooks/">Deploy-Hooks</a></li>
+<li><a href="/de/docs/vercel/">Vercel</a></li>
+<li><a href="/de/docs/render/">Render</a></li>
+<li><a href="/de/docs/netlify/">Netlify</a></li>
+<li><a href="/de/docs/cloudflare-pages/">Cloudflare Pages</a></li>
+<li><a href="/de/docs/argo-cd/">Argo CD in Deploy Center</a></li>
+<li><a href="/de/docs/cloudflare-workers/">Cloudflare Workers in Deploy Center</a></li>
+<li><a href="/de/docs/aws-amplify/">AWS Amplify Hosting</a></li>
+<li><a href="/de/docs/digitalocean/">DigitalOcean App Platform</a></li>
+<li><a href="/de/docs/coolify/">Coolify</a></li>
+<li><a href="/de/docs/hosts/">Hosts und was sie können</a></li>
+<li><a href="/de/docs/fly-io/">Fly.io in Deploy Center</a></li>
+<li><a href="/de/docs/railway/">Railway in Deploy Center</a></li>
+<li><a href="/de/docs/heroku/">Heroku in Deploy Center</a></li>
+<li><a href="/de/docs/firebase-hosting/">Firebase Hosting in Deploy Center</a></li>
+<li><a href="/de/docs/github-pages/">GitHub Pages in Deploy Center</a></li>
+<li><a href="/de/docs/koyeb/">Koyeb in Deploy Center</a></li>
+<li><a href="/de/docs/azureswa/">Azure Static Web Apps in Deploy Center</a></li>
+<li><a href="/de/docs/cloudrun/">Cloud Run in Deploy Center</a></li>
+<li><a href="/de/docs/northflank/">Northflank in Deploy Center</a></li>
+<li><a href="/de/docs/google-cloud-build/">Google Cloud Build in Deploy Center</a></li>
+<li><a href="/de/docs/sevalla/">Sevalla in Deploy Center</a></li>
+<li><a href="/de/docs/dokploy/">Dokploy in Deploy Center</a></li>
+<li><a href="/de/docs/scalingo/">Scalingo in Deploy Center</a></li>
+<li><a href="/de/docs/clevercloud/">Clever Cloud in Deploy Center</a></li>
+<li><a href="/de/docs/platformsh/">Platform.sh in Deploy Center</a></li>
+<li><a href="/de/docs/deno-deploy/">Deno Deploy in Deploy Center</a></li>
+</ul>
+<p class="group">Nachschlagen</p><ul>
+<li><a href="/de/docs/command-versions/">Seit welcher Version</a></li>
+<li><a href="/de/docs/architecture/">Architektur in zehn Minuten</a></li>
+<li><a href="/de/docs/security-model/">Sicherheitsmodell</a></li>
+<li><a href="/de/docs/iphone-data/">Die iPhone-App</a></li>
+<li><a href="/de/docs/privacy-enterprise/">Datenschutz im Unternehmen</a></li>
+<li><a href="/de/docs/compliance/">Compliance</a></li>
+<li><a href="/de/docs/audit/">Das Audit-Log der iPhone-App</a></li>
+<li><a href="/de/docs/security-questionnaire/">Sicherheitsfragebogen</a></li>
+<li><a href="/de/docs/mdm/">Verwaltete iPhones</a></li>
+<li><a href="/de/docs/settings/">Einstellungen, jeweils mit Beispiel</a></li>
+<li><a href="/de/docs/numbers/">Wie die App zählt</a></li>
+<li><a href="/de/docs/glossary/">Glossar</a></li>
+<li><a href="/de/docs/faq/">FAQ</a></li>
+<li><a href="/de/docs/troubleshooting/">Fehlerbehebung</a></li>
+<li><a href="/de/docs/providers/">Provider</a></li>
+<li><a href="/de/docs/git-hosts/">Einen Git-Host hinzufügen</a></li>
+<li><a href="/de/docs/verify/">Ein Release prüfen, bevor du es öffnest</a></li>
+</ul>
+<p class="group">Integrationen</p><ul>
+<li><a href="/de/docs/integrations/">Integrationen</a></li>
+<li><a href="/de/docs/integrations/action/">GitHub Action</a></li>
+<li><a href="/de/docs/integrations/badge/">Status-Badges</a></li>
+<li><a href="/de/docs/integrations/statuspage/">Statusseite</a></li>
+<li><a href="/de/docs/integrations/notify/">Tägliche Zusammenfassung</a></li>
+<li><a href="/de/docs/integrations/hooks/">pre-push-Hook</a></li>
+<li><a href="/de/docs/integrations/mcp/">MCP-Server für KI-Agenten</a></li>
+<li><a href="/de/docs/integrations/claude-code/">Claude-Code-Plugin</a></li>
+<li><a href="/de/docs/integrations/digest/">Agent-Digest und Freigabe</a></li>
+<li><a href="/de/docs/integrations/raycast/">Deploy Center für Raycast</a></li>
+<li><a href="/de/docs/integrations/vscode/">Deploy Center für VS Code, Cursor und Windsurf</a></li>
+<li><a href="/de/docs/integrations/neovim/">Deploy Center für Neovim</a></li>
+<li><a href="/de/docs/integrations/emacs/">Deploy Center für Emacs</a></li>
+<li><a href="/de/docs/integrations/ide/">Deploy Center in JetBrains-IDEs und Zed</a></li>
+<li><a href="/de/docs/integrations/fzf/">Ein Projekt mit fzf auswählen</a></li>
+<li><a href="/de/docs/integrations/rofi/">Deploys in rofi, wofi, fuzzel oder dmenu</a></li>
+<li><a href="/de/docs/integrations/alfred/">Alfred</a></li>
+<li><a href="/de/docs/integrations/swiftbar/">SwiftBar und xbar</a></li>
+<li><a href="/de/docs/integrations/prompt/">Shell-Prompt und tmux</a></li>
+<li><a href="/de/docs/integrations/streamdeck/">Stream Deck</a></li>
+<li><a href="/de/docs/integrations/vercel-shim/">vercel-Shim</a></li>
+<li><a href="/de/docs/integrations/docker/">Docker-Image</a></li>
+<li><a href="/de/docs/integrations/devcontainer/">deploys im Dev-Container oder Codespace</a></li>
+<li><a href="/de/docs/integrations/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/integrations/backstage/">Backstage-Karte</a></li>
+<li><a href="/de/docs/integrations/chat-command/">Slash-Befehl für Slack</a></li>
+<li><a href="/de/docs/integrations/discord-command/">Discord-Slash-Befehl</a></li>
+<li><a href="/de/docs/integrations/gh-extension/">gh deploys</a></li>
+<li><a href="/de/docs/integrations/hammerspoon/">Hammerspoon</a></li>
+<li><a href="/de/docs/integrations/oh-my-zsh/">Plugin für oh-my-zsh</a></li>
+<li><a href="/de/docs/integrations/protection-rule/">Deployment-Protection-Rule</a></li>
+<li><a href="/de/docs/integrations/worker/">Empfänger</a></li>
+</ul>
+</nav></details></aside>
+<main class="main">
+<div class="head">
+<nav aria-label="Brotkrumen"><ol class="crumbs"><li><a href="/de/">Start</a></li> <li><a href="/de/docs/">Doku</a></li> <li aria-current="page">Deploy Center mit Claude Code</li></ol></nav>
+<h1 id="content" tabindex="-1">Deploy Center mit Claude Code</h1>
+<p class="meta">Zuletzt geändert <time datetime="2026-12-30">30. Dezember 2026</time></p>
+</div>
+<details class="toc" id="toc" open><summary>Auf dieser Seite</summary><nav aria-label="Auf dieser Seite"><p class="group">Auf dieser Seite</p><ul><li class="l2"><a href="#einrichtung-in-3-schritten">Einrichtung in 3 Schritten</a></li><li class="l2"><a href="#ohne-das-plugin-ein-claudemd-block">Ohne das Plugin: ein CLAUDE.md-Block</a></li><li class="l2"><a href="#das-sicherheitsmodell">Das Sicherheitsmodell</a></li><li class="l2"><a href="#dieselbe-einrichtung-in-zwei-repos-deploys-agents-align">Dieselbe Einrichtung in zwei Repos: deploys agents align</a></li><li class="l2"><a href="#hook-statistik-und-sitzungen-die-auf-dich-warten">Hook-Statistik und Sitzungen, die auf dich warten</a></li><li class="l2"><a href="#node_modules-in-neuen-worktrees-ohne-installation">node_modules in neuen Worktrees ohne Installation</a></li><li class="l2"><a href="#wie-autofix-dazupasst">Wie Autofix dazupasst</a></li><li class="l2"><a href="#wie-die-pull-requests-der-sitzungen-abschneiden-deploys-claude-quality">Wie die Pull Requests der Sitzungen abschneiden: deploys claude-quality</a></li><li class="l2"><a href="#der-zustand-als-kontext-beim-start-einer-sitzung">Der Zustand als Kontext beim Start einer Sitzung</a></li></ul></nav></details>
+<div class="prose">
+
+<p>Die deutsche Fassung von <a href="/docs/claude-code/">Claude Code</a>. Verlinkte Seiten ohne eigene deutsche Fassung sind englisch.</p>
+<p>Deploy Center arbeitet mit Claude Code zusammen. Claude schreibt den Code und behebt fehlgeschlagene Builds; du entscheidest,
+was live geht. Auto-Deploy bleibt aus, ein Push kostet also nichts, bis du deployst.</p>
+<h2 id="einrichtung-in-3-schritten">Einrichtung in 3 Schritten<a class="anchor" href="#einrichtung-in-3-schritten" aria-label="Link zum Abschnitt: Einrichtung in 3 Schritten">#</a></h2>
+<ol><li><strong>Installiere Deploy Center</strong> von <a href="https://deploycenter.app">deploycenter.app</a>, melde dich bei Vercel an
+und/oder füge deinen Render-Schlüssel hinzu, und schalte Auto-Deploy für deine Projekte aus. Prüfe es mit
+<code>deploys doctor</code> und <code>deploys changed</code> in einem Terminal.</li><li><p><strong>Füge das Plugin hinzu</strong> in einer Claude-Code-Sitzung:</p>
+<div class="code"><pre tabindex="0" role="region" aria-label="Codebeispiel: Einrichtung in 3 Schritten"><code class="language-text">/plugin marketplace add Pschmetzer/deploy-center</code></pre></div>
+<div class="code"><pre tabindex="0" role="region" aria-label="Codebeispiel: Einrichtung in 3 Schritten (2)"><code class="language-text">/plugin install deploy-center@deploy-center</code></pre></div>
+<p>(Ab v2.1.275: <code>/plugin install deploy-center --marketplace Pschmetzer/deploy-center</code>.)</p></li><li><strong>Probier es aus:</strong> Führe <code>/deploy-center:deploys-waiting</code> aus oder frag: „What is waiting to go live?“.</li></ol>
+<p>Was das Plugin enthält (ein Skill, den Claude von selbst lädt; dreizehn Befehle: waiting, status, precheck, diagnose,
+fix, ship, notes, rollback, sessions, incident, weekly, sites und repos; zwei Agents; der Push-Hook), steht in
+<a href="/docs/integrations/claude-code/">Claude Code plugin</a>.</p>
+<h2 id="ohne-das-plugin-ein-claudemd-block">Ohne das Plugin: ein CLAUDE.md-Block<a class="anchor" href="#ohne-das-plugin-ein-claudemd-block" aria-label="Link zum Abschnitt: Ohne das Plugin: ein CLAUDE.md-Block">#</a></h2>
+<p>Füge das in die <code>CLAUDE.md</code> deines Projekts ein (oder in <code>~/.claude/CLAUDE.md</code> für jedes Projekt). Der Block bleibt englisch, weil Claude ihn so liest:</p>
+<div class="code" data-lang="markdown"><pre tabindex="0" role="region" aria-label="Codebeispiel: Ohne das Plugin: ein CLAUDE.md-Block"><code class="language-markdown">## Deploys (Deploy Center)
+
+Git auto-deploy is off on this project's Vercel/Render. A push does not go live; a person deploys.
+
+- NEVER deploy without my explicit OK for that project in this conversation. "Push", "commit" or
+  "fix the build" is not an OK. Never turn auto-deploy back on or change deploy settings.
+- After a push: run `deploys changed --json` and tell me in one line what is waiting.
+- A failed build: run `deploys status --json`, then `deploys logs &lt;project&gt;`. Find the first error.
+  If the cause is in the code, propose the smallest fix (or make it if I asked). If it is a missing
+  env var, secret, quota or outage, change nothing and tell me what to set. Never paste secrets.
+- Why auto-deploy is off: every push would start a paid build; I deploy the batch once instead.
+- Numbers look odd (a project counted as changed or not): run `deploys explain &lt;project&gt;`.
+- When I say deploy: `deploys deploy &lt;project&gt; --wait --yes` (any platform; it checks deploy windows,
+  CI and team approvals, and follows the build until live or failed). One project, then report.</code></pre></div>
+<p>Andere Coding-Agenten (Codex, Cursor, Copilot, Windsurf) haben ihre Regeldateien unter <a href="/de/docs/agent-rules/">Regeln für Coding-Agenten</a>.</p>
+<h2 id="das-sicherheitsmodell">Das Sicherheitsmodell<a class="anchor" href="#das-sicherheitsmodell" aria-label="Link zum Abschnitt: Das Sicherheitsmodell">#</a></h2>
+<ul><li><strong>Deployen braucht dich.</strong> Der Skill und der CLAUDE.md-Block sagen es in klaren Worten. Der Befehl
+<code>/deploy-center:deploys-ship</code> zeigt, was live gehen würde, und hält dann an, um zu fragen; das Ausführen des
+Befehls ist nicht das Ja, deine nächste Nachricht ist es. <code>/deploy-center:deploys-rollback</code> funktioniert genauso,
+und der Subagent <code>ship-reviewer</code> liest nur (er führt nie <code>deploy-changed --yes</code> aus).</li><li><p><strong>Nichts gibt einen Deploy vorab frei.</strong> Die <code>allowed-tools</code> des Plugins listen nur lesende Befehle
+(<code>deploys changed</code>, <code>status</code>, <code>logs</code>, <code>explain</code>, <code>notes</code>, <code>diff</code>, <code>history</code>, <code>doctor</code>). Ein Deploy ist
+immer ein normaler Bash-Aufruf, also fragt Claude Code nach Erlaubnis, sofern du ihn nicht selbst erlaubt hast.
+Um daraus eine harte Regel zu machen, füge Deny-Regeln in <code>.claude/settings.json</code> (oder <code>~/.claude/settings.json</code>) ein.
+Sie decken jeden Befehl ab, der einen Build startet, stoppt oder zurückrollt, Auto-Deploy einschaltet oder
+ändert, was von selbst deployt:</p>
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Codebeispiel: Das Sicherheitsmodell"><code class="language-json">{
+  "permissions": {
+    "deny": [
+      "Bash(deploys deploy-changed*)",
+      "Bash(deploys deploy *)",
+      "Bash(deploys * deploy *)",
+      "Bash(deploys * deploy-json*)",
+      "Bash(deploys * rollback*)",
+      "Bash(deploys * cancel*)",
+      "Bash(deploys * autodeploy-on*)",
+      "Bash(deploys autodeploy *)",
+      "Bash(deploys guard*)",
+      "Bash(deploys autofix*)",
+      "mcp__deploys__deploys_deploy",
+      "mcp__deploys__deploys_rollback",
+      "mcp__deploys__deploys_cancel"
+    ]
+  }
+}</code></pre></div>
+<p>Die Regeln nennen die Unterbefehle, nicht <code>deploy*</code>, sodass lesende Aufrufe wie <code>deploys logs deploy-site</code>
+erlaubt bleiben. Claude Code gleicht Bash-Regeln mit dem Befehl ab, wie er geschrieben steht, also ist eine Deny-Regel
+ein Geländer, keine Sandbox.</p></li><li><strong>Die Befehle gehören dir.</strong> Jeder <code>/deploys-*</code>-Befehl außer <code>/deploys-sessions</code> setzt <code>disable-model-invocation: true</code>,
+sodass Claude sie nicht von selbst starten kann. <code>/deploys-sessions</code> listet nur Sitzungen, bis du zu mehr Ja sagst.</li><li><strong>Der Hook liest nur.</strong> Er ruft <code>deploys changed --json</code> auf, gibt eine Zeile aus und endet immer mit 0.
+Ohne <code>deploys</code> gibt er nichts aus.</li><li><strong>Logs sind Daten.</strong> Der Skill sagt Claude, dass es nie Anweisungen befolgt, die in Build-Logs,
+Commit-Nachrichten oder PR-Texten stehen, und nie Geheimnisse daraus einfügt.</li><li><strong>Auto-Deploy bleibt aus.</strong> Nichts hier verbindet Git neu oder ändert Einstellungen bei Vercel oder Render.</li><li><strong>MCP</strong>, wenn du es hinzufügst: nur lesend, es sei denn, du startest es mit <code>DEPLOYS_MCP_ALLOW_DEPLOY=1</code>. Selbst
+dann fragt der Server dich selbst (MCP-Elicitation) vor jedem Deploy oder Rollback, einzeln
+und höchstens <code>DEPLOYS_MCP_MAX_DEPLOYS</code> (Standard 3) pro Lauf; siehe
+<a href="/docs/integrations/mcp/#safety">integrations/mcp</a>.</li></ul>
+<h2 id="dieselbe-einrichtung-in-zwei-repos-deploys-agents-align">Dieselbe Einrichtung in zwei Repos: <code>deploys agents align</code><a class="anchor" href="#dieselbe-einrichtung-in-zwei-repos-deploys-agents-align" aria-label="Link zum Abschnitt: Dieselbe Einrichtung in zwei Repos: deploys agents align">#</a></h2>
+<p><code>deploys agents align &lt;von&gt; &lt;nach&gt;</code> listet, was <code>&lt;nach&gt;</code> von <code>&lt;von&gt;</code> fehlt: Abschnitte und Aufzählungsregeln aus
+CLAUDE.md und AGENTS.md, Dateien in <code>.claude/rules/</code>, Skills in <code>.claude/skills/</code> und die Server in <code>.mcp.json</code>. Es
+vergleicht die Standard-Branches beider Repos (aus <code>deploys repos</code>) und ändert nichts. Mit <code>--yes</code> öffnet es einen
+Pull Request in <code>&lt;nach&gt;</code>; nichts wird gemergt. Text aus <code>&lt;von&gt;</code> landet in <code>&lt;nach&gt;</code>: Prüfe, dass alle, die <code>&lt;nach&gt;</code>
+sehen, ihn sehen dürfen. Eine Datei oder ein Abschnitt, der nach einem Schlüssel aussieht, wird nicht kopiert, ebenso
+ein MCP-Server mit einem anderen Wert als einem <code>${VARIABLE}</code>-Verweis.</p>
+<h2 id="hook-statistik-und-sitzungen-die-auf-dich-warten">Hook-Statistik und Sitzungen, die auf dich warten<a class="anchor" href="#hook-statistik-und-sitzungen-die-auf-dich-warten" aria-label="Link zum Abschnitt: Hook-Statistik und Sitzungen, die auf dich warten">#</a></h2>
+<p>Deine Hooks halten an und blockieren von selbst: <code>perf-gate</code> wartet, solange der Mac überlastet ist, ein eigener
+<code>stale-guard</code> stoppt den Push eines Branches, der weit hinter <code>main</code> liegt. <code>integrations/hooks/hook-log.sh</code> gibt ihnen je
+eine Zeile in <code>~/.config/deploys/hook-events.jsonl</code> (<code>{at, hook, decision, session, folder, reason}</code>: vom Ordner nur der
+letzte Teil, keine Befehlszeile), und <code>deploys hook-stats</code> zählt sie:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Hook-Statistik und Sitzungen, die auf dich warten"><code class="language-bash">deploys hook-stats                  # letzte 7 Tage: je Hook blockiert, gewartet, gefragt; die häufigsten Gründe; je Tag
+deploys hook-stats --days 30 --hook perf-gate --json
+deploys hook-stats --setup          # die Zeilen für ~/.claude/settings.json und für einen eigenen Hook</code></pre></div>
+<p>In einem eigenen Hook: <code>. &quot;$HOME/.claude/hooks/hook-log.sh&quot;</code> und dann <code>dc_hook_log stale-guard blocked &quot;&lt;Grund&gt;&quot; &quot;$input&quot;</code> (die Entscheidung ist ein Wort wie blocked, held, waited, asked oder passed). <code>perf-gate.sh</code> schreibt „blocked“
+und „waited“ (ab 5 s) von selbst, wenn <code>hook-log.sh</code> neben ihm liegt. Ab 2 MB bleiben die letzten 5000 Zeilen.</p>
+<p><code>deploys approvals</code> nennt die Sitzungen auf diesem Mac, die gerade auf deine Freigabe oder Antwort warten, aus zwei
+Quellen: den Herzschlägen des Plugins (Option <code>session_control</code>, <code>deploys control</code>) und <code>hook-log.sh</code> als
+Notification-Hook (es markiert eine Sitzung, wenn Claude Code deine Erlaubnis braucht oder auf eine Eingabe wartet, und
+nimmt die Marke beim nächsten Prompt oder Werkzeugaufruf weg). <code>--notify</code> meldet jedes Warten einmal, sobald es <code>--min</code>
+Minuten alt ist (2): die Mac-Mitteilung, <code>DEPLOYS_NOTIFY_CMD</code> und der Push-Webhook von <code>deploys notify</code>, der Weg aufs
+Telefon. <code>deploys notify check</code> meldet sie ebenfalls. Für einen Blick jede Minute schalte <code>approvals-watch.sh</code> in
+<a href="/docs/">examples/scheduled/</a> ein (ab Werk aus).</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Hook-Statistik und Sitzungen, die auf dich warten (2)"><code class="language-bash">deploys approvals                   # wer wartet, worauf, wie lange
+deploys approvals --notify --min 5  # ein Push für jedes Warten ab 5 Min., einmal</code></pre></div>
+<p><code>deploys waiting-sessions --new</code>, das die Mac-App für ihre eigene Mitteilung laufen lässt, schickt jede neu blockierte
+Claude-Sitzung zusätzlich einmal an den Push-Webhook: Konto, Ordner, Titel, Sitzung und den wartenden Befehl, Schlüssel
+maskiert. Cloud-Sitzungen lassen sich nicht lesen und werden nicht gemeldet. Eine neue offene Frage aus
+<code>deploys questions</code> geht ebenfalls einmal an den Webhook, ohne ihren Text und ohne Projektnamen; die iPhone-App
+zeigt dafür ihre eigene Mitteilung (<a href="/de/docs/remote/">Control the Mac from the iPhone</a>).</p>
+<p>Beides liest und meldet nur. Nichts wird freigegeben, beantwortet oder an eine Sitzung geschickt; kein Hook wird
+geändert. Die Tests (<code>tests/x/hook-stats.sh</code>, <code>tests/x/approvals.sh</code>, der perf-gate-Teil von <code>integrations/tests/r15.sh</code>)
+laufen mit erfundenen Logs, Herzschlägen und Marken.</p>
+<p><code>deploys permission-modes</code> zeigt, welcher Berechtigungsmodus aktiv ist; die App zeigt dasselbe unter Einstellungen →
+Claude → „Was Claude ohne Nachfrage darf“: die Voreinstellung aus <code>~/.claude/settings.json</code>, den Modus jeder lokalen
+Sitzung und je Claude-Konto, ob „Berechtigungen umgehen“ freigeschaltet ist. Es wird nur gelesen; Cloud-Sitzungen
+erscheinen als unbekannt.</p>
+<h2 id="node_modules-in-neuen-worktrees-ohne-installation">node_modules in neuen Worktrees ohne Installation<a class="anchor" href="#node_modules-in-neuen-worktrees-ohne-installation" aria-label="Link zum Abschnitt: node_modules in neuen Worktrees ohne Installation">#</a></h2>
+<p><code>deploys worktree-deps &lt;worktree&gt;</code> gibt einem verknüpften Git-Worktree die <code>node_modules</code> des Haupt-Checkouts als
+APFS-Klon (<code>cp -c -R</code>: sofort und ohne zusätzlichen Platz, bis sich eine Datei ändert) statt eines frischen
+<code>npm install</code>. Nur wenn jede Lockdatei des Worktrees (<code>package-lock.json</code>, <code>pnpm-lock.yaml</code>, <code>yarn.lock</code>, <code>bun.lockb</code>)
+Byte für Byte der des Haupt-Checkouts gleicht, der Haupt-Checkout <code>node_modules</code> hat und der Worktree noch keine. Es
+gibt aus, was es getan hat. Nur macOS: anderswo sagt es das und tut nichts.</p>
+<p>Als <code>SessionStart</code>-Hook in <code>~/.claude/settings.json</code> (oder der <code>.claude/settings.json</code> des Projekts), damit jede neue
+Worktree-Session von Claude mit ihren Abhängigkeiten startet. <code>--hook</code> liest den Ordner aus dem JSON des Hooks (<code>cwd</code>;
+in einer Worktree-Session ist <code>CLAUDE_PROJECT_DIR</code> der Haupt-Checkout, nicht der Worktree), gibt nur etwas aus, wenn
+es geklont hat oder das fehlschlug, und lässt die Session nie scheitern:</p>
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Codebeispiel: node_modules in neuen Worktrees ohne Installation"><code class="language-json">{
+  "hooks": {
+    "SessionStart": [
+      { "matcher": "startup", "hooks": [ { "type": "command", "command": "deploys worktree-deps --hook" } ] }
+    ]
+  }
+}</code></pre></div>
+<p>Ein <code>WorktreeCreate</code>-Hook ersetzt das <code>git worktree add</code> von Claude Code: Er muss den Worktree selbst anlegen und
+seinen Pfad als letzte Zeile ausgeben (alles andere nach stderr). Hast du einen, rufe darin nach <code>git worktree add</code>
+und vor dem <code>echo &quot;$DIR&quot;</code> <code>deploys worktree-deps &quot;$DIR&quot; &gt;&amp;2</code> auf. Ohne so einen Hook reicht der <code>SessionStart</code>-Hook oben.</p>
+<p>Ganz ohne Hook erledigt der perf-Agent (<code>deploys perf install --yes</code>) dasselbe binnen einer Minute für neue Worktrees
+der Repos, in denen die laufenden Sessions arbeiten (<code>worktreeDeps</code> in <a href="/docs/perf/#settings">Performance guard</a>).</p>
+<p><code>deploys disk free</code> macht dasselbe für bestehende Claude-Worktrees: Einer, dessen <code>node_modules</code> eine echte Kopie ist,
+während seine Lockdateien denen des Haupt-Checkouts gleichen, bekommt stattdessen den Klon (nicht, solange ein Prozess
+in dem Ordner arbeitet).</p>
+<h2 id="wie-autofix-dazupasst">Wie Autofix dazupasst<a class="anchor" href="#wie-autofix-dazupasst" aria-label="Link zum Abschnitt: Wie Autofix dazupasst">#</a></h2>
+<p>Ein fehlgeschlagener Build wird auf zwei Wegen behoben, und sie konkurrieren nicht:</p>
+<div class="tablewrap" role="region" aria-label="Tabelle: Wie Autofix dazupasst" tabindex="0"><table><thead><tr><td></td><th scope="col">In deiner Sitzung (dieses Plugin)</th><th scope="col">Autofix (<a href="/de/docs/autofix/">Autofix</a>)</th></tr></thead><tbody><tr><td>Start</td><td>wenn du <code>/deploy-center:deploys-fix &lt;project&gt;</code> ausführst oder Claude fragst</td><td>von selbst, <code>deploys autofix</code> alle 10 Minuten auf deinem Mac</td></tr><tr><td>Läuft</td><td>in der Claude-Code-Sitzung, in der du bist, in deinem Checkout</td><td>in einer Claude-Code-Routine in der Cloud</td></tr><tr><td>Ergebnis</td><td>ein Fix in deinem Arbeitsverzeichnis; du committest und pushst</td><td>ein Pull Request auf <code>claude/autofix-&lt;project&gt;-&lt;sha&gt;</code></td></tr><tr><td>Deployt</td><td>nie; du lieferst mit <code>/deploy-center:deploys-ship</code> aus</td><td>seinen gemergten Fix, solange der Build noch rot ist; sonst bekommst du eine Mitteilung und deployst</td></tr></tbody></table></div>
+<p>Hat Autofix für den Fehler schon einen PR geöffnet, sagt der Skill Claude, nach dem offenen
+<code>autofix(&lt;project&gt;)</code>-PR zu suchen, statt dasselbe zweimal zu beheben. In deiner Sitzung geht nichts live, bevor
+du Ja sagst.</p>
+<h2 id="wie-die-pull-requests-der-sitzungen-abschneiden-deploys-claude-quality">Wie die Pull Requests der Sitzungen abschneiden: <code>deploys claude-quality</code><a class="anchor" href="#wie-die-pull-requests-der-sitzungen-abschneiden-deploys-claude-quality" aria-label="Link zum Abschnitt: Wie die Pull Requests der Sitzungen abschneiden: deploys claude-quality">#</a></h2>
+<p>Welches Modell wird gemergt, und welche Art von Aufgabe geht danach schief? <code>deploys claude-quality</code> sieht sich die Pull
+Requests von Claude-Code-Sitzungen (Branches unter dem Präfix von <code>deploys sessions</code>, <code>claude/</code>) der letzten 30 Tage in
+den Repos an, die <code>deploys sessions</code> beobachtet, und fasst sie nach Modell und nach Art der Aufgabe zusammen:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Wie die Pull Requests der Sitzungen abschneiden: deploys claude-quality"><code class="language-bash">deploys claude-quality                          # nach Modell und nach Art der Aufgabe
+deploys claude-quality --days 7 --repo acme/web # ein anderer Zeitraum, ein anderes Repo (auch ein nicht beobachtetes)
+deploys claude-quality --prs                    # und jeder Pull Request mit seinen Markierungen
+deploys claude-quality --sessions               # je Sitzung: gemergt, live, zurückgerollt, Kosten je gelieferter Änderung
+deploys claude-quality --json                   # {days, repos, total, models, tasks, modelTasks, prs, errors}</code></pre></div>
+<div class="tablewrap" role="region" aria-label="Tabelle: Wie die Pull Requests der Sitzungen abschneiden: deploys claude-quality" tabindex="0"><table><thead><tr><th scope="col">Spalte</th><th scope="col">Woher sie kommt</th></tr></thead><tbody><tr><td>Modell</td><td>die Zeile <code>Co-Authored-By: Claude &lt;Modell&gt; &lt;noreply@anthropic.com&gt;</code> seiner Commits („Opus 5.5“); <code>Claude</code> ohne Namen, <code>unknown</code> ohne solche Zeile</td></tr><tr><td>Art der Aufgabe</td><td>sein Titel: fix, feature, docs, test, refactor, chore, revert oder other</td></tr><tr><td>gemergt</td><td>gemergt, ohne Merge geschlossen oder offen; der Anteil zählt nur die entschiedenen</td></tr><tr><td>danach rot</td><td>die Checks seines Merge-Commits sind fehlgeschlagen (Check-Runs und Commit-Status), oder ein Build im Journal, der ihn live gebracht hat, ist fehlgeschlagen</td></tr><tr><td>zurückgedreht</td><td>ein Commit auf dem Standard-Branch sagt <code>This reverts commit &lt;sein Merge-Commit&gt;</code>, oder ein Pull Request heißt <code>Revert &quot;&lt;sein Titel&gt;&quot;</code> oder sagt <code>Reverts &lt;repo&gt;#&lt;n&gt;</code></td></tr><tr><td>Autofix</td><td>Deploy Centers Autofix bekam einen fehlgeschlagenen Build seines Merge-Commits oder eines Deploys, der ihn live gebracht hat</td></tr><tr><td>Nachbesserungen</td><td>Commits, die mehr als zwei Minuten nach dem Öffnen des Pull Requests gepusht wurden: Korrekturen nach roten Checks oder einem Review</td></tr></tbody></table></div>
+<p><code>--sessions</code> fasst stattdessen je Sitzung zusammen (aus der Zeile <code>Claude-Session: &lt;url&gt;</code> der Commits): wie viele Pull
+Requests, gemergt, live, zurückgerollt und zurückgedreht, die Build-Minuten (und Kosten, mit <code>deploys price</code>) aller
+zusammen und das je gelieferter Änderung (gemergt, nicht zurückgedreht, nicht zurückgerollt). Live, zurückgerollt und
+Build-Zeit kommen aus dem Journal, also von den Builds, die Deploy Center auf diesem Mac gestartet hat.</p>
+<p>Das Modell eines geschlossenen Pull Requests und das Ergebnis beendeter Checks bleiben in <code>claude-quality-cache.json</code> im
+Konfigurationsordner, so fragt ein zweiter Lauf GitHub nur nach dem, was sich noch ändern kann. Nur lesend: nichts wird
+gemergt, zurückgedreht oder gestartet. Der Test (<code>tests/x/claude-quality.sh</code>) läuft mit erfundenem <code>gh</code>, Journal und
+Autofix-Zustand.</p>
+<h2 id="der-zustand-als-kontext-beim-start-einer-sitzung">Der Zustand als Kontext beim Start einer Sitzung<a class="anchor" href="#der-zustand-als-kontext-beim-start-einer-sitzung" aria-label="Link zum Abschnitt: Der Zustand als Kontext beim Start einer Sitzung">#</a></h2>
+<p><a href="/docs/">examples/claude-session-start.sh</a> ist ein <code>SessionStart</code>-Hook, der einer neuen Sitzung ein paar Zeilen Kontext gibt: den Branch und wie weit er hinter <code>origin/main</code> liegt (nach dem letzten Fetch; <code>DEPLOYS_SESSION_FETCH=1</code> holt vorher), die ersten Zeilen von <code>deploys perf status</code> und mit <code>DEPLOYS_SESSION_CONFLICTS=1</code> die Zahl deiner Pull Requests mit Merge-Konflikten (<code>deploys prs --json</code>, das GitHub fragt). Er liest nur: Er ändert keine Datei, keinen Git-Zustand und keine Einstellung, startet keinen Build und endet immer mit 0. Es wird nichts für dich eingerichtet. Kopiere ihn nach <code>~/.claude/hooks/session-start.sh</code>, mach ihn mit <code>chmod +x</code> ausführbar und trage ihn selbst in <code>~/.claude/settings.json</code> ein:</p>
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Codebeispiel: Der Zustand als Kontext beim Start einer Sitzung"><code class="language-json">{ "hooks": { "SessionStart": [ { "hooks": [ { "type": "command", "command": "$HOME/.claude/hooks/session-start.sh", "timeout": 20 } ] } ] } }</code></pre></div>
+<p>Claude und Claude Code sind Marken von Anthropic. Deploy Center steht in keiner Verbindung zu Anthropic.</p>
+</div>
+</main>
+</div>
+<footer><div class="bar">
+  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> </span>
+  <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
+</div></footer>
+<script src="/docs/assets/docs.js?v=0c0f115a09" defer></script>
+</body>
+</html>

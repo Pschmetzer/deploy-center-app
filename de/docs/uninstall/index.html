@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YJrc1vPmfvT9VNg2a2pwLmfM4jtl/dF7Vg+tgK970bs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deinstallieren · Deploy Center Doku</title>
+<meta name="description" content="Deinstallieren: was bleibt, wo Keys und Einstellungen liegen, wie du Auto-Deploy zurückholst und Zugänge widerrufst.">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/de/docs/uninstall/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/docs/uninstall/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/docs/uninstall/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/docs/uninstall/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:title" content="Deinstallieren">
+<meta property="og:description" content="Deinstallieren: was bleibt, wo Keys und Einstellungen liegen, wie du Auto-Deploy zurückholst und Zugänge widerrufst.">
+<meta property="og:url" content="https://deploycenter.app/de/docs/uninstall/">
+<meta property="og:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<meta property="og:locale" content="de_DE">
+<meta property="article:published_time" content="2026-11-23">
+<meta property="article:modified_time" content="2026-12-30">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Deinstallieren">
+<meta name="twitter:description" content="Deinstallieren: was bleibt, wo Keys und Einstellungen liegen, wie du Auto-Deploy zurückholst und Zugänge widerrufst.">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta name="twitter:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.de.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.de.xml">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Deinstallieren", "name": "Deinstallieren", "description": "Deinstallieren: was bleibt, wo Keys und Einstellungen liegen, wie du Auto-Deploy zurückholst und Zugänge widerrufst.", "url": "https://deploycenter.app/de/docs/uninstall/", "mainEntityOfPage": "https://deploycenter.app/de/docs/uninstall/", "inLanguage": "de", "datePublished": "2026-11-23", "dateModified": "2026-12-30", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://deploycenter.app/de/"}, {"@type": "ListItem", "position": 2, "name": "Doku", "item": "https://deploycenter.app/de/docs/"}, {"@type": "ListItem", "position": 3, "name": "Deinstallieren", "item": "https://deploycenter.app/de/docs/uninstall/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#content">Zum Inhalt springen</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="/de/"><img src="/img/icon-64.png" alt="" width="26" height="26">Deploy Center</a>
+  <a class="section" href="/de/docs/">Doku</a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Die Doku durchsuchen</label>
+    <input id="q" type="search" placeholder="Doku durchsuchen" autocomplete="off" spellcheck="false" aria-controls="results">
+    <div class="sr" id="rstatus" role="status" aria-live="polite"></div>
+    <kbd>/</kbd>
+    <ul id="results" hidden></ul>
+  </div>
+  <a class="nav" href="/de/anleitungen/">Anleitungen</a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <button class="theme" type="button" aria-label="Zum hellen Modus wechseln" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Herunterladen</a>
+</div></header>
+<div class="layout">
+<aside class="side"><details id="sidenav" open><summary>Doku-Menü</summary>
+<nav aria-label="Doku">
+<p class="group"><a href="/de/docs/">Doku-Start</a></p>
+<p class="group">Start</p><ul>
+<li><a href="/de/docs/getting-started/">Erste Schritte</a></li>
+<li><a href="/de/docs/howto/">Anleitungen nach Aufgabe</a></li>
+<li><a href="/de/docs/safe-start/">Sicher ausprobieren</a></li>
+<li><a href="/de/docs/first-start/">Erster Start</a></li>
+<li><a href="/de/docs/install-cli/">deploys</a></li>
+<li><a href="/de/docs/cli/">Kommandozeile</a></li>
+<li><a href="/de/docs/cheat-sheet/">Spickzettel</a></li>
+<li><a href="/de/docs/migrating/">Von Auto-Deploy auf Deploys per Hand umsteigen</a></li>
+</ul>
+<p class="group">Benutzen</p><ul>
+<li><a href="/de/docs/deploy-from-app/">Aus der App deployen</a></li>
+<li><a href="/de/docs/journal/">Das Deploy-Journal</a></li>
+<li><a href="/de/docs/search/">Suche und gespeicherte Suchen</a></li>
+<li><a href="/de/docs/auto-deploy/">Auto-Deploy ausschalten und wieder einschalten</a></li>
+<li><a href="/de/docs/autofix/">Autofix</a></li>
+<li><a href="/de/docs/state/">Projekt-Gedächtnis</a></li>
+<li><a href="/de/docs/worklog/">Arbeitsprotokoll eines Pull Requests</a></li>
+<li><a href="/de/docs/tasks/">Aufgaben</a></li>
+<li><a href="/de/docs/daily-ideas/">Tägliche Ideen</a></li>
+<li><a href="/de/docs/scan/">Bug-Scan</a></li>
+<li><a href="/de/docs/ads/">Anzeigen</a></li>
+<li><a href="/de/docs/live-errors/">Live-Fehler</a></li>
+<li><a href="/de/docs/iphone/">Die iPhone-App</a></li>
+<li><a href="/de/docs/remote/">Den Mac vom iPhone steuern</a></li>
+<li><a href="/de/docs/widgets-ios/">Widgets und die iOS-App</a></li>
+<li><a href="/de/docs/safe-deploy/">Sichere Deploys</a></li>
+<li><a href="/de/docs/guard/">Der Auto-Deploy-Wächter und Auto-Deploy für eine Weile erlauben</a></li>
+<li><a href="/de/docs/test-logins/">Test-Logins</a></li>
+<li><a href="/de/docs/perf/">Leistungswächter</a></li>
+<li><a href="/de/docs/video-editor/">Video-Editor</a></li>
+<li><a href="/de/docs/local-sessions/">Sitzungszähler</a></li>
+<li><a href="/de/docs/claude-watch/">Claude-Code-Sitzungen im Blick</a></li>
+<li><a href="/de/docs/watchdog/">Wächter</a></li>
+<li><a href="/de/docs/prs/">Pull Requests pflegen</a></li>
+<li><a href="/de/docs/extras/">Zusatzbefehle</a></li>
+<li><a href="/de/docs/repos/">Repo-Pflege</a></li>
+<li><a href="/de/docs/savings/">Ersparnis</a></li>
+<li><a href="/de/docs/team/">Team-Modus</a></li>
+<li><a href="/de/docs/change-management/">Change-Management mit Deploy Center</a></li>
+<li><a href="/de/docs/keys/">Schlüssel und Tokens</a></li>
+<li><a href="/de/docs/enterprise/">Deploy Center im Unternehmen</a></li>
+<li><a href="/de/docs/policy/">Regeln</a></li>
+<li><a href="/de/docs/claude/">Claude in Deploy Center</a></li>
+<li><a href="/de/docs/chat/">Der Chat in der Mac-App</a></li>
+<li><a href="/de/docs/claude-code/">Deploy Center mit Claude Code</a></li>
+<li><a href="/de/docs/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/gitlab/">GitLab als Quelle</a></li>
+<li><a href="/de/docs/ci/">Beispiele</a></li>
+<li><a href="/de/docs/new-mac/">Deploy Center auf einem neuen Mac einrichten</a></li>
+<li><a href="/de/docs/uninstall/" aria-current="page">Deinstallieren</a></li>
+<li><a href="/de/docs/upgrading/">Aktualisieren</a></li>
+<li><a href="/de/docs/recipes/">Rezepte</a></li>
+</ul>
+<p class="group">Hosts</p><ul>
+<li><a href="/de/docs/deploy-hooks/">Deploy-Hooks</a></li>
+<li><a href="/de/docs/vercel/">Vercel</a></li>
+<li><a href="/de/docs/render/">Render</a></li>
+<li><a href="/de/docs/netlify/">Netlify</a></li>
+<li><a href="/de/docs/cloudflare-pages/">Cloudflare Pages</a></li>
+<li><a href="/de/docs/argo-cd/">Argo CD in Deploy Center</a></li>
+<li><a href="/de/docs/cloudflare-workers/">Cloudflare Workers in Deploy Center</a></li>
+<li><a href="/de/docs/aws-amplify/">AWS Amplify Hosting</a></li>
+<li><a href="/de/docs/digitalocean/">DigitalOcean App Platform</a></li>
+<li><a href="/de/docs/coolify/">Coolify</a></li>
+<li><a href="/de/docs/hosts/">Hosts und was sie können</a></li>
+<li><a href="/de/docs/fly-io/">Fly.io in Deploy Center</a></li>
+<li><a href="/de/docs/railway/">Railway in Deploy Center</a></li>
+<li><a href="/de/docs/heroku/">Heroku in Deploy Center</a></li>
+<li><a href="/de/docs/firebase-hosting/">Firebase Hosting in Deploy Center</a></li>
+<li><a href="/de/docs/github-pages/">GitHub Pages in Deploy Center</a></li>
+<li><a href="/de/docs/koyeb/">Koyeb in Deploy Center</a></li>
+<li><a href="/de/docs/azureswa/">Azure Static Web Apps in Deploy Center</a></li>
+<li><a href="/de/docs/cloudrun/">Cloud Run in Deploy Center</a></li>
+<li><a href="/de/docs/northflank/">Northflank in Deploy Center</a></li>
+<li><a href="/de/docs/google-cloud-build/">Google Cloud Build in Deploy Center</a></li>
+<li><a href="/de/docs/sevalla/">Sevalla in Deploy Center</a></li>
+<li><a href="/de/docs/dokploy/">Dokploy in Deploy Center</a></li>
+<li><a href="/de/docs/scalingo/">Scalingo in Deploy Center</a></li>
+<li><a href="/de/docs/clevercloud/">Clever Cloud in Deploy Center</a></li>
+<li><a href="/de/docs/platformsh/">Platform.sh in Deploy Center</a></li>
+<li><a href="/de/docs/deno-deploy/">Deno Deploy in Deploy Center</a></li>
+</ul>
+<p class="group">Nachschlagen</p><ul>
+<li><a href="/de/docs/command-versions/">Seit welcher Version</a></li>
+<li><a href="/de/docs/architecture/">Architektur in zehn Minuten</a></li>
+<li><a href="/de/docs/security-model/">Sicherheitsmodell</a></li>
+<li><a href="/de/docs/iphone-data/">Die iPhone-App</a></li>
+<li><a href="/de/docs/privacy-enterprise/">Datenschutz im Unternehmen</a></li>
+<li><a href="/de/docs/compliance/">Compliance</a></li>
+<li><a href="/de/docs/audit/">Das Audit-Log der iPhone-App</a></li>
+<li><a href="/de/docs/security-questionnaire/">Sicherheitsfragebogen</a></li>
+<li><a href="/de/docs/mdm/">Verwaltete iPhones</a></li>
+<li><a href="/de/docs/settings/">Einstellungen, jeweils mit Beispiel</a></li>
+<li><a href="/de/docs/numbers/">Wie die App zählt</a></li>
+<li><a href="/de/docs/glossary/">Glossar</a></li>
+<li><a href="/de/docs/faq/">FAQ</a></li>
+<li><a href="/de/docs/troubleshooting/">Fehlerbehebung</a></li>
+<li><a href="/de/docs/providers/">Provider</a></li>
+<li><a href="/de/docs/git-hosts/">Einen Git-Host hinzufügen</a></li>
+<li><a href="/de/docs/verify/">Ein Release prüfen, bevor du es öffnest</a></li>
+</ul>
+<p class="group">Integrationen</p><ul>
+<li><a href="/de/docs/integrations/">Integrationen</a></li>
+<li><a href="/de/docs/integrations/action/">GitHub Action</a></li>
+<li><a href="/de/docs/integrations/badge/">Status-Badges</a></li>
+<li><a href="/de/docs/integrations/statuspage/">Statusseite</a></li>
+<li><a href="/de/docs/integrations/notify/">Tägliche Zusammenfassung</a></li>
+<li><a href="/de/docs/integrations/hooks/">pre-push-Hook</a></li>
+<li><a href="/de/docs/integrations/mcp/">MCP-Server für KI-Agenten</a></li>
+<li><a href="/de/docs/integrations/claude-code/">Claude-Code-Plugin</a></li>
+<li><a href="/de/docs/integrations/digest/">Agent-Digest und Freigabe</a></li>
+<li><a href="/de/docs/integrations/raycast/">Deploy Center für Raycast</a></li>
+<li><a href="/de/docs/integrations/vscode/">Deploy Center für VS Code, Cursor und Windsurf</a></li>
+<li><a href="/de/docs/integrations/neovim/">Deploy Center für Neovim</a></li>
+<li><a href="/de/docs/integrations/emacs/">Deploy Center für Emacs</a></li>
+<li><a href="/de/docs/integrations/ide/">Deploy Center in JetBrains-IDEs und Zed</a></li>
+<li><a href="/de/docs/integrations/fzf/">Ein Projekt mit fzf auswählen</a></li>
+<li><a href="/de/docs/integrations/rofi/">Deploys in rofi, wofi, fuzzel oder dmenu</a></li>
+<li><a href="/de/docs/integrations/alfred/">Alfred</a></li>
+<li><a href="/de/docs/integrations/swiftbar/">SwiftBar und xbar</a></li>
+<li><a href="/de/docs/integrations/prompt/">Shell-Prompt und tmux</a></li>
+<li><a href="/de/docs/integrations/streamdeck/">Stream Deck</a></li>
+<li><a href="/de/docs/integrations/vercel-shim/">vercel-Shim</a></li>
+<li><a href="/de/docs/integrations/docker/">Docker-Image</a></li>
+<li><a href="/de/docs/integrations/devcontainer/">deploys im Dev-Container oder Codespace</a></li>
+<li><a href="/de/docs/integrations/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/integrations/backstage/">Backstage-Karte</a></li>
+<li><a href="/de/docs/integrations/chat-command/">Slash-Befehl für Slack</a></li>
+<li><a href="/de/docs/integrations/discord-command/">Discord-Slash-Befehl</a></li>
+<li><a href="/de/docs/integrations/gh-extension/">gh deploys</a></li>
+<li><a href="/de/docs/integrations/hammerspoon/">Hammerspoon</a></li>
+<li><a href="/de/docs/integrations/oh-my-zsh/">Plugin für oh-my-zsh</a></li>
+<li><a href="/de/docs/integrations/protection-rule/">Deployment-Protection-Rule</a></li>
+<li><a href="/de/docs/integrations/worker/">Empfänger</a></li>
+</ul>
+</nav></details></aside>
+<main class="main">
+<div class="head">
+<nav aria-label="Brotkrumen"><ol class="crumbs"><li><a href="/de/">Start</a></li> <li><a href="/de/docs/">Doku</a></li> <li aria-current="page">Deinstallieren</li></ol></nav>
+<h1 id="content" tabindex="-1">Deinstallieren</h1>
+<p class="meta">Zuletzt geändert <time datetime="2026-12-30">30. Dezember 2026</time></p>
+</div>
+<details class="toc" id="toc" open><summary>Auf dieser Seite</summary><nav aria-label="Auf dieser Seite"><p class="group">Auf dieser Seite</p><ul><li class="l2"><a href="#1-stoppen-was-von-selbst-läuft">1. Stoppen, was von selbst läuft</a></li><li class="l2"><a href="#2-claude-und-die-editor-erweiterungen-trennen">2. Claude und die Editor-Erweiterungen trennen</a></li><li class="l2"><a href="#3-die-app-entfernen">3. Die App entfernen</a></li><li class="l2"><a href="#4-entfernen-was-es-auf-deinem-mac-behalten-hat">4. Entfernen, was es auf deinem Mac behalten hat</a></li><li class="l2"><a href="#5-optional-zugriff-widerrufen">5. Optional: Zugriff widerrufen</a></li><li class="l2"><a href="#die-cli-allein-linux-wsl-ci">Die CLI allein (Linux, WSL, CI)</a></li></ul></nav></details>
+<div class="prose">
+
+<p>Die deutsche Fassung von <a href="/docs/uninstall/">Uninstall</a>. Verlinkte Seiten ohne eigene deutsche Fassung sind englisch.</p>
+<p>Kürzer und mit Beispielen: <a href="https://deploycenter.app/de/anleitungen/deploy-center-vollstaendig-entfernen/">Deploy Center vollständig entfernen, ohne Reste</a>.</p>
+<p>Das Deinstallieren schaltet Auto-Deploy nicht wieder ein. Deine Projekte bleiben manuell, bis du sie wieder verbindest (<a href="/de/docs/auto-deploy/">Auto-deploy off and on</a>). Mach das zuerst, wenn du es willst, solange <code>~/.config/deploys/vercel-repos.json</code> noch sagt, aus welchem Repo jedes Projekt kam: <code>deploys vercel autodeploy-on --all</code> und <code>deploys render autodeploy-on --all</code>.</p>
+<h2 id="1-stoppen-was-von-selbst-läuft">1. Stoppen, was von selbst läuft<a class="anchor" href="#1-stoppen-was-von-selbst-läuft" aria-label="Link zum Abschnitt: 1. Stoppen, was von selbst läuft">#</a></h2>
+<ul><li>Schalte in der App <strong>Einstellungen → Start &amp; Menüleiste → Beim Anmelden öffnen</strong> aus (oder entferne Deploy Center unter Systemeinstellungen → Allgemein → Anmeldeobjekte).</li><li>Alle Jobs auf einmal, zuerst die, die du kennst: <code>deploys jobs</code> zeigt jeden Hintergrundjob und ob er an ist. Schalte dann jeden mit dem Befehl aus, den er zeigt. <code>deploys jobs</code> führt <code>deploy-at</code> nicht auf: Pläne bricht du mit <code>deploys deploy-at list</code> und <code>deploys deploy-at cancel &lt;projekt&gt;</code> ab. Ohne <code>deploys</code> listest du sie mit <code>launchctl list | grep deploycenter</code>; für jedes Label führst du <code>launchctl bootout gui/$(id -u)/&lt;label&gt;</code> aus und löschst seine Datei in <code>~/Library/LaunchAgents/</code> (<code>app.deploycenter.*.plist</code> und <code>com.deploycenter.*.plist</code>).</li><li>PR-Pflege, falls du ihren Zeitplan eingeschaltet hast (launchd-Job <code>app.deploycenter.prs</code>):
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: 1. Stoppen, was von selbst läuft"><code class="language-bash">deploys prs schedule off</code></pre></div></li><li>Der Speed-Modus, falls du ihn eingeschaltet hast (launchd-Job <code>app.deploycenter.speed</code>):
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: 1. Stoppen, was von selbst läuft (2)"><code class="language-bash">deploys speed off</code></pre></div></li><li><p>Der Performance-Wächter, falls du ihn installiert hast (launchd-Job <code>app.deploycenter.perf</code>):</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: 1. Stoppen, was von selbst läuft (3)"><code class="language-bash">deploys perf uninstall</code></pre></div>
+<p>Das entfernt nur den Job. Hast du den Claude-Code-Hook von Hand kopiert, lösche außerdem <code>~/.claude/hooks/perf-gate.sh</code> und seinen <code>PreToolUse</code>-Eintrag in <code>~/.claude/settings.json</code>; die CLI ändert beides nicht.</p></li><li>Autofix, falls du seinen Zeitplan eingeschaltet hast (launchd-Job <code>app.deploycenter.autofix</code>):
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: 1. Stoppen, was von selbst läuft (4)"><code class="language-bash">deploys autofix schedule off</code></pre></div></li><li><p>Der Wächter, falls du seinen Zeitplan eingeschaltet hast (launchd-Job <code>app.deploycenter.guard</code>, siehe <a href="/de/docs/guard/">Auto-deploy guard</a>):</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: 1. Stoppen, was von selbst läuft (5)"><code class="language-bash">deploys guard schedule off</code></pre></div>
+<p>Beide entfernen ihre Datei in <code>~/Library/LaunchAgents/</code>. Ohne <code>deploys</code> führe
+<code>launchctl bootout gui/$(id -u)/app.deploycenter.autofix</code> (oder <code>.guard</code>) aus und lösche
+<code>~/Library/LaunchAgents/app.deploycenter.autofix.plist</code> (oder <code>.guard.plist</code>).</p></li><li>Für Tests oder ein Konto, das nicht in <code>~/Library/LaunchAgents</code> schreiben darf, nennt <code>DEPLOYS_LAUNCH_DIR</code> einen anderen Ordner für die Job-Dateien; nimm denselben Wert, wenn du sie entfernst.</li><li><p>Das tägliche Deploy, falls du es mit <code>deploys schedule daily</code> eingerichtet hast (launchd-Job <code>app.deploycenter.daily</code>):</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: 1. Stoppen, was von selbst läuft (6)"><code class="language-bash">deploys schedule off</code></pre></div>
+<p>Falls du es von Hand nach <a href="/docs/"><code>scripts/daily-deploy.plist.example</code></a> eingerichtet hast:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: 1. Stoppen, was von selbst läuft (7)"><code class="language-bash">launchctl unload ~/Library/LaunchAgents/app.deploycenter.daily.plist
+rm ~/Library/LaunchAgents/app.deploycenter.daily.plist /tmp/deploy-center-daily.log</code></pre></div></li><li>Die Pre-Push-Prüfung, in jedem Repo, in dem du <code>deploys hooks install</code> ausgeführt hast:
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: 1. Stoppen, was von selbst läuft (8)"><code class="language-bash">deploys hooks uninstall &lt;repo folder&gt;   # puts back the pre-push hook that was there before</code></pre></div></li><li>Die iPhone-App: Schalte in Einstellungen → iPhone <strong>Mit der iPhone-App verbinden (iCloud-Schlüsselbund)</strong> aus. Das entfernt
+die Schlüssel, die der Mac in deinen iCloud-Schlüsselbund gelegt hat (Eintrag <code>app.deploycenter.link</code>), sodass sie auch
+deine anderen Geräte verlassen. Ein QR-Code hinterlässt nichts auf dem Mac; lösche die iOS-App auf dem Telefon.</li></ul>
+<p>Beende dann die App.</p>
+<h2 id="2-claude-und-die-editor-erweiterungen-trennen">2. Claude und die Editor-Erweiterungen trennen<a class="anchor" href="#2-claude-und-die-editor-erweiterungen-trennen" aria-label="Link zum Abschnitt: 2. Claude und die Editor-Erweiterungen trennen">#</a></h2>
+<p>Nur das, was du eingerichtet hast:</p>
+<ul><li><p><strong>Claude Desktop und Claude Code</strong> (verbunden in <strong>Einstellungen → Claude → Verbindung &amp; Freigaben</strong>): Trenne sie dort,
+bevor du die App entfernst. Ohne die App:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: 2. Claude und die Editor-Erweiterungen trennen"><code class="language-bash">claude mcp remove deploy-center --scope user</code></pre></div>
+<p>Für Claude Desktop lösche den Eintrag <code>deploy-center</code> unter <code>mcpServers</code> in
+<code>~/Library/Application Support/Claude/claude_desktop_config.json</code> und starte Claude Desktop neu.
+Hast du den MCP-Server von Hand unter einem anderen Namen hinzugefügt (zum Beispiel <code>deploys</code>), entferne diesen Namen.</p></li><li><strong>Das Claude-Code-Plugin</strong>, in einer Claude-Code-Sitzung:
+<div class="code"><pre tabindex="0" role="region" aria-label="Codebeispiel: 2. Claude und die Editor-Erweiterungen trennen (2)"><code class="language-text">/plugin uninstall deploy-center@deploy-center</code></pre></div>
+<div class="code"><pre tabindex="0" role="region" aria-label="Codebeispiel: 2. Claude und die Editor-Erweiterungen trennen (3)"><code class="language-text">/plugin marketplace remove deploy-center</code></pre></div></li><li><strong>Die VS-Code-Erweiterung</strong> (auch Cursor, Windsurf): Deinstalliere sie in der Erweiterungen-Ansicht, oder mit
+<code>code --uninstall-extension deploycenter.deploy-center</code>.</li><li><strong>Die Raycast-Erweiterung</strong>: Entferne sie in Raycast → Settings → Extensions.</li><li><strong>Widgets</strong>: Entferne die Deploy-Center-Widgets vom Schreibtisch oder aus der Mitteilungszentrale (Mac) und
+vom Home-Bildschirm (iPhone, iPad).</li></ul>
+<h2 id="3-die-app-entfernen">3. Die App entfernen<a class="anchor" href="#3-die-app-entfernen" aria-label="Link zum Abschnitt: 3. Die App entfernen">#</a></h2>
+<p>Mit Homebrew installiert:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: 3. Die App entfernen"><code class="language-bash">brew uninstall --cask deploy-center</code></pre></div>
+<p><code>brew uninstall --zap --cask deploy-center</code> entfernt auch die Einstellungen, das Fehlerprotokoll und die Anmeldungen der eingebauten Browser (siehe unten). <code>~/.config/deploys</code> bleibt erhalten.</p>
+<p>Von Hand installiert: Ziehe <strong>Deploy Center</strong> aus Programme (oder <code>~/Applications</code>) in den Papierkorb.</p>
+<p>Hast du <strong>Befehl deploys installieren</strong> benutzt, lösche auch diesen Link. Einstellungen → Hilfe nennt seinen Pfad, zum Beispiel <code>/usr/local/bin/deploys</code> oder <code>~/.local/bin/deploys</code>.</p>
+<p>Nur die CLI, mit dem Skript installiert (nimm dasselbe <code>--prefix</code> wie bei der Installation):</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: 3. Die App entfernen (2)"><code class="language-bash">curl -fsSL https://deploycenter.app/install.sh | sh -s -- --uninstall</code></pre></div>
+<p>Ein Git-Checkout in <code>&lt;prefix&gt;/lib/deploys</code> (eine eigene Kopie) bleibt liegen; lösche ihn selbst, wenn du das willst.</p>
+<p>Nur die CLI, mit Homebrew installiert: <code>brew uninstall deploys</code>.</p>
+<h2 id="4-entfernen-was-es-auf-deinem-mac-behalten-hat">4. Entfernen, was es auf deinem Mac behalten hat<a class="anchor" href="#4-entfernen-was-es-auf-deinem-mac-behalten-hat" aria-label="Link zum Abschnitt: 4. Entfernen, was es auf deinem Mac behalten hat">#</a></h2>
+<div class="tablewrap" role="region" aria-label="Tabelle: 4. Entfernen, was es auf deinem Mac behalten hat" tabindex="0"><table><thead><tr><th scope="col">Was</th><th scope="col">Wo</th><th scope="col">Entfernen mit</th></tr></thead><tbody><tr><td>Render-API-Schlüssel</td><td>Schlüsselbund, ein Passwort-Eintrag mit dem Dienstnamen <code>deploy-center-render</code> (ältere Versionen: <code>render-api-key</code>)</td><td><code>security delete-generic-password -a &quot;$USER&quot; -s deploy-center-render</code></td></tr><tr><td>Runpod-API-Schlüssel</td><td>Schlüsselbund, ein Passwort-Eintrag mit dem Dienstnamen <code>runpod-api-key</code></td><td><code>deploys runpod remove-key</code></td></tr><tr><td>Anthropic-API-Schlüssel (Claude in der App)</td><td>Schlüsselbund, Dienstname <code>deploy-center-anthropic</code></td><td><code>deploys ai forget-key</code>, oder <code>security delete-generic-password -a &quot;$USER&quot; -s deploy-center-anthropic</code></td></tr><tr><td>Routine-Tokens der Aufgaben (<code>deploys tasks</code>)</td><td>Schlüsselbund, Dienstname <code>deploy-center-tasks</code>, eines je Routine</td><td><code>deploys tasks forget-token --routine trig_…</code>, oder <code>security delete-generic-password -a trig_… -s deploy-center-tasks</code></td></tr><tr><td>Autofix-Routine-Token</td><td>Schlüsselbund, Dienstname <code>deploy-center-routine</code></td><td><code>deploys autofix forget-token</code>, oder <code>security delete-generic-password -a &quot;$USER&quot; -s deploy-center-routine</code></td></tr><tr><td>Vercel-Token aus <code>deploys vercel set-key</code></td><td>Schlüsselbund, Dienstname <code>deploy-center-vercel</code></td><td><code>security delete-generic-password -a &quot;$USER&quot; -s deploy-center-vercel</code></td></tr><tr><td>Claude-Konten für PR-Pflege und die übrigen Claude-Aufrufe (mit <code>deploys prs claude add</code> angelegt)</td><td>der Ordner <code>claude-profiles/</code> im Konfigurationsordner (<code>~/.config/deploys/claude-profiles/</code>), Rechte 700</td><td>zuerst jedes Konto mit <code>deploys prs claude remove &lt;name&gt;</code> entfernen (meldet den Ordner ab), dann den Ordner löschen</td></tr><tr><td>Schlüssel der Opt-in-Hosts (Netlify, Cloudflare (Pages, Workers), DigitalOcean, Coolify, Fly.io, Railway, Heroku, Firebase Hosting, GitHub Pages, Dokploy, Google Cloud Build, Sevalla, Koyeb, Northflank, Scalingo, Azure Static Web Apps, Cloud Run, Clever Cloud, Platform.sh, Argo CD, Deno Deploy; Amplify behält nur einen Profilnamen)</td><td>Schlüsselbund, Dienstnamen <code>deploy-center-netlify</code>, <code>deploy-center-cloudflare</code>, <code>deploy-center-digitalocean</code>, <code>deploy-center-coolify</code>, <code>deploy-center-fly</code>, <code>deploy-center-railway</code>, <code>deploy-center-heroku</code>, <code>deploy-center-firebase</code>, <code>deploy-center-ghpages</code>, <code>deploy-center-dokploy</code>, <code>deploy-center-cloudbuild</code>, <code>deploy-center-sevalla</code>, <code>deploy-center-koyeb</code>, <code>deploy-center-northflank</code>, <code>deploy-center-scalingo</code>, <code>deploy-center-azureswa</code>, <code>deploy-center-cloudrun</code>, <code>deploy-center-clevercloud</code>, <code>deploy-center-platformsh</code>, <code>deploy-center-argocd</code>, <code>deploy-center-deno</code>, <code>deploy-center-amplify</code></td><td><code>security delete-generic-password -a &quot;$USER&quot; -s deploy-center-&lt;name&gt;</code> für jeden, den du gesetzt hast</td></tr><tr><td>Schlüssel eines <code>DEPLOYS_PROFILE</code></td><td>Schlüsselbund, dieselben Servicenamen mit <code>@&lt;profil&gt;</code> am Ende, zum Beispiel <code>deploy-center-render@work</code></td><td><code>security delete-generic-password -a &quot;$USER&quot; -s deploy-center-&lt;name&gt;@&lt;profil&gt;</code> für jeden, den du angelegt hast</td></tr><tr><td>Deploy-Hook-URLs</td><td>Schlüsselbund, <code>deploy-center-hook-&lt;name&gt;</code> (ohne Schlüsselbund: <code>~/.config/deploys/hook-urls/</code>)</td><td><code>deploys hook remove &lt;name&gt;</code> (bevor du die CLI entfernst), oder <code>security delete-generic-password -a &quot;$USER&quot; -s deploy-center-hook-&lt;name&gt;</code></td></tr><tr><td>GitLab-Token (<code>deploys gitlab set-token</code>)</td><td>Schlüsselbund, Dienstname <code>deploy-center-gitlab</code></td><td><code>deploys gitlab forget-token</code>, oder <code>security delete-generic-password -a &quot;$USER&quot; -s deploy-center-gitlab</code></td></tr><tr><td>Das für das iPhone erzeugte Vercel-Token</td><td>Schlüsselbund, Dienstname <code>deploy-center-phone-vercel</code></td><td><code>security delete-generic-password -a &quot;$USER&quot; -s deploy-center-phone-vercel</code></td></tr><tr><td>Dem iPhone übergebene Schlüssel</td><td>iCloud-Schlüsselbund (synchronisiert), Dienst <code>app.deploycenter.link</code></td><td>schalte zuerst <strong>Einstellungen → iPhone</strong> aus (siehe oben); das entfernt sie auf allen Geräten</td></tr><tr><td>Widget-Daten (ein kleiner Schnappschuss dessen, was wartet)</td><td><code>~/Library/Group Containers/&lt;team id&gt;.app.deploycenter/</code></td><td>lösche diesen Ordner (nur Builds mit Widgets haben ihn)</td></tr><tr><td>App-Einstellungen</td><td><code>~/Library/Preferences/app.deploycenter.mac.plist</code></td><td><code>defaults delete app.deploycenter.mac</code></td></tr><tr><td>Zwischengespeicherte Listen, Deploy-Verlauf, Site-Logos</td><td><code>~/Library/Caches/app.deploycenter.mac/</code></td><td><code>rm -rf ~/Library/Caches/app.deploycenter.mac</code></td></tr><tr><td>Anmeldungen der eingebauten Browser der App (claude.ai, GitHub, Hoster, Guthaben-Seiten): Cookies und Website-Daten</td><td><code>~/Library/WebKit/app.deploycenter.mac/</code>, <code>~/Library/HTTPStorages/app.deploycenter.mac/</code></td><td>App beenden, dann <code>rm -rf ~/Library/WebKit/app.deploycenter.mac ~/Library/HTTPStorages/app.deploycenter.mac</code></td></tr><tr><td>Fehlerprotokoll</td><td><code>~/Library/Logs/DeployCenter.log</code></td><td><code>rm ~/Library/Logs/DeployCenter.log</code></td></tr><tr><td>CLI-Einstellungen: gemerkte Repos, Team, ignorierte Projekte, Claude-Modell, Limit und Verbrauch (<code>ai-*</code>), Autofix- und Wächter-Zustand, Freigaben, Netlify-Hook-URLs</td><td><code>~/.config/deploys/</code>, oder der Ordner, den <code>$DEPLOYS_CONFIG</code> nennt</td><td><code>rm -rf ~/.config/deploys</code>; hast du <code>DEPLOYS_CONFIG</code> gesetzt, prüfe zuerst <code>echo &quot;$DEPLOYS_CONFIG&quot;</code> und entferne stattdessen diesen Ordner</td></tr></tbody></table></div>
+<p>Hattest du einen Schlüssel unter dem alten Namen, führe die Schlüsselbund-Zeile noch einmal mit <code>-s render-api-key</code> aus.</p>
+<p>Tab-Vervollständigung: Entferne die Zeile <code>eval &quot;$(deploys completion zsh)&quot;</code> aus <code>~/.zshrc</code> (oder die Bash-Zeile aus <code>~/.bashrc</code>), falls du sie hinzugefügt hast.</p>
+<h2 id="5-optional-zugriff-widerrufen">5. Optional: Zugriff widerrufen<a class="anchor" href="#5-optional-zugriff-widerrufen" aria-label="Link zum Abschnitt: 5. Optional: Zugriff widerrufen">#</a></h2>
+<p>Deploy Center hatte nie ein eigenes Konto. Um zu widerrufen, was es benutzt hat:</p>
+<ul><li>Render: Lösche den API-Schlüssel auf dashboard.render.com → Account Settings → API Keys.</li><li>Anthropic: Lösche den API-Schlüssel auf console.anthropic.com → Settings → API keys, und die Autofix-
+Routine (samt Token) auf claude.ai → Code → Routines.</li><li>Netlify, Cloudflare (Pages, Workers), DigitalOcean, Coolify, Fly.io, Railway, Heroku, Firebase Hosting, GitHub Pages, Dokploy, Google Cloud Build, Sevalla, Koyeb, Northflank, Scalingo, Azure Static Web Apps, Cloud Run, Clever Cloud, Platform.sh, Deno Deploy: Lösche das Token, das du für Deploy Center gemacht hast, im jeweiligen
+Dashboard. Lösche bei Netlify außerdem den Build-Hook namens <code>deploy-center</code> und, falls du wieder Builds
+bei Push willst, die <code>ignore</code>-Zeile in <code>netlify.toml</code>.</li><li>GitLab: <code>glab auth logout</code>, oder widerrufe das <code>GITLAB_TOKEN</code> unter GitLab → Preferences → Access tokens.</li><li>iPhone: Die Schlüssel, die es bekam, sind die des Macs (das Vercel-Token für das iPhone, der Render-Schlüssel, das <code>gh</code>-Token). Widerrufe sie bei Vercel, Render und GitHub, falls das Telefon oder ein QR-Code von jemand anderem gesehen worden sein könnte.</li><li>Vercel und GitHub: Es hat deine Logins von <code>vercel</code> und <code>gh</code> benutzt. <code>vercel logout</code> und <code>gh auth logout</code> beenden sie, auch für alles andere, das sie nutzt.</li></ul>
+<h2 id="die-cli-allein-linux-wsl-ci">Die CLI allein (Linux, WSL, CI)<a class="anchor" href="#die-cli-allein-linux-wsl-ci" aria-label="Link zum Abschnitt: Die CLI allein (Linux, WSL, CI)">#</a></h2>
+<p>Hast du <code>deploys</code> mit <code>install.sh</code> installiert, entferne es mit demselben <code>--prefix</code>, den du benutzt hast:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Die CLI allein (Linux, WSL, CI)"><code class="language-bash">curl -fsSL https://deploycenter.app/install.sh | sh -s -- --uninstall</code></pre></div>
+<p>Dein Konfigurationsordner (<code>~/.config/deploys</code>) bleibt; lösche ihn, um ihn ebenfalls zu entfernen. Entferne außerdem, wo du sie hinzugefügt hast,
+die GitHub-Action-Workflow-Dateien, die Deploy Center aufrufen, und ein Docker-Image, das du aus <code>integrations/docker</code> gebaut hast.</p>
+</div>
+</main>
+</div>
+<footer><div class="bar">
+  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> </span>
+  <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
+</div></footer>
+<script src="/docs/assets/docs.js?v=0c0f115a09" defer></script>
+</body>
+</html>

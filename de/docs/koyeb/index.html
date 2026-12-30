@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YJrc1vPmfvT9VNg2a2pwLmfM4jtl/dF7Vg+tgK970bs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koyeb in Deploy Center</title>
+<meta name="description" content="Koyeb baut über seine Git-Integration (oder aus einem Container-Image).">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/de/docs/koyeb/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/docs/koyeb/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/docs/koyeb/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/docs/koyeb/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:title" content="Koyeb in Deploy Center">
+<meta property="og:description" content="Koyeb baut über seine Git-Integration (oder aus einem Container-Image).">
+<meta property="og:url" content="https://deploycenter.app/de/docs/koyeb/">
+<meta property="og:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<meta property="og:locale" content="de_DE">
+<meta property="article:published_time" content="2026-12-12">
+<meta property="article:modified_time" content="2026-12-29">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Koyeb in Deploy Center">
+<meta name="twitter:description" content="Koyeb baut über seine Git-Integration (oder aus einem Container-Image).">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta name="twitter:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.de.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.de.xml">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Koyeb in Deploy Center", "name": "Koyeb in Deploy Center", "description": "Koyeb baut über seine Git-Integration (oder aus einem Container-Image).", "url": "https://deploycenter.app/de/docs/koyeb/", "mainEntityOfPage": "https://deploycenter.app/de/docs/koyeb/", "inLanguage": "de", "datePublished": "2026-12-12", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://deploycenter.app/de/"}, {"@type": "ListItem", "position": 2, "name": "Doku", "item": "https://deploycenter.app/de/docs/"}, {"@type": "ListItem", "position": 3, "name": "Koyeb in Deploy Center", "item": "https://deploycenter.app/de/docs/koyeb/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#content">Zum Inhalt springen</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="/de/"><img src="/img/icon-64.png" alt="" width="26" height="26">Deploy Center</a>
+  <a class="section" href="/de/docs/">Doku</a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Die Doku durchsuchen</label>
+    <input id="q" type="search" placeholder="Doku durchsuchen" autocomplete="off" spellcheck="false" aria-controls="results">
+    <div class="sr" id="rstatus" role="status" aria-live="polite"></div>
+    <kbd>/</kbd>
+    <ul id="results" hidden></ul>
+  </div>
+  <a class="nav" href="/de/anleitungen/">Anleitungen</a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <button class="theme" type="button" aria-label="Zum hellen Modus wechseln" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Herunterladen</a>
+</div></header>
+<div class="layout">
+<aside class="side"><details id="sidenav" open><summary>Doku-Menü</summary>
+<nav aria-label="Doku">
+<p class="group"><a href="/de/docs/">Doku-Start</a></p>
+<p class="group">Start</p><ul>
+<li><a href="/de/docs/getting-started/">Erste Schritte</a></li>
+<li><a href="/de/docs/howto/">Anleitungen nach Aufgabe</a></li>
+<li><a href="/de/docs/safe-start/">Sicher ausprobieren</a></li>
+<li><a href="/de/docs/first-start/">Erster Start</a></li>
+<li><a href="/de/docs/install-cli/">deploys</a></li>
+<li><a href="/de/docs/cli/">Kommandozeile</a></li>
+<li><a href="/de/docs/cheat-sheet/">Spickzettel</a></li>
+<li><a href="/de/docs/migrating/">Von Auto-Deploy auf Deploys per Hand umsteigen</a></li>
+</ul>
+<p class="group">Benutzen</p><ul>
+<li><a href="/de/docs/deploy-from-app/">Aus der App deployen</a></li>
+<li><a href="/de/docs/journal/">Das Deploy-Journal</a></li>
+<li><a href="/de/docs/search/">Suche und gespeicherte Suchen</a></li>
+<li><a href="/de/docs/auto-deploy/">Auto-Deploy ausschalten und wieder einschalten</a></li>
+<li><a href="/de/docs/autofix/">Autofix</a></li>
+<li><a href="/de/docs/state/">Projekt-Gedächtnis</a></li>
+<li><a href="/de/docs/worklog/">Arbeitsprotokoll eines Pull Requests</a></li>
+<li><a href="/de/docs/tasks/">Aufgaben</a></li>
+<li><a href="/de/docs/daily-ideas/">Tägliche Ideen</a></li>
+<li><a href="/de/docs/scan/">Bug-Scan</a></li>
+<li><a href="/de/docs/ads/">Anzeigen</a></li>
+<li><a href="/de/docs/live-errors/">Live-Fehler</a></li>
+<li><a href="/de/docs/iphone/">Die iPhone-App</a></li>
+<li><a href="/de/docs/remote/">Den Mac vom iPhone steuern</a></li>
+<li><a href="/de/docs/widgets-ios/">Widgets und die iOS-App</a></li>
+<li><a href="/de/docs/safe-deploy/">Sichere Deploys</a></li>
+<li><a href="/de/docs/guard/">Der Auto-Deploy-Wächter und Auto-Deploy für eine Weile erlauben</a></li>
+<li><a href="/de/docs/test-logins/">Test-Logins</a></li>
+<li><a href="/de/docs/perf/">Leistungswächter</a></li>
+<li><a href="/de/docs/video-editor/">Video-Editor</a></li>
+<li><a href="/de/docs/local-sessions/">Sitzungszähler</a></li>
+<li><a href="/de/docs/claude-watch/">Claude-Code-Sitzungen im Blick</a></li>
+<li><a href="/de/docs/watchdog/">Wächter</a></li>
+<li><a href="/de/docs/prs/">Pull Requests pflegen</a></li>
+<li><a href="/de/docs/extras/">Zusatzbefehle</a></li>
+<li><a href="/de/docs/repos/">Repo-Pflege</a></li>
+<li><a href="/de/docs/savings/">Ersparnis</a></li>
+<li><a href="/de/docs/team/">Team-Modus</a></li>
+<li><a href="/de/docs/change-management/">Change-Management mit Deploy Center</a></li>
+<li><a href="/de/docs/keys/">Schlüssel und Tokens</a></li>
+<li><a href="/de/docs/enterprise/">Deploy Center im Unternehmen</a></li>
+<li><a href="/de/docs/policy/">Regeln</a></li>
+<li><a href="/de/docs/claude/">Claude in Deploy Center</a></li>
+<li><a href="/de/docs/chat/">Der Chat in der Mac-App</a></li>
+<li><a href="/de/docs/claude-code/">Deploy Center mit Claude Code</a></li>
+<li><a href="/de/docs/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/gitlab/">GitLab als Quelle</a></li>
+<li><a href="/de/docs/ci/">Beispiele</a></li>
+<li><a href="/de/docs/new-mac/">Deploy Center auf einem neuen Mac einrichten</a></li>
+<li><a href="/de/docs/uninstall/">Deinstallieren</a></li>
+<li><a href="/de/docs/upgrading/">Aktualisieren</a></li>
+<li><a href="/de/docs/recipes/">Rezepte</a></li>
+</ul>
+<p class="group">Hosts</p><ul>
+<li><a href="/de/docs/deploy-hooks/">Deploy-Hooks</a></li>
+<li><a href="/de/docs/vercel/">Vercel</a></li>
+<li><a href="/de/docs/render/">Render</a></li>
+<li><a href="/de/docs/netlify/">Netlify</a></li>
+<li><a href="/de/docs/cloudflare-pages/">Cloudflare Pages</a></li>
+<li><a href="/de/docs/argo-cd/">Argo CD in Deploy Center</a></li>
+<li><a href="/de/docs/cloudflare-workers/">Cloudflare Workers in Deploy Center</a></li>
+<li><a href="/de/docs/aws-amplify/">AWS Amplify Hosting</a></li>
+<li><a href="/de/docs/digitalocean/">DigitalOcean App Platform</a></li>
+<li><a href="/de/docs/coolify/">Coolify</a></li>
+<li><a href="/de/docs/hosts/">Hosts und was sie können</a></li>
+<li><a href="/de/docs/fly-io/">Fly.io in Deploy Center</a></li>
+<li><a href="/de/docs/railway/">Railway in Deploy Center</a></li>
+<li><a href="/de/docs/heroku/">Heroku in Deploy Center</a></li>
+<li><a href="/de/docs/firebase-hosting/">Firebase Hosting in Deploy Center</a></li>
+<li><a href="/de/docs/github-pages/">GitHub Pages in Deploy Center</a></li>
+<li><a href="/de/docs/koyeb/" aria-current="page">Koyeb in Deploy Center</a></li>
+<li><a href="/de/docs/azureswa/">Azure Static Web Apps in Deploy Center</a></li>
+<li><a href="/de/docs/cloudrun/">Cloud Run in Deploy Center</a></li>
+<li><a href="/de/docs/northflank/">Northflank in Deploy Center</a></li>
+<li><a href="/de/docs/google-cloud-build/">Google Cloud Build in Deploy Center</a></li>
+<li><a href="/de/docs/sevalla/">Sevalla in Deploy Center</a></li>
+<li><a href="/de/docs/dokploy/">Dokploy in Deploy Center</a></li>
+<li><a href="/de/docs/scalingo/">Scalingo in Deploy Center</a></li>
+<li><a href="/de/docs/clevercloud/">Clever Cloud in Deploy Center</a></li>
+<li><a href="/de/docs/platformsh/">Platform.sh in Deploy Center</a></li>
+<li><a href="/de/docs/deno-deploy/">Deno Deploy in Deploy Center</a></li>
+</ul>
+<p class="group">Nachschlagen</p><ul>
+<li><a href="/de/docs/command-versions/">Seit welcher Version</a></li>
+<li><a href="/de/docs/architecture/">Architektur in zehn Minuten</a></li>
+<li><a href="/de/docs/security-model/">Sicherheitsmodell</a></li>
+<li><a href="/de/docs/iphone-data/">Die iPhone-App</a></li>
+<li><a href="/de/docs/privacy-enterprise/">Datenschutz im Unternehmen</a></li>
+<li><a href="/de/docs/compliance/">Compliance</a></li>
+<li><a href="/de/docs/audit/">Das Audit-Log der iPhone-App</a></li>
+<li><a href="/de/docs/security-questionnaire/">Sicherheitsfragebogen</a></li>
+<li><a href="/de/docs/mdm/">Verwaltete iPhones</a></li>
+<li><a href="/de/docs/settings/">Einstellungen, jeweils mit Beispiel</a></li>
+<li><a href="/de/docs/numbers/">Wie die App zählt</a></li>
+<li><a href="/de/docs/glossary/">Glossar</a></li>
+<li><a href="/de/docs/faq/">FAQ</a></li>
+<li><a href="/de/docs/troubleshooting/">Fehlerbehebung</a></li>
+<li><a href="/de/docs/providers/">Provider</a></li>
+<li><a href="/de/docs/git-hosts/">Einen Git-Host hinzufügen</a></li>
+<li><a href="/de/docs/verify/">Ein Release prüfen, bevor du es öffnest</a></li>
+</ul>
+<p class="group">Integrationen</p><ul>
+<li><a href="/de/docs/integrations/">Integrationen</a></li>
+<li><a href="/de/docs/integrations/action/">GitHub Action</a></li>
+<li><a href="/de/docs/integrations/badge/">Status-Badges</a></li>
+<li><a href="/de/docs/integrations/statuspage/">Statusseite</a></li>
+<li><a href="/de/docs/integrations/notify/">Tägliche Zusammenfassung</a></li>
+<li><a href="/de/docs/integrations/hooks/">pre-push-Hook</a></li>
+<li><a href="/de/docs/integrations/mcp/">MCP-Server für KI-Agenten</a></li>
+<li><a href="/de/docs/integrations/claude-code/">Claude-Code-Plugin</a></li>
+<li><a href="/de/docs/integrations/digest/">Agent-Digest und Freigabe</a></li>
+<li><a href="/de/docs/integrations/raycast/">Deploy Center für Raycast</a></li>
+<li><a href="/de/docs/integrations/vscode/">Deploy Center für VS Code, Cursor und Windsurf</a></li>
+<li><a href="/de/docs/integrations/neovim/">Deploy Center für Neovim</a></li>
+<li><a href="/de/docs/integrations/emacs/">Deploy Center für Emacs</a></li>
+<li><a href="/de/docs/integrations/ide/">Deploy Center in JetBrains-IDEs und Zed</a></li>
+<li><a href="/de/docs/integrations/fzf/">Ein Projekt mit fzf auswählen</a></li>
+<li><a href="/de/docs/integrations/rofi/">Deploys in rofi, wofi, fuzzel oder dmenu</a></li>
+<li><a href="/de/docs/integrations/alfred/">Alfred</a></li>
+<li><a href="/de/docs/integrations/swiftbar/">SwiftBar und xbar</a></li>
+<li><a href="/de/docs/integrations/prompt/">Shell-Prompt und tmux</a></li>
+<li><a href="/de/docs/integrations/streamdeck/">Stream Deck</a></li>
+<li><a href="/de/docs/integrations/vercel-shim/">vercel-Shim</a></li>
+<li><a href="/de/docs/integrations/docker/">Docker-Image</a></li>
+<li><a href="/de/docs/integrations/devcontainer/">deploys im Dev-Container oder Codespace</a></li>
+<li><a href="/de/docs/integrations/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/integrations/backstage/">Backstage-Karte</a></li>
+<li><a href="/de/docs/integrations/chat-command/">Slash-Befehl für Slack</a></li>
+<li><a href="/de/docs/integrations/discord-command/">Discord-Slash-Befehl</a></li>
+<li><a href="/de/docs/integrations/gh-extension/">gh deploys</a></li>
+<li><a href="/de/docs/integrations/hammerspoon/">Hammerspoon</a></li>
+<li><a href="/de/docs/integrations/oh-my-zsh/">Plugin für oh-my-zsh</a></li>
+<li><a href="/de/docs/integrations/protection-rule/">Deployment-Protection-Rule</a></li>
+<li><a href="/de/docs/integrations/worker/">Empfänger</a></li>
+</ul>
+</nav></details></aside>
+<main class="main">
+<div class="head">
+<nav aria-label="Brotkrumen"><ol class="crumbs"><li><a href="/de/">Start</a></li> <li><a href="/de/docs/">Doku</a></li> <li aria-current="page">Koyeb in Deploy Center</li></ol></nav>
+<h1 id="content" tabindex="-1">Koyeb in Deploy Center</h1>
+<p class="meta">Zuletzt geändert <time datetime="2026-12-29">29. Dezember 2026</time></p>
+</div>
+<details class="toc" id="toc" open><summary>Auf dieser Seite</summary><nav aria-label="Auf dieser Seite"><p class="group">Auf dieser Seite</p><ul><li class="l2"><a href="#was-du-brauchst">Was du brauchst</a></li><li class="l2"><a href="#einschalten">Einschalten</a></li><li class="l2"><a href="#seitenadresse">Seitenadresse</a></li><li class="l2"><a href="#wartende-commits-und-gemeinsame-regeln">Wartende Commits und gemeinsame Regeln</a></li><li class="l2"><a href="#push-deploys-abschalten">Push-Deploys abschalten</a></li><li class="l2"><a href="#von-hand-deployen">Von Hand deployen</a></li><li class="l2"><a href="#pausieren-und-fortsetzen">Pausieren und fortsetzen</a></li><li class="l2"><a href="#weitere-befehle">Weitere Befehle</a></li><li class="l2"><a href="#grenzen-und-ratenlimits">Grenzen und Ratenlimits</a></li><li class="l2"><a href="#rückgängig-machen">Rückgängig machen</a></li></ul></nav></details>
+<div class="prose">
+
+<p>Koyeb baut über seine Git-Integration (oder aus einem Container-Image). Deploy Center zeigt deine Services mit dem Zustand ihres neuesten Deployments und kann <strong>einen Service neu deployen</strong>, mit seiner aktuellen Definition. Einen Commit wählen kann es nicht, und es lädt nie Code hoch.</p>
+<h2 id="was-du-brauchst">Was du brauchst<a class="anchor" href="#was-du-brauchst" aria-label="Link zum Abschnitt: Was du brauchst">#</a></h2>
+<p>Ein Koyeb-API-Token (Organization settings, API), das Services und Deployments lesen und einen Service neu deployen darf.</p>
+<h2 id="einschalten">Einschalten<a class="anchor" href="#einschalten" aria-label="Link zum Abschnitt: Einschalten">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Einschalten"><code class="language-bash">deploys providers enable koyeb</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Einschalten (2)"><code class="language-bash">pbpaste | deploys koyeb set-key</code></pre></div>
+<p><code>set-key</code> probiert das Token zuerst an der API aus und speichert es nur dann im Schlüsselbund (<code>deploy-center-koyeb</code>), wenn Koyeb es annimmt. <code>KOYEB_TOKEN</code> in der Umgebung gewinnt vor dem Schlüsselbund. Das Token geht über stdin an curl, nie als Argument.</p>
+<h2 id="seitenadresse">Seitenadresse<a class="anchor" href="#seitenadresse" aria-label="Link zum Abschnitt: Seitenadresse">#</a></h2>
+<p>Ein Web-Dienst mit Route bekommt die Adresse seiner App: die erste aktive eigene Domain, sonst die <code>koyeb.app</code>-Adresse, dazu der Pfad der Route. Damit greifen <code>verify</code>, Zertifikats-, DNS- und Seiten-Checks. Ein Worker hat keine Adresse.</p>
+<h2 id="wartende-commits-und-gemeinsame-regeln">Wartende Commits und gemeinsame Regeln<a class="anchor" href="#wartende-commits-und-gemeinsame-regeln" aria-label="Link zum Abschnitt: Wartende Commits und gemeinsame Regeln">#</a></h2>
+<p>Ein aus Git gebauter Dienst ohne festen Commit nennt Repository und Branch, damit <code>deploys changed</code> den Branch mit dem laufenden Commit vergleicht (ein Redeploy baut dann den Branch, wie er jetzt ist). Ein fester Commit oder ein Image liefert kein Repository. Die gemeinsamen Regeln des Repositorys (<code>deploy-center.json</code>: Freigaben, Beobachter, Sperrzeiten) gelten für einen solchen Dienst, und ein Deploy wird abgelehnt, wenn das Repository nicht gelesen werden kann (<code>gh</code> oder <code>glab</code> einrichten; <code>--force &quot;warum&quot;</code> geht daran vorbei).</p>
+<h2 id="push-deploys-abschalten">Push-Deploys abschalten<a class="anchor" href="#push-deploys-abschalten" aria-label="Link zum Abschnitt: Push-Deploys abschalten">#</a></h2>
+<p>Nicht möglich. Die Git-Integration änderst du in der Koyeb-Konsole; <code>deploys koyeb autodeploy-off</code> sagt das und schickt nichts.</p>
+<h2 id="von-hand-deployen">Von Hand deployen<a class="anchor" href="#von-hand-deployen" aria-label="Link zum Abschnitt: Von Hand deployen">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Von Hand deployen"><code class="language-bash">deploys koyeb deploy &lt;service&gt; --yes</code></pre></div>
+<p>Der Service wird zuerst gelesen, dann neu deployt. Die Deploy-ID ist das neue Deployment; <code>deploys koyeb status &lt;service id&gt; &lt;deployment id&gt;</code> verfolgt es: <code>PENDING</code>, <code>STARTING</code> und Ähnliches zählen als Bauen, <code>HEALTHY</code> als fertig, <code>ERROR</code> als fehlgeschlagen. <code>--sha &lt;commit&gt;</code> deployt diesen Commit des Branches neu (vorher mit GitHub geprüft; <code>DEPLOYS_KOYEB_ANY_SHA=1</code> überspringt das), <code>--no-cache</code> baut ohne Cache; <code>--preview</code> wird abgelehnt, bevor etwas gesendet wird. <code>deploys rollback &lt;service&gt;</code> deployt den Commit des letzten erfolgreichen Deployments vor dem laufenden neu (ein neuer Build, kein sofortiges Umschalten). <code>deploys cancel</code> bricht einen Deploy ab, der noch entsteht (ein fertiger wird mit seinem Zustand abgelehnt); <code>deploys logs &lt;service&gt;</code> zeigt das Build-Log des neuesten Deployments (oder einer angegebenen ID), <code>--runtime</code> das Log des laufenden Dienstes.</p>
+<h2 id="pausieren-und-fortsetzen">Pausieren und fortsetzen<a class="anchor" href="#pausieren-und-fortsetzen" aria-label="Link zum Abschnitt: Pausieren und fortsetzen">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Pausieren und fortsetzen"><code class="language-bash">deploys koyeb pause &lt;service&gt; [--yes]
+deploys koyeb resume &lt;service&gt; [--yes]</code></pre></div>
+<p>Ohne <code>--yes</code> sagt der Befehl nur, was er täte. Ein pausierter Dienst liefert nichts aus, bis du ihn fortsetzt.</p>
+<h2 id="weitere-befehle">Weitere Befehle<a class="anchor" href="#weitere-befehle" aria-label="Link zum Abschnitt: Weitere Befehle">#</a></h2>
+<p><code>deploys koyeb list</code>, <code>deploys koyeb latest &lt;service id&gt;</code>, <code>deploys koyeb doctor</code>, <code>deploys koyeb url &lt;service id&gt;</code>.</p>
+<h2 id="grenzen-und-ratenlimits">Grenzen und Ratenlimits<a class="anchor" href="#grenzen-und-ratenlimits" aria-label="Link zum Abschnitt: Grenzen und Ratenlimits">#</a></h2>
+<p>Der Doctor meldet <code>expiresAt</code> und <code>rateLimit</code> als <code>null</code>. Nicht an einem echten Konto geprüft: Dieser Anbieter ist nach der API-Referenz geschrieben und mit Fixtures getestet; ein Feldname braucht beim ersten Einsatz also vielleicht eine kleine Korrektur. Die Liste liest Services zu je 100 (<code>limit</code> und <code>offset</code>), bis zu 2000.</p>
+<h2 id="rückgängig-machen">Rückgängig machen<a class="anchor" href="#rückgängig-machen" aria-label="Link zum Abschnitt: Rückgängig machen">#</a></h2>
+<p>Auf Koyeb wurde nichts geändert außer einem neuen Deploy. Widerrufe das Token in der Konsole oder entferne den Schlüsselbund-Eintrag <code>deploy-center-koyeb</code>, und führ <code>deploys providers disable koyeb</code> aus.</p>
+</div>
+</main>
+</div>
+<footer><div class="bar">
+  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> </span>
+  <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
+</div></footer>
+<script src="/docs/assets/docs.js?v=0c0f115a09" defer></script>
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YJrc1vPmfvT9VNg2a2pwLmfM4jtl/dF7Vg+tgK970bs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Das Audit-Log der iPhone-App · Deploy Center Doku</title>
+<meta name="description" content="Die iPhone-App schreibt auf, was auf dem Handy getan wurde: eine JSON-Zeile je Aktion, im Format des Journals auf dem Mac (deploys journal), sodass dieselben…">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/de/docs/audit/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/docs/audit/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/docs/audit/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/docs/audit/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:title" content="Das Audit-Log der iPhone-App">
+<meta property="og:description" content="Die iPhone-App schreibt auf, was auf dem Handy getan wurde: eine JSON-Zeile je Aktion, im Format des Journals auf dem Mac (deploys journal), sodass dieselben…">
+<meta property="og:url" content="https://deploycenter.app/de/docs/audit/">
+<meta property="og:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<meta property="og:locale" content="de_DE">
+<meta property="article:published_time" content="2026-12-19">
+<meta property="article:modified_time" content="2026-12-30">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Das Audit-Log der iPhone-App">
+<meta name="twitter:description" content="Die iPhone-App schreibt auf, was auf dem Handy getan wurde: eine JSON-Zeile je Aktion, im Format des Journals auf dem Mac (deploys journal), sodass dieselben…">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta name="twitter:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.de.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.de.xml">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Das Audit-Log der iPhone-App", "name": "Das Audit-Log der iPhone-App", "description": "Die iPhone-App schreibt auf, was auf dem Handy getan wurde: eine JSON-Zeile je Aktion, im Format des Journals auf dem Mac (deploys journal), sodass dieselben…", "url": "https://deploycenter.app/de/docs/audit/", "mainEntityOfPage": "https://deploycenter.app/de/docs/audit/", "inLanguage": "de", "datePublished": "2026-12-19", "dateModified": "2026-12-30", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://deploycenter.app/de/"}, {"@type": "ListItem", "position": 2, "name": "Doku", "item": "https://deploycenter.app/de/docs/"}, {"@type": "ListItem", "position": 3, "name": "Das Audit-Log der iPhone-App", "item": "https://deploycenter.app/de/docs/audit/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#content">Zum Inhalt springen</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="/de/"><img src="/img/icon-64.png" alt="" width="26" height="26">Deploy Center</a>
+  <a class="section" href="/de/docs/">Doku</a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Die Doku durchsuchen</label>
+    <input id="q" type="search" placeholder="Doku durchsuchen" autocomplete="off" spellcheck="false" aria-controls="results">
+    <div class="sr" id="rstatus" role="status" aria-live="polite"></div>
+    <kbd>/</kbd>
+    <ul id="results" hidden></ul>
+  </div>
+  <a class="nav" href="/de/anleitungen/">Anleitungen</a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <button class="theme" type="button" aria-label="Zum hellen Modus wechseln" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Herunterladen</a>
+</div></header>
+<div class="layout">
+<aside class="side"><details id="sidenav" open><summary>Doku-Menü</summary>
+<nav aria-label="Doku">
+<p class="group"><a href="/de/docs/">Doku-Start</a></p>
+<p class="group">Start</p><ul>
+<li><a href="/de/docs/getting-started/">Erste Schritte</a></li>
+<li><a href="/de/docs/howto/">Anleitungen nach Aufgabe</a></li>
+<li><a href="/de/docs/safe-start/">Sicher ausprobieren</a></li>
+<li><a href="/de/docs/first-start/">Erster Start</a></li>
+<li><a href="/de/docs/install-cli/">deploys</a></li>
+<li><a href="/de/docs/cli/">Kommandozeile</a></li>
+<li><a href="/de/docs/cheat-sheet/">Spickzettel</a></li>
+<li><a href="/de/docs/migrating/">Von Auto-Deploy auf Deploys per Hand umsteigen</a></li>
+</ul>
+<p class="group">Benutzen</p><ul>
+<li><a href="/de/docs/deploy-from-app/">Aus der App deployen</a></li>
+<li><a href="/de/docs/journal/">Das Deploy-Journal</a></li>
+<li><a href="/de/docs/search/">Suche und gespeicherte Suchen</a></li>
+<li><a href="/de/docs/auto-deploy/">Auto-Deploy ausschalten und wieder einschalten</a></li>
+<li><a href="/de/docs/autofix/">Autofix</a></li>
+<li><a href="/de/docs/state/">Projekt-Gedächtnis</a></li>
+<li><a href="/de/docs/worklog/">Arbeitsprotokoll eines Pull Requests</a></li>
+<li><a href="/de/docs/tasks/">Aufgaben</a></li>
+<li><a href="/de/docs/daily-ideas/">Tägliche Ideen</a></li>
+<li><a href="/de/docs/scan/">Bug-Scan</a></li>
+<li><a href="/de/docs/ads/">Anzeigen</a></li>
+<li><a href="/de/docs/live-errors/">Live-Fehler</a></li>
+<li><a href="/de/docs/iphone/">Die iPhone-App</a></li>
+<li><a href="/de/docs/remote/">Den Mac vom iPhone steuern</a></li>
+<li><a href="/de/docs/widgets-ios/">Widgets und die iOS-App</a></li>
+<li><a href="/de/docs/safe-deploy/">Sichere Deploys</a></li>
+<li><a href="/de/docs/guard/">Der Auto-Deploy-Wächter und Auto-Deploy für eine Weile erlauben</a></li>
+<li><a href="/de/docs/test-logins/">Test-Logins</a></li>
+<li><a href="/de/docs/perf/">Leistungswächter</a></li>
+<li><a href="/de/docs/video-editor/">Video-Editor</a></li>
+<li><a href="/de/docs/local-sessions/">Sitzungszähler</a></li>
+<li><a href="/de/docs/claude-watch/">Claude-Code-Sitzungen im Blick</a></li>
+<li><a href="/de/docs/watchdog/">Wächter</a></li>
+<li><a href="/de/docs/prs/">Pull Requests pflegen</a></li>
+<li><a href="/de/docs/extras/">Zusatzbefehle</a></li>
+<li><a href="/de/docs/repos/">Repo-Pflege</a></li>
+<li><a href="/de/docs/savings/">Ersparnis</a></li>
+<li><a href="/de/docs/team/">Team-Modus</a></li>
+<li><a href="/de/docs/change-management/">Change-Management mit Deploy Center</a></li>
+<li><a href="/de/docs/keys/">Schlüssel und Tokens</a></li>
+<li><a href="/de/docs/enterprise/">Deploy Center im Unternehmen</a></li>
+<li><a href="/de/docs/policy/">Regeln</a></li>
+<li><a href="/de/docs/claude/">Claude in Deploy Center</a></li>
+<li><a href="/de/docs/chat/">Der Chat in der Mac-App</a></li>
+<li><a href="/de/docs/claude-code/">Deploy Center mit Claude Code</a></li>
+<li><a href="/de/docs/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/gitlab/">GitLab als Quelle</a></li>
+<li><a href="/de/docs/ci/">Beispiele</a></li>
+<li><a href="/de/docs/new-mac/">Deploy Center auf einem neuen Mac einrichten</a></li>
+<li><a href="/de/docs/uninstall/">Deinstallieren</a></li>
+<li><a href="/de/docs/upgrading/">Aktualisieren</a></li>
+<li><a href="/de/docs/recipes/">Rezepte</a></li>
+</ul>
+<p class="group">Hosts</p><ul>
+<li><a href="/de/docs/deploy-hooks/">Deploy-Hooks</a></li>
+<li><a href="/de/docs/vercel/">Vercel</a></li>
+<li><a href="/de/docs/render/">Render</a></li>
+<li><a href="/de/docs/netlify/">Netlify</a></li>
+<li><a href="/de/docs/cloudflare-pages/">Cloudflare Pages</a></li>
+<li><a href="/de/docs/argo-cd/">Argo CD in Deploy Center</a></li>
+<li><a href="/de/docs/cloudflare-workers/">Cloudflare Workers in Deploy Center</a></li>
+<li><a href="/de/docs/aws-amplify/">AWS Amplify Hosting</a></li>
+<li><a href="/de/docs/digitalocean/">DigitalOcean App Platform</a></li>
+<li><a href="/de/docs/coolify/">Coolify</a></li>
+<li><a href="/de/docs/hosts/">Hosts und was sie können</a></li>
+<li><a href="/de/docs/fly-io/">Fly.io in Deploy Center</a></li>
+<li><a href="/de/docs/railway/">Railway in Deploy Center</a></li>
+<li><a href="/de/docs/heroku/">Heroku in Deploy Center</a></li>
+<li><a href="/de/docs/firebase-hosting/">Firebase Hosting in Deploy Center</a></li>
+<li><a href="/de/docs/github-pages/">GitHub Pages in Deploy Center</a></li>
+<li><a href="/de/docs/koyeb/">Koyeb in Deploy Center</a></li>
+<li><a href="/de/docs/azureswa/">Azure Static Web Apps in Deploy Center</a></li>
+<li><a href="/de/docs/cloudrun/">Cloud Run in Deploy Center</a></li>
+<li><a href="/de/docs/northflank/">Northflank in Deploy Center</a></li>
+<li><a href="/de/docs/google-cloud-build/">Google Cloud Build in Deploy Center</a></li>
+<li><a href="/de/docs/sevalla/">Sevalla in Deploy Center</a></li>
+<li><a href="/de/docs/dokploy/">Dokploy in Deploy Center</a></li>
+<li><a href="/de/docs/scalingo/">Scalingo in Deploy Center</a></li>
+<li><a href="/de/docs/clevercloud/">Clever Cloud in Deploy Center</a></li>
+<li><a href="/de/docs/platformsh/">Platform.sh in Deploy Center</a></li>
+<li><a href="/de/docs/deno-deploy/">Deno Deploy in Deploy Center</a></li>
+</ul>
+<p class="group">Nachschlagen</p><ul>
+<li><a href="/de/docs/command-versions/">Seit welcher Version</a></li>
+<li><a href="/de/docs/architecture/">Architektur in zehn Minuten</a></li>
+<li><a href="/de/docs/security-model/">Sicherheitsmodell</a></li>
+<li><a href="/de/docs/iphone-data/">Die iPhone-App</a></li>
+<li><a href="/de/docs/privacy-enterprise/">Datenschutz im Unternehmen</a></li>
+<li><a href="/de/docs/compliance/">Compliance</a></li>
+<li><a href="/de/docs/audit/" aria-current="page">Das Audit-Log der iPhone-App</a></li>
+<li><a href="/de/docs/security-questionnaire/">Sicherheitsfragebogen</a></li>
+<li><a href="/de/docs/mdm/">Verwaltete iPhones</a></li>
+<li><a href="/de/docs/settings/">Einstellungen, jeweils mit Beispiel</a></li>
+<li><a href="/de/docs/numbers/">Wie die App zählt</a></li>
+<li><a href="/de/docs/glossary/">Glossar</a></li>
+<li><a href="/de/docs/faq/">FAQ</a></li>
+<li><a href="/de/docs/troubleshooting/">Fehlerbehebung</a></li>
+<li><a href="/de/docs/providers/">Provider</a></li>
+<li><a href="/de/docs/git-hosts/">Einen Git-Host hinzufügen</a></li>
+<li><a href="/de/docs/verify/">Ein Release prüfen, bevor du es öffnest</a></li>
+</ul>
+<p class="group">Integrationen</p><ul>
+<li><a href="/de/docs/integrations/">Integrationen</a></li>
+<li><a href="/de/docs/integrations/action/">GitHub Action</a></li>
+<li><a href="/de/docs/integrations/badge/">Status-Badges</a></li>
+<li><a href="/de/docs/integrations/statuspage/">Statusseite</a></li>
+<li><a href="/de/docs/integrations/notify/">Tägliche Zusammenfassung</a></li>
+<li><a href="/de/docs/integrations/hooks/">pre-push-Hook</a></li>
+<li><a href="/de/docs/integrations/mcp/">MCP-Server für KI-Agenten</a></li>
+<li><a href="/de/docs/integrations/claude-code/">Claude-Code-Plugin</a></li>
+<li><a href="/de/docs/integrations/digest/">Agent-Digest und Freigabe</a></li>
+<li><a href="/de/docs/integrations/raycast/">Deploy Center für Raycast</a></li>
+<li><a href="/de/docs/integrations/vscode/">Deploy Center für VS Code, Cursor und Windsurf</a></li>
+<li><a href="/de/docs/integrations/neovim/">Deploy Center für Neovim</a></li>
+<li><a href="/de/docs/integrations/emacs/">Deploy Center für Emacs</a></li>
+<li><a href="/de/docs/integrations/ide/">Deploy Center in JetBrains-IDEs und Zed</a></li>
+<li><a href="/de/docs/integrations/fzf/">Ein Projekt mit fzf auswählen</a></li>
+<li><a href="/de/docs/integrations/rofi/">Deploys in rofi, wofi, fuzzel oder dmenu</a></li>
+<li><a href="/de/docs/integrations/alfred/">Alfred</a></li>
+<li><a href="/de/docs/integrations/swiftbar/">SwiftBar und xbar</a></li>
+<li><a href="/de/docs/integrations/prompt/">Shell-Prompt und tmux</a></li>
+<li><a href="/de/docs/integrations/streamdeck/">Stream Deck</a></li>
+<li><a href="/de/docs/integrations/vercel-shim/">vercel-Shim</a></li>
+<li><a href="/de/docs/integrations/docker/">Docker-Image</a></li>
+<li><a href="/de/docs/integrations/devcontainer/">deploys im Dev-Container oder Codespace</a></li>
+<li><a href="/de/docs/integrations/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/integrations/backstage/">Backstage-Karte</a></li>
+<li><a href="/de/docs/integrations/chat-command/">Slash-Befehl für Slack</a></li>
+<li><a href="/de/docs/integrations/discord-command/">Discord-Slash-Befehl</a></li>
+<li><a href="/de/docs/integrations/gh-extension/">gh deploys</a></li>
+<li><a href="/de/docs/integrations/hammerspoon/">Hammerspoon</a></li>
+<li><a href="/de/docs/integrations/oh-my-zsh/">Plugin für oh-my-zsh</a></li>
+<li><a href="/de/docs/integrations/protection-rule/">Deployment-Protection-Rule</a></li>
+<li><a href="/de/docs/integrations/worker/">Empfänger</a></li>
+</ul>
+</nav></details></aside>
+<main class="main">
+<div class="head">
+<nav aria-label="Brotkrumen"><ol class="crumbs"><li><a href="/de/">Start</a></li> <li><a href="/de/docs/">Doku</a></li> <li aria-current="page">Das Audit-Log der iPhone-App</li></ol></nav>
+<h1 id="content" tabindex="-1">Das Audit-Log der iPhone-App</h1>
+<p class="meta">Zuletzt geändert <time datetime="2026-12-30">30. Dezember 2026</time></p>
+</div>
+<details class="toc" id="toc" open><summary>Auf dieser Seite</summary><nav aria-label="Auf dieser Seite"><p class="group">Auf dieser Seite</p><ul><li class="l2"><a href="#was-eine-zeile-enthält">Was eine Zeile enthält</a></li><li class="l2"><a href="#wo-und-wie-lange">Wo und wie lange</a></li><li class="l2"><a href="#prüfen">Prüfen</a></li><li class="l2"><a href="#ein-export-für-eine-prüfung">Ein Export für eine Prüfung</a></li><li class="l2"><a href="#deploys-außerhalb-der-regel">Deploys außerhalb der Regel</a></li><li class="l2"><a href="#zahlen-zu-freigaben">Zahlen zu Freigaben</a></li><li class="l2"><a href="#ereignisse">Ereignisse</a></li></ul></nav></details>
+<div class="prose">
+
+<p><a href="/docs/audit/">English</a></p>
+<p>Die iPhone-App schreibt auf, was auf dem Handy getan wurde: eine JSON-Zeile je Aktion, im Format des Journals auf dem Mac
+(<code>deploys journal</code>), sodass dieselben Werkzeuge sie lesen. Diese Seite sagt, was aufgezeichnet wird, wo, wie lange und
+wie du es prüfst.</p>
+<h2 id="was-eine-zeile-enthält">Was eine Zeile enthält<a class="anchor" href="#was-eine-zeile-enthält" aria-label="Link zum Abschnitt: Was eine Zeile enthält">#</a></h2>
+<p><code>at</code> (UTC, auf die Sekunde), <code>event</code> (aus der Tabelle unten), <code>result</code> (das Wort des Journals: <code>other</code>, <code>rollback</code>,
+<code>cancelled</code>, <code>skipped</code>, <code>forced</code> oder <code>note</code>), <code>platform</code>, <code>name</code> (das Projekt), <code>by</code> (der Login beim Anbieter, wenn
+bekannt, sonst <code>device</code>), <code>detail</code>, Änderungsklasse und Ticket eines Deploys, <code>device</code> (ein Hash dieser Installation, nie ihr Name), <code>prevHash</code> und
+<code>seq</code>, eine Zählung, die mit jeder Zeile um eins steigt, neben der Zeit, die die Uhr des Handys verstellen kann, und
+<code>v</code>, das Format der Zeile (1), und <code>tz</code>, der Abstand des Handys zu UTC beim Schreiben (<code>+01:00</code>). <code>v</code> ändert sich nur, wenn ein Feld seine Bedeutung ändert; ein Leser behält Felder, die er
+nicht kennt. Jedes Detail läuft zuerst durch die Maskierung der App; ein Detail, das sie nicht maskieren kann, wird nicht
+gespeichert. Ein Schlüssel oder Token kommt nie hinein.</p>
+<p>Der Commit eines Deploys oder Rollbacks kommt als SHA hinein (<code>sha</code>). Sein Titel kommt nur hinein (<code>commitTitle</code>), wenn
+die Einstellung „Commit-Titel protokollieren“ an ist; sie ist anfangs aus, weil ein Commit-Titel einen Kunden oder einen
+Plan nennen kann. Solange sie aus ist, wird der Titel in einem Detail, das ihn zitiert, durch <code>[commit title not logged]</code>
+ersetzt.
+Ein Deploy kann außerdem <code>teamFile</code> tragen, den Commit der Teamdatei, deren Regeln für ihn galten, und <code>team.loaded</code>
+nennt diese Datei, wenn sie gelesen wird.</p>
+<h2 id="wo-und-wie-lange">Wo und wie lange<a class="anchor" href="#wo-und-wie-lange" aria-label="Link zum Abschnitt: Wo und wie lange">#</a></h2>
+<p>Eine Datei je Monat (<code>audit-2026-12.jsonl</code>, UTC; ab 5 MB ein zweiter Teil <code>audit-2026-12.2.jsonl</code>) im eigenen Ordner
+der App auf dem Handy, nicht im Ordner, den sie mit den Widgets teilt. Sie ist in keinem Backup und nicht in der
+Einstellungsdatei. Die Kette läuft über die Dateien weiter: Die erste Zeile eines Monats trägt den Hash der letzten Zeile
+des Monats davor, die Dateien nacheinander gelesen prüfen sich also wie eine. Ein Monat geht ganz, sobald er länger als
+die Aufbewahrungsfrist vorbei ist: 90 oder 365 Tage, wenn die Person eine wählt (ohne Frist geht nichts); eine
+verwaltete Konfiguration kann sie setzen oder verlängern (<code>auditRetentionDays</code>) und das Löschen des Logs verbieten (<code>auditLogLocked</code>), siehe <a href="/de/docs/mdm/">Managed iPhones (MDM)</a>. Die neueste
+Datei geht nie. Eine ältere einzelne Datei <code>audit.jsonl</code> bleibt der erste Teil und behält ihre letzten 5.000 Zeilen.</p>
+<h2 id="prüfen">Prüfen<a class="anchor" href="#prüfen" aria-label="Link zum Abschnitt: Prüfen">#</a></h2>
+<p>Jede Zeile trägt den SHA-256 der Zeile davor (<code>prevHash</code>), sodass eine geänderte oder entfernte Zeile die Kette an dieser
+Stelle bricht. Diese Version der App hat noch keinen Bildschirm, der das Log zeigt oder exportiert. Eine Datei, die auf
+einen Mac kommt, prüfst du mit:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Prüfen"><code class="language-bash">cat audit.jsonl audit-2026-11.jsonl audit-2026-12.jsonl audit-2026-12.2.jsonl &gt; phone-audit.jsonl   # älteste zuerst: audit.jsonl, dann nach Monat, jeder Monat vor seinem Teil .2
+deploys audit verify phone-audit.jsonl</code></pre></div>
+<p>Die Prüfung der App nennt außerdem eine Zeile, deren Zeit vor der Zeile davor liegt: Die Uhr des Handys wurde
+zurückgestellt, diese Zeiten sind also nicht sicher, auch wenn die Kette hält. Sie nennt auch eine Zeile, deren <code>seq</code> nicht
+die der Zeile davor plus eins ist: Eine Zeile davor fehlt, oder zwei Zeilen wurden vertauscht.</p>
+<p>Findet die App ihre eigene Kette gebrochen, schreibt sie eine Zeile <code>chain.restarted</code>, die die gebrochenen Zeilen in
+<code>brokenAt</code> nennt (und über ihre <code>seq</code> in <code>brokenSeq</code>, die auch nach dem Kürzen des Logs stimmt) und von der letzten Zeile aus weiter verkettet, sodass das Log weitergeht und der Bruch sichtbar bleibt.
+Ihre Prüfung sagt dann, dass der Bruch vermerkt wurde, zählt ihn aber weiter als Bruch: Verlassen kann man sich nur auf
+die Zeilen vor dem Bruch und die nach dem Vermerk.</p>
+<p>Für einen Export baut die App ein kleines JSON-Manifest, das neben die Zeilen kommt (<code>AuditLog.manifest</code>; der
+Bildschirm zum Exportieren fehlt noch). Sein <code>kind</code> ist <code>deploy-center-audit-export</code>; es enthält den Geräte-Hash, die App-Version, die erste und letzte Zeit, die Zahl der Zeilen, Hash und <code>seq</code> der ersten und letzten Zeile und ob die Kette
+hielt. Die Zeilen selbst bleiben genau so, wie sie geschrieben wurden, damit ihre Kette weiter prüfbar ist.</p>
+<p>Ein Export eines einzelnen Projekts enthält dessen Zeilen genau so, wie sie geschrieben wurden, mit einem Manifest der Art
+<code>deploy-center-audit-export-project</code>, das ihre Zeilennummern im ganzen Log und den SHA-256 jeder Zeile nennt. Ihre Kette
+hält für sich allein nicht, weil die Zeilen dazwischen fehlen: Prüfe einmal das ganze Log und finde dann jede Zeile des
+Teils über ihren Hash darin.</p>
+<p>Die App prüft ihr Log beim Öffnen; das Ergebnis steht als erste Zeile im Audit-Log (<code>AuditLog.summary</code>).</p>
+<p>Um mehrere Macs zusammenzuführen, führt jeder <code>deploys audit export --logs --out &lt;datei&gt;</code> aus: eine Datei mit seinem
+Journal und seinem Team-Journal, die Zeilen wie geschrieben. <code>deploys audit import</code> prüft beide Ketten, bevor es eine
+davon behält; die importierten Freigaben und Deploys zählen bei <code>audit gaps</code>, <code>audit approvals</code> und
+<code>deploys compliance</code>.</p>
+<p><code>deploys audit import &lt;datei&gt;</code> legt ein geprüftes Log auf dem Mac ab, und <code>deploys audit list</code> zeigt es zusammen mit dem
+Journal und dem Team-Journal (<code>--csv</code> für eine Tabelle; eine Zelle, die mit <code>=</code>, <code>+</code>, <code>-</code> oder <code>@</code> beginnt, wird
+markiert, damit keine Formel läuft).</p>
+<h2 id="ein-export-für-eine-prüfung">Ein Export für eine Prüfung<a class="anchor" href="#ein-export-für-eine-prüfung" aria-label="Link zum Abschnitt: Ein Export für eine Prüfung">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Ein Export für eine Prüfung"><code class="language-bash">deploys audit export --from 2026-10-01 --to 2026-12-31 --out q4.csv       # CSV, für eine Tabellenkalkulation
+deploys audit export --from 2026-10-01 --to 2026-12-31 --jsonl --out q4.jsonl   # JSON Lines, für ein SIEM oder Skript
+deploys audit verify q4.csv                                                # seit dem Schreiben unverändert?</code></pre></div>
+<p>Beide enthalten die Einträge von <code>deploys audit list</code> für diese Tage, den Commit, wo er bekannt ist, Geheimnisse
+maskiert. Die CSV beginnt mit drei <code>#</code>-Zeilen, die JSON-Lines-Datei mit einem Kopf-Objekt (<code>kind</code>
+<code>deploy-center-audit-entries</code>). Der Kopf sagt, ob die Hash-Ketten des Journals und des Team-Journals dieses Macs beim
+Erstellen gehalten haben. Hält eine nicht, wird der Export trotzdem geschrieben (er ist Beweismaterial), nennt <code>BROKEN</code>,
+und der Befehl endet mit <code>1</code>.</p>
+<p>Der Kopf trägt außerdem einen SHA-256 der ganzen Datei (ohne den Hash selbst). <code>deploys audit verify &lt;Datei&gt;</code> rechnet ihn
+neu und endet mit <code>1</code>, wenn eine Zeile oder der Kopf geändert oder entfernt wurde. Wer die Datei neu schreiben kann, kann
+auch den Hash neu schreiben: Notiere ihn anderswo (Ticket, Mail) und prüfe später mit <code>--expect &lt;Hash&gt;</code>.</p>
+<h2 id="deploys-außerhalb-der-regel">Deploys außerhalb der Regel<a class="anchor" href="#deploys-außerhalb-der-regel" aria-label="Link zum Abschnitt: Deploys außerhalb der Regel">#</a></h2>
+<p><code>deploys audit gaps</code> listet die Produktions-Deploys von Projekten, die Freigaben brauchen (<code>&quot;approvals&quot;</code> in
+deploy-center.json), ohne eine Freigabe in ihrer Nähe im Team-Journal: von 15 Minuten vor dem Deploy bis 5 Minuten danach,
+dieselbe Regel wie bei <code>deploys compliance</code>. Die Deploys kommen aus den Journalen (dieses Macs und importierten) und vom
+Host jedes solchen Projekts, wie <code>deploys history &lt;projekt&gt; 100</code> ihn liest; so zählt auch einer, der im Dashboard des Hosts
+oder auf einem anderen Mac gestartet wurde. Ein Deploy mit <code>--force</code> steht getrennt da, mit seiner Begründung. Der Befehl
+endet mit Exit 1, wenn es eine Lücke gibt, und mit Exit 3, wenn es keine gibt, aber ein Host nicht gelesen werden konnte
+oder seine letzten 100 Deploys nicht bis zum Anfang des Zeitraums reichen: Er sagt welche, und dort sind nur die Journale
+geprüft (<code>--exit-zero</code> nur für einen Bericht). <code>deploys compliance</code> fragt keinen Host und prüft nur die Journale. Die App
+hat dieselbe Freigabe-Regel (<code>ApprovalGaps</code>); ihr Bildschirm fehlt noch.</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Deploys außerhalb der Regel"><code class="language-bash">deploys audit gaps --days 90</code></pre></div>
+<h2 id="zahlen-zu-freigaben">Zahlen zu Freigaben<a class="anchor" href="#zahlen-zu-freigaben" aria-label="Link zum Abschnitt: Zahlen zu Freigaben">#</a></h2>
+<p><code>deploys audit approvals</code> liest das Team-Journal: je Projekt, wie viele Deploys freigegeben wurden und wie lange ein
+Commit wartete, vom ersten „Waiting for approval“ im Journal bis zur Freigabe (eine Freigabe, auf die niemand wartete, hat
+keine Wartezeit), und wie viele Freigaben jede Person gab. Personen werden nummeriert, außer mit <code>--names</code>, damit die
+Zahlen geteilt werden können, ohne zur Rangliste von Kollegen zu werden. <code>--csv</code> listet jede Freigabe für eine Prüfung.
+Die App hat dieselbe Regel (<code>ApprovalStats</code>) für Insights.</p>
+<h2 id="ereignisse">Ereignisse<a class="anchor" href="#ereignisse" aria-label="Link zum Abschnitt: Ereignisse">#</a></h2>
+<p>Die Namen bleiben gleich: Filter, Exporte und Berichte verwenden sie. <code>scripts/check-audit-events.py</code> prüft, dass diese
+Tabelle, die englische, die App (<code>ios/App/AuditLog.swift</code>) und <code>deploys audit</code> (<code>lib/x-audit.sh</code>) dieselben Ereignisse
+nennen und dass „Schon geschrieben“ sagt, welche diese Version der App aufzeichnet (<code>AuditTrail.record</code>). Die übrigen
+kennen das Log, seine Prüfungen und <code>deploys audit</code>, und die App baut ihre Zeilen, aber ihre Bildschirme schreiben sie
+noch nicht.</p>
+<div class="tablewrap" role="region" aria-label="Tabelle: Ereignisse" tabindex="0"><table><thead><tr><th scope="col">Ereignis</th><th scope="col">Aktion in <code>deploys audit</code></th><th scope="col">Schon geschrieben</th><th scope="col">Wann</th></tr></thead><tbody><tr><td><code>deploy.started</code></td><td><code>deploy</code></td><td>ja</td><td>Ein Deploy in Production oder Preview wurde vom Handy gestartet, nach dem Tippen und Face ID.</td></tr><tr><td><code>rollback.started</code></td><td><code>rollback</code></td><td>ja</td><td>Ein Rollback wurde vom Handy gestartet.</td></tr><tr><td><code>deploy.cancelled</code></td><td><code>cancel</code></td><td>ja</td><td>Ein laufender Build wurde vom Handy abgebrochen.</td></tr><tr><td><code>pr.merged</code></td><td><code>merge</code></td><td>ja</td><td>Ein Pull Request wurde vom Handy gemergt, nach Teamregeln und Face ID.</td></tr><tr><td><code>deploy.verified</code></td><td><code>verify</code></td><td>noch nicht</td><td>Die Prüfung nach dem Live-Gang wurde bestätigt (<code>requireVerify</code>).</td></tr><tr><td><code>policy.refused</code></td><td><code>refused</code></td><td>ja</td><td>Ein Deploy oder Rollback wurde abgelehnt: Freigabe fehlt, Freeze, geschlossenes Fenster, Rolle. Mit Grund.</td></tr><tr><td><code>deploy.breakglass</code></td><td><code>force</code></td><td>ja</td><td>Ein Production-Deploy durch einen Freeze oder ein geschlossenes Fenster, mit schriftlichem Grund (Break Glass).</td></tr><tr><td><code>deploy.followup</code></td><td><code>followup</code></td><td>noch nicht</td><td>Die Nachbereitung eines Break-Glass-Deploys (wie <code>deploys change ack</code>).</td></tr><tr><td><code>key.added</code></td><td><code>key</code></td><td>ja</td><td>Ein Schlüssel wurde hinzugefügt: Anbieter und Fingerabdruck, nie der Schlüssel.</td></tr><tr><td><code>key.removed</code></td><td><code>key</code></td><td>ja</td><td>Ein Schlüssel wurde entfernt.</td></tr><tr><td><code>key.checked</code></td><td><code>key</code></td><td>noch nicht</td><td>Ein Schlüssel wurde beim Anbieter geprüft (geht, Rechte, Ablauf).</td></tr><tr><td><code>key.replaced</code></td><td><code>key</code></td><td>ja</td><td>Eine Rotation: der alte Fingerabdruck durch den neuen ersetzt.</td></tr><tr><td><code>key.rewritten</code></td><td><code>key</code></td><td>ja</td><td>Der strenge Schutz wurde umgeschaltet: Alle Schlüssel wurden neu geschrieben.</td></tr><tr><td><code>key.suspected</code></td><td><code>key</code></td><td>noch nicht</td><td>„Dieser Schlüssel ist vielleicht bekannt“: Er wurde gelöscht und die Seite zum Widerrufen geöffnet.</td></tr><tr><td><code>access.reviewed</code></td><td><code>review</code></td><td>noch nicht</td><td>Die Liste der Schlüssel wurde angesehen und bestätigt (Zugriffsprüfung).</td></tr><tr><td><code>identity.changed</code></td><td><code>key</code></td><td>noch nicht</td><td>Ein Anbieter nennt einen anderen Login als beim letzten Mal.</td></tr><tr><td><code>access.lost</code></td><td><code>key</code></td><td>noch nicht</td><td>Ein Anbieter lehnte einen Schlüssel ab, der vorher ging; sein Cache wurde geleert.</td></tr><tr><td><code>settings.imported</code></td><td><code>settings</code></td><td>noch nicht</td><td>Eine Einstellungsdatei wurde importiert.</td></tr><tr><td><code>settings.exported</code></td><td><code>settings</code></td><td>noch nicht</td><td>Die Einstellungen wurden exportiert (ohne Schlüssel).</td></tr><tr><td><code>managed.changed</code></td><td><code>settings</code></td><td>noch nicht</td><td>Die verwaltete Konfiguration (MDM) hat sich geändert.</td></tr><tr><td><code>lock.changed</code></td><td><code>settings</code></td><td>noch nicht</td><td>Die App-Sperre oder der strenge Schutz wurde ein- oder ausgeschaltet.</td></tr><tr><td><code>unlock.failed</code></td><td><code>unlock</code></td><td>noch nicht</td><td>Face ID oder der Code schlug vor einer Aktion fehl (eine Anzahl, nie biometrische Daten).</td></tr><tr><td><code>role.changed</code></td><td><code>settings</code></td><td>ja</td><td>Die Rolle auf diesem Handy hat sich geändert.</td></tr><tr><td><code>incident.started</code></td><td><code>incident</code></td><td>ja</td><td>Ein Incident wurde vom Handy begonnen.</td></tr><tr><td><code>incident.ended</code></td><td><code>incident</code></td><td>ja</td><td>Ein Incident wurde beendet.</td></tr><tr><td><code>audit.exported</code></td><td><code>export</code></td><td>ja</td><td>Dieses Audit-Log wurde exportiert (JSON Lines oder CSV).</td></tr><tr><td><code>data.deleted</code></td><td><code>delete</code></td><td>noch nicht</td><td>Daten, die die App nach ihren Fristen oder auf Wunsch gelöscht hat: was und wie viele.</td></tr><tr><td><code>deploy.unclear</code></td><td><code>deploy</code></td><td>ja</td><td>Die Verbindung brach ab, während ein Deploy angefragt wurde: Er kann gestartet sein oder nicht. Mit Versuchs-ID.</td></tr><tr><td><code>deploy.clarified</code></td><td><code>deploy</code></td><td>noch nicht</td><td>Was aus einem unklaren Start wurde, mit derselben Versuchs-ID.</td></tr><tr><td><code>account.relabeled</code></td><td><code>settings</code></td><td>noch nicht</td><td>Das Etikett eines Kontos wurde geändert: altes und neues Etikett.</td></tr><tr><td><code>account.ended</code></td><td><code>settings</code></td><td>ja</td><td>Ein Konto wurde beendet (Kundenarchiv): Es wird nicht mehr abgerufen.</td></tr><tr><td><code>account.resumed</code></td><td><code>settings</code></td><td>ja</td><td>Ein beendetes Konto wird wieder abgerufen.</td></tr><tr><td><code>chain.restarted</code></td><td><code>chain</code></td><td>ja</td><td>Die App hat die Kette ihres Logs gebrochen gefunden: Diese Zeile nennt die gebrochenen Zeilen, und das Log geht von dort weiter.</td></tr><tr><td><code>app.updated</code></td><td><code>update</code></td><td>noch nicht</td><td>Die App wurde aktualisiert: die Version davor und jetzt.</td></tr><tr><td><code>team.loaded</code></td><td><code>settings</code></td><td>noch nicht</td><td>Die Teamdatei wurde gelesen: ihr Repository und der Commit der Datei, damit klar ist, welche Regeln galten.</td></tr><tr><td><code>observer.changed</code></td><td><code>settings</code></td><td>noch nicht</td><td>Der Beobachter-Modus wurde ein- oder ausgeschaltet, und von wo.</td></tr><tr><td><code>autodeploy.on</code></td><td><code>settings</code></td><td>ja</td><td>Auto-Deploy eines Projekts wurde außerhalb der App wieder eingeschaltet.</td></tr><tr><td><code>approval.seen</code></td><td><code>approval</code></td><td>ja</td><td>Die Freigaben, mit denen ein Produktions-Deploy geprüft wurde: wer, wie (Review oder Label), wann, und der Commit.</td></tr><tr><td><code>mac.paired</code></td><td><code>settings</code></td><td>noch nicht</td><td>Dieses iPhone wurde mit einem Mac gekoppelt (iCloud oder QR-Code); der Hash des Macs, nie sein Name.</td></tr><tr><td><code>diagnostics.exported</code></td><td><code>export</code></td><td>noch nicht</td><td>Die Diagnose wurde geteilt: wie viele Zeilen, nie ihr Text.</td></tr><tr><td><code>note</code></td><td><code>note</code></td><td>ja</td><td>Jede andere Notiz, zum Beispiel ein Merge, dessen Antwort verloren ging.</td></tr></tbody></table></div>
+</div>
+</main>
+</div>
+<footer><div class="bar">
+  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> </span>
+  <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
+</div></footer>
+<script src="/docs/assets/docs.js?v=0c0f115a09" defer></script>
+</body>
+</html>

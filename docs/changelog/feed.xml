@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Deploy Center releases</title>
+  <link href="https://deploycenter.app/docs/changelog/feed.xml" rel="self"/>
+  <link href="https://deploycenter.app/docs/changelog/"/>
+  <id>https://deploycenter.app/docs/changelog/</id>
+  <updated>2026-12-26T00:00:00Z</updated>
+  <author><name>Deploy Center</name></author>
+  <entry>
+    <title>Deploy Center 0.19.0</title>
+    <link href="https://github.com/Pschmetzer/deploy-center-app/releases/tag/v0.19.0"/>
+    <id>https://github.com/Pschmetzer/deploy-center-app/releases/tag/v0.19.0</id>
+    <updated>2026-12-26T00:00:00Z</updated>
+    <content type="html">&lt;ul&gt;&lt;li&gt;A chat that hands out the work: write what should be done, paste a picture, and the sessions start by themselves, shared out over all your Claude accounts.&lt;/li&gt;
+&lt;li&gt;All Sessions: every Claude Code session of this Mac and the cloud in one window, to read, answer, stop and start.&lt;/li&gt;
+&lt;li&gt;Logins: sessions can use the built-in browser with your sign-ins after you allow it; they never see a password.&lt;/li&gt;
+&lt;li&gt;A video editor with export for Reels, TikTok, Shorts and YouTube.&lt;/li&gt;
+&lt;li&gt;Your list: everything that waits for a person, to tick off in one window.&lt;/li&gt;
+&lt;li&gt;New: Settings → Costs starts with the credit of every service account (deploys balances): amount, expiry, the projects that spend it, sign in / top up, and an hourly check of the production logs that warns when a service refuses for lack of credit.&lt;/li&gt;
+&lt;li&gt;Saved Claude accounts: every account shows when its new weekly quota starts, right below its use.&lt;/li&gt;
+&lt;li&gt;MCP server: deploys_deploy takes the commit of the plan you saw; if the branch moved since, nothing starts. The box you tick now names the action and the project.&lt;/li&gt;
+&lt;li&gt;MCP server: clients can subscribe to deploys://changed and deploys://status and hear only of changes; the server no longer blocks while it waits for its start log.&lt;/li&gt;
+&lt;li&gt;Claude Code plugin: after /deploys-ship, Claude gets a line when a build starts, finishes or fails (read-only; DEPLOYS_BUILD_WATCH=off).&lt;/li&gt;
+&lt;li&gt;Claude Code plugin: the option push_summary prints one line at the end of a turn instead of one after every push.&lt;/li&gt;
+&lt;li&gt;Logins has a switch “Always allow everything”: after Touch ID, sessions in the built-in browser are never asked about again, on any site. Off by default; switching it off ends all session access, except on sites with automatic sign-in.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;… and 1638 more: https://deploycenter.app/docs/changelog/&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Deploy Center 0.18.0</title>
+    <link href="https://github.com/Pschmetzer/deploy-center-app/releases/tag/v0.18.0"/>
+    <id>https://github.com/Pschmetzer/deploy-center-app/releases/tag/v0.18.0</id>
+    <updated>2026-12-20T00:00:00Z</updated>
+    <content type="html">&lt;ul&gt;&lt;li&gt;The iPhone app grows up: list, detail and settings screens, and it can control the Mac remotely.&lt;/li&gt;
+&lt;li&gt;Enterprise and team features: team policies, budgets and an audit trail.&lt;/li&gt;
+&lt;li&gt;Agents: deploys agents manages, checks and teaches the Claude Code subagents of every repo.&lt;/li&gt;
+&lt;li&gt;Many fixes for autofix, pull request merging and the release checks.&lt;/li&gt;
+&lt;li&gt;deploys agents eval [&amp;lt;name&amp;gt;] [--live]: checks every agent template (front matter, a known model, a tools line without tools that write, push, merge or go live, real instructions); --live runs the cases in lib/agent-evals/&amp;lt;name&amp;gt;/*.json (yours in ~/.config/deploys/agent-evals/) through claude -p on a made-up repo with a stand-in deploys, and checks the answer. Four cases ship: copy-check, migration-check, build-learner, prepush-coach.&lt;/li&gt;
+&lt;li&gt;deploys agents health and sync: per repo which agents differ from their template or are recorded but missing, and one pull request per repo that matches them all (app: Agents card, Match all). An agent with a PR still open is not proposed twice.&lt;/li&gt;
+&lt;li&gt;deploys agents learn &amp;lt;repo&amp;gt;|--all [--yes]: the learning loop. From the autofix pull requests merged in a repo (kind of error by the error-kind rules, the files fixed most) it writes .claude/rules/build-lessons.md, which every Claude Code session in that repo reads, and opens one PR per repo when the lessons changed. build-learner and prepush-coach read the file. App: Learn in the Agents card.&lt;/li&gt;
+&lt;li&gt;deploys agents: the Claude Code subagents (.claude/agents/&amp;lt;name&amp;gt;.md) of every repo, with model, tools and whether they match the template; install|update &amp;lt;repo&amp;gt;|--all &amp;lt;name&amp;gt; --yes opens one pull request per repo, remove one; never pushes to the default branch or merges. Templates: your own in ~/.config/deploys/agents/, shipped ones in lib/agent-templates/ (prepush-coach, build-learner). MCP: deploys_agents (read-only).&lt;/li&gt;
+&lt;li&gt;Agent runs: the Claude Code plugin records every subagent run (SubagentStop hook, option agent_runs, local file agent-runs.jsonl): repo, agent, model, tokens, an estimate at API prices and the start of the answer. deploys agents runs [--days N], MCP deploys_agent_runs, and the last runs with their cost in the app&amp;#x27;s Agents card.&lt;/li&gt;
+&lt;li&gt;deploys agents suggest: per repo the templates its files call for (a schema or migrations: migration-check; translation files: copy-check; a web app with routes: route-check; a type check: prepush-coach; a build: build-learner), and three new shipped templates for them. The app&amp;#x27;s Agents card lists the suggestions first under Open PR.&lt;/li&gt;
+&lt;li&gt;Docs: docs/TEAM.md shows, step by step, what deploys deploy checks before a production deploy (from observer to approvals). New tests: a contributor outside the organisation, two reviews by one person, a dismissed approval and an approval of an older head do not count twice or at all.&lt;/li&gt;
+&lt;li&gt;deploys audit approvals shows per project how many deploys were approved and how long commits waited for it, and how many approvals each person gave (numbered unless --names); --csv lists each approval. The iPhone app has the same figures for Insights.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;… and 1198 more: https://deploycenter.app/docs/changelog/&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Deploy Center 0.17.1</title>
+    <link href="https://github.com/Pschmetzer/deploy-center-app/releases/tag/v0.17.1"/>
+    <id>https://github.com/Pschmetzer/deploy-center-app/releases/tag/v0.17.1</id>
+    <updated>2026-12-13T00:00:00Z</updated>
+    <content type="html">&lt;ul&gt;&lt;li&gt;Speed mode: when a normal pull request pass holds the lock, status shows it and deploys speed kick (or Start now in the live window) ends that pass and starts the speed job; speed on does this by itself. Switching on and off is noted in the journal.&lt;/li&gt;
+&lt;li&gt;Mac app, speed window: &amp;quot;Loading …&amp;quot; until the status arrives and &amp;quot;Speed mode is starting …&amp;quot; with a spinner after a start; the status follows right after a button press.&lt;/li&gt;
+&lt;li&gt;Mac app, Claude accounts: a name or an e-mail adds an account; each saved account has Sign in again and Remove; an entry signed in to the same account as another gets a hint.&lt;/li&gt;
+&lt;li&gt;Website: the deploy queue guide names deploys waiting, the check-before-deploy guide names deploys preview, both in English and German; the sitemap no longer lists 12 German pages twice.&lt;/li&gt;
+&lt;li&gt;Docs: saved Claude accounts for pull request upkeep (deploys prs claude accounts|add|use|login|remove) are described in English and German.&lt;/li&gt;
+&lt;li&gt;Website: the guide to comparing production and preview variables explains deploys env-check and is now also in German (/de/anleitungen/variablen-produktion-vorschau-vergleichen/).&lt;/li&gt;
+&lt;li&gt;Website: the rollback guide is now also in German (/de/anleitungen/deploy-zurueckrollen-vercel-render/), and both name deploys rollback &amp;lt;project&amp;gt; --dry-run.&lt;/li&gt;
+&lt;li&gt;Website: the guide to stopping Netlify builds on every push is now also in German (/de/anleitungen/netlify-builds-stoppen/).&lt;/li&gt;
+&lt;li&gt;Website: the guide to turning off Render auto-deploy is now also in German (/de/anleitungen/render-auto-deploy-abschalten/).&lt;/li&gt;
+&lt;li&gt;Website: the guide to turning off Vercel auto-deploy is now also in German (/de/anleitungen/vercel-auto-deploy-abschalten/), linked both ways.&lt;/li&gt;
+&lt;li&gt;Docs: the German README links to the German pages (providers, glossary, good first issues) and no longer marks German pages as English.&lt;/li&gt;
+&lt;li&gt;Docs: the German Tasks page names the four prompt blocks as the German app shows them.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;… and 207 more: https://deploycenter.app/docs/changelog/&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Deploy Center 0.17.0</title>
+    <link href="https://github.com/Pschmetzer/deploy-center-app/releases/tag/v0.17.0"/>
+    <id>https://github.com/Pschmetzer/deploy-center-app/releases/tag/v0.17.0</id>
+    <updated>2026-12-12T00:00:00Z</updated>
+    <content type="html">&lt;ul&gt;&lt;li&gt;Finished Claude sessions: deploys desktop-sessions lists them across every account, close ends their processes after your yes (app menu, CLI, MCP), and the idle hours are a stepper in Settings.&lt;/li&gt;
+&lt;li&gt;Team: a shared deploy freeze, expiring approvals, deploys team ask, and the digest names who deployed what.&lt;/li&gt;
+&lt;li&gt;Notifications: e-mail over SMTP, deploy posts to Slack, Teams, Discord, Telegram and ntfy, reminders and more events in watch.sh.&lt;/li&gt;
+&lt;li&gt;Disk: idle folders with a delete recommendation, large files and apps, and cleanups for node_modules duplicates, Hugging Face revisions and old projects.&lt;/li&gt;
+&lt;li&gt;Claude Code sessions: more search filters, deploys control history and alerts, and lighter background polling on battery.&lt;/li&gt;
+&lt;li&gt;deploys clean --worktrees (and the disk clean-up step that runs it) copies a merged worktree&amp;#x27;s .env and other ignored files to the backup folder before removing it; git worktree remove deleted them. deploys snooze --until stores exactly the time given (it could be a second later)&lt;/li&gt;
+&lt;li&gt;deploys disk clear docker-volumes prunes only anonymous volumes, as its plan lists, also where an older Docker API would prune named ones; deploys deploy-at ticks that cannot get the list&amp;#x27;s lock start nothing (the next tick does); deploys prs check off reads every page of rules and says when the GitHub rule may stay; a worktree&amp;#x27;s backup folder is reserved before copying, so two clean-ups at once never mix their .env files&lt;/li&gt;
+&lt;li&gt;Session control: &amp;quot;Abort test …&amp;quot; shows only when a call runs over 60 s; a message that could not be sent comes back as the draft next to a newer one instead of replacing it&lt;/li&gt;
+&lt;li&gt;deploys ack: an ack is for the failing platform only; deploys ack netlify/web no longer marks a failing Vercel project of the same name as acknowledged&lt;/li&gt;
+&lt;li&gt;Relieve the Mac: pausing a process tree reads all start times with one ps in the background instead of one ps per process on the main thread, so the window no longer freezes for seconds on an overloaded Mac&lt;/li&gt;
+&lt;li&gt;Menu bar: two Claude Code sessions in the same folder each get their line (the menu dropped or mixed them up); in demo mode &amp;quot;Copy the command to resume it&amp;quot; copies no real folder&lt;/li&gt;
+&lt;li&gt;deploys disk clear docker-volumes: the plan lists only what docker volume prune -f removes (unused anonymous volumes, each with its size); named volumes were counted although they stay, so the category promised space it never freed&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;… and 384 more: https://deploycenter.app/docs/changelog/&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Deploy Center 0.16.0</title>
+    <link href="https://github.com/Pschmetzer/deploy-center-app/releases/tag/v0.16.0"/>
+    <id>https://github.com/Pschmetzer/deploy-center-app/releases/tag/v0.16.0</id>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <content type="html">&lt;ul&gt;&lt;li&gt;The Mac keeps breathing: the performance guard holds heavy checks earlier, stops dev servers of finished work and idle Docker stacks, and can quit apps you pick when memory runs out&lt;/li&gt;
+&lt;li&gt;Left-behind work is rescued every hour to draft pull requests, and a weekly cleanup removes merged worktrees and branches&lt;/li&gt;
+&lt;li&gt;deploys morning sums up the night in one file and one notification; nightly deploys can skip projects whose newest build failed&lt;/li&gt;
+&lt;li&gt;deploys perf mcp shows which MCP servers run, what they cost and where they are never used&lt;/li&gt;
+&lt;li&gt;A switch for keeping idle Claude sessions going&lt;/li&gt;
+&lt;li&gt;New deploys perf mcp: the MCP servers Claude Code sessions run on this Mac, by name, with processes, memory, sessions and tool calls in the last 7 days (from the transcripts, read-only), and a suggestion where one could be off; also in the Mac app&amp;#x27;s performance panel. Nothing is changed in any Claude setting&lt;/li&gt;
+&lt;li&gt;Desktop sessions: a switch for keeping idle sessions going, deploys desktop-sessions nudge on|off|status and a toggle in the menu (~/.config/deploys/nudge.json); Deploy Center only stores it, whatever nudges idle sessions reads it&lt;/li&gt;
+&lt;li&gt;New deploys perf install --stop-finished --yes: dev servers whose Claude session is archived or done, or whose branch&amp;#x27;s pull request is merged or closed, are stopped after 10 minutes at any load, with a notification and a journal entry; deploys perf finished shows them first&lt;/li&gt;
+&lt;li&gt;Mac app: Settings → General can quit apps you pick (with a one-click &amp;quot;not needed&amp;quot; suggestion and their memory) when the Mac is red with memory pressure for 5 minutes and shedding did not help: only apps in the background, unused for 30 min, biggest first, one at a time and only like ⌘Q; optionally their windowless helpers too. Never Claude, terminals, Xcode, the Simulator, Finder or Deploy Center. deploys perf clean shows what would be quit. deploys perf gate runs heavy commands at background priority (taskpolicy -b) while the Mac is busy (&amp;quot;lowPriority&amp;quot; in perf.json)&lt;/li&gt;
+&lt;li&gt;Performance guard: heavy checks wait from a load of 1 per core (was 2.5, now also over five minutes), and more than 3 GB swap in use makes the Mac yellow (maxLoadPerCore, maxSwapUsedMB in perf.json). New deploys perf install --shed --yes: under memory pressure the agent stops dev servers nobody uses any more (archived or done sessions, no client on their port for 30 min) and idle Docker stacks without a database, with a notification and a journal entry; deploys perf clean and deploys perf shed show what it would stop&lt;/li&gt;
+&lt;li&gt;Weekly cleanup: deploys repos clean removes worktrees whose branch is merged or gone (also under .claude/worktrees) and merged local branches, after rescuing left-behind work; dry run by default, repos clean schedule on runs it Sundays at 04:00&lt;/li&gt;
+&lt;li&gt;Left-behind work is rescued on its own: deploys repos rescue schedule on saves, every hour, the work of archived sessions and of folders idle for a day to draft pull requests (never a running session&amp;#x27;s folder, never a public repo, at most 3 per run and 10 per day; rescue --auto shows first)&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;… and 2 more: https://deploycenter.app/docs/changelog/&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Deploy Center 0.15.0</title>
+    <link href="https://github.com/Pschmetzer/deploy-center-app/releases/tag/v0.15.0"/>
+    <id>https://github.com/Pschmetzer/deploy-center-app/releases/tag/v0.15.0</id>
+    <updated>2026-11-27T00:00:00Z</updated>
+    <content type="html">&lt;ul&gt;&lt;li&gt;Pull request upkeep: deploys prs keeps your open pull requests in every repo free of merge conflicts and merges them, every 5 minutes if you turn it on&lt;/li&gt;
+&lt;li&gt;Claude desktop sessions of every account on this Mac: done but still open, stopped (limit, error, cut off), with &amp;quot;Open in Claude&amp;quot;&lt;/li&gt;
+&lt;li&gt;Left-behind work: deploys repos stranded finds uncommitted or unpushed work, rescue saves it to a draft pull request&lt;/li&gt;
+&lt;li&gt;deploys lock, deploys more, deploys help &amp;lt;command&amp;gt;; eight more known build failures with a hint&lt;/li&gt;
+&lt;li&gt;iPhone app: Render auto-deploy switch behind Face ID, private Live Activities, better contrast&lt;/li&gt;
+&lt;li&gt;New: deploys repos stranded finds work left behind in local checkouts and worktrees (uncommitted changes, commits on no remote), those of archived Claude sessions first; deploys repos rescue &amp;lt;folder&amp;gt; --yes pushes it to a new branch with a draft pull request without touching the folder, and refuses secrets, tokens, big files and build output. In the menu bar: &amp;quot;Left-behind work: N folders&amp;quot;, a click asks first (docs/REPOS.md).&lt;/li&gt;
+&lt;li&gt;deploys desktop-sessions also finds stopped sessions (usage limit with its reset time, API error, a turn cut off mid-way; not ones you stopped yourself) idle for 10 minutes, with a link that opens each in the Claude app; the menu lists them with &amp;quot;Open in Claude&amp;quot; and can notify (opt-in, once per stop point, capped). The account in use is read from ~/.claude.json (accountUuid only). Nothing is resumed automatically: there is no clean way to do that from outside the app (docs/LOCAL-SESSIONS.md).&lt;/li&gt;
+&lt;li&gt;New: deploys desktop-sessions [--json] and a menu line &amp;quot;Done, still open: N across M accounts&amp;quot;: the Claude desktop app&amp;#x27;s Code sessions of every account on this Mac, which are done (all pull requests merged or closed, nothing running, nobody asked) but not archived, with a notification for new ones. Read-only; archiving stays with the Claude app&amp;#x27;s &amp;quot;Auto-archive sessions when their pull request closes&amp;quot; setting in each account (docs/LOCAL-SESSIONS.md).&lt;/li&gt;
+&lt;li&gt;deploys prs: your open pull requests in every repo, kept free of merge conflicts and merged. It merges the base into a conflicting branch (Claude Code resolves what git cannot, and pushes only when the checks pass), lets GitHub update branches that are behind, and merges green ones; never a rebase, force push or --admin, one attempt per commit, caps per pass and day, busy local sessions skipped. Off until you turn it on; deploys prs schedule on runs it every 5 minutes, the menu shows &amp;quot;PRs: 2 conflicts, 3 merged today&amp;quot;, Settings &amp;gt; Deploy has the toggles (docs/PRS.md).&lt;/li&gt;
+&lt;li&gt;Log masking: a password or secret without spaces keeps what follows a ; or , again (password=x;next); only a value with spaces (also after a , or ;) takes the rest of the line.&lt;/li&gt;
+&lt;li&gt;Docker scheduler: stopping it also ends the job&amp;#x27;s own child processes where there is no timeout.&lt;/li&gt;
+&lt;li&gt;Link deploycenter://log?project=name (or platform:name) opens that project&amp;#x27;s build log, read only like select; scripts and notes can point straight at a failure. The outage banner also watches GitLab&amp;#x27;s status page, but only while one of your projects lives on gitlab.com.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;… and 40 more: https://deploycenter.app/docs/changelog/&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Deploy Center 0.14.0</title>
+    <link href="https://github.com/Pschmetzer/deploy-center-app/releases/tag/v0.14.0"/>
+    <id>https://github.com/Pschmetzer/deploy-center-app/releases/tag/v0.14.0</id>
+    <updated>2026-11-25T00:00:00Z</updated>
+    <content type="html">&lt;ul&gt;&lt;li&gt;Performance guard: how full the Mac is as a green, yellow or red dot in the menu bar, heavy checks that wait for room (deploys perf gate and a Claude Code hook), hung and orphaned process trees stopped, Docker stacks stopped and woken with a click&lt;/li&gt;
+&lt;li&gt;Vercel token in the keychain (deploys vercel set-key); costs and the budget brake read Vercel charges again&lt;/li&gt;
+&lt;li&gt;New commands: deploys preview, domains, forecast, env-diff, group, prepare and self-update --check; eight more read-only MCP tools&lt;/li&gt;
+&lt;li&gt;Mac app: owner check asks for Touch ID for more actions; the menu bar says what waits and what failed&lt;/li&gt;
+&lt;li&gt;Faster and steadier with hundreds of projects (deploys changed no longer hangs on macOS bash 3.2)&lt;/li&gt;
+&lt;li&gt;Mac app: the performance guard&amp;#x27;s green, yellow or red dot now shows in the menu bar (it is drawn into the icon; a second image next to it was dropped by macOS).&lt;/li&gt;
+&lt;li&gt;Mac app: the main window shows how full the Mac is next to the build costs (&amp;quot;Mac: room to spare&amp;quot;, busy, overloaded); a click opens a panel with the reason, the biggest consumers, the processes and the Docker stacks, each with Stop or Wake.&lt;/li&gt;
+&lt;li&gt;Hook sites: a name that cannot be looked up is refused instead of passed on to curl unchecked (use --allow-private to keep the old way); the private-address list now also covers 198.18.0.0/15, multicast and reserved IPv4, NAT64, 6to4, Teredo, documentation and site-local IPv6.&lt;/li&gt;
+&lt;li&gt;Fix: since the Vercel token change, deploys costs read no Vercel charges and the budget brake of deploy-changed did not hold (the token helper was missing in the parallel cost reads). The keychain is also read once per run and never from the caller&amp;#x27;s input.&lt;/li&gt;
+&lt;li&gt;Vercel: deploys vercel set-key keeps a Vercel token in the keychain (deploy-center-vercel), and every vercel call of deploys gets it in its environment (never as an argument). The CLI login renews itself on each run; several runs at once could lose that race and open a browser &amp;quot;Authorize Device&amp;quot; page nobody asked for. Without a token the CLI login is used as before.&lt;/li&gt;
+&lt;li&gt;Performance guard: deploys perf status shows how full the Mac is (memory pressure, swap-out rate, load, the biggest consumers), deploys perf gate and a Claude Code hook hold heavy checks until there is room, deploys perf clean finds orphaned dev processes and test browsers, deploys perf reap sorts every process class (checks, test browsers, MCP servers, npm exec, dev servers) into in use, hung, orphaned or unused and stops hung and orphaned trees, deploys perf consumers|stop|wake shows Docker stacks, simulators and caches and stops or wakes a Docker stack (never its data; idle stop is opt-in), and the menu bar shows a green, yellow or red dot. MCP: deploys_perf. Docs: docs/PERF.md.&lt;/li&gt;
+&lt;li&gt;MCP: four more read-only tools over the journal commands: deploys_health, deploys_weeks, deploys_streak and deploys_when.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;… and 30 more: https://deploycenter.app/docs/changelog/&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Deploy Center 0.13.0</title>
+    <link href="https://github.com/Pschmetzer/deploy-center-app/releases/tag/v0.13.0"/>
+    <id>https://github.com/Pschmetzer/deploy-center-app/releases/tag/v0.13.0</id>
+    <updated>2026-11-23T00:00:00Z</updated>
+    <content type="html">&lt;ul&gt;&lt;li&gt;Nightly security check on every repo (OSV-Scanner, gitleaks, Semgrep), with a history view and freeze import from an ICS calendar&lt;/li&gt;
+&lt;li&gt;Mac app: shortcut sheet (⌘/), why-is-this-waiting line per row, error-pattern hints, cost forecast, several accounts per host, health score&lt;/li&gt;
+&lt;li&gt;iPhone app: timeline of recent deploys, failure-cause hint, open outages, Dynamic Type rules&lt;/li&gt;
+&lt;li&gt;New host Northflank (opt-in); Koyeb and Deno Deploy read every page; more reliable times and escaped keys on other hosts&lt;/li&gt;
+&lt;li&gt;Timeline and recovery in MCP, Raycast, Alfred, the widget and VS Code; German docs for every page, a troubleshooting page and a security model page&lt;/li&gt;
+&lt;li&gt;changed, deploy-changed and plan: when no platform could be read at all, they now stop with the error (exit 1) instead of printing a stray table header, &amp;quot;Would deploy these .&amp;quot;, command not found lines or a jq error (exit 2).&lt;/li&gt;
+&lt;li&gt;Budget: when Vercel billing gives no answer at all (no key, not logged in), deploys budget and deploy-changed --yes now say the spending could not be read (a warning, or a stop with --strict) instead of ending with a jq error.&lt;/li&gt;
+&lt;li&gt;Widgets: while a build runs the widgets look again every 5 minutes (instead of 30), and once the picture is out of date (the app has not run for three hours) every hour, which spares the daily reload budget.&lt;/li&gt;
+&lt;li&gt;iPhone app (fix): a cancel of a followed deploy that came too late (the deploy had finished) no longer hides the failure of a later canceled build of the same project.&lt;/li&gt;
+&lt;li&gt;Providers (security): Heroku and Railway escape the key in the curl config line like the other hosts do, and refuse a key with a line break in it without sending anything; before, a quote or line break in HEROKU_API_KEY or RAILWAY_API_TOKEN could add curl directives.&lt;/li&gt;
+&lt;li&gt;iPhone app (Dynamic Type): the four numbers above the list and the &amp;quot;Recent deploys&amp;quot; rows follow one set of rules, tested for every text size; at accessibility sizes the time moves under the project name and titles are no longer cut off.&lt;/li&gt;
+&lt;li&gt;Providers: Deno Deploy lists every project of the organization, not only the first 100 (it reads the next page while a page is full).&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;… and 34 more: https://deploycenter.app/docs/changelog/&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Deploy Center 0.12.0</title>
+    <link href="https://github.com/Pschmetzer/deploy-center-app/releases/tag/v0.12.0"/>
+    <id>https://github.com/Pschmetzer/deploy-center-app/releases/tag/v0.12.0</id>
+    <updated>2026-11-21T00:00:00Z</updated>
+    <content type="html">&lt;ul&gt;&lt;li&gt;Five new hosts: Fly.io, Railway, Heroku, Firebase Hosting and GitHub Pages (opt-in)&lt;/li&gt;
+&lt;li&gt;CLI: watch --json, digest, streak, timeline, config export and import&lt;/li&gt;
+&lt;li&gt;Mac app: filter chips above the list, a 401/403 check after a deploy, clearer palette commands&lt;/li&gt;
+&lt;li&gt;iPhone app: offline use, Live Activity and Shortcuts&lt;/li&gt;
+&lt;li&gt;Website: 11 new guides, security.txt and better search&lt;/li&gt;
+&lt;li&gt;Tests: more cases for the team repo field (trailing slash, ssh address, letters beyond ASCII, empty) and for the quiet-hours digest at the end hour.&lt;/li&gt;
+&lt;li&gt;Mac app (accessibility): decorative symbols (pin, queue hourglass, CI and risk marks, empty-state icons, quick-filter chips, command-palette rows, connection status) are hidden from VoiceOver, so it no longer reads symbol names next to the text that already says the same.&lt;/li&gt;
+&lt;li&gt;Mac app: in a build log, the &amp;quot;previous / next / first error&amp;quot; buttons sit in a bar under the log instead of covering its last lines.&lt;/li&gt;
+&lt;li&gt;CLI: deploys streak shows, per project, how many deploys in a row went without a failure (now and the longest in the window; reads the journal only). deploys note &amp;lt;project&amp;gt; &amp;quot;text&amp;quot; writes one line into the journal that shows in deploys timeline (a text that looks like a secret is refused, nothing on a platform is touched).&lt;/li&gt;
+&lt;li&gt;CLI (watch and verify): deploys watch has --json (one line at the end; phase tells failed from canceled), --interval, --quiet, a little jitter between asks, a longer wait after a 429, shows why a platform could not be asked and stops at once (exit 3) when the key is refused (401/403); watch a --and b runs at most six at a time and Ctrl-C stops them all and removes its temp folder. deploys verify can check the answer&amp;#x27;s text (--match), a header (--header), the TLS certificate (--cert-days), wait for a fresh service (--warmup, --retry-connrefused), runs several checks at the same time, says why there was no answer (DNS, refused, timeout, TLS) and counts down in a log file without carriage returns. Global --quiet and --debug (a trace of the calls, secrets masked); deploys exit-codes; a missing argument is exit 2 (die_usage), not 1; --force no longer takes the next option as its reason; under bash -x the key and the autofix token stay out of the trace.&lt;/li&gt;
+&lt;li&gt;CLI (more): deploys config export and config import (settings without keys; import checks the file, says what changes, writes only with --yes); digest, simulate and ledger take --format markdown; metrics has deploycenter_up and deploycenter_scrape_timestamp_seconds; hooks install --hook pre-commit stops a commit that adds a key or token, asks for --yes when core.hooksPath is global, and hooks status names a pre-push.local that is not executable; completion (bash, zsh, fish) finds the command after --json, offers the flags of the commands and provider verbs, has a built-in list when the script cannot be read and quotes the config folder; Cloudflare reads all pages of the project list by total_pages; a GitLab list of merge requests is read once at the end; big lists of projects no longer hit &amp;quot;Argument list too long&amp;quot;; fewer parallel reads while GitHub&amp;#x27;s budget is low (DEPLOYS_PARALLEL); a stale deploys.* temp file of a killed run is swept once a day; exported shell functions go only to the readers that need them; release.sh refuses a .release.env others can write, replacing a published release (--force-republish) and --check-addons --dry-run, reads ## v0.7.0 notes and cleans up its temp files. Moved out of deploys into lib/ (verify, watch, completion, risk rules, hook runner) to keep it under its size ceiling; scripts/check-bash32.sh and scripts/check-disables.sh guard bash 3.2 and the shellcheck disable count; check-public.sh now knows every prefix of the log masker.&lt;/li&gt;
+&lt;li&gt;CLI (security): a hook URL with user@ in front of the host (https://evil.com@127.0.0.1/x) is refused; the host name of a hook is looked up, refused when it points at a private address (also through nip.io or a DNS answer that changes later), and curl is told to use the address that was checked. deploys hook add --status-url names an address that reports the state of the last build (hook status shows building, ready or failed from it). A failed trigger that cannot have started a build (no connection, a 4xx answer) no longer blocks the next try for a minute. HTTP calls to the platforms quote the key in curl&amp;#x27;s config, refuse a key with a line break (without printing it), remove their temp files on Ctrl-C, ask a POST again when the host was not found, read Retry-After as a date, give up with a hint when it asks for more than a minute, keep to a total time (HTTP_DEADLINE, 120 s), mask secrets in an error body, name what was not found on a 404, and print a trace of method, path, status and time with DEPLOYS_HTTP_TRACE=1 (no headers, no body, no query).&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;… and 145 more: https://deploycenter.app/docs/changelog/&lt;/p&gt;</content>
+  </entry>
+</feed>

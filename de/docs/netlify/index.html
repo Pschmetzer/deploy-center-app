@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YJrc1vPmfvT9VNg2a2pwLmfM4jtl/dF7Vg+tgK970bs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Netlify · Deploy Center Doku</title>
+<meta name="description" content="Netlify in Deploy Center: einschalten, Token, Builds bei jedem Push stoppen, von Hand deployen und zurückrollen.">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/de/docs/netlify/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/docs/netlify/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/docs/netlify/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/docs/netlify/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:title" content="Netlify">
+<meta property="og:description" content="Netlify in Deploy Center: einschalten, Token, Builds bei jedem Push stoppen, von Hand deployen und zurückrollen.">
+<meta property="og:url" content="https://deploycenter.app/de/docs/netlify/">
+<meta property="og:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<meta property="og:locale" content="de_DE">
+<meta property="article:published_time" content="2026-12-12">
+<meta property="article:modified_time" content="2026-12-29">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Netlify">
+<meta name="twitter:description" content="Netlify in Deploy Center: einschalten, Token, Builds bei jedem Push stoppen, von Hand deployen und zurückrollen.">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta name="twitter:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.de.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.de.xml">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Netlify", "name": "Netlify", "description": "Netlify in Deploy Center: einschalten, Token, Builds bei jedem Push stoppen, von Hand deployen und zurückrollen.", "url": "https://deploycenter.app/de/docs/netlify/", "mainEntityOfPage": "https://deploycenter.app/de/docs/netlify/", "inLanguage": "de", "datePublished": "2026-12-12", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://deploycenter.app/de/"}, {"@type": "ListItem", "position": 2, "name": "Doku", "item": "https://deploycenter.app/de/docs/"}, {"@type": "ListItem", "position": 3, "name": "Netlify", "item": "https://deploycenter.app/de/docs/netlify/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#content">Zum Inhalt springen</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="/de/"><img src="/img/icon-64.png" alt="" width="26" height="26">Deploy Center</a>
+  <a class="section" href="/de/docs/">Doku</a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Die Doku durchsuchen</label>
+    <input id="q" type="search" placeholder="Doku durchsuchen" autocomplete="off" spellcheck="false" aria-controls="results">
+    <div class="sr" id="rstatus" role="status" aria-live="polite"></div>
+    <kbd>/</kbd>
+    <ul id="results" hidden></ul>
+  </div>
+  <a class="nav" href="/de/anleitungen/">Anleitungen</a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <button class="theme" type="button" aria-label="Zum hellen Modus wechseln" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Herunterladen</a>
+</div></header>
+<div class="layout">
+<aside class="side"><details id="sidenav" open><summary>Doku-Menü</summary>
+<nav aria-label="Doku">
+<p class="group"><a href="/de/docs/">Doku-Start</a></p>
+<p class="group">Start</p><ul>
+<li><a href="/de/docs/getting-started/">Erste Schritte</a></li>
+<li><a href="/de/docs/howto/">Anleitungen nach Aufgabe</a></li>
+<li><a href="/de/docs/safe-start/">Sicher ausprobieren</a></li>
+<li><a href="/de/docs/first-start/">Erster Start</a></li>
+<li><a href="/de/docs/install-cli/">deploys</a></li>
+<li><a href="/de/docs/cli/">Kommandozeile</a></li>
+<li><a href="/de/docs/cheat-sheet/">Spickzettel</a></li>
+<li><a href="/de/docs/migrating/">Von Auto-Deploy auf Deploys per Hand umsteigen</a></li>
+</ul>
+<p class="group">Benutzen</p><ul>
+<li><a href="/de/docs/deploy-from-app/">Aus der App deployen</a></li>
+<li><a href="/de/docs/journal/">Das Deploy-Journal</a></li>
+<li><a href="/de/docs/search/">Suche und gespeicherte Suchen</a></li>
+<li><a href="/de/docs/auto-deploy/">Auto-Deploy ausschalten und wieder einschalten</a></li>
+<li><a href="/de/docs/autofix/">Autofix</a></li>
+<li><a href="/de/docs/state/">Projekt-Gedächtnis</a></li>
+<li><a href="/de/docs/worklog/">Arbeitsprotokoll eines Pull Requests</a></li>
+<li><a href="/de/docs/tasks/">Aufgaben</a></li>
+<li><a href="/de/docs/daily-ideas/">Tägliche Ideen</a></li>
+<li><a href="/de/docs/scan/">Bug-Scan</a></li>
+<li><a href="/de/docs/ads/">Anzeigen</a></li>
+<li><a href="/de/docs/live-errors/">Live-Fehler</a></li>
+<li><a href="/de/docs/iphone/">Die iPhone-App</a></li>
+<li><a href="/de/docs/remote/">Den Mac vom iPhone steuern</a></li>
+<li><a href="/de/docs/widgets-ios/">Widgets und die iOS-App</a></li>
+<li><a href="/de/docs/safe-deploy/">Sichere Deploys</a></li>
+<li><a href="/de/docs/guard/">Der Auto-Deploy-Wächter und Auto-Deploy für eine Weile erlauben</a></li>
+<li><a href="/de/docs/test-logins/">Test-Logins</a></li>
+<li><a href="/de/docs/perf/">Leistungswächter</a></li>
+<li><a href="/de/docs/video-editor/">Video-Editor</a></li>
+<li><a href="/de/docs/local-sessions/">Sitzungszähler</a></li>
+<li><a href="/de/docs/claude-watch/">Claude-Code-Sitzungen im Blick</a></li>
+<li><a href="/de/docs/watchdog/">Wächter</a></li>
+<li><a href="/de/docs/prs/">Pull Requests pflegen</a></li>
+<li><a href="/de/docs/extras/">Zusatzbefehle</a></li>
+<li><a href="/de/docs/repos/">Repo-Pflege</a></li>
+<li><a href="/de/docs/savings/">Ersparnis</a></li>
+<li><a href="/de/docs/team/">Team-Modus</a></li>
+<li><a href="/de/docs/change-management/">Change-Management mit Deploy Center</a></li>
+<li><a href="/de/docs/keys/">Schlüssel und Tokens</a></li>
+<li><a href="/de/docs/enterprise/">Deploy Center im Unternehmen</a></li>
+<li><a href="/de/docs/policy/">Regeln</a></li>
+<li><a href="/de/docs/claude/">Claude in Deploy Center</a></li>
+<li><a href="/de/docs/chat/">Der Chat in der Mac-App</a></li>
+<li><a href="/de/docs/claude-code/">Deploy Center mit Claude Code</a></li>
+<li><a href="/de/docs/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/gitlab/">GitLab als Quelle</a></li>
+<li><a href="/de/docs/ci/">Beispiele</a></li>
+<li><a href="/de/docs/new-mac/">Deploy Center auf einem neuen Mac einrichten</a></li>
+<li><a href="/de/docs/uninstall/">Deinstallieren</a></li>
+<li><a href="/de/docs/upgrading/">Aktualisieren</a></li>
+<li><a href="/de/docs/recipes/">Rezepte</a></li>
+</ul>
+<p class="group">Hosts</p><ul>
+<li><a href="/de/docs/deploy-hooks/">Deploy-Hooks</a></li>
+<li><a href="/de/docs/vercel/">Vercel</a></li>
+<li><a href="/de/docs/render/">Render</a></li>
+<li><a href="/de/docs/netlify/" aria-current="page">Netlify</a></li>
+<li><a href="/de/docs/cloudflare-pages/">Cloudflare Pages</a></li>
+<li><a href="/de/docs/argo-cd/">Argo CD in Deploy Center</a></li>
+<li><a href="/de/docs/cloudflare-workers/">Cloudflare Workers in Deploy Center</a></li>
+<li><a href="/de/docs/aws-amplify/">AWS Amplify Hosting</a></li>
+<li><a href="/de/docs/digitalocean/">DigitalOcean App Platform</a></li>
+<li><a href="/de/docs/coolify/">Coolify</a></li>
+<li><a href="/de/docs/hosts/">Hosts und was sie können</a></li>
+<li><a href="/de/docs/fly-io/">Fly.io in Deploy Center</a></li>
+<li><a href="/de/docs/railway/">Railway in Deploy Center</a></li>
+<li><a href="/de/docs/heroku/">Heroku in Deploy Center</a></li>
+<li><a href="/de/docs/firebase-hosting/">Firebase Hosting in Deploy Center</a></li>
+<li><a href="/de/docs/github-pages/">GitHub Pages in Deploy Center</a></li>
+<li><a href="/de/docs/koyeb/">Koyeb in Deploy Center</a></li>
+<li><a href="/de/docs/azureswa/">Azure Static Web Apps in Deploy Center</a></li>
+<li><a href="/de/docs/cloudrun/">Cloud Run in Deploy Center</a></li>
+<li><a href="/de/docs/northflank/">Northflank in Deploy Center</a></li>
+<li><a href="/de/docs/google-cloud-build/">Google Cloud Build in Deploy Center</a></li>
+<li><a href="/de/docs/sevalla/">Sevalla in Deploy Center</a></li>
+<li><a href="/de/docs/dokploy/">Dokploy in Deploy Center</a></li>
+<li><a href="/de/docs/scalingo/">Scalingo in Deploy Center</a></li>
+<li><a href="/de/docs/clevercloud/">Clever Cloud in Deploy Center</a></li>
+<li><a href="/de/docs/platformsh/">Platform.sh in Deploy Center</a></li>
+<li><a href="/de/docs/deno-deploy/">Deno Deploy in Deploy Center</a></li>
+</ul>
+<p class="group">Nachschlagen</p><ul>
+<li><a href="/de/docs/command-versions/">Seit welcher Version</a></li>
+<li><a href="/de/docs/architecture/">Architektur in zehn Minuten</a></li>
+<li><a href="/de/docs/security-model/">Sicherheitsmodell</a></li>
+<li><a href="/de/docs/iphone-data/">Die iPhone-App</a></li>
+<li><a href="/de/docs/privacy-enterprise/">Datenschutz im Unternehmen</a></li>
+<li><a href="/de/docs/compliance/">Compliance</a></li>
+<li><a href="/de/docs/audit/">Das Audit-Log der iPhone-App</a></li>
+<li><a href="/de/docs/security-questionnaire/">Sicherheitsfragebogen</a></li>
+<li><a href="/de/docs/mdm/">Verwaltete iPhones</a></li>
+<li><a href="/de/docs/settings/">Einstellungen, jeweils mit Beispiel</a></li>
+<li><a href="/de/docs/numbers/">Wie die App zählt</a></li>
+<li><a href="/de/docs/glossary/">Glossar</a></li>
+<li><a href="/de/docs/faq/">FAQ</a></li>
+<li><a href="/de/docs/troubleshooting/">Fehlerbehebung</a></li>
+<li><a href="/de/docs/providers/">Provider</a></li>
+<li><a href="/de/docs/git-hosts/">Einen Git-Host hinzufügen</a></li>
+<li><a href="/de/docs/verify/">Ein Release prüfen, bevor du es öffnest</a></li>
+</ul>
+<p class="group">Integrationen</p><ul>
+<li><a href="/de/docs/integrations/">Integrationen</a></li>
+<li><a href="/de/docs/integrations/action/">GitHub Action</a></li>
+<li><a href="/de/docs/integrations/badge/">Status-Badges</a></li>
+<li><a href="/de/docs/integrations/statuspage/">Statusseite</a></li>
+<li><a href="/de/docs/integrations/notify/">Tägliche Zusammenfassung</a></li>
+<li><a href="/de/docs/integrations/hooks/">pre-push-Hook</a></li>
+<li><a href="/de/docs/integrations/mcp/">MCP-Server für KI-Agenten</a></li>
+<li><a href="/de/docs/integrations/claude-code/">Claude-Code-Plugin</a></li>
+<li><a href="/de/docs/integrations/digest/">Agent-Digest und Freigabe</a></li>
+<li><a href="/de/docs/integrations/raycast/">Deploy Center für Raycast</a></li>
+<li><a href="/de/docs/integrations/vscode/">Deploy Center für VS Code, Cursor und Windsurf</a></li>
+<li><a href="/de/docs/integrations/neovim/">Deploy Center für Neovim</a></li>
+<li><a href="/de/docs/integrations/emacs/">Deploy Center für Emacs</a></li>
+<li><a href="/de/docs/integrations/ide/">Deploy Center in JetBrains-IDEs und Zed</a></li>
+<li><a href="/de/docs/integrations/fzf/">Ein Projekt mit fzf auswählen</a></li>
+<li><a href="/de/docs/integrations/rofi/">Deploys in rofi, wofi, fuzzel oder dmenu</a></li>
+<li><a href="/de/docs/integrations/alfred/">Alfred</a></li>
+<li><a href="/de/docs/integrations/swiftbar/">SwiftBar und xbar</a></li>
+<li><a href="/de/docs/integrations/prompt/">Shell-Prompt und tmux</a></li>
+<li><a href="/de/docs/integrations/streamdeck/">Stream Deck</a></li>
+<li><a href="/de/docs/integrations/vercel-shim/">vercel-Shim</a></li>
+<li><a href="/de/docs/integrations/docker/">Docker-Image</a></li>
+<li><a href="/de/docs/integrations/devcontainer/">deploys im Dev-Container oder Codespace</a></li>
+<li><a href="/de/docs/integrations/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/integrations/backstage/">Backstage-Karte</a></li>
+<li><a href="/de/docs/integrations/chat-command/">Slash-Befehl für Slack</a></li>
+<li><a href="/de/docs/integrations/discord-command/">Discord-Slash-Befehl</a></li>
+<li><a href="/de/docs/integrations/gh-extension/">gh deploys</a></li>
+<li><a href="/de/docs/integrations/hammerspoon/">Hammerspoon</a></li>
+<li><a href="/de/docs/integrations/oh-my-zsh/">Plugin für oh-my-zsh</a></li>
+<li><a href="/de/docs/integrations/protection-rule/">Deployment-Protection-Rule</a></li>
+<li><a href="/de/docs/integrations/worker/">Empfänger</a></li>
+</ul>
+</nav></details></aside>
+<main class="main">
+<div class="head">
+<nav aria-label="Brotkrumen"><ol class="crumbs"><li><a href="/de/">Start</a></li> <li><a href="/de/docs/">Doku</a></li> <li aria-current="page">Netlify</li></ol></nav>
+<h1 id="content" tabindex="-1">Netlify</h1>
+<p class="meta">Zuletzt geändert <time datetime="2026-12-29">29. Dezember 2026</time></p>
+</div>
+<details class="toc" id="toc" open><summary>Auf dieser Seite</summary><nav aria-label="Auf dieser Seite"><p class="group">Auf dieser Seite</p><ul><li class="l2"><a href="#warum-es-sich-lohnt">Warum es sich lohnt</a></li><li class="l2"><a href="#so-funktioniert-es">So funktioniert es</a></li><li class="l2"><a href="#einrichten">Einrichten</a></li><li class="l2"><a href="#was-geht-und-was-nicht">Was geht und was nicht</a></li><li class="l2"><a href="#was-du-dafür-in-kauf-nimmst">Was du dafür in Kauf nimmst</a></li><li class="l2"><a href="#variablen">Variablen</a></li><li class="l2"><a href="#rückgängig-machen">Rückgängig machen</a></li></ul></nav></details>
+<div class="prose">
+
+<p>Netlify ist standardmäßig aus. So schaltest du es ein:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Netlify"><code class="language-bash">deploys providers enable netlify</code></pre></div>
+<h2 id="warum-es-sich-lohnt">Warum es sich lohnt<a class="anchor" href="#warum-es-sich-lohnt" aria-label="Link zum Abschnitt: Warum es sich lohnt">#</a></h2>
+<p>Seit September 2025 rechnet Netlify in Credits ab, und jedes Produktions-Deploy kostet 15 davon.
+Baut jeder Push auf den Produktions-Branch, kann ein voller Tag mehr kosten als ein ganzer Monat
+mit einem Deploy pro Tag von Hand.</p>
+<h2 id="so-funktioniert-es">So funktioniert es<a class="anchor" href="#so-funktioniert-es" aria-label="Link zum Abschnitt: So funktioniert es">#</a></h2>
+<p>Netlify hat keinen API-Schalter für "bei Push nicht bauen", mit dem man trotzdem deployen kann.
+<code>build_settings.stop_builds</code> ("Stop builds" in der Oberfläche) sperrt auch Builds über die API und
+über Build-Hooks, deshalb nutzt Deploy Center ihn nicht.</p>
+<p>Stattdessen:</p>
+<ol><li><strong>Ein Build-Hook.</strong> <code>autodeploy-off</code> legt auf der Site einen Build-Hook namens <code>deploy-center</code> an
+oder nimmt einen vorhandenen. Seine URL liegt in <code>~/.config/deploys/netlify-hooks.json</code>
+(Modus 0600). Wer die URL hat, kann einen Build starten, deshalb wird sie nie ausgegeben. Ist die
+Datei einmal nicht lesbar, wird sie als <code>netlify-hooks.json.bak</code> aufgehoben und neu angefangen.
+Ändert sich der Produktions-Branch der Site, legt das nächste <code>autodeploy-off</code> den Hook auf ihn um
+(dieselbe URL); bis dahin ist die Site nicht deploybar.</li><li><strong>Eine Ignore-Regel in deinem Repo.</strong> Vor jedem Build führt Netlify den <code>ignore</code>-Befehl aus und
+überspringt den Build, wenn er mit 0 endet. <code>INCOMING_HOOK_TITLE</code> setzt Netlify nur bei Builds,
+die ein Build-Hook gestartet hat
+(<a href="https://docs.netlify.com/configure-builds/environment-variables/#build-hook-metadata" rel="noopener">Doku</a>),
+also überspringt diese Regel alles andere:
+<div class="code" data-lang="toml"><pre tabindex="0" role="region" aria-label="Codebeispiel: So funktioniert es"><code class="language-toml">[build]
+  ignore = "[ -z \"$INCOMING_HOOK_TITLE\" ]"</code></pre></div></li><li><strong>Deployen</strong> schickt eine Anfrage an den Hook. Danach liest Deploy Center die Deploy-Liste der
+Site, bis ein Deploy erscheint, das vor dem Aufruf nicht da war. Diesem Deploy folgt es.</li></ol>
+<h2 id="einrichten">Einrichten<a class="anchor" href="#einrichten" aria-label="Link zum Abschnitt: Einrichten">#</a></h2>
+<ol><li><p>Lege unter app.netlify.com &gt; User settings &gt; Applications &gt; Personal access tokens ein
+persönliches Zugriffstoken an und speichere es. Es wird bei Netlify geprüft, bevor es gespeichert
+wird:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Einrichten"><code class="language-bash">pbpaste | deploys netlify set-key</code></pre></div>
+<p>Für CI oder einen Server kannst du stattdessen <code>NETLIFY_AUTH_TOKEN</code> in der Umgebung setzen. Die
+Umgebung gewinnt vor dem Schlüsselbund (Dienst <code>deploy-center-netlify</code>).</p></li><li>Schalte Auto-Deploy für eine Site aus. Das legt den Hook an und zeigt den Schritt für netlify.toml:
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Einrichten (2)"><code class="language-bash">deploys netlify autodeploy-off &lt;site&gt;</code></pre></div></li><li>Trag die <code>ignore</code>-Zeile in <code>netlify.toml</code> ein und merge sie in den Produktions-Branch. Hat die
+Site ein Basisverzeichnis, gehört die Datei dorthin. Hat die Datei schon einen Abschnitt <code>[build]</code>,
+füge dort nur die <code>ignore</code>-Zeile hinzu. Deploy Center sucht nach einer der Regeln, die es kennt
+(siehe unten), im Abschnitt <code>[build]</code> der <code>netlify.toml</code> auf dem Produktions-Branch (im bekannten
+Basisverzeichnis, dann im Wurzelverzeichnis). Nicht geprüft wird, ob ein Abschnitt
+<code>[context.production]</code> mit eigenem <code>ignore</code> gewinnt oder ob das Basisverzeichnis in der
+Netlify-Oberfläche geändert wurde: Prüf nach so einer Änderung von Hand, dass ein Push nichts baut.</li><li><p>Führ <code>autodeploy-off</code> noch einmal aus. Es liest die Datei über <code>gh</code> und markiert die Site als
+deploybar, sobald es die Regel findet. Bis dahin lehnt <code>deploys netlify deploy &lt;site&gt;</code> ab: Ohne die
+Regel würde jeder Push weiter bauen.</p>
+<p>Liegt dein Repo nicht auf GitHub oder kann <code>gh</code> es nicht lesen, prüf die Datei selbst und trag
+es von Hand ein:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Einrichten (3)"><code class="language-bash">deploys netlify autodeploy-off &lt;site&gt; --rule-added</code></pre></div></li></ol>
+<p>Deploy Center schaut auch von selbst wieder nach: <code>deploys netlify list</code> prüft jede Site erneut, die
+einen Hook, aber noch keine bestätigte Regel hat, außer <code>DEPLOYS_NO_GITHUB</code> ist gesetzt.</p>
+<h2 id="was-geht-und-was-nicht">Was geht und was nicht<a class="anchor" href="#was-geht-und-was-nicht" aria-label="Link zum Abschnitt: Was geht und was nicht">#</a></h2>
+<div class="tablewrap" role="region" aria-label="Tabelle: Was geht und was nicht" tabindex="0"><table><tbody><tr><th scope="row">Deployen</th><td>ja, immer der neueste Commit des Produktions-Branches</td></tr><tr><th scope="row">Einen bestimmten Commit deployen (<code>--sha</code>)</th><td>nein: Ein Build-Hook kann keinen Commit wählen</td></tr><tr><th scope="row">Vorschau-Deploys von hier</th><td>nein</td></tr><tr><th scope="row">Ein Deploy abbrechen</th><td>ja</td></tr><tr><th scope="row">Zurückrollen</th><td>ja: stellt das fertige Produktions-Deploy vor dem aktuellen wieder her. Das baut nicht und kostet deshalb keine Build-Credits. <code>deploys rollback &lt;site&gt; --dry-run</code> nennt dieses Deploy vorher und ändert nichts.</td></tr><tr><th scope="row">Build-Log</th><td>kurz: Das volle Log liefert Netlifys REST-API nicht. <code>deploys logs</code> zeigt Fehlermeldung und Zusammenfassung des Deploys; ohne beides den Zustand und einen Link zum Log im Dashboard.</td></tr></tbody></table></div>
+<p>Builds, die die Regel übersprungen hat, erscheinen bei Netlify als abgebrochen ("no content
+change"). Deploy Center lässt sie weg, wenn es das letzte Deploy zeigt.</p>
+<h2 id="was-du-dafür-in-kauf-nimmst">Was du dafür in Kauf nimmst<a class="anchor" href="#was-du-dafür-in-kauf-nimmst" aria-label="Link zum Abschnitt: Was du dafür in Kauf nimmst">#</a></h2>
+<ul><li><p><strong>Deploy-Vorschauen und Branch-Deploys hören auch auf.</strong> Ein Pull-Request-Build hat ebenfalls kein
+<code>INCOMING_HOOK_TITLE</code>. In Netlifys <strong>Credit-Tarifen</strong> spart das beim Bauen keine Credits: Deploy-Vorschauen
+und Branch-Deploys kosten 0, nur ein Produktions-Deploy kostet 15 (Aufrufe einer Vorschau zählen als
+Web-Requests). Nimm dort stattdessen diese Regel: Sie überspringt Produktions-Builds durch Pushes und behält
+deine Vorschauen. In <strong>älteren Tarifen nach Build-Minuten</strong> kostet jeder Vorschau-Build Minuten, und die
+Regel oben spart sie.</p>
+<div class="code" data-lang="toml"><pre tabindex="0" role="region" aria-label="Codebeispiel: Was du dafür in Kauf nimmst"><code class="language-toml">[build]
+  ignore = "[ \"$CONTEXT\" = production ] &amp;&amp; [ -z \"$INCOMING_HOOK_TITLE\" ]"</code></pre></div>
+<p>Deploy Center akzeptiert in <code>[build]</code> diese zwei Regeln, die erste auch mit <code>test -z</code> geschrieben, jeweils
+in doppelten oder einfachen TOML-Anführungszeichen. Andere <code>ignore</code>-Zeilen akzeptiert es nicht.</p></li><li><strong>Die Regel ersetzt Netlifys Standard-Ignore.</strong> Normalerweise überspringt Netlify einen Build, wenn
+sich im Basisverzeichnis nichts geändert hat. Ein Deploy von hier baut immer.</li><li><strong>Andere Build-Hooks bauen weiter.</strong> Ein CMS oder ein geplanter Hook setzt <code>INCOMING_HOOK_TITLE</code>
+auch. Das ist Absicht: Diese Builds wurden bewusst gestartet.</li><li><strong>Jeder übersprungene Build startet trotzdem:</strong> Netlify klont das Repo und führt den Ignore-Befehl
+aus. Er endet vor dem Build und veröffentlicht nichts, ist also kein Produktions-Deploy. Schau
+einmal auf deiner Nutzungsseite nach, wie dein Tarif ihn zählt.</li></ul>
+<h2 id="variablen">Variablen<a class="anchor" href="#variablen" aria-label="Link zum Abschnitt: Variablen">#</a></h2>
+<p><code>deploys env-check &lt;site&gt;</code> und <code>deploys env-diff &lt;site&gt;</code> vergleichen Variablennamen (nie Werte): Produktion gegen das, was der wartende Code liest, oder gegen Deploy-Previews. Geteilte Variablen deines Teams werden nicht aufgelistet.</p>
+<h2 id="rückgängig-machen">Rückgängig machen<a class="anchor" href="#rückgängig-machen" aria-label="Link zum Abschnitt: Rückgängig machen">#</a></h2>
+<ol><li>Entferne die <code>ignore</code>-Zeile aus <code>netlify.toml</code> oder setz sie auf deine frühere zurück und merge.
+Ab dann baut jeder Push wieder.</li><li>Wenn du willst, lösch den Build-Hook <code>deploy-center</code> unter Project configuration &gt; Developer settings &gt;
+Continuous deployment &gt; Build hooks und entferne die Site aus <code>~/.config/deploys/netlify-hooks.json</code>.</li><li>Das Token entfernen: <code>security delete-generic-password -s deploy-center-netlify</code>.</li><li><code>deploys providers disable netlify</code> blendet Netlify wieder aus.</li></ol>
+</div>
+</main>
+</div>
+<footer><div class="bar">
+  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> </span>
+  <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
+</div></footer>
+<script src="/docs/assets/docs.js?v=0c0f115a09" defer></script>
+</body>
+</html>

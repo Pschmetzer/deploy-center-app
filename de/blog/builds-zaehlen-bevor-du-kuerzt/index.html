@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wBdtWdXsHnAU2DdByySW4LlXFAScrBvmBgkXtydwJdg='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zähle deine Builds, bevor du sie kürzt · Deploy Center</title>
+<meta name="description" content="Finde heraus, woher deine Builds kommen, bevor du eine Einstellung änderst. Eine Formel, vier Befehle und die Reihenfolge, in der sich das Kürzen lohnt.">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="me" href="https://github.com/Pschmetzer">
+<link rel="canonical" href="https://deploycenter.app/de/blog/builds-zaehlen-bevor-du-kuerzt/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/blog/count-your-builds-before-you-cut/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/blog/builds-zaehlen-bevor-du-kuerzt/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/blog/count-your-builds-before-you-cut/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:locale" content="de_DE">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta property="article:modified_time" content="2026-12-30">
+<meta property="article:published_time" content="2026-11-20">
+<meta property="og:title" content="Zähle deine Builds, bevor du sie kürzt · Deploy Center">
+<meta property="og:description" content="Finde heraus, woher deine Builds kommen, bevor du eine Einstellung änderst. Eine Formel, vier Befehle und die Reihenfolge, in der sich das Kürzen lohnt.">
+<meta property="og:url" content="https://deploycenter.app/de/blog/builds-zaehlen-bevor-du-kuerzt/">
+<meta property="og:image" content="https://deploycenter.app/img/og-blog-de.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center Blog: Mit Absicht deployen. Builds, Coding-Agenten, Sperrzeiten und Rollbacks.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Zähle deine Builds, bevor du sie kürzt · Deploy Center">
+<meta name="twitter:description" content="Finde heraus, woher deine Builds kommen, bevor du eine Einstellung änderst. Eine Formel, vier Befehle und die Reihenfolge, in der sich das Kürzen lohnt.">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-blog-de.png">
+<meta name="twitter:image:alt" content="Deploy Center Blog: Mit Absicht deployen. Builds, Coding-Agenten, Sperrzeiten und Rollbacks.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/img/icon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="alternate" type="text/markdown" href="/de/blog/builds-zaehlen-bevor-du-kuerzt/index.md">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.de.xml">
+<link rel="manifest" href="/site.de.webmanifest">
+<link rel="alternate" type="application/atom+xml" title="Deploy Center Blog (Deutsch)" href="/de/blog/feed.xml">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/site.css">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Zähle deine Builds, bevor du sie kürzt",
+  "description": "Finde heraus, woher deine Builds kommen, bevor du eine Einstellung änderst. Eine Formel, vier Befehle und die Reihenfolge, in der sich das Kürzen lohnt.",
+  "url": "https://deploycenter.app/de/blog/builds-zaehlen-bevor-du-kuerzt/",
+  "mainEntityOfPage": "https://deploycenter.app/de/blog/builds-zaehlen-bevor-du-kuerzt/",
+  "datePublished": "2026-11-20",
+  "dateModified": "2026-12-30",
+  "inLanguage": "de",
+  "image": "https://deploycenter.app/img/og-blog-de.png",
+  "author": {
+   "@type": "Person",
+   "name": "Patrick Schmetzer",
+   "url": "https://github.com/Pschmetzer"
+  },
+  "publisher": {
+   "@type": "Organization",
+   "name": "Deploy Center",
+   "url": "https://deploycenter.app/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://deploycenter.app/img/icon-512.png"
+   }
+  },
+  "about": {
+   "@type": "SoftwareApplication",
+   "name": "Deploy Center",
+   "url": "https://deploycenter.app/"
+  },
+  "isPartOf": {
+   "@type": "Blog",
+   "name": "Deploy Center: Blog",
+   "url": "https://deploycenter.app/de/blog/"
+  },
+  "speakable": {
+   "@type": "SpeakableSpecification",
+   "cssSelector": [
+    "h1",
+    ".answer"
+   ]
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Warum zählen, bevor ich Einstellungen ändere?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Weil wenige Quellen meist den größten Teil der Builds machen und das Kürzen der falschen wenig spart. Die Zählung zeigt auf die richtige."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Sind die Zahlen im Beispiel echt?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Nein. Sie sind ausgedacht, um die Formel zu zeigen. Echte Zahlen findest du auf der Nutzungsseite deines Anbieters."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Misst Deploy Center meine Rechnung?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Es schätzt aus deinem Deploy-Verlauf und liest bei Vercel die Kosten pro Tag. Die Rechnung deines Anbieters ist die maßgebliche Quelle."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Und wenn ich Vercel nicht nutze?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Die Formel und die Reihenfolge sind dieselben. Nimm die Nutzungsseite deines Anbieters und deploys history für das Projekt."
+    }
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Startseite",
+    "item": "https://deploycenter.app/de/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Blog",
+    "item": "https://deploycenter.app/de/blog/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Erst Builds zählen",
+    "item": "https://deploycenter.app/de/blog/builds-zaehlen-bevor-du-kuerzt/"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<nav class="top" aria-label="Hauptmenü"><div class="wrap">
+  <a class="brand" href="/de/"><img src="/img/icon-64.png" width="24" height="24" alt=""><span>Deploy Center</span></a>
+  <div class="links"><a href="/de/docs/">Doku</a><a href="/de/anleitungen/">Anleitungen</a><a href="/de/vercel-build-kosten-rechner/">Rechner</a><a class="opt" href="https://github.com/Pschmetzer/deploy-center-app">GitHub</a><a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Download</a></div>
+</div></nav>
+
+<main id="main" class="wrap narrow"><article>
+<p class="crumbs"><a href="/de/">Startseite</a> › <a href="/de/blog/">Blog</a></p>
+<h1>Zähle deine Builds, bevor du sie kürzt</h1>
+<p class="answer">Fang nicht bei der Einstellung an. Fang beim Zählen an: Builds sind Pushes mal verbundene Projekte, und wenige Quellen machen meist den größten Teil aus. Finde sie, kürze sie der Reihe nach und miss erneut, mit deinen eigenen Zahlen.</p>
+<p class="meta">Zuletzt aktualisiert am <time datetime="2026-12-30">30. Dezember 2026</time> · von Patrick Schmetzer, Autor von Deploy Center</p>
+<p class="langnote"><a href="/blog/count-your-builds-before-you-cut/" hreflang="en" lang="en">English version</a></p>
+
+<h2 id="formula">Die Formel</h2>
+<pre tabindex="0" role="region" aria-label="Codebeispiel: Die Formel"><code class="language-text">Builds pro Tag = Pushes x Projekte, die mit dem Repository verbunden sind</code></pre>
+<p>Die Zahlen unten sind ausgedacht, um die Rechnung zu zeigen, keine Messwerte. Bekommt ein Repository mit 3 verbundenen Projekten 10 Pushes am Tag, sind das 30 Builds. Zwei dieser 10 Pushes kommen von einem Bot, und das sind trotzdem 6 der 30 Builds. Hat sich in jedem Push nur ein Projekt geändert, waren 2 der 3 Builds umsonst.</p>
+<p>Ein Push auf einen Feature-Branch baut eine Preview, also zählen Previews mit. Ein Coding-Agent, der nach jedem Schritt pusht, vervielfacht die Zahl der Pushes, ohne dass das jemand entscheidet.</p>
+<h2 id="measure">Finde heraus, woher deine kommen</h2>
+<pre tabindex="0" role="region" aria-label="Codebeispiel: Finde heraus, woher deine kommen"><code class="language-bash">deploys history web 20     # die letzten 20 Deploys eines Projekts
+deploys costs 14           # Vercel: Kosten pro Tag der letzten 14 Tage
+deploys triggers           # Builds, die niemand von hier gestartet hat, letzte 24 Stunden
+deploys simulate --days 30 # eine Schätzung gegen einen Deploy am Tag</code></pre>
+<p>Die Nutzungsseite deines Anbieters ist die Referenz dafür, was er abgerechnet hat. Die Befehle helfen dir zu sehen, welche Projekte und Tage auffallen. Jede Schätzung von Deploy Center ist als Schätzung gekennzeichnet.</p>
+<p><code>simulate</code> zählt die Pushes auf den Deploy-Branch jedes Projekts bei GitHub und multipliziert sie mit dem Durchschnitt der letzten 20 fertigen Builds, Preview-Builds auf anderen Branches stecken also nicht in seiner Zahl. Es braucht ein angemeldetes <code>gh</code>. Der Preis pro Build kommt aus der Vercel-Abrechnung des Projekts, wenn sie bekannt ist, sonst aus dem Preis des Teams pro Build-Minute, sonst aus dem Satz, den du mit <code>DEPLOYS_VERCEL_USD_PER_MIN</code> setzt. <code>deploys forecast</code> rechnet die Build-Kosten dieses Monats bis zum Monatsende hoch. All das liest nur.</p>
+<h2 id="order">Kürze in dieser Reihenfolge</h2>
+<ol>
+  <li><b>Bots und Agenten.</b> Ihre Branches sind viele, und niemand öffnet die Previews: <a href="/de/blog/previews-sind-fuer-menschen/">Previews sind für Menschen</a>.</li>
+  <li><b>Projekte, die ein Commit nicht berührt hat.</b> Siehe <a href="/de/anleitungen/monorepo-unveraenderte-builds-ueberspringen/">Ignore-Regeln für Monorepos</a>.</li>
+  <li><b>Production-Pushes.</b> Schalte Auto-Deploy ab und deploye einmal, was sich geändert hat, wenn du es entscheidest.</li>
+  <li><b>Build-Dauer.</b> Erst jetzt lohnt sich ein schnellerer Build, denn jeder frühere Schritt entfernt ganze Builds.</li>
+</ol>
+<h2 id="again">Miss erneut</h2>
+<p>Führe nach einer Woche <code>deploys ledger</code> für eine Schätzung deiner Ersparnis aus und vergleiche die Nutzungsseite des Anbieters mit der Woche davor. Taucht ein Build auf, den du nicht erwartet hast, sagen dir <code>deploys explain &lt;project&gt;</code> und <code>deploys triggers</code>, was ihn gestartet hat.</p>
+<h2 id="trade">Worauf du verzichtest</h2>
+<p>Weniger Builds heißt weniger Previews und einen Fix, der erst nach deinem Deploy live ist. Die Zählung sagt dir, welcher dieser Tausche billig ist: Eine Preview, die niemand öffnet, kostet Build-Zeit und gibt nichts zurück. Die ganze Liste steht in der <a href="/de/anleitungen/build-minuten-sparen/">Anleitung zu Build-Minuten</a>.</p>
+
+<h2 id="faq">Fragen</h2>
+  <details><summary>Warum zählen, bevor ich Einstellungen ändere?</summary><p>Weil wenige Quellen meist den größten Teil der Builds machen und das Kürzen der falschen wenig spart. Die Zählung zeigt auf die richtige.</p></details>
+  <details><summary>Sind die Zahlen im Beispiel echt?</summary><p>Nein. Sie sind ausgedacht, um die Formel zu zeigen. Echte Zahlen findest du auf der Nutzungsseite deines Anbieters.</p></details>
+  <details><summary>Misst Deploy Center meine Rechnung?</summary><p>Es schätzt aus deinem Deploy-Verlauf und liest bei Vercel die Kosten pro Tag. Die Rechnung deines Anbieters ist die maßgebliche Quelle.</p></details>
+  <details><summary>Und wenn ich Vercel nicht nutze?</summary><p>Die Formel und die Reihenfolge sind dieselben. Nimm die Nutzungsseite deines Anbieters und <code>deploys history</code> für das Projekt.</p></details>
+
+<div class="ctabox">
+  <h2>Du nutzt Vercel oder Render?</h2>
+  <p>Deploy Center schaltet Auto-Deploy bei Vercel und Render mit einem Klick ab, Netlify und andere Anbieter sind optional, und es deployt, was sich geändert hat, wenn du es entscheidest. Kostenlos und Open Source für macOS.</p>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Deploy Center für den Mac laden</a>
+    <a class="btn" href="https://github.com/Pschmetzer/deploy-center-app">Quellcode ansehen</a>
+  </div>
+  <p class="cli">Linux, WSL oder CI? <a href="/de/docs/install-cli/">CLI installieren</a></p>
+</div>
+
+<p class="reference"><b>Nachschlagen:</b> <a href="/de/docs/savings/">Ersparnis: simulate und ledger</a></p>
+
+<div class="related"><h2>Verwandt</h2><ul>
+  <li><a href="/de/anleitungen/build-minuten-sparen/">Build-Minuten sparen, bei jedem Hosting-Anbieter</a></li>
+  <li><a href="/de/anleitungen/deploy-statusseite-einrichten/">Eine Statusseite für deine Deploys einrichten</a></li>
+  <li><a href="/de/vercel-build-kosten-rechner/">Vercel-Build-Kosten-Rechner</a></li>
+</ul></div>
+</article></main>
+
+<footer class="site"><div class="wrap">
+  <div class="cols">
+    <div><h2>Anleitungen</h2><ul>
+      <li><a href="/de/anleitungen/vercel-auto-deploy-abschalten/">Vercel-Auto-Deploy abschalten</a></li>
+      <li><a href="/de/anleitungen/vercel-bei-jedem-push-nicht-bauen/">Vercel nicht bei jedem Push bauen</a></li>
+      <li><a href="/de/anleitungen/vercel-ignored-build-step/">Vercel Ignored Build Step</a></li>
+      <li><a href="/de/anleitungen/render-auto-deploy-abschalten/">Render-Auto-Deploy abschalten</a></li>
+      <li><a href="/de/anleitungen/netlify-builds-stoppen/">Netlify-Builds stoppen</a></li>
+      <li><a href="/de/anleitungen/build-minuten-sparen/">Build-Minuten sparen</a></li>
+      <li><a href="/de/anleitungen/vercel-aus-github-actions-deployen/">Aus GitHub Actions auf Vercel deployen</a></li>
+      <li><a href="/de/anleitungen/ignored-build-step-oder-auto-deploy-aus/">Ignored Build Step oder Auto-Deploy aus</a></li>
+      <li><a href="/de/anleitungen/cloudflare-pages-builds-stoppen/">Cloudflare-Pages-Builds stoppen</a></li>
+      <li><a href="/de/anleitungen/aws-amplify-auto-build-abschalten/">AWS Amplify Auto-Build abschalten</a></li>
+      <li><a href="/de/anleitungen/digitalocean-app-platform-builds-stoppen/">DigitalOcean-App-Platform-Builds stoppen</a></li>
+      <li><a href="/de/anleitungen/coolify-auto-deploy-aus/">Coolify: Auto Deploy aus</a></li>
+      <li><a href="/de/anleitungen/deploy-zurueckrollen-vercel-render/">Deploy bei Vercel oder Render zurückrollen</a></li>
+      <li><a href="/de/anleitungen/vercel-kosten-senken/">Vercel-Kosten senken</a></li>
+      <li><a href="/de/anleitungen/fehlgeschlagene-builds-mit-claude-autofix/">Fehlgeschlagene Builds mit Claude fixen</a></li>
+      <li><a href="/de/anleitungen/deploy-hooks-fuer-jeden-hoster/">Deploy-Hooks für jeden Anbieter</a></li>
+      <li><a href="/de/claude-code/">Deploy Center + Claude Code</a></li>
+      <li><a href="/de/vercel-build-kosten-rechner/">Build-Kosten-Rechner</a></li>
+      <li><a href="/de/blog/ki-agenten-und-die-build-rechnung/">KI-Agenten und die Build-Rechnung</a></li>
+      <li><a href="/de/anleitungen/">Alle Anleitungen</a></li>
+    </ul></div>
+    <div><h2>Deploy Center</h2><ul>
+      <li><a href="/de/">Startseite</a></li>
+      <li><a href="/de/blog/">Blog</a></li>
+      <li><a href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Download für den Mac</a></li>
+      <li><a href="https://github.com/Pschmetzer/deploy-center-app">GitHub</a></li>
+      <li><a href="https://deploycenter.app/docs/" lang="en">Changelog</a></li>
+      <li><a href="/llms.txt">llms.txt</a></li>
+    </ul></div>
+    <div><h2>Rechtliches</h2><ul>
+      <li><a href="/impressum.html">Impressum</a></li>
+      <li><a href="/datenschutz.html">Datenschutz</a></li>
+    </ul></div>
+  </div>
+  <p class="fine">Deploy Center · kostenlos und Open Source (MIT) · nicht verbunden mit Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab oder Anthropic. Claude ist eine Marke von Anthropic.</p>
+</div></footer>
+<script src="/js/site.js" defer></script>
+</body>
+</html>

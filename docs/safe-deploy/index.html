@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YJrc1vPmfvT9VNg2a2pwLmfM4jtl/dF7Vg+tgK970bs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safe deploys · Deploy Center docs</title>
+<meta name="description" content="Batch many pushes into one deploy: deploy only when CI is green, a site check with automatic rollback, deploy windows and a risk score.">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/docs/safe-deploy/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/docs/safe-deploy/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/docs/safe-deploy/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/docs/safe-deploy/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:title" content="Safe deploys">
+<meta property="og:description" content="Batch many pushes into one deploy: deploy only when CI is green, a site check with automatic rollback, deploy windows and a risk score.">
+<meta property="og:url" content="https://deploycenter.app/docs/safe-deploy/">
+<meta property="og:image" content="https://deploycenter.app/img/og-docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center docs: the app, the CLI and every host.">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-11-10">
+<meta property="article:modified_time" content="2026-12-30">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Safe deploys">
+<meta name="twitter:description" content="Batch many pushes into one deploy: deploy only when CI is green, a site check with automatic rollback, deploy windows and a risk score.">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-docs.png">
+<meta name="twitter:image:alt" content="Deploy Center docs: the app, the CLI and every host.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.xml">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Safe deploys", "name": "Safe deploys", "description": "Batch many pushes into one deploy: deploy only when CI is green, a site check with automatic rollback, deploy windows and a risk score.", "url": "https://deploycenter.app/docs/safe-deploy/", "mainEntityOfPage": "https://deploycenter.app/docs/safe-deploy/", "inLanguage": "en", "datePublished": "2026-11-10", "dateModified": "2026-12-30", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://deploycenter.app/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://deploycenter.app/docs/"}, {"@type": "ListItem", "position": 3, "name": "Safe deploys", "item": "https://deploycenter.app/docs/safe-deploy/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="/"><img src="/img/icon-64.png" alt="" width="26" height="26">Deploy Center</a>
+  <a class="section" href="/docs/">Docs</a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Search the docs</label>
+    <input id="q" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-controls="results">
+    <div class="sr" id="rstatus" role="status" aria-live="polite"></div>
+    <kbd>/</kbd>
+    <ul id="results" hidden></ul>
+  </div>
+  <a class="nav" href="/guides/">Guides</a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <button class="theme" type="button" aria-label="Switch to light mode" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Download</a>
+</div></header>
+<div class="layout">
+<aside class="side"><details id="sidenav" open><summary>Docs menu</summary>
+<nav aria-label="Docs">
+<p class="group"><a href="/docs/">Docs home</a></p>
+<p class="group">Start</p><ul>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/howto/">How to, by task</a></li>
+<li><a href="/docs/safe-start/">Try it safely</a></li>
+<li><a href="/docs/first-start/">First start</a></li>
+<li><a href="/docs/install-cli/">Install the CLI</a></li>
+<li><a href="/docs/cli/">CLI reference</a></li>
+<li><a href="/docs/cheat-sheet/">Cheat sheet</a></li>
+<li><a href="/docs/migrating/">Moving from auto-deploy</a></li>
+</ul>
+<p class="group">Using it</p><ul>
+<li><a href="/docs/deploy-from-app/">Deploying from the app</a></li>
+<li><a href="/docs/journal/">The deploy journal</a></li>
+<li><a href="/docs/search/">Search and saved searches</a></li>
+<li><a href="/docs/auto-deploy/">Auto-deploy off and on</a></li>
+<li><a href="/docs/autofix/">Autofix</a></li>
+<li><a href="/docs/state/">Project memory</a></li>
+<li><a href="/docs/worklog/">Worklog of a pull request</a></li>
+<li><a href="/docs/tasks/">Tasks</a></li>
+<li><a href="/docs/daily-ideas/">Daily ideas</a></li>
+<li><a href="/docs/scan/">Bug scan and security check</a></li>
+<li><a href="/docs/ads/">Ads</a></li>
+<li><a href="/docs/live-errors/">Live errors</a></li>
+<li><a href="/docs/iphone/">The iPhone app</a></li>
+<li><a href="/docs/remote/">Control the Mac from the iPhone</a></li>
+<li><a href="/docs/widgets-ios/">Widgets and iPhone app</a></li>
+<li><a href="/docs/safe-deploy/" aria-current="page">Safe deploys</a></li>
+<li><a href="/docs/guard/">Auto-deploy guard</a></li>
+<li><a href="/docs/test-logins/">Test logins</a></li>
+<li><a href="/docs/perf/">Performance guard</a></li>
+<li><a href="/docs/video-editor/">Video editor</a></li>
+<li><a href="/docs/local-sessions/">Local session counter</a></li>
+<li><a href="/docs/claude-watch/">Watching Claude Code sessions</a></li>
+<li><a href="/docs/watchdog/">Watchdog</a></li>
+<li><a href="/docs/prs/">Pull request upkeep</a></li>
+<li><a href="/docs/extras/">Extra commands</a></li>
+<li><a href="/docs/repos/">Repo upkeep</a></li>
+<li><a href="/docs/savings/">Savings: simulate and ledger</a></li>
+<li><a href="/docs/team/">Team mode</a></li>
+<li><a href="/docs/change-management/">Change management</a></li>
+<li><a href="/docs/keys/">Keys and tokens</a></li>
+<li><a href="/docs/enterprise/">Deploy Center in a company</a></li>
+<li><a href="/docs/policy/">Policy: why a deploy goes ahead</a></li>
+<li><a href="/docs/claude/">Claude in the app</a></li>
+<li><a href="/docs/chat/">Chat in the app</a></li>
+<li><a href="/docs/claude-code/">Claude Code</a></li>
+<li><a href="/docs/agent-rules/">Rules for coding agents</a></li>
+<li><a href="/docs/gitlab/">GitLab as a source</a></li>
+<li><a href="/docs/ci/">Deploy from CI</a></li>
+<li><a href="/docs/new-mac/">Set up a new Mac</a></li>
+<li><a href="/docs/uninstall/">Uninstall</a></li>
+<li><a href="/docs/upgrading/">Upgrading</a></li>
+<li><a href="/docs/recipes/">Recipes</a></li>
+<li><a href="/docs/answers/">Answers for forums</a></li>
+<li><a href="/docs/missing-guides/">Guides that are missing</a></li>
+</ul>
+<p class="group">Hosts</p><ul>
+<li><a href="/docs/deploy-hooks/">Deploy hooks (any host)</a></li>
+<li><a href="/docs/vercel/">Vercel</a></li>
+<li><a href="/docs/render/">Render</a></li>
+<li><a href="/docs/netlify/">Netlify</a></li>
+<li><a href="/docs/cloudflare-pages/">Cloudflare Pages</a></li>
+<li><a href="/docs/argo-cd/">Argo CD</a></li>
+<li><a href="/docs/cloudflare-workers/">Cloudflare Workers</a></li>
+<li><a href="/docs/aws-amplify/">AWS Amplify</a></li>
+<li><a href="/docs/digitalocean/">DigitalOcean App Platform</a></li>
+<li><a href="/docs/coolify/">Coolify</a></li>
+<li><a href="/docs/hosts/">Hosts and what they can do</a></li>
+<li><a href="/docs/fly-io/">Fly.io</a></li>
+<li><a href="/docs/railway/">Railway</a></li>
+<li><a href="/docs/heroku/">Heroku</a></li>
+<li><a href="/docs/firebase-hosting/">Firebase Hosting</a></li>
+<li><a href="/docs/github-pages/">GitHub Pages</a></li>
+<li><a href="/docs/koyeb/">Koyeb</a></li>
+<li><a href="/docs/azureswa/">Azure Static Web Apps</a></li>
+<li><a href="/docs/cloudrun/">Cloud Run</a></li>
+<li><a href="/docs/northflank/">Northflank</a></li>
+<li><a href="/docs/google-cloud-build/">Google Cloud Build</a></li>
+<li><a href="/docs/sevalla/">Sevalla</a></li>
+<li><a href="/docs/dokploy/">Dokploy</a></li>
+<li><a href="/docs/scalingo/">Scalingo</a></li>
+<li><a href="/docs/clevercloud/">Clever Cloud</a></li>
+<li><a href="/docs/platformsh/">Platform.sh</a></li>
+<li><a href="/docs/deno-deploy/">Deno Deploy</a></li>
+</ul>
+<p class="group">Reference</p><ul>
+<li><a href="/docs/command-versions/">Since which version</a></li>
+<li><a href="/docs/architecture/">Architecture in ten minutes</a></li>
+<li><a href="/docs/security-model/">Security model</a></li>
+<li><a href="/docs/iphone-data/">iPhone app: data and network</a></li>
+<li><a href="/docs/privacy-enterprise/">Data protection in a company</a></li>
+<li><a href="/docs/compliance/">Compliance (SOC 2, ISO 27001)</a></li>
+<li><a href="/docs/audit/">iPhone audit log</a></li>
+<li><a href="/docs/security-questionnaire/">Security questionnaire</a></li>
+<li><a href="/docs/mdm/">Managed iPhones (MDM)</a></li>
+<li><a href="/docs/settings/">Settings with examples</a></li>
+<li><a href="/docs/numbers/">Numbers explained</a></li>
+<li><a href="/docs/glossary/">Glossary</a></li>
+<li><a href="/docs/changelog/">Changelog</a></li>
+<li><a href="/docs/faq/">FAQ</a></li>
+<li><a href="/docs/troubleshooting/">Troubleshooting</a></li>
+<li><a href="/docs/providers/">Adding a host</a></li>
+<li><a href="/docs/git-hosts/">Adding a git host</a></li>
+<li><a href="/docs/verify/">Verify a release</a></li>
+</ul>
+<p class="group">Integrations</p><ul>
+<li><a href="/docs/integrations/">Overview</a></li>
+<li><a href="/docs/integrations/action/">GitHub Action</a></li>
+<li><a href="/docs/integrations/badge/">Status badges</a></li>
+<li><a href="/docs/integrations/statuspage/">Status page</a></li>
+<li><a href="/docs/integrations/notify/">Daily summary</a></li>
+<li><a href="/docs/integrations/hooks/">pre-push hook</a></li>
+<li><a href="/docs/integrations/mcp/">MCP server</a></li>
+<li><a href="/docs/integrations/claude-code/">Claude Code plugin</a></li>
+<li><a href="/docs/integrations/digest/">Agent digest</a></li>
+<li><a href="/docs/integrations/raycast/">Raycast extension</a></li>
+<li><a href="/docs/integrations/vscode/">VS Code extension</a></li>
+<li><a href="/docs/integrations/neovim/">Neovim plugin</a></li>
+<li><a href="/docs/integrations/emacs/">Emacs package</a></li>
+<li><a href="/docs/integrations/ide/">JetBrains IDEs and Zed</a></li>
+<li><a href="/docs/integrations/fzf/">fzf picker</a></li>
+<li><a href="/docs/integrations/rofi/">rofi, wofi and dmenu</a></li>
+<li><a href="/docs/integrations/alfred/">Alfred workflow</a></li>
+<li><a href="/docs/integrations/swiftbar/">SwiftBar and xbar</a></li>
+<li><a href="/docs/integrations/prompt/">Shell prompt and tmux</a></li>
+<li><a href="/docs/integrations/streamdeck/">Stream Deck</a></li>
+<li><a href="/docs/integrations/vercel-shim/">vercel shim</a></li>
+<li><a href="/docs/integrations/docker/">Docker image</a></li>
+<li><a href="/docs/integrations/devcontainer/">Dev container feature</a></li>
+<li><a href="/docs/integrations/agent-rules/">agent-rules</a></li>
+<li><a href="/docs/integrations/backstage/">backstage</a></li>
+<li><a href="/docs/integrations/chat-command/">chat-command</a></li>
+<li><a href="/docs/integrations/discord-command/">discord-command</a></li>
+<li><a href="/docs/integrations/gh-extension/">gh-extension</a></li>
+<li><a href="/docs/integrations/hammerspoon/">hammerspoon</a></li>
+<li><a href="/docs/integrations/oh-my-zsh/">oh-my-zsh</a></li>
+<li><a href="/docs/integrations/protection-rule/">protection-rule</a></li>
+<li><a href="/docs/integrations/worker/">worker</a></li>
+</ul>
+</nav></details></aside>
+<main class="main">
+<div class="head">
+<nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li> <li><a href="/docs/">Docs</a></li> <li aria-current="page">Safe deploys</li></ol></nav>
+<h1 id="content" tabindex="-1">Safe deploys</h1>
+<p class="meta">Last updated <time datetime="2026-12-30">December 30, 2026</time></p>
+</div>
+<details class="toc" id="toc" open><summary>On this page</summary><nav aria-label="On this page"><p class="group">On this page</p><ul><li class="l2"><a href="#1-deploy-when-ci-is-green">1. Deploy when CI is green</a></li><li class="l2"><a href="#2-health-check-with-auto-rollback">2. Health check with auto-rollback</a></li><li class="l3"><a href="#a-page-that-answers-and-still-is-broken">A page that answers and still is broken</a></li><li class="l2"><a href="#3-deploy-window--freeze">3. Deploy window / freeze</a></li><li class="l3"><a href="#calendar-import">Calendar import</a></li><li class="l2"><a href="#4-risk-light">4. Risk light</a></li><li class="l2"><a href="#4b-secrets-check">4b. Secrets check</a></li><li class="l2"><a href="#4c-feature-flags-of-the-waiting-commits-vercel">4c. Feature flags of the waiting commits (Vercel)</a></li><li class="l2"><a href="#5-more-brakes-in-the-app">5. More brakes in the app</a></li><li class="l2"><a href="#6-staged-releases">6. Staged releases</a></li></ul></nav></details>
+<div class="prose">
+
+<p>When AI agents push 30–50 times a day, you don't want every push to go live. Deploy Center can
+batch those pushes into one deploy, and four checks keep that deploy safe:</p>
+<ol><li><strong>Green CI</strong>: with <code>deploy-changed --when-green</code>, only commits whose checks passed go live (commits with no checks at all also go; in the app, red CI does not hold a deploy back).</li><li><strong>Health check with rollback</strong>: if the site is broken after the deploy, production goes back.</li><li><strong>Deploy window</strong>: no deploys at times you choose (Friday afternoon, holidays), unless you give a reason.</li><li><strong>Risk light</strong>: a red dot when the waiting diff has migrations; a very large diff is yellow.</li></ol>
+<p>All four work in the terminal (<code>deploys …</code>) and in the app.</p>
+<p><strong><code>deploy</code>, <code>rollback</code> and <code>cancel</code> ask first.</strong> At a terminal you answer y. Without a terminal (a script, a cron job, CI, an agent) nothing starts unless the command says <code>--yes</code>. <code>--dry-run</code> never asks.</p>
+<p>A rollback also says, from the journal, when the project <strong>was already rolled back</strong> (another one can go further back still) and when a <strong>database migration ran</strong> after the deploy it goes back to (look first: <code>deploys way-back &lt;project&gt;</code>). The dry run says both too, <code>--json</code> as <code>rolledBackAt</code>, <code>migrationAt</code> and <code>restorePoint</code>. Only migrations run with <code>deploys migrate</code> are in the journal. A rollback that did not work names the next step; one refused because another is running counts as skipped, not as failed.</p>
+<p>Before the question of a deploy or rollback it says what will be live: the platform, the commit, its age and message, and it runs exactly that one where the platform can be told which. Where a deploy builds nothing (Heroku, Fly.io, Cloud Run, Platform.sh, Firebase), the question says so: "Restart web (no new code)?".</p>
+<h2 id="1-deploy-when-ci-is-green">1. Deploy when CI is green<a class="anchor" href="#1-deploy-when-ci-is-green" aria-label="Link to section: 1. Deploy when CI is green">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: 1. Deploy when CI is green"><code class="language-bash">deploys deploy-changed --when-green --yes</code></pre></div>
+<p>For each project with changes, the CLI reads the head commit's combined status and check runs
+through <code>gh api</code>:</p>
+<div class="tablewrap" role="region" aria-label="Table: 1. Deploy when CI is green" tabindex="0"><table><thead><tr><th scope="col">CI</th><th scope="col">What happens</th></tr></thead><tbody><tr><td>green (everything passed, skipped or neutral)</td><td>deployed, at exactly that commit</td></tr><tr><td>no checks at all</td><td>deployed, since there is nothing to wait for</td></tr><tr><td>pending (anything still queued or running)</td><td>asked again after 10 s, 20 s, 40 s … (at most 2 minutes apart), up to <code>--wait</code> (default <code>30m</code>)</td></tr><tr><td>red (a failure, timeout, cancel, action required)</td><td>skipped, with the checks that failed</td></tr><tr><td>GitHub not reachable</td><td>treated like pending; skipped once <code>--wait</code> runs out</td></tr></tbody></table></div>
+<p>Two settings tune the rule. <code>DEPLOYS_CI_GRACE</code> (default 90 seconds): a commit younger than that with no check yet counts as "CI has not started", i.e. pending, not as "no checks"; raise it for slow runners, which matters with <code>--when-green --strict</code> in CI. <code>DEPLOYS_CI_IGNORE</code>: a regex for check names that do not count, for an optional check that is always red (<code>DEPLOYS_CI_IGNORE=&#x27;^(codecov|lint-optional)&#x27;</code>); without it one such check holds every deploy back.</p>
+<p>All projects are checked in rounds, so one slow CI does not hold up the others. A project starts
+as soon as its own commit is green. The checked commit is what deploys (<code>--sha</code>), so a push that
+lands during the wait goes out in the next run, not unchecked in this one.</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: 1. Deploy when CI is green (2)"><code class="language-bash">deploys deploy-changed --when-green --wait 45m --yes --json</code></pre></div>
+<p>This gives one record per project: <code>{&quot;platform&quot;,&quot;name&quot;,&quot;action&quot;:&quot;started|skipped|failed&quot;,&quot;reason&quot;,&quot;id&quot;,&quot;url&quot;}</code>.
+Without <code>--yes</code> it shows only what it would deploy.</p>
+<p>For a single commit:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: 1. Deploy when CI is green (3)"><code class="language-bash">deploys ci owner/repo &lt;sha-or-branch&gt; [--wait 10m] [--json]</code></pre></div>
+<p>The exit code is 0 for green or no checks, 1 for red, and 2 when checks are still pending or
+GitHub is not reachable. With <code>--json</code> the exit code is always 0 and the verdict is in the answer.</p>
+<p><strong>In the app</strong> a red CI never holds a deploy back: the row shows "CI is red" with the failed
+checks, and Deploy starts it anyway. The switch "Only when checks are green" was removed.</p>
+<h2 id="2-health-check-with-auto-rollback">2. Health check with auto-rollback<a class="anchor" href="#2-health-check-with-auto-rollback" aria-label="Link to section: 2. Health check with auto-rollback">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: 2. Health check with auto-rollback"><code class="language-bash">deploys verify &lt;project&gt; [--path /health] [--rollback-after 10] [--no-rollback] [--url https://…] [--json]</code></pre></div>
+<ol><li>Waits until the newest production deploy is live (as <code>deploys watch</code> does). If the deploy failed, there is nothing to check.</li><li>Requests the site, plus <code>--path</code> if given, 3 times, 5 s apart.</li><li>The check fails only when <strong>all three</strong> answers are 5xx or nothing at all (a timeout or no
+connection). A fresh Render service can answer 502 for a few seconds. Redirects are followed.
+Without <code>--path</code> a 4xx is not a failure: it usually means a protected page, and rolling back
+would not fix that (a 404 is noted, since the address may be wrong). With <code>--path</code> the address must exist: a 4xx there (a missing <code>/health</code>)
+counts as a failure too.</li><li>On failure it counts down (<code>Rolling back web in 10 s – Ctrl-C to stop</code>), then runs
+<code>deploys &lt;host&gt; rollback</code> (the host of the project). Ctrl-C stops the rollback. <code>--no-rollback</code> only reports.</li></ol>
+<div class="tablewrap" role="region" aria-label="Table: 2. Health check with auto-rollback" tabindex="0"><table><thead><tr><th scope="col">Exit</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>0</td><td>healthy</td></tr><tr><td>1</td><td>the check failed and production was rolled back</td></tr><tr><td>2</td><td>the check failed and nothing was rolled back (<code>--no-rollback</code>, Ctrl-C, or the rollback failed)</td></tr><tr><td>3</td><td>nothing was checked: unknown project, the newest deploy is not live, no address, a wrong option</td></tr></tbody></table></div>
+<p>The rollback, or the stopped rollback, goes to the journal (result <code>rollback</code>, so <code>report</code>, <code>since-incident</code> and
+<code>dora</code> count it like one typed by hand). A rollback also ends an outage that a failed check of the live site is part
+of (<code>outages</code>, <code>recovery</code>, <code>health</code>, <code>failing</code>); after a failed build alone the outage lasts until the next deploy.</p>
+<p>Example, after a deploy from a script:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: 2. Health check with auto-rollback (2)"><code class="language-bash">deploys deploy web --yes &amp;&amp; deploys verify web --path /api/health</code></pre></div>
+<h3 id="a-page-that-answers-and-still-is-broken">A page that answers and still is broken<a class="anchor" href="#a-page-that-answers-and-still-is-broken" aria-label="Link to section: A page that answers and still is broken">#</a></h3>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: A page that answers and still is broken"><code class="language-bash">deploys verify web --blank-check                  # title, text or HTML mostly gone since the last good run
+deploys verify web --console                      # errors in the browser console the last good run did not have
+deploys verify web --script ./click-path.cjs      # your own click path: sign in, cart, form</code></pre></div>
+<p><code>--blank-check</code> and <code>--console</code> <strong>only report</strong>: they never change the exit code and never roll back. They compare with what
+the last good run saw (kept in <code>page-checks.json</code> in the config folder), so the first run only records. Run <code>verify</code> once
+before a deploy to have something to compare with. When a change is meant, <code>--accept-page</code> keeps the page as it is now.
+<code>--console</code> opens the home page in Chrome without a window; <code>deploys site-walk setup</code> installs the browser driver. Requests
+other than GET, HEAD and OPTIONS never leave that browser.</p>
+<p><code>--script</code> runs your file once the site answers, with <code>DEPLOYS_URL</code> and <code>DEPLOYS_PROJECT</code> set (a <code>.cjs</code> or <code>.js</code> file also
+finds the browser driver of <code>site-walk setup</code>; see <a href="/docs/">examples/click-path.cjs</a>). Any exit but 0
+is a <strong>failed check</strong>, with the countdown and rollback of step 4 (<code>--no-rollback</code> only says it). A script that could not
+run at all (a module, the browser or the interpreter is missing) is exit 3: nothing is rolled back. It may run 5 minutes
+(<code>DEPLOYS_SCRIPT_TIMEOUT</code>, in seconds). It acts on the live site, so use a test account. It is named on the command line
+only: a shared <code>deploy-center.json</code> can never make your Mac run a file.</p>
+<p><strong>The acceptance list</strong> asks more than one address: <code>deploys checklist pages &lt;project&gt; template</code> starts it with the front page
+and its title, a page that matters, <code>/admin</code>, which must be locked without a sign-in (401, 403 or a redirect to the
+sign-in page), and a page that does not exist (404). Each page has its status codes, a text it must show, texts it must
+not show ("Application error", "Internal Server Error") and whether it is required. <code>verify</code> asks the list after its own
+check, with GET only and without a sign-in: a failed required page is a <strong>failed check</strong>, an optional one is only told. The
+points to tick by hand never count as passed while they are open, and start open again with the next deploy. In the app:
+<strong>Acceptance list</strong> in a project's details.</p>
+<p><strong>Is the right version live?</strong> <code>deploys is-live &lt;commit&gt; --project &lt;project&gt; --confirm</code> asks the platform which commit
+production runs. The app does it after every deploy: the row says <strong>Live confirmed</strong> only when the deploy is finished, the
+whole commit is the same and that deployment is the production one. Otherwise it names both versions, or says
+<strong>Not confirmed</strong>. It starts no deploy and no rollback.</p>
+<p><strong>In the app</strong>, open a project's details and tick <strong>Roll back if the check fails</strong>. This is set
+per project and kept on this Mac. The app already checks the site after going live, using the
+"page to check after deploy" path. With this box ticked, a 5xx or no answer starts a 10-second
+countdown, shown as a notification (even while the app is in front) and as a line in the window,
+both with <strong>Cancel</strong>. When the countdown ends, production rolls back to the deploy before.
+A 404 does not start a rollback, and neither does the check after a rollback.</p>
+<p><strong>Settings → Websites &amp; Domains → Watch the site after going live</strong> keeps asking for a few minutes (every
+minute) instead of once. Two failed answers in a row warn, or roll back where the project rolls back
+by itself. When the site answers slower than before the deploy, the app says so. The details show
+the uptime from these checks (30 days, this Mac only), and once a day the app warns when the site's
+certificate ends within two weeks. The paths to ask are in the row menu: <strong>Pages to check after
+deploy …</strong>.</p>
+<h2 id="3-deploy-window--freeze">3. Deploy window / freeze<a class="anchor" href="#3-deploy-window--freeze" aria-label="Link to section: 3. Deploy window / freeze">#</a></h2>
+<p><code>~/.config/deploys/window.json</code> (or <code>$DEPLOYS_CONFIG/window.json</code>):</p>
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Code example: 3. Deploy window / freeze"><code class="language-json">{
+  "deny": [
+    { "days": ["fri"], "from": "15:00" },
+    { "days": ["sat", "sun"] },
+    { "from": "22:00", "to": "06:00", "reason": "nobody is awake to fix it" },
+    { "dates": ["2026-12-24", "2026-12-31"] }
+  ]
+}</code></pre></div>
+<ul><li><code>days</code>: <code>mon</code> … <code>sun</code>. Leave it out for every day.</li><li><code>dates</code>: <code>YYYY-MM-DD</code>.</li><li><code>from</code> / <code>to</code>: local time, <code>HH:MM</code>. They default to <code>00:00</code> and <code>24:00</code>. If <code>from</code> is later than <code>to</code>, the rule runs over midnight.</li><li><code>projects</code>: names of projects; the rule then closes only those (leave it out for all): <code>deploy-changed</code> skips them and starts the rest. The global check (<code>deploys window</code>) ignores such rules.</li><li><code>reason</code>: the text shown. Without it the rule is described, e.g. <code>fri 15:00–24:00</code>.</li></ul>
+<p>Inside a denied window, these commands refuse to start production deploys:</p>
+<ul><li><code>deploys deploy</code></li><li><code>deploys deploy-changed --yes</code></li><li><code>deploys vercel deploy</code></li><li><code>deploys render deploy</code></li><li><code>deploy-json</code>, which the app uses</li><li><code>deploys cloudflare selftest &lt;project&gt; --yes</code> (it starts one real production build; a project lock and the team's approvals count too)</li></ul>
+<p>To deploy anyway, give a reason:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: 3. Deploy window / freeze (2)"><code class="language-bash">deploys deploy-changed --yes --force "hotfix for the login page"</code></pre></div>
+<p>Every project started this way gets a <code>forced</code> entry in the deploy history (the app's journal),
+with the window and the reason. These still go out inside a window:</p>
+<ul><li>previews (<code>--preview</code>)</li><li>rollbacks</li><li><code>verify</code> (a rollback is a fix)</li></ul>
+<p>Autofix deploys its merged fix while the build is still red (see <a href="/docs/autofix/">Autofix</a>). That deploy goes through the window like any other; outside it, a later run tries again.</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: 3. Deploy window / freeze (3)"><code class="language-bash">deploys window          # Open / Closed, and which rule
+deploys window --json   # {"denied":true,"reason":"fri 15:00–24:00",…}</code></pre></div>
+<p><code>deploys window</code> exits 1 while the window is closed. With <code>--json</code> it exits 0 (the verdict is in the answer) unless window.json cannot be read (2).</p>
+<p><strong>Strict: one run a day and nothing else.</strong> With <code>&quot;strict&quot;: true</code> next to <code>deny</code>, only
+<code>deploys deploy-changed --yes --by-rules</code> (what <code>deploys schedule daily</code> runs) starts builds, and only while the window is
+open. <code>--force</code> does not count, and previews are refused too. Rollbacks still work, and a merge or a migration builds
+nothing, so they are not held back by it. Together with a <code>minPRs</code> rule in <code>rules.json</code>, a project goes live at
+most once a day and only when enough has been merged. A start that the strict window allows exports
+<code>DEPLOYS_RULES_RUN=1</code>, so your own wrapper around <code>vercel</code> can refuse every other start.
+A strict <code>~/.config/deploys/window.json</code> also holds, closed times included, when <code>DEPLOYS_CONFIG</code>, <code>DEPLOYS_PROFILE</code> or
+another <code>HOME</code> point the CLI at other settings.</p>
+<p>For a team in several time zones, <code>deploys zones --zones Europe/Berlin,America/New_York</code> lists the closed times of
+the next 7 days in each zone side by side (the list can live in <code>zones.json</code> as <code>{&quot;zones&quot;: [...]}</code>).</p>
+<p><strong>In the app</strong>, Deploy in the confirmation asks first if the window is closed: "The deploy window
+is closed". Click <strong>Deploy anyway…</strong>, then give the reason, which goes to the deploy history.
+<strong>Settings → Automation &amp; Rules → Deploy window</strong> edits the same <code>window.json</code>: add a time (days, from, to,
+over midnight too), <strong>Save</strong>. Keys the editor does not know are kept.</p>
+<h3 id="calendar-import">Calendar import<a class="anchor" href="#calendar-import" aria-label="Link to section: Calendar import">#</a></h3>
+<p><code>deploys freeze import &lt;calendar.ics&gt; [--dry-run]</code> turns the closed dates of a calendar file into freeze days. All-day
+events close their days (the end is exclusive); a timed event of one day closes those hours. An event in UTC or in
+another zone (<code>TZID</code>) is moved into the window's zone first (New York 20:00 is Berlin 02:00 the next day); one whose
+zone is unknown, or one longer than a day, closes whole days. Events that ended before today are
+left out, and repeating events (RRULE) are left out too, with a count; add those days with <code>deploys freeze add</code>.
+<code>--dry-run</code> shows the rules without saving them.</p>
+<h2 id="4-risk-light">4. Risk light<a class="anchor" href="#4-risk-light" aria-label="Link to section: 4. Risk light">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: 4. Risk light"><code class="language-bash">deploys risk &lt;project&gt; [--json]</code></pre></div>
+<p>This scores the diff between what is live and the branch (from GitHub's comparison, at most 300
+files):</p>
+<div class="tablewrap" role="region" aria-label="Table: 4. Risk light" tabindex="0"><table><thead><tr><th scope="col">Found</th><th scope="col">Level</th></tr></thead><tbody><tr><td>migrations: <code>migrations/</code>, <code>migrate/</code>, <code>prisma/</code>, <code>*.sql</code>, <code>schema.prisma</code>, <code>schema.rb</code></td><td>red</td></tr><tr><td>lockfiles: <code>package-lock.json</code>, <code>pnpm-lock.yaml</code>, <code>yarn.lock</code>, <code>bun.lock</code>, <code>poetry.lock</code>, <code>uv.lock</code>, <code>Pipfile.lock</code>, <code>Gemfile.lock</code>, <code>Cargo.lock</code>, <code>go.sum</code>, <code>composer.lock</code></td><td>yellow</td></tr><tr><td><code>.env</code> and <code>.env.*</code></td><td>yellow</td></tr><tr><td>config: <code>vercel.json</code>, <code>render.yaml</code>, <code>Dockerfile</code>, <code>docker-compose.yml</code>, <code>Procfile</code>, <code>next/vite/nuxt/astro/svelte/remix.config.*</code>, <code>.github/workflows/</code></td><td>yellow</td></tr><tr><td>more than 500 changed lines or 30 files</td><td>yellow</td></tr><tr><td>more than 3000 changed lines or at least 100 files</td><td>yellow</td></tr></tbody></table></div>
+<p>The worst finding sets the level.</p>
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Code example: 4. Risk light (2)"><code class="language-json">{"project":"web","platform":"vercel","level":"red","files":2,"lines":20,
+ "reasons":[{"kind":"migrations","level":"red","files":["prisma/migrations/2/migration.sql"],"text":"database migrations: …"},
+            {"kind":"lockfile","level":"yellow","files":["package-lock.json"],"text":"dependencies changed: …"}]}</code></pre></div>
+<p>The same score is part of <code>deploys changed --json</code> and of the lists the app reads (<code>risk</code>). It is
+computed from the comparison already read for the commit count, so it costs no extra GitHub call.
+<code>deploy-changed</code> without <code>--yes</code> names a red risk next to the project.</p>
+<p><strong>In the app</strong>, a row shows a red dot only when the risk is red. Yellow stays quiet. The details
+show the level and every reason.</p>
+<h2 id="4b-secrets-check">4b. Secrets check<a class="anchor" href="#4b-secrets-check" aria-label="Link to section: 4b. Secrets check">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: 4b. Secrets check"><code class="language-bash">deploys secrets &lt;project&gt;
+deploys secrets web &amp;&amp; deploys deploy web --yes     # a gate in a script
+git diff A..B | deploys secrets --stdin             # a diff you pipe in (GitLab, or any repo)</code></pre></div>
+<p>This looks only at the lines that were <em>added</em> in what waits to go live, with the same patterns that mask logs (keys, tokens, private keys). It prints file names and the masked line, never the secret, and exits <code>1</code> when it finds one. It needs <code>perl</code>. For a GitLab project, pipe a diff in. This is not a full scanner: <a href="/docs/scan/">Bug scan and security check</a> covers <code>deploys check</code> (gitleaks and more).</p>
+<h2 id="4c-feature-flags-of-the-waiting-commits-vercel">4c. Feature flags of the waiting commits (Vercel)<a class="anchor" href="#4c-feature-flags-of-the-waiting-commits-vercel" aria-label="Link to section: 4c. Feature flags of the waiting commits (Vercel)">#</a></h2>
+<p>When the project has <a href="https://vercel.com/docs/flags" rel="noopener">Vercel Flags</a>, the confirmation of <code>deploys deploy</code> (and
+<code>--dry-run</code>) names the flags the waiting commits touch and how each stands in production, so you see that a commit
+behind a flag that is OFF changes nothing visible yet. A commit touches a flag when its message or a changed line names
+the flag (<code>new-checkout</code>, <code>newCheckout</code> or <code>new_checkout</code>). Nothing is switched: the line links to the flag at Vercel.
+GitHub repos only.</p>
+<h2 id="5-more-brakes-in-the-app">5. More brakes in the app<a class="anchor" href="#5-more-brakes-in-the-app" aria-label="Link to section: 5. More brakes in the app">#</a></h2>
+<p>All opt-in, in <strong>Settings → Deploy &amp; Safety</strong> unless the row menu is named:</p>
+<ul><li><strong>Ask for a tick before database migrations go live:</strong> when the waiting commits change migration
+files, every live deploy of them asks first.</li><li><strong>Ask for Touch ID or the password before risky steps:</strong> deploying several projects at once, a
+rollback by hand, and allowing auto-deploy. The automatic rollback after a failed check does not
+wait for it. With "… and before every single live deploy", every live deploy from the app asks,
+also from the menu bar, the palette, Shortcuts, a retry and a planned one. Links never deploy, and
+the MCP server asks you in the client before an agent's deploy.</li><li><strong>Check before a live deploy (address):</strong> a staging <code>/health</code>, say. It must answer 200 (GET, 8 s),
+else the app asks before it deploys. A project can have its own address (row menu → check after
+deploy). Planned deploys and the CLI do not ask it.</li><li><strong>Critical projects</strong> (row menu → <strong>Critical: type the name to go live</strong>): going live asks for the
+project's name.</li><li><strong>A budget per project</strong> (row menu → <strong>Monthly budget …</strong>): USD a month for its builds; a warning
+comes at 80 % of it, at the week's pace. The monthly budget for all projects is in Settings → Costs &amp; Credit.</li><li><strong>Rules</strong> (Settings → Automation &amp; Rules → Rules): the editor for <code>rules.json</code>, "when … then deploy, hold or
+notify" (see <a href="/docs/cli/#rules">CLI reference</a>). The app only edits the file; <code>deploys deploy-changed --by-rules</code> applies it.</li></ul>
+<h2 id="6-staged-releases">6. Staged releases<a class="anchor" href="#6-staged-releases" aria-label="Link to section: 6. Staged releases">#</a></h2>
+<p>Ship to staging first, let it rest, then promote the same commit to production. In <code>deploy-center.json</code>:</p>
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Code example: 6. Staged releases"><code class="language-json">{ "projects": { "shop-web": { "requireStaging": true, "bakeMinutes": 30 } } }</code></pre></div>
+<ul><li><code>requireStaging</code>: production only for a commit whose deploy to <code>Staging</code> (or the environment you name instead of
+<code>true</code>) succeeded. Vercel and Render both report it to GitHub as a deployment, which is what is read.</li><li><code>bakeMinutes</code>: and only once it has been there that long. <code>deploys deploy</code> says when it is ready; the iPhone shows
+"On Staging for 2 h, without errors".</li><li>Vercel rolling releases: the iPhone shows the stage ("Rolling out: 25 % (stage 2 of 4)"). Advancing or stopping one
+stays a click in Vercel.</li><li>If something goes wrong: a platform rollback (<code>deploys rollback</code>) puts the previous build back without new code; a
+revert is a new commit that undoes one and goes through staging again. See <a href="/docs/team/#approvals-five-typical-cases">the team page</a>.</li></ul>
+</div>
+</main>
+</div>
+<footer><div class="bar">
+  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/privacy.html">Privacy</a> </span>
+  <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
+</div></footer>
+<script src="/docs/assets/docs.js?v=0c0f115a09" defer></script>
+</body>
+</html>

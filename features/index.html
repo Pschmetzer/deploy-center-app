@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wBdtWdXsHnAU2DdByySW4LlXFAScrBvmBgkXtydwJdg='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All features · Deploy Center</title>
+<meta name="description" content="Every feature of Deploy Center in plain words: deploys, costs, pull requests, autofix, Claude sessions, site checks, iPhone, video and more.">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/features/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/features/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/funktionen/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/features/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="All features · Deploy Center">
+<meta property="og:description" content="Every feature of Deploy Center in plain words: deploys, costs, pull requests, autofix, Claude sessions, site checks, iPhone, video and more.">
+<meta property="og:url" content="https://deploycenter.app/features/">
+<meta property="og:image" content="https://deploycenter.app/img/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center: stop paying for a build on every push. Free Mac app for Vercel and Render.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="All features · Deploy Center">
+<meta name="twitter:description" content="Every feature of Deploy Center in plain words: deploys, costs, pull requests, autofix, Claude sessions, site checks, iPhone, video and more.">
+<meta name="twitter:image" content="https://deploycenter.app/img/og.png">
+<meta name="twitter:image:alt" content="Deploy Center: stop paying for a build on every push. Free Mac app for Vercel and Render.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/img/icon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.xml">
+<link rel="manifest" href="/site.webmanifest">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/explorer.css">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Everything Deploy Center does",
+  "headline": "Everything Deploy Center does",
+  "description": "Every feature of Deploy Center in plain words: deploys, costs, pull requests, autofix, Claude sessions, site checks, iPhone, video and more.",
+  "url": "https://deploycenter.app/features/",
+  "inLanguage": "en",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "author": {
+   "@type": "Person",
+   "name": "Patrick Schmetzer",
+   "url": "https://github.com/Pschmetzer/deploy-center-app"
+  },
+  "publisher": {
+   "@type": "Organization",
+   "name": "Deploy Center",
+   "url": "https://deploycenter.app/"
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "https://deploycenter.app/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "All features",
+    "item": "https://deploycenter.app/features/"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top" aria-label="Main"><div class="wrap">
+  <a class="brand" href="/"><img src="/img/icon-64.png" width="24" height="24" alt=""><span>Deploy Center</span></a>
+  <div class="links"><a href="/docs/getting-started/">Docs</a><a href="/guides/">Guides</a><a href="/vercel-build-cost-calculator/">Calculator</a><a class="opt" href="https://github.com/Pschmetzer/deploy-center-app">GitHub</a><a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Download</a></div>
+</div></nav>
+
+<main id="main" class="wrap narrow"><article>
+<p class="crumbs"><a href="/">Home</a></p>
+<h1>Everything Deploy Center does</h1>
+<p class="answer">Deploy Center is a free Mac app and command line for deploying on purpose instead of on every push. It has grown a lot: this page lists what it does, what each thing is for and where you find it. Most features beyond deploying are off until you switch them on.</p>
+<p class="langnote"><a href="/de/funktionen/" hreflang="de" lang="de">Deutsche Fassung</a></p>
+<details class="toc" open><summary>Contents</summary><ul>
+<li><a href="#deploy">Deploy</a></li>
+<li><a href="#control">Auto-deploy off and safety</a></li>
+<li><a href="#costs">Costs</a></li>
+<li><a href="#prs">Pull requests and repositories</a></li>
+<li><a href="#fix">Failed builds, errors and ideas</a></li>
+<li><a href="#claude">Claude chat, sessions and accounts</a></li>
+<li><a href="#mac">Sessions and performance on your Mac</a></li>
+<li><a href="#you">Logins, your to-do list and the daily overview</a></li>
+<li><a href="#sites">Site and security checks</a></li>
+<li><a href="#reports">Reports and statistics</a></li>
+<li><a href="#team">Teams</a></li>
+<li><a href="#iphone">iPhone, iPad and remote control</a></li>
+<li><a href="#media">Video, voice and ads</a></li>
+<li><a href="#tools">Command line and integrations</a></li>
+</ul></details>
+<h2 id="deploy">Deploy</h2>
+<p>The base of the app: see what is not live and put it live when you decide.</p>
+<h3>What is waiting</h3>
+<p>Every project of your hosts with the commits and merged pull requests that are on GitHub or GitLab but not live yet. You use it before each deploy. In the main window of the Mac app, with <code>deploys changed</code>, and on the iPhone.</p>
+<img class="shot" src="/img/feat-waiting-en.webp" width="1600" height="1145" loading="lazy" alt="Main window with made-up example projects, their waiting pull requests and one failed build">
+<h3>Deploy one, many or a group</h3>
+<p>Deploy the newest commit of one project, of everything that changed, or of an ordered group in which each step waits for the one before. The app asks first and follows every build until it is live or failed. App, <code>deploys deploy</code>, <code>deploys deploy-changed</code>, <code>deploys group</code>.</p>
+<h3>Plan before you start</h3>
+<p>See what a deploy would start, what it would cost, how long it takes and how risky it is (database migrations, lockfiles, config, size). Nothing is started. <code>deploys plan</code>, <code>deploys preview</code>, <code>deploys eta</code>, <code>deploys risk</code>.</p>
+<h3>Daily deploy on a schedule</h3>
+<p>Deploy what has collected once a day, for example at 08:00 on weekdays, or at a shorter interval. Rules can hold a project back, for instance until enough pull requests wait or the checks are green. It is off until you turn it on. <code>deploys schedule daily 08:00</code>, <code>deploys rules check</code>, and planned deploys in the app.</p>
+<h3>Deploy later, prepare, release by itself</h3>
+<p>Agree now to one deploy at a later time, let a morning job get a deploy ready, or let Deploy Center release on its own only when every waiting commit matches your patterns. All of it is off by default. <code>deploys deploy-at</code>, <code>deploys prepare</code>, <code>deploys autoship</code>.</p>
+<h3>Preview deploys</h3>
+<p>Build a preview of a branch, collect the preview addresses of every project, and find previews whose pull request is closed. <code>deploys deploy --preview</code>, <code>deploys preview-links</code>, <code>deploys review-queue</code>, <code>deploys stale-previews</code>.</p>
+<h3>Health check and rollback</h3>
+<p>After a deploy the site is asked several times; if it answers with an error, a countdown rolls production back unless you stop it. You can also roll back or return to a pinned good commit at any time. <code>deploys verify</code>, <code>deploys rollback</code>, <code>deploys pin</code>, and in the app and on the iPhone.</p>
+<h3>Database migrations</h3>
+<p>Run a project's migration against production with the commands from <code>migrate.json</code>. Nothing runs without your yes. <code>deploys migrate</code>.</p>
+<p>Also: <code>deploys why</code>, <code>deploys diff</code>, <code>deploys cancel</code>, <code>deploys is-live</code>, <code>deploys shipped</code>, <code>deploys notes</code>, <code>deploys ignore</code>, <code>deploys snooze</code>, <code>deploys star</code>.</p>
+<h2 id="control">Auto-deploy off and safety</h2>
+<p>A push builds nothing until you say so, and it stays that way.</p>
+<h3>Turn auto-deploy off and on</h3>
+<p>Switch it off for all Vercel projects and Render services at once, and back on. Netlify, Cloudflare Pages, AWS Amplify and other hosts are opt-in. App, <code>deploys vercel autodeploy-off</code>, <code>deploys providers</code>.</p>
+<h3>Guard</h3>
+<p>Turns auto-deploy off again wherever it came back on, on a schedule if you like, and keeps a history of when it stepped in. You can allow it for a few hours or one build. <code>deploys guard</code>, <code>deploys autodeploy allow</code>, <code>deploys triggers</code>.</p>
+<h3>Deploy windows, freezes and locks</h3>
+<p>Close deploys on Friday afternoons or over holidays, lock a single project, or cap how many production starts it gets per hour. Going past a closed window needs a written reason. <code>deploys freeze</code>, <code>deploys lock</code>, <code>deploys limit</code>, and Settings in the app.</p>
+<h3>Journal</h3>
+<p>Every deploy, rollback and cancel started by Deploy Center is written to a chained log on your Mac, so a changed line shows. You search it, export it as CSV and back it up. <code>deploys timeline</code>, <code>deploys journal verify</code>, <code>deploys journal export</code>.</p>
+<h3>Observer mode</h3>
+<p>Refuses every command that would change something, for a look around or a machine that should only watch. It guards against slips and is not access control. <code>deploys readonly</code>.</p>
+<p>Also: <code>deploys incident</code>, <code>deploys way-back</code>, <code>deploys rollback-drill</code>, <code>deploys readiness</code>, <code>deploys secrets</code>.</p>
+<h2 id="costs">Costs</h2>
+<p>What builds cost you, what is left of your budget and what you saved.</p>
+<h3>Charges, forecast and budget</h3>
+<p>Vercel charges per day and kind of service, a forecast for the month and a budget that stops the daily deploy before you go over it. Costs in the app, <code>deploys costs</code>, <code>deploys forecast</code>, <code>deploys budget</code>.</p>
+<h3>Savings estimate</h3>
+<p>An estimate of what auto-deploy would cost a month and what turning it off has saved, with a card to share. <code>deploys simulate</code>, <code>deploys ledger</code>.</p>
+<h3>Where the money goes</h3>
+<p>Cost per pull request, per branch, per failed build and per cost center, plus checks of the invoice and of expensive build machines. <code>deploys cost-per-pr</code>, <code>deploys branch-cost</code>, <code>deploys fail-cost</code>, <code>deploys invoice-check</code>, <code>deploys build-machines</code>.</p>
+<h3>Prepaid credit and subscriptions</h3>
+<p>Prepaid credit per service account with a warning before it runs out, and the services you pay for by month and renewal date. Settings, Costs in the app, <code>deploys balances</code>, <code>deploys spend</code>, <code>deploys subs</code>.</p>
+<p>Also: <code>deploys team-budget</code>, <code>deploys render-cost</code>, <code>deploys cost-history</code>, <code>deploys currency</code>, <code>deploys rhythm</code>.</p>
+<h2 id="prs">Pull requests and repositories</h2>
+<p>Keep many parallel pull requests mergeable and the checkouts tidy. All of it is opt-in.</p>
+<h3>Auto-merge with conflict fixing</h3>
+<p>Looks at your open pull requests in every repository, has Claude resolve conflicts and merges them, once or on a schedule. Settings, Pull Requests in the app, <code>deploys prs</code>.</p>
+<h3>Speed mode</h3>
+<p>Works off a backlog with parallel merge rounds without a pause, then autofix. It only deploys if you switch that on separately. The window Speed Mode Live, <code>deploys speed</code>.</p>
+<img class="shot" src="/img/feat-speed-en.webp" width="1520" height="510" loading="lazy" alt="Speed Mode Live window with made-up figures: merges in the last hour and pull requests waiting">
+<h3>Review inbox</h3>
+<p>The pull requests that need you: a review asked, changes requested, news since you last looked, or a conflict. The Review Inbox window.</p>
+<h3>Keep checkouts current</h3>
+<p>Puts local checkouts on top of the main branch and rescues work that was left in an old worktree. The Repo Upkeep window, <code>deploys repos</code>.</p>
+<h3>Find double work</h3>
+<p>Spots pull requests and sessions that touch the same files or use the same new migration number, and suggests a merge order. <code>deploys overlap</code>, <code>deploys conflicts</code>, <code>deploys merge</code>.</p>
+<p>Also: <code>deploys merges</code>, <code>deploys bot-prs</code>, <code>deploys stale-branches</code>, <code>deploys branch-protection</code>, <code>deploys repo-check</code>, <code>deploys hygiene</code> (window Tidy up).</p>
+<h2 id="fix">Failed builds, errors and ideas</h2>
+<p>When something breaks, Deploy Center explains it or hands it to Claude. Claude's work arrives as a pull request.</p>
+<h3>Build logs and why</h3>
+<p>The end of a build log or just the part around the first error, with keys masked, and whether this error came up before and what fixed it. App, iPhone, <code>deploys logs --errors</code>, <code>deploys recurring</code>.</p>
+<h3>Autofix</h3>
+<p>A failed build is handed to Claude on your Mac, or to a routine in the cloud, which opens a fix pull request. Autofix itself does not merge; you can merge a green, small fix with one command. <code>deploys autofix</code>, and in the app.</p>
+<h3>Ask Claude</h3>
+<p>With your own Anthropic API key, ask why a build failed, get release notes in plain words or ask whether it is safe to ship. <code>deploys ai</code>.</p>
+<h3>Live errors</h3>
+<p>Collects what goes wrong on the running sites (server logs, browser crashes, failed checks and a walk through every page) into one list you can resolve or hand to Claude. Info Center, tab Live errors, <code>deploys live-errors</code>, <code>deploys site-walk</code>.</p>
+<h3>Nightly tests and bug scans</h3>
+<p>Each night a cloud session can test a repository fully and open a pull request for real failures; Claude or Codex can also read the code or the new commits and list bugs. <code>deploys nightly-tests</code>, <code>deploys nightly</code>, <code>deploys scan</code>, <code>deploys codex</code>.</p>
+<h3>Daily ideas</h3>
+<p>Claude Haiku looks for improvements in your repositories and websites; fixes go into the task queue, new features wait for your click. Settings, Claude in the app, <code>deploys ideas</code>.</p>
+<h3>Watchdog</h3>
+<p>Notices when building stands still, repairs it and speaks up only when it cannot. <code>deploys watchdog</code>.</p>
+<p>Also: <code>deploys flaky</code>, <code>deploys repeat-failures</code>, <code>deploys error-kind</code>, <code>deploys runbook</code>.</p>
+<h2 id="claude">Claude chat, sessions and accounts</h2>
+<p>Run Claude Code work from the app: write what should be done and follow it.</p>
+<h3>Chat that hands out work</h3>
+<p>Write what should be done and paste a picture if it helps. The chat finds the project and hands the work to Claude Code sessions in the cloud; it also answers questions such as what is waiting. Window All Sessions, New chat.</p>
+<h3>All sessions in one window</h3>
+<p>Every Claude Code session of this Mac and of the cloud: read the conversation, answer, stop and start new ones with project, account, model and effort. Window All Sessions.</p>
+<h3>Task queue over your accounts</h3>
+<p>Give it a list of tasks for a repository; it bundles them into a few sessions and starts them when an account has room. What has to wait starts later by itself. <code>deploys dispatch</code>, and the chat.</p>
+<h3>Several Claude accounts</h3>
+<p>Save more than one account, see how full each limit is, when it resets and which has the most room left. <code>deploys prs claude add &lt;name&gt;</code>, <code>deploys best-account</code>, <code>deploys limit-plan</code>.</p>
+<h3>Cloud sessions on GitHub</h3>
+<p>Shows which cloud sessions got merged, wait, are stuck or were left behind. Window Cloud Sessions, <code>deploys sessions</code>.</p>
+<h3>Scheduled prompts</h3>
+<p>Send your own prompts to a Claude routine for chosen repositories, once or every hour, day or week. Daily Tasks in the app, <code>deploys tasks</code>.</p>
+<h3>Subagents and rules</h3>
+<p>Manage and teach the Claude Code subagents of every repository through pull requests, and see what your <code>CLAUDE.md</code> rules cost or contradict. Settings, Ask Claude &amp; Templates in the app, <code>deploys agents</code>, <code>deploys claude-md</code>.</p>
+<h3>Usage and cost of sessions</h3>
+<p>Tokens and estimated cost per session, project, model and day, a report of one day and hints when a model does not fit the task. <code>deploys claude-usage</code>, <code>deploys claude-report</code>, <code>deploys model-check</code>.</p>
+<p>Also: <code>deploys recall</code>, <code>deploys done-check</code>, <code>deploys session-proof</code>, <code>deploys session-actions</code>. More on the <a href="/claude-code/">Claude Code page</a>.</p>
+<h2 id="mac">Sessions and performance on your Mac</h2>
+<p>Keep the Mac usable while many sessions work on it.</p>
+<h3>Session control</h3>
+<p>See which local sessions work, wait or hang, which command runs and for how long, send a message or end a hung test run. Window Claude Code Sessions, <code>deploys control</code>.</p>
+<h3>Questions that wait for you</h3>
+<p>All open questions and approvals of your sessions as one stack, longest wait first. <code>deploys questions</code>, <code>deploys approvals</code>.</p>
+<h3>Performance guard</h3>
+<p>Shows how full the Mac is and why, and holds heavy commands until there is room. It does not stop a live session by default. Window Performance, <code>deploys perf</code>.</p>
+<h3>Move work to the cloud</h3>
+<p>Lists the local sessions that need nothing from this Mac and asks them to continue in the cloud. <code>deploys cloud-fit</code>, <code>deploys cloud-move</code>.</p>
+<h3>Free disk space</h3>
+<p>Finds what takes the space: old worktrees, caches, large files and idle folders. Without your yes it only reports. Window Free Disk Space, <code>deploys disk</code>, <code>deploys clean</code>.</p>
+<h3>Startup items, updates and own apps</h3>
+<p>What starts with the Mac, which apps and tools have updates, and your own Mac apps built and restarted after a merge. Windows Startup Items and App Updates, <code>deploys login-items</code>, <code>deploys updates</code>, <code>deploys local-apps</code>.</p>
+<p>Also: <code>deploys jobs</code> (every background job with its switch), <code>deploys cpuhog</code>, <code>deploys memhog</code>, <code>deploys night-queue</code>, <code>deploys mac-steps</code>.</p>
+<h2 id="you">Logins, your to-do list and the daily overview</h2>
+<p>What only a person can do, in one place.</p>
+<h3>Logins</h3>
+<p>See where you are signed in, per platform and app, and open the login page when a sign-in expired. You type the password yourself. Settings, Platforms in the app, <code>deploys logins</code>.</p>
+<h3>Built-in browser for sessions</h3>
+<p>A browser with tabs that keeps your sign-ins. A session may use it after you allow it and does not get your passwords. Also test accounts per project, with the password only in the keychain. <code>deploys logins request</code>, <code>deploys logins test</code>.</p>
+<h3>Your list</h3>
+<p>Everything that waits for a person, to tick off: your own points, errors only you can settle, reviews and expired sign-ins. Some tick themselves when the condition is met. Window Your list, <code>deploys todo</code>.</p>
+<img class="shot" src="/img/feat-todo-en.webp" width="1240" height="990" loading="lazy" alt="Your list window with made-up open points, steps and a value to copy">
+<h3>I have 10 minutes</h3>
+<p>One card, one action, then the next: open questions, failed builds, your list and waiting projects, ranked. Window 10 minutes.</p>
+<h3>Menu bar and command palette</h3>
+<p>A searchable project list in the menu bar, and one search field for every action and project with ⌘K. Projects can also be found in Spotlight.</p>
+<h3>Morning and evening summary</h3>
+<p>What was deployed, failed or merged overnight and during the day, as a file and a notification. <code>deploys morning</code>, <code>deploys evening</code>, <code>deploys since</code>.</p>
+<h3>Widgets, project table and wall display</h3>
+<p>Mac widgets for waiting deploys, approvals, savings and more, a sortable table of all projects, and large tiles for a screen on the wall that only shows.</p>
+<h2 id="sites">Site and security checks</h2>
+<p>Checks that read and report. They do not change your sites.</p>
+<h3>Certificates, domains and DNS</h3>
+<p>Days left on each TLS certificate and domain registration, whether DNS points at the right host and whether records changed. <code>deploys certs</code>, <code>deploys domains</code>, <code>deploys domains-expiry</code>, <code>deploys dns-check</code>, <code>deploys dns-watch</code>.</p>
+<h3>SEO, links and accessibility</h3>
+<p>Finds pages hidden from search engines by accident, broken links, missing meta tags, sitemap problems, large pages and basic accessibility faults. <code>deploys seo-check</code>, <code>deploys link-check</code>, <code>deploys meta-check</code>, <code>deploys access-check</code>.</p>
+<h3>All site checks at once</h3>
+<p>One run over DNS, search engines, security headers, redirects, cookies, caching, TLS and more, and what got worse since last time. <code>deploys site-check</code>, <code>deploys site-regress</code>, <code>deploys launch-check</code>.</p>
+<h3>Repository security</h3>
+<p>OSV-Scanner, gitleaks and Semgrep run locally on a repository; Dependabot and secret-scanning alerts, leaked files on live sites and risky GitHub Actions workflows are listed. Info Center, <code>deploys check</code>, <code>deploys vulns</code>, <code>deploys leak-check</code>.</p>
+<h3>Environment variables and keys</h3>
+<p>Compare and set variables without showing values, find ones the waiting code needs and production lacks, and see which keys are due for rotation. <code>deploys env</code>, <code>deploys env-check</code>, <code>deploys env-age</code>, <code>deploys keys</code>.</p>
+<h3>Speed and quality after a deploy</h3>
+<p>Lighthouse figures before and after, pictures of the live page against a preview, and new runtime errors since the release. <code>deploys vitals</code>, <code>deploys shot-diff</code>, <code>deploys new-errors</code>.</p>
+<p>Also: <code>deploys mail-check</code>, <code>deploys legal-check</code>, <code>deploys security-txt</code>, <code>deploys crons</code>, <code>deploys provider-status</code>.</p>
+<h2 id="reports">Reports and statistics</h2>
+<p>What happened, how well it went and who did what.</p>
+<h3>Week and month reports</h3>
+<p>Deploys, failures, build minutes and savings as a window, Markdown or CSV. Window Report, <code>deploys report</code>, <code>deploys digest</code>, <code>deploys wrapped</code>.</p>
+<h3>DORA, goals and health</h3>
+<p>The four DORA metrics, a success goal per project and a score from failures, recovery time and age of the last deploy. <code>deploys dora</code>, <code>deploys slo</code>, <code>deploys health</code>.</p>
+<h3>Client and release pages</h3>
+<p>A handover document for a client, a "what's new" page from merged pull requests and a static status page you host yourself. <code>deploys handover --client</code>, <code>deploys release-page</code>, <code>deploys status-page</code>.</p>
+<p>Also: <code>deploys heatmap</code>, <code>deploys trend</code>, <code>deploys buildtimes</code>, <code>deploys export</code>, <code>deploys metrics</code>.</p>
+<h2 id="team">Teams</h2>
+<p>The same rules on every teammate's Mac, without a server.</p>
+<h3>Shared rules in the repo</h3>
+<p>A <code>deploy-center.json</code> in a shared repository sets windows, approvals and roles for everyone. <code>deploys team</code>.</p>
+<h3>Approvals, on call and audit</h3>
+<p>Require approvals before production, name who is on call, claim a failure and show afterwards who deployed what. Mac, iPhone, <code>deploys oncall</code>, <code>deploys claim</code>, <code>deploys audit</code>.</p>
+<h3>Notifications and team chat</h3>
+<p>A notice on the Mac, a push webhook or a message in Slack, Teams or Discord for deploys and failures. Off until you set it up. <code>deploys notify</code>, <code>deploys team-chat</code>.</p>
+<p>Also: More on the <a href="/teams/">page for teams</a>.</p>
+<h2 id="iphone">iPhone, iPad and remote control</h2>
+<p>The iPhone and iPad app is built from the source today and is coming to the App Store. More on the <a href="/iphone/">iPhone page</a>.</p>
+<h3>Deploy from the phone</h3>
+<p>What waits, builds and failed on Vercel and Render, deploy or roll back after Face ID, with notifications, Live Activities, widgets and Siri. iPhone and iPad.</p>
+<h3>Control the Mac remotely</h3>
+<p>Send signed commands from a paired iPhone: message a session or merge pull requests. Each class of command is switched on or off on the Mac; deploying, a terminal and the Mac screen are off until you allow them. <code>deploys remote</code>.</p>
+<h2 id="media">Video, voice and ads</h2>
+<p>Extras around shipping a product. Some need a service of your own.</p>
+<h3>Video editor</h3>
+<p>Edit cuts made with OpenMontage or start from your own videos: trim on a timeline, add subtitles, narration and music, export for Reels, TikTok, Shorts and YouTube. Video editor in the menu (⌃⌘V), <code>deploys video</code>.</p>
+<h3>Images, video and audio with Lumina</h3>
+<p>Generate media through the BytePlus Lumina command line with your own account; the price is shown before you start. Window Lumina, <code>deploys lumina</code>.</p>
+<h3>Talk to it</h3>
+<p>Press the headphone button and speak, or say "Hey Claude"; the chat answers aloud. It only proposes a deploy or rollback, which you confirm with another press. Speech for "Hey Claude" is recognised on the Mac. Both are off by default.</p>
+<h3>Ad figures</h3>
+<p>Reads what your campaigns cost and bring from a PerchAds installation and says where to step in. It does not start, pause or change anything. Window Ads, <code>deploys ads</code>.</p>
+<h3>WhatsApp messages</h3>
+<p>Send messages from your own WhatsApp account, which the app links to with one QR code, and get notices there, for example about builds. <code>deploys whatsapp</code>.</p>
+<h2 id="tools">Command line and integrations</h2>
+<p>Everything important also works without the app.</p>
+<h3>The <code>deploys</code> command</h3>
+<p>A bash script for macOS and Linux, usable in CI, with JSON output, shell completion and a man page. <code>deploys ask "which command does this"</code> finds a command in your own words. <a href="/docs/cli/">CLI reference</a>.</p>
+<h3>MCP server and Claude Code plugin</h3>
+<p>Claude Code and other MCP clients can read what waits and, within a rule file, act. <code>deploys mcp</code>, <code>deploys mcp-policy</code>.</p>
+<h3>Editors, launchers and CI</h3>
+<p>A GitHub Action, extensions for VS Code, Neovim, Emacs, Raycast, Alfred, SwiftBar, Stream Deck and more, plus Sentry, ticket status and OpenTelemetry. <a href="https://deploycenter.app/docs/">Integrations</a>.</p>
+<h3>Setup, demo and settings</h3>
+<p>A first-run checklist, a demo with made-up projects that can start nothing, and export of your settings without keys. <code>deploys setup</code>, <code>deploys demo</code>, <code>deploys settings</code>, <code>deploys self-update</code>.</p>
+<p>New here? <a href="/docs/getting-started/">Getting started</a> or <a href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">download the Mac app</a>. Hosts other than Vercel and Render are opt-in. Names such as <code>shop</code> or <code>blog</code> in the docs are made up.</p>
+</article></main>
+
+<footer class="site"><div class="wrap">
+  <div class="cols">
+    <div><h2>Guides</h2><ul>
+      <li><a href="/guides/disable-vercel-auto-deploy/">Disable Vercel auto-deploy</a></li>
+      <li><a href="/guides/stop-vercel-building-every-push/">Stop Vercel building every push</a></li>
+      <li><a href="/guides/vercel-ignored-build-step/">Vercel Ignored Build Step</a></li>
+      <li><a href="/guides/render-auto-deploy-off/">Turn off Render auto-deploy</a></li>
+      <li><a href="/guides/netlify-stop-builds/">Stop Netlify builds</a></li>
+      <li><a href="/guides/save-build-minutes/">Save build minutes</a></li>
+      <li><a href="/guides/deploy-to-vercel-from-github-actions/">Deploy to Vercel from GitHub Actions</a></li>
+      <li><a href="/guides/ignored-build-step-or-auto-deploy-off/">Ignored Build Step or auto-deploy off</a></li>
+      <li><a href="/guides/cloudflare-pages-stop-builds/">Stop Cloudflare Pages builds</a></li>
+      <li><a href="/guides/aws-amplify-disable-auto-build/">Disable AWS Amplify auto-build</a></li>
+      <li><a href="/guides/digitalocean-app-platform-deploy-on-push/">Stop DigitalOcean App Platform builds</a></li>
+      <li><a href="/guides/coolify-auto-deploy-off/">Coolify: Auto Deploy off</a></li>
+      <li><a href="/guides/roll-back-vercel-render-deployment/">Roll back a Vercel or Render deploy</a></li>
+      <li><a href="/guides/reduce-vercel-costs/">Reduce Vercel costs</a></li>
+      <li><a href="/guides/auto-fix-failed-vercel-builds-with-claude/">Auto-fix failed builds with Claude</a></li>
+      <li><a href="/guides/deploy-hooks/">Deploy hooks for any host</a></li>
+      <li><a href="/claude-code/">Deploy Center + Claude Code</a></li>
+      <li><a href="/vercel-build-cost-calculator/">Build cost calculator</a></li>
+      <li><a href="/blog/ai-coding-agents-build-bill/">AI coding agents and your build bill</a></li>
+      <li><a href="/guides/">All guides</a></li>
+    </ul></div>
+    <div><h2>Deploy Center</h2><ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/blog/">Blog</a></li>
+      <li><a href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Download for Mac</a></li>
+      <li><a href="https://github.com/Pschmetzer/deploy-center-app">GitHub</a></li>
+      <li><a href="/docs/changelog/">Changelog</a></li>
+      <li><a href="/llms.txt">llms.txt</a></li>
+    </ul></div>
+    <div><h2>Legal</h2><ul>
+      <li><a href="/impressum.html">Impressum</a></li>
+      <li><a href="/privacy.html">Privacy</a></li>
+    </ul></div>
+  </div>
+  <p class="fine">Deploy Center · free and open source (MIT) · not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Koyeb, Northflank, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</p>
+</div></footer>
+<script src="/js/site.js" defer></script>
+<script src="/js/explorer.js" defer></script>
+</body>
+</html>

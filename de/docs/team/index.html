@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YJrc1vPmfvT9VNg2a2pwLmfM4jtl/dF7Vg+tgK970bs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team-Modus · Deploy Center Doku</title>
+<meta name="description" content="Team-Modus ohne Server: gemeinsame Konfiguration im Repo, Beobachter-Modus und eine Zwei-Personen-Regel für Production.">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/de/docs/team/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/docs/team/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/docs/team/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/docs/team/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:title" content="Team-Modus">
+<meta property="og:description" content="Team-Modus ohne Server: gemeinsame Konfiguration im Repo, Beobachter-Modus und eine Zwei-Personen-Regel für Production.">
+<meta property="og:url" content="https://deploycenter.app/de/docs/team/">
+<meta property="og:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<meta property="og:locale" content="de_DE">
+<meta property="article:published_time" content="2026-11-23">
+<meta property="article:modified_time" content="2026-12-30">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Team-Modus">
+<meta name="twitter:description" content="Team-Modus ohne Server: gemeinsame Konfiguration im Repo, Beobachter-Modus und eine Zwei-Personen-Regel für Production.">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta name="twitter:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.de.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.de.xml">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Team-Modus", "name": "Team-Modus", "description": "Team-Modus ohne Server: gemeinsame Konfiguration im Repo, Beobachter-Modus und eine Zwei-Personen-Regel für Production.", "url": "https://deploycenter.app/de/docs/team/", "mainEntityOfPage": "https://deploycenter.app/de/docs/team/", "inLanguage": "de", "datePublished": "2026-11-23", "dateModified": "2026-12-30", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://deploycenter.app/de/"}, {"@type": "ListItem", "position": 2, "name": "Doku", "item": "https://deploycenter.app/de/docs/"}, {"@type": "ListItem", "position": 3, "name": "Team-Modus", "item": "https://deploycenter.app/de/docs/team/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#content">Zum Inhalt springen</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="/de/"><img src="/img/icon-64.png" alt="" width="26" height="26">Deploy Center</a>
+  <a class="section" href="/de/docs/">Doku</a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Die Doku durchsuchen</label>
+    <input id="q" type="search" placeholder="Doku durchsuchen" autocomplete="off" spellcheck="false" aria-controls="results">
+    <div class="sr" id="rstatus" role="status" aria-live="polite"></div>
+    <kbd>/</kbd>
+    <ul id="results" hidden></ul>
+  </div>
+  <a class="nav" href="/de/anleitungen/">Anleitungen</a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <button class="theme" type="button" aria-label="Zum hellen Modus wechseln" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Herunterladen</a>
+</div></header>
+<div class="layout">
+<aside class="side"><details id="sidenav" open><summary>Doku-Menü</summary>
+<nav aria-label="Doku">
+<p class="group"><a href="/de/docs/">Doku-Start</a></p>
+<p class="group">Start</p><ul>
+<li><a href="/de/docs/getting-started/">Erste Schritte</a></li>
+<li><a href="/de/docs/howto/">Anleitungen nach Aufgabe</a></li>
+<li><a href="/de/docs/safe-start/">Sicher ausprobieren</a></li>
+<li><a href="/de/docs/first-start/">Erster Start</a></li>
+<li><a href="/de/docs/install-cli/">deploys</a></li>
+<li><a href="/de/docs/cli/">Kommandozeile</a></li>
+<li><a href="/de/docs/cheat-sheet/">Spickzettel</a></li>
+<li><a href="/de/docs/migrating/">Von Auto-Deploy auf Deploys per Hand umsteigen</a></li>
+</ul>
+<p class="group">Benutzen</p><ul>
+<li><a href="/de/docs/deploy-from-app/">Aus der App deployen</a></li>
+<li><a href="/de/docs/journal/">Das Deploy-Journal</a></li>
+<li><a href="/de/docs/search/">Suche und gespeicherte Suchen</a></li>
+<li><a href="/de/docs/auto-deploy/">Auto-Deploy ausschalten und wieder einschalten</a></li>
+<li><a href="/de/docs/autofix/">Autofix</a></li>
+<li><a href="/de/docs/state/">Projekt-Gedächtnis</a></li>
+<li><a href="/de/docs/worklog/">Arbeitsprotokoll eines Pull Requests</a></li>
+<li><a href="/de/docs/tasks/">Aufgaben</a></li>
+<li><a href="/de/docs/daily-ideas/">Tägliche Ideen</a></li>
+<li><a href="/de/docs/scan/">Bug-Scan</a></li>
+<li><a href="/de/docs/ads/">Anzeigen</a></li>
+<li><a href="/de/docs/live-errors/">Live-Fehler</a></li>
+<li><a href="/de/docs/iphone/">Die iPhone-App</a></li>
+<li><a href="/de/docs/remote/">Den Mac vom iPhone steuern</a></li>
+<li><a href="/de/docs/widgets-ios/">Widgets und die iOS-App</a></li>
+<li><a href="/de/docs/safe-deploy/">Sichere Deploys</a></li>
+<li><a href="/de/docs/guard/">Der Auto-Deploy-Wächter und Auto-Deploy für eine Weile erlauben</a></li>
+<li><a href="/de/docs/test-logins/">Test-Logins</a></li>
+<li><a href="/de/docs/perf/">Leistungswächter</a></li>
+<li><a href="/de/docs/video-editor/">Video-Editor</a></li>
+<li><a href="/de/docs/local-sessions/">Sitzungszähler</a></li>
+<li><a href="/de/docs/claude-watch/">Claude-Code-Sitzungen im Blick</a></li>
+<li><a href="/de/docs/watchdog/">Wächter</a></li>
+<li><a href="/de/docs/prs/">Pull Requests pflegen</a></li>
+<li><a href="/de/docs/extras/">Zusatzbefehle</a></li>
+<li><a href="/de/docs/repos/">Repo-Pflege</a></li>
+<li><a href="/de/docs/savings/">Ersparnis</a></li>
+<li><a href="/de/docs/team/" aria-current="page">Team-Modus</a></li>
+<li><a href="/de/docs/change-management/">Change-Management mit Deploy Center</a></li>
+<li><a href="/de/docs/keys/">Schlüssel und Tokens</a></li>
+<li><a href="/de/docs/enterprise/">Deploy Center im Unternehmen</a></li>
+<li><a href="/de/docs/policy/">Regeln</a></li>
+<li><a href="/de/docs/claude/">Claude in Deploy Center</a></li>
+<li><a href="/de/docs/chat/">Der Chat in der Mac-App</a></li>
+<li><a href="/de/docs/claude-code/">Deploy Center mit Claude Code</a></li>
+<li><a href="/de/docs/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/gitlab/">GitLab als Quelle</a></li>
+<li><a href="/de/docs/ci/">Beispiele</a></li>
+<li><a href="/de/docs/new-mac/">Deploy Center auf einem neuen Mac einrichten</a></li>
+<li><a href="/de/docs/uninstall/">Deinstallieren</a></li>
+<li><a href="/de/docs/upgrading/">Aktualisieren</a></li>
+<li><a href="/de/docs/recipes/">Rezepte</a></li>
+</ul>
+<p class="group">Hosts</p><ul>
+<li><a href="/de/docs/deploy-hooks/">Deploy-Hooks</a></li>
+<li><a href="/de/docs/vercel/">Vercel</a></li>
+<li><a href="/de/docs/render/">Render</a></li>
+<li><a href="/de/docs/netlify/">Netlify</a></li>
+<li><a href="/de/docs/cloudflare-pages/">Cloudflare Pages</a></li>
+<li><a href="/de/docs/argo-cd/">Argo CD in Deploy Center</a></li>
+<li><a href="/de/docs/cloudflare-workers/">Cloudflare Workers in Deploy Center</a></li>
+<li><a href="/de/docs/aws-amplify/">AWS Amplify Hosting</a></li>
+<li><a href="/de/docs/digitalocean/">DigitalOcean App Platform</a></li>
+<li><a href="/de/docs/coolify/">Coolify</a></li>
+<li><a href="/de/docs/hosts/">Hosts und was sie können</a></li>
+<li><a href="/de/docs/fly-io/">Fly.io in Deploy Center</a></li>
+<li><a href="/de/docs/railway/">Railway in Deploy Center</a></li>
+<li><a href="/de/docs/heroku/">Heroku in Deploy Center</a></li>
+<li><a href="/de/docs/firebase-hosting/">Firebase Hosting in Deploy Center</a></li>
+<li><a href="/de/docs/github-pages/">GitHub Pages in Deploy Center</a></li>
+<li><a href="/de/docs/koyeb/">Koyeb in Deploy Center</a></li>
+<li><a href="/de/docs/azureswa/">Azure Static Web Apps in Deploy Center</a></li>
+<li><a href="/de/docs/cloudrun/">Cloud Run in Deploy Center</a></li>
+<li><a href="/de/docs/northflank/">Northflank in Deploy Center</a></li>
+<li><a href="/de/docs/google-cloud-build/">Google Cloud Build in Deploy Center</a></li>
+<li><a href="/de/docs/sevalla/">Sevalla in Deploy Center</a></li>
+<li><a href="/de/docs/dokploy/">Dokploy in Deploy Center</a></li>
+<li><a href="/de/docs/scalingo/">Scalingo in Deploy Center</a></li>
+<li><a href="/de/docs/clevercloud/">Clever Cloud in Deploy Center</a></li>
+<li><a href="/de/docs/platformsh/">Platform.sh in Deploy Center</a></li>
+<li><a href="/de/docs/deno-deploy/">Deno Deploy in Deploy Center</a></li>
+</ul>
+<p class="group">Nachschlagen</p><ul>
+<li><a href="/de/docs/command-versions/">Seit welcher Version</a></li>
+<li><a href="/de/docs/architecture/">Architektur in zehn Minuten</a></li>
+<li><a href="/de/docs/security-model/">Sicherheitsmodell</a></li>
+<li><a href="/de/docs/iphone-data/">Die iPhone-App</a></li>
+<li><a href="/de/docs/privacy-enterprise/">Datenschutz im Unternehmen</a></li>
+<li><a href="/de/docs/compliance/">Compliance</a></li>
+<li><a href="/de/docs/audit/">Das Audit-Log der iPhone-App</a></li>
+<li><a href="/de/docs/security-questionnaire/">Sicherheitsfragebogen</a></li>
+<li><a href="/de/docs/mdm/">Verwaltete iPhones</a></li>
+<li><a href="/de/docs/settings/">Einstellungen, jeweils mit Beispiel</a></li>
+<li><a href="/de/docs/numbers/">Wie die App zählt</a></li>
+<li><a href="/de/docs/glossary/">Glossar</a></li>
+<li><a href="/de/docs/faq/">FAQ</a></li>
+<li><a href="/de/docs/troubleshooting/">Fehlerbehebung</a></li>
+<li><a href="/de/docs/providers/">Provider</a></li>
+<li><a href="/de/docs/git-hosts/">Einen Git-Host hinzufügen</a></li>
+<li><a href="/de/docs/verify/">Ein Release prüfen, bevor du es öffnest</a></li>
+</ul>
+<p class="group">Integrationen</p><ul>
+<li><a href="/de/docs/integrations/">Integrationen</a></li>
+<li><a href="/de/docs/integrations/action/">GitHub Action</a></li>
+<li><a href="/de/docs/integrations/badge/">Status-Badges</a></li>
+<li><a href="/de/docs/integrations/statuspage/">Statusseite</a></li>
+<li><a href="/de/docs/integrations/notify/">Tägliche Zusammenfassung</a></li>
+<li><a href="/de/docs/integrations/hooks/">pre-push-Hook</a></li>
+<li><a href="/de/docs/integrations/mcp/">MCP-Server für KI-Agenten</a></li>
+<li><a href="/de/docs/integrations/claude-code/">Claude-Code-Plugin</a></li>
+<li><a href="/de/docs/integrations/digest/">Agent-Digest und Freigabe</a></li>
+<li><a href="/de/docs/integrations/raycast/">Deploy Center für Raycast</a></li>
+<li><a href="/de/docs/integrations/vscode/">Deploy Center für VS Code, Cursor und Windsurf</a></li>
+<li><a href="/de/docs/integrations/neovim/">Deploy Center für Neovim</a></li>
+<li><a href="/de/docs/integrations/emacs/">Deploy Center für Emacs</a></li>
+<li><a href="/de/docs/integrations/ide/">Deploy Center in JetBrains-IDEs und Zed</a></li>
+<li><a href="/de/docs/integrations/fzf/">Ein Projekt mit fzf auswählen</a></li>
+<li><a href="/de/docs/integrations/rofi/">Deploys in rofi, wofi, fuzzel oder dmenu</a></li>
+<li><a href="/de/docs/integrations/alfred/">Alfred</a></li>
+<li><a href="/de/docs/integrations/swiftbar/">SwiftBar und xbar</a></li>
+<li><a href="/de/docs/integrations/prompt/">Shell-Prompt und tmux</a></li>
+<li><a href="/de/docs/integrations/streamdeck/">Stream Deck</a></li>
+<li><a href="/de/docs/integrations/vercel-shim/">vercel-Shim</a></li>
+<li><a href="/de/docs/integrations/docker/">Docker-Image</a></li>
+<li><a href="/de/docs/integrations/devcontainer/">deploys im Dev-Container oder Codespace</a></li>
+<li><a href="/de/docs/integrations/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/integrations/backstage/">Backstage-Karte</a></li>
+<li><a href="/de/docs/integrations/chat-command/">Slash-Befehl für Slack</a></li>
+<li><a href="/de/docs/integrations/discord-command/">Discord-Slash-Befehl</a></li>
+<li><a href="/de/docs/integrations/gh-extension/">gh deploys</a></li>
+<li><a href="/de/docs/integrations/hammerspoon/">Hammerspoon</a></li>
+<li><a href="/de/docs/integrations/oh-my-zsh/">Plugin für oh-my-zsh</a></li>
+<li><a href="/de/docs/integrations/protection-rule/">Deployment-Protection-Rule</a></li>
+<li><a href="/de/docs/integrations/worker/">Empfänger</a></li>
+</ul>
+</nav></details></aside>
+<main class="main">
+<div class="head">
+<nav aria-label="Brotkrumen"><ol class="crumbs"><li><a href="/de/">Start</a></li> <li><a href="/de/docs/">Doku</a></li> <li aria-current="page">Team-Modus</li></ol></nav>
+<h1 id="content" tabindex="-1">Team-Modus</h1>
+<p class="meta">Zuletzt geändert <time datetime="2026-12-30">30. Dezember 2026</time></p>
+</div>
+<details class="toc" id="toc" open><summary>Auf dieser Seite</summary><nav aria-label="Auf dieser Seite"><p class="group">Auf dieser Seite</p><ul><li class="l2"><a href="#1-gemeinsame-konfiguration-deploy-centerjson">1. Gemeinsame Konfiguration: deploy-center.json</a></li><li class="l3"><a href="#ein-gemeinsamer-freeze">Ein gemeinsamer Freeze</a></li><li class="l3"><a href="#ein-weg-zurück-vor-jedem-produktions-deploy">Ein Weg zurück vor jedem Produktions-Deploy</a></li><li class="l3"><a href="#ein-release-zug">Ein Release-Zug</a></li><li class="l3"><a href="#was-die-iphone-app-darf">Was die iPhone-App darf</a></li><li class="l3"><a href="#links-runbook-monitoring-vorfall-werkzeug-kontakt">Links: Runbook, Monitoring, Vorfall-Werkzeug, Kontakt</a></li><li class="l3"><a href="#schweregrade">Schweregrade</a></li><li class="l3"><a href="#welche-repos-gelesen-werden">Welche Repos gelesen werden</a></li><li class="l3"><a href="#reihenfolge-beim-zusammenführen">Reihenfolge beim Zusammenführen</a></li><li class="l3"><a href="#das-ergebnis-ansehen">Das Ergebnis ansehen</a></li><li class="l3"><a href="#die-datei-schützen-codeowners">Die Datei schützen: CODEOWNERS</a></li><li class="l3"><a href="#iphone-und-mac-wer-liest-was">iPhone und Mac: wer liest was</a></li><li class="l3"><a href="#vom-iphone-freigeben">Vom iPhone freigeben</a></li><li class="l3"><a href="#von-deiner-organisation-gesetzt-verwaltete-datei">Von deiner Organisation gesetzt (verwaltete Datei)</a></li><li class="l2"><a href="#2-beobachter-modus">2. Beobachter-Modus</a></li><li class="l2"><a href="#3-zwei-personen-regel">3. Zwei-Personen-Regel</a></li><li class="l3"><a href="#von-der-freigabe-zum-deploy-schritt-für-schritt">Von der Freigabe zum Deploy, Schritt für Schritt</a></li><li class="l3"><a href="#freigaben-die-ablaufen">Freigaben, die ablaufen</a></li><li class="l3"><a href="#freigaben-aus-verschiedenen-gruppen">Freigaben aus verschiedenen Gruppen</a></li><li class="l3"><a href="#angeforderte-änderungen-halten-ein-deploy-auf">Angeforderte Änderungen halten ein Deploy auf</a></li><li class="l3"><a href="#freigaben-nur-für-den-neuesten-commit">Freigaben nur für den neuesten Commit</a></li><li class="l3"><a href="#freigaben-von-menschen-und-nur-aus-deiner-organisation">Freigaben von Menschen, und nur aus deiner Organisation</a></li><li class="l3"><a href="#mehr-freigaben-an-manchen-tagen-und-vom-handy">Mehr Freigaben an manchen Tagen und vom Handy</a></li><li class="l3"><a href="#freigaben-mit-begründung">Freigaben mit Begründung</a></li><li class="l3"><a href="#eine-freigabe-aus-dem-chat-anfragen">Eine Freigabe aus dem Chat anfragen</a></li><li class="l3"><a href="#--force">--force</a></li><li class="l3"><a href="#wer-erzwingen-darf-breakglassteams">Wer erzwingen darf: breakGlassTeams</a></li><li class="l2"><a href="#personen-rollen-und-das-verzeichnis">Personen, Rollen und das Verzeichnis</a></li><li class="l3"><a href="#wer-was-darf">Wer was darf</a></li><li class="l3"><a href="#warum-jeder-punkt-von-deploys-org-hygiene">Warum jeder Punkt von deploys org-hygiene</a></li><li class="l2"><a href="#weitere-regeln">Weitere Regeln</a></li><li class="l2"><a href="#version-der-regeln">Version der Regeln</a></li><li class="l2"><a href="#freigaben-fünf-typische-fälle">Freigaben: fünf typische Fälle</a></li><li class="l2"><a href="#ein-tag-mit-deploy-center">Ein Tag mit Deploy Center</a></li><li class="l2"><a href="#gruppen">Gruppen</a></li><li class="l2"><a href="#wer-was-deployt-hat">Wer was deployt hat</a></li><li class="l2"><a href="#wenn-jemand-dazukommt-oder-geht">Wenn jemand dazukommt oder geht</a></li><li class="l2"><a href="#vorfälle">Vorfälle</a></li><li class="l2"><a href="#agenturen-und-kunden">Agenturen und Kunden</a></li><li class="l2"><a href="#die-kontrollen-für-ein-audit-prüfen">Die Kontrollen für ein Audit prüfen</a></li><li class="l2"><a href="#dateien">Dateien</a></li></ul></nav></details>
+<div class="prose">
+
+<p>Die deutsche Fassung von <a href="/docs/team/">Team mode</a>. Verlinkte Seiten ohne eigene deutsche Fassung sind englisch.</p>
+<p>Dieselben Deploy-Regeln auf dem Mac jedes Teammitglieds, ohne Server. Deploy Center hat weiterhin kein Backend:
+Die gemeinsamen Einstellungen sind eine Datei in deinem Repo, Freigaben sind GitHub-Reviews oder -Labels, und jeder Mac
+liest beides mit seinem eigenen <code>gh</code>-Login.</p>
+<p>Kürzer und mit Beispielen: <a href="https://deploycenter.app/de/anleitungen/gleiche-deploy-regeln-fuers-ganze-team/">Gleiche Deploy-Regeln fürs ganze Team</a>.</p>
+<p>Drei Teile:</p>
+<ol><li><strong>Gemeinsame Konfiguration</strong>: <code>deploy-center.json</code> im Stammverzeichnis eines Repos.</li><li><strong>Beobachter-Modus</strong>: ein Mac (oder ein CI-Job), der nur ansehen, aber nie deployen darf.</li><li><strong>Zwei-Personen-Regel</strong>: optional, pro Projekt. Ein Produktions-Deploy braucht die Freigabe einer anderen Person.</li></ol>
+<blockquote><p>Der Team-Modus hält ein Team konsistent. Er erzwingt nichts. Wer ein Vercel- oder Render-Login hat,
+kann weiterhin aus dem Dashboard deployen. Zum Erzwingen von Regeln nimmst du die Rollen der Plattformen und
+den Branch-Schutz von GitHub. Deploy Center macht den vereinbarten Weg zum einfachen Weg und hält
+jede Ausnahme fest.</p></blockquote>
+<h2 id="1-gemeinsame-konfiguration-deploy-centerjson">1. Gemeinsame Konfiguration: <code>deploy-center.json</code><a class="anchor" href="#1-gemeinsame-konfiguration-deploy-centerjson" aria-label="Link zum Abschnitt: 1. Gemeinsame Konfiguration: deploy-center.json">#</a></h2>
+<p>Leg sie ins Stammverzeichnis des Repos, auf den Standard-Branch. <code>.deploy-center.json</code> geht auch.
+Das Schema ist <a href="/docs/"><code>deploy-center.schema.json</code></a>, auch erreichbar unter <code>https://deploycenter.app/schema/deploy-center.schema.json</code> (eine stabile Adresse mit dem richtigen Content-Type). Verweise mit <code>$schema</code> darauf, dann
+prüft dein Editor die Datei beim Tippen.</p>
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Codebeispiel: 1. Gemeinsame Konfiguration: deploy-center.json"><code class="language-json">{
+  "$schema": "https://deploycenter.app/schema/deploy-center.schema.json",
+  "version": 1,
+  "approvals": 1,
+  "health": "/api/health",
+  "window": { "days": ["mon", "tue", "wed", "thu"], "from": "09:00", "to": "16:00", "tz": "Europe/Berlin" },
+  "projects": {
+    "shop-web": { "platform": "vercel", "branch": "main", "health": "/healthz" },
+    "shop-api": { "platform": "render", "approvals": 2 },
+    "shop-docs": { "platform": "vercel", "approvals": 0 }
+  },
+  "ignored": ["shop-playground"],
+  "groups": { "shop": ["shop-api", "shop-web"] },
+  "observers": ["a-github-login"]
+}</code></pre></div>
+<div class="tablewrap" role="region" aria-label="Tabelle: 1. Gemeinsame Konfiguration: deploy-center.json" tabindex="0"><table><thead><tr><th scope="col">Schlüssel</th><th scope="col">Was er bewirkt</th></tr></thead><tbody><tr><td><code>$schema</code>, <code>version</code></td><td>Wo der Editor das Schema findet; <code>version</code> ist immer 1</td></tr><tr><td><code>approvals</code>, <code>health</code>, <code>window</code>, <code>freeze</code> auf oberster Ebene</td><td>Standardwerte für jedes Projekt, das aus diesem Repo deployt</td></tr><tr><td><code>projects.&lt;name&gt;</code></td><td>Ein Vercel-Projekt oder ein Render-Dienst: <code>platform</code>, <code>repo</code> (Standard: dieses Repo), <code>branch</code>, <code>health</code>, <code>window</code>, <code>freeze</code>, <code>approvals</code>, <code>ignored</code></td></tr><tr><td><code>ignored</code></td><td>Wird bei <code>deploys changed</code> und <code>deploy-changed</code> ausgelassen</td></tr><tr><td><code>groups.&lt;name&gt;</code></td><td>Projekte, die zusammen deployt werden, in Reihenfolge. <code>deploys deploy shop</code> startet <code>shop-web</code>, sobald <code>shop-api</code> live ist</td></tr><tr><td><code>observers</code></td><td>GitHub-Logins, die ansehen, aber nicht deployen dürfen</td></tr><tr><td><code>iphone</code></td><td>Was die iPhone-App darf: <code>allowDeploy</code>, <code>hours</code>, <code>allowRollback</code>, <code>biometricsOnly</code>, <code>maxBulk</code>, <code>breakGlassPerDay</code> (unten); Deploys am Mac lesen es nicht</td></tr><tr><td><code>releaseTrain</code></td><td>Feste Tage und eine Uhrzeit, zu denen das Team gemeinsam ausliefert; <code>deploys release-train</code> zeigt die nächsten (unten)</td></tr><tr><td><code>requireRollbackPlan</code></td><td><code>true</code> oder eine Zahl von Tagen: ein Produktions-Deploy braucht einen erfolgreichen davor, zu dem er zurückrollen kann (unten)</td></tr><tr><td><code>changeNoteTemplate</code></td><td>Das Format des Teams für eine Change-Notiz in der iPhone-App; noch zeigt sie keine Ansicht (<a href="/de/docs/change-management/">Change-Management</a>)</td></tr><tr><td><code>projects.&lt;name&gt;.freezeExempt</code></td><td><code>true</code>: der Freeze auf oberster Ebene dieser Datei gilt für dieses Projekt nicht (unten)</td></tr><tr><td><code>approvalsValidHours</code>, <code>approvalsFromGroups</code>, <code>approverGroups</code>, <code>blockOnChangesRequested</code>, <code>dismissStale</code></td><td>Wie lange eine Freigabe gilt und was eine Bitte um Änderungen bewirkt (Teil 3)</td></tr><tr><td><code>projects.&lt;name&gt;.checks</code></td><td>Pfade, die nach einem Deploy abgefragt werden (<code>deploys verify</code>)</td></tr><tr><td><code>changeClasses</code></td><td>Eigene Größengrenzen für einen Standard-Change: <code>{&quot;maxFiles&quot;: 80, &quot;maxLines&quot;: 2000}</code>, oben oder je Projekt. Ein größerer Change ist ein normaler. Ohne Angabe gilt <code>maxFiles</code> 30 und <code>maxLines</code> 500; Lockfiles und erzeugte Dateien zählen nicht als Zeilen. Gelesen von <code>deploys cab</code> und den Freigaben am iPhone; nichts wird gestoppt, und <code>overrides.json</code> zählt hier nicht</td></tr><tr><td><code>cooldownMinutes</code></td><td>Ein Produktions-Deploy wartet, bis der neueste Commit so viele Minuten alt ist; <code>--force</code> mit Grund geht daran vorbei (<code>deploys change</code>)</td></tr><tr><td><code>requireTicket</code>, <code>previewPolicy</code>, <code>rollbackPolicy</code>, <code>bulkPolicy</code>, <code>exceptions</code></td><td>Was Previews, Rollbacks und viele Projekte auf einmal brauchen, ein Ticket in der Änderung und Ausnahmen mit Ende (<a href="/de/docs/policy/">Policy: why a deploy goes ahead</a>)</td></tr></tbody></table></div>
+<p><code>health</code> und <code>window</code> werden hier gespeichert und angezeigt. Die Prüfungen für sicheres Deployen nutzen sie (Health-Check
+nach einem Deploy, Deploy-Fenster). Diese Datei legt nur fest, was sie sind.</p>
+<h3 id="ein-gemeinsamer-freeze">Ein gemeinsamer Freeze<a class="anchor" href="#ein-gemeinsamer-freeze" aria-label="Link zum Abschnitt: Ein gemeinsamer Freeze">#</a></h3>
+<p><code>freeze</code> sperrt Deploys für eine Zeitspanne auf jedem Mac, der die Datei liest, egal was das Fenster sagt:</p>
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Codebeispiel: Ein gemeinsamer Freeze"><code class="language-json">"freeze": [
+  { "from": "2026-12-20", "to": "2027-01-06", "reason": "Feiertage", "tz": "Europe/Berlin" },
+  { "from": "2026-11-27 15:00", "to": "2026-11-27 23:00", "reason": "Launch" }
+]</code></pre></div>
+<p>Feiertage brauchen keine Daten: <code>{ &quot;holidays&quot;: &quot;DE-BY&quot; }</code> sperrt jeden gesetzlichen Feiertag dort den ganzen Tag, vom
+Vorjahr bis zum nächsten Jahr (<code>deploys holidays</code> listet sie). Der Wert ist <code>DE</code> (bundesweit), <code>DE-&lt;Land&gt;</code>, <code>AT</code>, <code>CH</code>
+oder <code>US</code>; Es gilt die Liste von
+<code>deploys holidays</code>: örtliche Feiertage (8. August in Augsburg) und in den USA die Ersatztage (Montag, 5. Juli 2027)
+fehlen; sie gehören als Freeze mit Datum dazu. <code>reason</code> ersetzt den Namen des Feiertags und <code>tz</code> setzt die Zeitzone des Tages. Ein Wert, der sich nicht lesen
+lässt, sperrt auf dem Mac alle Deploys und ist auf dem iPhone ein Fehler der Datei (ebenso bei einem Deploy Center, das
+diesen Schlüssel noch nicht kennt).</p>
+<p><code>from</code> und <code>to</code> zählen beide mit: ein Datum heißt der ganze Tag, ein Datum mit <code>HH:MM</code> diese Minute, in <code>tz</code> (Standard
+UTC). Auf oberster Ebene gilt er für jedes Projekt des Repos, unter <code>projects.&lt;name&gt;</code> für eines. Freezes addieren sich:
+einer in <code>overrides.json</code> auf deinem Mac sperrt mehr, und nichts hebt einen aus der gemeinsamen Datei auf. Während eines
+Freezes lehnen <code>deploys deploy</code>, <code>deploy-changed</code>, geplante Deploys und die App mit Grund und Ende ab; <code>--force &quot;warum&quot;</code>
+geht durch und landet im Journal, wie bei einem geschlossenen Fenster. <code>deploys freeze-breaches</code> (im Repo, oder mit
+<code>--file</code>) zeigt Produktions-Deploys und Rollbacks, die das Journal während eines Freezes dieser Datei zeigt. Einer mit
+einem <code>--force</code> in den 6 Stunden davor gilt als Notfall-Zugang und steht gesondert; die übrigen kamen aus dem Dashboard
+des Anbieters, per git push oder von einem Mac, der die Datei nicht gelesen hat.</p>
+<p><code>&quot;freezeExempt&quot;: true</code> unter <code>projects.&lt;name&gt;</code> hebt den Freeze auf oberster Ebene derselben Datei für dieses Projekt auf,
+etwa für eine Doku-Seite, die auch im Freeze live gehen darf. Ein Freeze im eigenen Eintrag, in einer anderen Datei oder in
+<code>overrides.json</code> gilt weiter; auf deinem Mac wird <code>freezeExempt</code> nicht beachtet, er kann also keinen Freeze aufheben.</p>
+<h3 id="ein-weg-zurück-vor-jedem-produktions-deploy">Ein Weg zurück vor jedem Produktions-Deploy<a class="anchor" href="#ein-weg-zurück-vor-jedem-produktions-deploy" aria-label="Link zum Abschnitt: Ein Weg zurück vor jedem Produktions-Deploy">#</a></h3>
+<p><code>&quot;requireRollbackPlan&quot;: true</code> (auf oberster Ebene oder unter <code>projects.&lt;name&gt;</code>) lehnt einen Produktions-Deploy ab, wenn
+weder das Journal noch der Anbieter (was gerade live ist) einen erfolgreichen Produktions-Deploy dieses Projekts zeigt, zu dem man zurückrollen kann; eine Zahl (<code>30</code>)
+verlangt zusätzlich, dass er höchstens so viele Tage alt ist. Der erste Deploy eines Projekts geht mit <code>--force &quot;erster Deploy&quot;</code> durch und landet im Journal. Ein Projekt kann mit <code>false</code> den Standard seiner Datei senken; <code>overrides.json</code> auf
+deinem Mac kann ihn nur einschalten oder weniger Tage verlangen. Den ganzen Ablauf beschreibt
+<a href="/de/docs/change-management/">Change-Management</a>.</p>
+<h3 id="ein-release-zug">Ein Release-Zug<a class="anchor" href="#ein-release-zug" aria-label="Link zum Abschnitt: Ein Release-Zug">#</a></h3>
+<p><code>releaseTrain</code> legt feste Tage und eine Uhrzeit fest, zu denen das Team gemeinsam ausliefert:</p>
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Codebeispiel: Ein Release-Zug"><code class="language-json">"releaseTrain": { "days": ["wed"], "at": "14:00", "tz": "Europe/Berlin", "projects": ["shop-web", "shop-api"] }</code></pre></div>
+<p><code>deploys release-train</code> (im Repo, oder mit <code>--file</code>) zeigt die nächsten Abfahrten; eine in einem <code>freeze</code> auf oberster
+Ebene derselben Datei steht als ausgelassen da, mit Grund. Ohne <code>projects</code> fährt jedes nicht ignorierte Projekt der Datei
+mit. Es zeigt nur: nichts deployt von selbst, ein Zug fährt, wenn jemand <code>deploys deploy</code> ausführt. Die iPhone-App
+zeigt den Zug nicht.</p>
+<h3 id="was-die-iphone-app-darf">Was die iPhone-App darf<a class="anchor" href="#was-die-iphone-app-darf" aria-label="Link zum Abschnitt: Was die iPhone-App darf">#</a></h3>
+<p><code>iphone</code> (auf oberster Ebene, oder unter <code>projects.&lt;name&gt;</code> für ein Projekt) begrenzt Produktions-Deploys aus der iPhone-App:</p>
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Codebeispiel: Was die iPhone-App darf"><code class="language-json">"iphone": { "allowDeploy": true, "hours": { "days": ["mon", "tue", "wed", "thu", "fri"], "from": "09:00", "to": "17:00", "tz": "Europe/Berlin" } }</code></pre></div>
+<p><code>allowDeploy: false</code> lehnt sie ab; <code>hours</code> (ein Fenster oder eine Liste davon) erlaubt sie nur darin. Ein Rollback vom
+iPhone bleibt erlaubt, weil damit ein schlechter Deploy rückgängig gemacht wird, außer <code>allowRollback</code> ist <code>false</code>.
+<code>biometricsOnly: true</code> verlangt Face ID oder Touch ID statt des Gerätecodes, auch wenn auf dem iPhone beides gerade nicht
+geht: Dann wird die Aktion nicht ausgeführt. <code>maxBulk</code> begrenzt einen Sammel-Deploy vom iPhone (1 bis 100 Projekte; neben
+<code>bulkPolicy.max</code> gilt die kleinere Zahl), und <code>breakGlassPerDay</code> (0 bis 10, nicht gesetzt: nie) erlaubt dem iPhone so oft am Tag einen
+Deploy durch einen Freeze oder ein geschlossenes Fenster, jedes Mal mit einem geschriebenen Grund, der als
+<code>deploy.breakglass</code> in sein Audit-Log geht (<code>deploys audit list --action force</code> zeigt sie neben den <code>--force</code>-Deploys des
+Macs). Break Glass übergeht nie einen Beobachter, eine fehlerhafte Datei, <code>allowDeploy: false</code>, fehlende Freigaben oder
+die Arbeitszeit aus der Geräteverwaltung. Steht nur ein Freeze oder ein geschlossenes Fenster im Weg, zeigt die
+Deploy-Frage „Notfall-Deploy“; die App fragt nach dem Grund und startet erst nach deiner Bestätigung. Bei Vercel reist der
+Grund mit dem Deployment, <code>deploys journal iphone</code> auf einem Mac schreibt ihn ins Team-Journal; Render kennt keine solche
+Notiz, dort bleibt er im Audit-Log des iPhones. Die Schlüssel eines Projekts ersetzen die der obersten Ebene einzeln. Ein Team mit Bereitschafts-iPhone könnte schreiben
+(erfundene Namen):</p>
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Codebeispiel: Was die iPhone-App darf (2)"><code class="language-json">{
+  "approvals": 1,
+  "observers": ["intern-one"],
+  "iphone": { "allowDeploy": false, "allowRollback": true, "biometricsOnly": true },
+  "projects": {
+    "shop-web": { "iphone": { "allowDeploy": true, "maxBulk": 3, "breakGlassPerDay": 1,
+                              "hours": { "days": ["mon", "tue", "wed", "thu", "fri"], "from": "08:00", "to": "18:00", "tz": "Europe/Berlin" } } }
+  }
+}</code></pre></div>
+<p>Die iPhone-App entscheidet nach diesen Regeln (<code>ios/App/TeamRules.swift</code>, dieselben Testfälle wie die CLI): Sie liest die
+Datei vor jedem Produktions-Deploy, Sammel-Deploy und Rollback von GitHub (<code>ios/App/DeployGate.swift</code>); ihre Rolle und die Grenzen des MDM gelten auch.
+Deploys am Mac lesen den Schlüssel nicht; <code>deploys team validate</code> und das Schema prüfen ihn, und <code>deploys team ask</code> zeigt
+ihn. In <code>overrides.json</code> kann dieser Mac nur verschärfen: Deploys oder Rollbacks vom Handy abschalten und Biometrie
+verlangen, nie umgekehrt, und Zeiten, <code>maxBulk</code> oder <code>breakGlassPerDay</code> nicht ändern.</p>
+<h3 id="links-runbook-monitoring-vorfall-werkzeug-kontakt">Links: Runbook, Monitoring, Vorfall-Werkzeug, Kontakt<a class="anchor" href="#links-runbook-monitoring-vorfall-werkzeug-kontakt" aria-label="Link zum Abschnitt: Links: Runbook, Monitoring, Vorfall-Werkzeug, Kontakt">#</a></h3>
+<p>Fünf freiwillige Adressen (<code>runbookUrl</code>, <code>monitoringUrl</code>, <code>dashboardUrl</code>, <code>incidentUrl</code>, <code>contactUrl</code>), oben (für jedes Projekt des Repos) oder unter <code>projects.&lt;name&gt;</code> (die des Projekts gewinnen):</p>
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Codebeispiel: Links: Runbook, Monitoring, Vorfall-Werkzeug, Kontakt"><code class="language-json">"runbookUrl": "https://wiki.example.com/runbooks/shop",
+"monitoringUrl": "https://app.datadoghq.com/dashboard/abc",
+"dashboardUrl": "https://grafana.example.com/d/shop",
+"incidentUrl": "https://example.pagerduty.com/services/P123",
+"contactUrl": "https://crm.example.com/customers/nord"</code></pre></div>
+<p>Jede ist <code>https://</code>, ohne Benutzer oder Passwort, höchstens 500 Zeichen (<code>deploys team validate</code> und das Schema prüfen
+das). Die iPhone-App zeigt sie in den Details eines Projekts, das Runbook zuerst, wenn das Projekt fehlschlug;
+<code>deploys open &lt;projekt&gt; runbook</code> (oder <code>monitoring</code>, <code>dashboard</code>, <code>incident</code>, <code>contact</code>) öffnet dieselbe Adresse am Mac.
+Links öffnen nur eine Seite: Es wird nichts angemeldet und nichts gesendet. Das MDM einer Firma kann nur bestimmte Hosts
+erlauben (<code>allowedLinkHosts</code>); ein Link zu einem anderen Host wird nicht gezeigt.</p>
+<h3 id="schweregrade">Schweregrade<a class="anchor" href="#schweregrade" aria-label="Link zum Abschnitt: Schweregrade">#</a></h3>
+<p><code>severities</code> gibt SEV1 bis SEV4 die Worte des Teams; die iPhone-App zeigt sie, wenn ein Vorfall einen Schweregrad bekommt:</p>
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Codebeispiel: Schweregrade"><code class="language-json">"severities": { "sev1": "Für alle Kunden ausgefallen", "sev2": "Kasse oder Anmeldung kaputt", "sev3": "Langsam, oder es gibt einen Umweg", "sev4": "Kosmetisch" }</code></pre></div>
+<h3 id="welche-repos-gelesen-werden">Welche Repos gelesen werden<a class="anchor" href="#welche-repos-gelesen-werden" aria-label="Link zum Abschnitt: Welche Repos gelesen werden">#</a></h3>
+<p><code>deploys</code> liest die Datei im Repo jedes Projekts:</p>
+<ul><li>jedes Repo in <code>~/.config/deploys/vercel-repos.json</code> (gemerkt, als Auto-Deploy ausgeschaltet wurde),</li><li>das Repo eines Render-Dienstes, wenn er deployt wird,</li><li>jedes Repo, das du hinzufügst: <code>deploys team add owner/repo</code>. Ein neues Teammitglied fängt hier an. Die Datei ordnet
+die Projekte des Teams ihren Repos zu, damit es deployen kann, ohne vorher etwas zu trennen,</li><li>jedes Repo, das in <code>overrides.json</code> unter <code>projects.&lt;name&gt;.repo</code> steht.</li></ul>
+<p>Jede Datei wird mit <code>gh api repos/&lt;repo&gt;/contents/deploy-center.json</code> gelesen und zehn Minuten lang
+in <code>~/.config/deploys/team-cache/</code> gehalten. Ist GitHub nicht erreichbar, wird die gespeicherte Kopie benutzt und
+als veraltet markiert. Eine kaputte Datei (kein JSON-Objekt) ersetzt nie eine gute Kopie: Die Kopie zählt weiter, und
+<code>config</code>, <code>team doctor</code> und die App nennen den Fehler. Gibt es keine gute Kopie (kaputt, Rate-Limit, kein Zugriff), wird
+ein Produktions-Deploy abgelehnt, wenn die Datei im Repo des Projekts liegt oder in einem an diesem Mac genannten Repo
+(<code>team add</code>, <code>overrides.json</code>); <code>--force &quot;reason&quot;</code> geht darüber hinweg und steht im Team-Journal. Ein nie angemeldetes
+<code>gh</code> zählt nicht. Jetzt neu lesen kannst du mit <code>deploys team refresh</code> oder <code>deploys config --refresh</code> (oder <code>DEPLOYS_TEAM_REFRESH=1</code> bei jedem Befehl); das Alter des Caches ist <code>DEPLOYS_TEAM_TTL</code> Sekunden (Standard 600). Die erneute Abfrage einer unveränderten Datei kostet kein GitHub-Kontingent (ETag). Der Ordner gehört nur dir (Modus 700), weil sein Inhalt Freigaben und Beobachter festlegt. <code>deploys team refresh</code> nennt auch ein gemerktes Repo, das kein GitHub-<code>owner/name</code> ist (ein GitLab-Pfad), mit Grund.</p>
+<p>Die Deploy-Gates (<code>breakGlassTeams</code>, <code>requireSignedCommits</code>, <code>requireTicket</code>, <code>cooldownMinutes</code>) lesen nur diese geteilten Dateien, nie eine <code>deploy-center.json</code> aus dem Ordner, in dem du <code>deploys</code> startest: Sonst könnte ein Checkout des zu deployenden Codes seine eigenen Regeln abschalten. <code>deploys team whoami</code> und die übrigen Identity-Befehle nehmen weiter eine Datei im aktuellen Ordner. Bei mehreren geteilten Dateien kann eine nicht abschalten, was eine andere verlangt: Jede Datei kann signierte Commits oder ein Ticket fordern, der längste Cooldown zählt, und <code>--force</code> nimmt <code>breakGlassTeams</code> aus der Datei des deployten Repos, sonst musst du jede Datei mit dieser Liste erfüllen.</p>
+<p><code>deploys team explain &lt;Schlüssel&gt;</code> sagt, was ein Schlüssel bedeutet und was er annimmt (<code>iphone.allowDeploy</code> für einen verschachtelten; ohne Schlüssel alle), aus den Beschreibungen im Schema (englisch). <code>deploys team validate deploy-center.json</code> prüft eine Datei vor dem Commit (unbekannte Schlüssel, falsche Typen; ohne Netz). <code>deploys team doctor</code> liest jedes gemeinsame Repo neu und sagt, wer du bist, welche Dateien nicht lesbar sind und was darin falsch ist. Beide enden mit 1, wenn etwas nicht stimmt. Kennt der Computer zwei Projekte mit einem Namen (Vercel und Render oder zwei Render-Workspaces), weist <code>validate</code> außerdem darauf hin, dass der Eintrag der Datei für beide gilt.</p>
+<p><strong>Sehen, was eine Datei setzt.</strong> Die Mac-App zeigt jede gemeinsame Datei unter Einstellungen &gt; Team, wenn sie an diesem
+Mac neu ist oder sich geändert hat: die hinzugekommenen und die entfallenen Einstellungen, eine je Zeile, bis du
+„Gesehen“ drückst. Die Regeln gelten in jedem Fall sofort; nichts wartet auf den Knopf.</p>
+<p><strong>Die Datei festhalten.</strong> <code>deploys team pin owner/repo</code> liest die <code>deploy-center.json</code> dieses Repos aus einem Commit (dem
+gerade neuesten auf dem Default-Branch oder dem Hash, den du angibst) statt vom Kopf des Branches. Ein späterer Push ändert
+dann an diesem Mac keine Regel, bis du <code>team pin</code> erneut aufrufst; <code>team pin owner/repo --remove</code> geht zurück zum Branch.
+Auch strengere Regeln aus neueren Commits zählen so lange nicht. <code>team list</code> und <code>team refresh</code> zeigen den Pin. Er ist eine
+Einstellung dieses Macs (<code>team-pins</code> im Config-Ordner); die iPhone-App liest den Default-Branch. Ein festgehaltener Commit,
+der nicht lesbar ist (umgeschriebene Historie), ist ein Fehler und nie „keine Datei“.</p>
+<p><code>deploys team invite</code> druckt die drei Zeilen für eine neue Person im Team (die CLI installieren, <code>deploys team add</code> für jedes gemeinsame Repo, <code>deploys team doctor</code>). Es installiert nichts und nennt niemanden.</p>
+<h3 id="reihenfolge-beim-zusammenführen">Reihenfolge beim Zusammenführen<a class="anchor" href="#reihenfolge-beim-zusammenführen" aria-label="Link zum Abschnitt: Reihenfolge beim Zusammenführen">#</a></h3>
+<p>Das Unterste zuerst. Eine spätere Ebene gewinnt:</p>
+<ol><li>was die Plattform sagt (Repo und Branch eines Render-Dienstes)</li><li>die Standardwerte der obersten Ebene der Repo-Datei</li><li>der Eintrag der Repo-Datei für das Projekt (<code>projects.&lt;name&gt;</code>, <code>ignored</code>)</li><li>dieser Mac: <code>vercel-repos.json</code> (Repo, Branch), <code>ignored.json</code>, <code>window.json</code>, dann
+<code>overrides.json</code> (gleiche Form wie die Repo-Datei, nur für diesen Mac)</li></ol>
+<p>Die Ausnahmen: Diese Werte lassen sich auf diesem Mac nur <strong>verschärfen</strong>, nie lockern.</p>
+<ul><li><code>approvals</code>, <code>approvalsByDay</code>, <code>approvalsFromGroups</code>: Eine lokale Zahl zählt nur, wenn sie höher ist. Um an einer
+fehlenden Freigabe vorbeizukommen, nimm <code>--force &quot;reason&quot;</code>, was ins Journal geschrieben wird.</li><li><code>approvalsValidHours</code>: nur kürzer. <code>requireRollbackPlan</code>: nur an, oder weniger Tage.</li><li><code>dismissStale</code>, <code>membersOnly</code>, <code>approvalComment</code>, <code>blockOnChangesRequested</code> und die <code>true</code>/<code>false</code>-Regeln unter
+„Weitere Regeln“: nur an.</li><li><code>iphone</code>: nur Deploys oder Rollbacks vom Telefon ausschalten, Biometrie verlangen oder <code>approvals</code> setzen.</li><li><code>sensitivePaths</code>: nur mehr Pfade. <code>maxDeploysPerDay</code>: nur weniger. <code>bakeMinutes</code>, <code>minMinutesBetweenDeploys</code>,
+<code>noDeployAfterFailureMinutes</code>: nur länger. <code>revertsNeedApproval</code>: nur strenger (<code>true</code>, dann <code>&quot;incident&quot;</code>, dann <code>false</code>).
+Eine Umgebung, die das Team nennt (<code>requireStaging</code>, <code>lockWhileBuilding</code>), bleibt.</li><li><code>observers</code>, <code>freeze</code>, <code>quietDays</code>: Sie addieren sich. Ein Mac kann etwas hinzufügen, aber nichts entfernen.</li><li>Sperrzeiten in <code>window.json</code> (<code>deny</code>, das schreibt <code>deploys freeze</code>) gelten zusätzlich zum gemeinsamen <code>window</code>; sie
+ersetzen es nie.</li></ul>
+<p><code>freezeExempt</code>, <code>hotfixApprovals</code>, <code>production</code> und <code>approverGroups</code> in den Dateien dieses Macs werden ignoriert.</p>
+<p><code>deploys ignore &lt;p&gt; --undo</code> bei einem Projekt, das die Team-Datei ignoriert, schreibt <code>&quot;ignored&quot;: false</code> in
+<code>overrides.json</code>, sodass dieser Mac es wieder mitzählt.</p>
+<h3 id="das-ergebnis-ansehen">Das Ergebnis ansehen<a class="anchor" href="#das-ergebnis-ansehen" aria-label="Link zum Abschnitt: Das Ergebnis ansehen">#</a></h3>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Das Ergebnis ansehen"><code class="language-bash">deploys config</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Das Ergebnis ansehen (2)"><code class="language-bash">deploys config --json</code></pre></div>
+<p>Jeder Wert wird als <code>{&quot;value&quot;: …, &quot;from&quot;: …}</code> angezeigt. <code>from</code> ist <code>owner/repo:deploy-center.json</code>,
+<code>vercel-repos.json</code>, <code>ignored.json</code>, <code>window.json</code>, <code>overrides.json</code>, <code>platform</code> oder <code>default</code>.
+Das JSON listet außerdem die gefundenen Dateien (<code>sources</code>, mit <code>stale</code> und <code>error</code>), die Gruppen, die
+Beobachter, wer du auf GitHub bist (<code>me</code>) und ob dieser Mac ein Beobachter ist (<code>readonly</code>).</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Das Ergebnis ansehen (3)"><code class="language-bash">deploys config --report</code></pre></div>
+<p>Der Prüfbericht nennt die gelesenen gemeinsamen Dateien samt Zeitpunkt und jede Einstellung, bei der dieser
+Mac vom Team abweicht, mit der Datei, aus der sie kommt (<code>overrides.json</code>, <code>window.json</code>, <code>ignored.json</code>,
+<code>vercel-repos.json</code>). Ein lockererer Wert für eine Regel, die dieser Mac nur verschärfen kann, zählt nicht
+und steht nicht darin. Die App zeigt dasselbe unter Einstellungen → Team.</p>
+<h3 id="die-datei-schützen-codeowners">Die Datei schützen: CODEOWNERS<a class="anchor" href="#die-datei-schützen-codeowners" aria-label="Link zum Abschnitt: Die Datei schützen: CODEOWNERS">#</a></h3>
+<p>In einem Monorepo sucht die iPhone-App zuerst im Ordner des Projekts (Root Directory bei Vercel, <code>rootDir</code> bei Render).
+Eine Datei dort gilt auf dem iPhone <strong>anstelle</strong> der Datei in der Wurzel, nicht zusätzlich. CLI und Mac-App lesen nur
+die Datei in der Wurzel. Ein zentrales <code>teamFileRepo</code> (MDM) wird nur in seiner Wurzel gelesen.</p>
+<p><strong>Eine Datei für jedes Projekt (CLI).</strong> Setze <code>DEPLOYS_TEAM_FILE_REPO=owner/name</code> oder schreibe nur <code>owner/name</code> (den Wert allein) in die Datei
+<code>team-file-repo</code> im Konfigordner (die Mac-App und geplante Jobs erben die Variablen deiner Shell nicht; die Variable geht
+vor der Datei). Dann zählt nur die Datei an der Wurzel dieses Repos, für jedes Projekt, und keine Datei eines
+Projekt-Repos wird gelesen: wie das verwaltete <code>teamFileRepo</code> des iPhones. Ihre Einträge unter <code>projects</code> gelten nach
+Namen. Ist das Repo nicht lesbar und keine frühere
+gute Kopie da, hat es keine Datei oder ist der Wert kein <code>owner/name</code>, wird ein Produktions-Deploy abgelehnt
+(<code>--force &quot;Grund&quot;</code> geht daran vorbei, im Journal vermerkt).</p>
+<p>Wer <code>deploy-center.json</code> ändern kann, ändert die Regeln. Den Default-Branch schützen (die Datei wird nur von dort gelesen,
+nie aus einem anderen Zweig) und die Datei den Team-Admins geben:</p>
+<div class="code"><pre tabindex="0" role="region" aria-label="Codebeispiel: Die Datei schützen: CODEOWNERS"><code class="language-text"># .github/CODEOWNERS
+/deploy-center.json   @your-org/deploy-admins
+# Monorepo: die iPhone-App liest auch eine Datei im Ordner eines Projekts
+deploy-center.json    @your-org/deploy-admins
+.deploy-center.json   @your-org/deploy-admins</code></pre></div>
+<p>Mit „Require review from Code Owners“ im Branch-Schutz ändert sich keine Regel ohne Admin. <code>deploys team doctor</code> weist
+auch auf riskante Einstellungen hin: ein Projekt, das ohne Freigabe nach Production geht, während andere eine brauchen,
+und eine Datei mit Freezes, von denen keiner das kommende Jahresende (24. Dezember bis 1. Januar) abdeckt. Er sagt,
+wenn der Default-Branch nicht geschützt ist oder keine CODEOWNERS-Zeile die Datei abdeckt (<code>--json</code> für Skripte). Ein Pull Request, der die Datei ändert, lässt sich in CI mit <code>deploys team validate</code> prüfen
+(<a href="/docs/">integrations/action/examples/team-lint.yml</a>); <code>deploys policy diff</code>
+zeigt, was die Änderung für welches Projekt bedeutet.</p>
+<p>Jeder Mac sagt außerdem einmal, wenn eine neuere Fassung der Datei weniger verlangt als die zuvor gelesene (weniger
+Freigaben, ein Beobachter oder das Deploy-Fenster weg oder geändert, ein Projekt neu ignoriert, die Datei entfernt);
+<code>deploys team doctor</code> behält die letzten zehn davon. Es ist nur ein Hinweis, damit niemand überrascht wird: es gelten die
+Regeln der neuen Datei.</p>
+<h3 id="iphone-und-mac-wer-liest-was">iPhone und Mac: wer liest was<a class="anchor" href="#iphone-und-mac-wer-liest-was" aria-label="Link zum Abschnitt: iPhone und Mac: wer liest was">#</a></h3>
+<div class="tablewrap" role="region" aria-label="Tabelle: iPhone und Mac: wer liest was" tabindex="0"><table><thead><tr><th scope="col">Regel</th><th scope="col">Mac (<code>deploys</code>, App)</th><th scope="col">iPhone-App</th></tr></thead><tbody><tr><td><code>approvals</code>, <code>approvalsValidHours</code>, <code>blockOnChangesRequested</code>, <code>approvalsFromGroups</code>, <code>dismissStale</code>, <code>membersOnly</code></td><td>ja</td><td>ja</td></tr><tr><td><code>freeze</code>, <code>window</code>, <code>quietDays</code></td><td>ja</td><td>ja</td></tr><tr><td><code>version</code>, <code>blockOnCriticalAlerts</code>, <code>requireGreenMain</code>, <code>requireNoOpenIncident</code>, <code>lockWhileBuilding</code>, <code>requireStaging</code> (samt <code>bakeMinutes</code>), <code>maxDeploysPerDay</code>, <code>minMinutesBetweenDeploys</code>, <code>noDeployAfterFailureMinutes</code>, <code>sensitivePaths</code>, <code>requireLabel</code>, <code>requirePreviewWhenRed</code>, <code>requireRollbackPlan</code>, <code>requireSignedCommits</code>, <code>cooldownMinutes</code>, <code>approvalComment</code></td><td>ja</td><td>nicht geprüft: steht eine davon in der Datei (oder eine neuere <code>version</code>), verweigert das iPhone einen Produktions-Deploy, vom Mac deployen. Eine ältere iPhone-App kennt keine Regel, die neuer ist als sie selbst: erst aktualisieren, dann die Regel eintragen, oder bis dahin <code>iphone.allowDeploy: false</code> setzen</td></tr><tr><td><code>observers</code></td><td>ja</td><td>ja (braucht einen GitHub-Token für den Login)</td></tr><tr><td><code>iphone.allowDeploy</code>, <code>iphone.hours</code></td><td>nein</td><td>ja</td></tr><tr><td><code>requireTicket</code>, <code>cooldownMinutes</code></td><td>ja, bei einem Produktions-Deploy (<code>--ticket OPS-123</code>; <code>deploys change</code>)</td><td><code>requireTicket</code>: ja; <code>cooldownMinutes</code>: nicht geprüft (oben)</td></tr><tr><td><code>previewPolicy</code>, <code>rollbackPolicy</code>, <code>bulkPolicy</code></td><td>nur <code>deploys policy explain</code>, noch nicht der Befehl selbst</td><td>ja (<a href="/de/docs/policy/">Policy: why a deploy goes ahead</a>)</td></tr><tr><td><code>exceptions</code></td><td>Ausnahmen für das Fenster ja, beim Deploy und in <code>deploys policy explain</code></td><td>ja</td></tr><tr><td><code>--force &quot;Grund&quot;</code> an fehlender Freigabe oder Fenster vorbei</td><td>ja, im Team-Journal</td><td>nein: das iPhone übergeht nie</td></tr><tr><td><code>health</code>, <code>checks</code>, <code>groups</code></td><td>ja</td><td>angezeigt, wo die App sie zeigt</td></tr><tr><td><code>releaseTrain</code></td><td>ja</td><td>noch nicht</td></tr><tr><td><code>hotfixApprovals</code>, <code>requireCodeOwner</code>, <code>production</code></td><td><code>hotfixApprovals</code>, <code>requireCodeOwner</code>: ja</td><td>noch nicht; mit <code>requireCodeOwner</code> verweigert das iPhone einen Produktions-Deploy</td></tr><tr><td>MDM-Einstellungen der Firma</td><td>nein</td><td>ja, und sie verschärfen nur</td></tr></tbody></table></div>
+<p>Die Projektseite auf dem iPhone sagt trotzdem, wie weit <code>requireStaging</code> und <code>bakeMinutes</code> für den wartenden Commit sind und wann die Ruhezeit endet (nur ein Hinweis).</p>
+<h3 id="vom-iphone-freigeben">Vom iPhone freigeben<a class="anchor" href="#vom-iphone-freigeben" aria-label="Link zum Abschnitt: Vom iPhone freigeben">#</a></h3>
+<p>Der GitHub-Schlüssel der iPhone-App liest nur, und die App schreibt nie ein Review. Freigeben ist ein Review auf GitHub:
+in GitHubs eigener App oder Seite. Den Text zum Anfragen gibt <code>deploys team ask</code> (nie mit einem Schlüssel darin); die
+App hat dafür noch keinen Knopf. Die Freigaben prüft <code>deploys deploy</code>, und die iPhone-App vor Face ID ebenso: die Reviews
+und Labels des Commits, der live gehen würde, und nur dieser Commit wird deployt (siehe <a href="/de/docs/compliance/">Compliance (SOC 2, ISO 27001)</a>). Einen laufenden Build abzubrechen braucht nie eine Freigabe: So
+wird ein falsches Deploy gestoppt. Ein Rollback braucht eine nur, wenn <code>rollbackPolicy</code> sie verlangt.</p>
+<h3 id="von-deiner-organisation-gesetzt-verwaltete-datei">Von deiner Organisation gesetzt (verwaltete Datei)<a class="anchor" href="#von-deiner-organisation-gesetzt-verwaltete-datei" aria-label="Link zum Abschnitt: Von deiner Organisation gesetzt (verwaltete Datei)">#</a></h3>
+<p>Die IT kann per MDM eine Datei auf jeden Mac legen. Sie kann nur verschärfen; nichts auf dem Mac lockert sie.</p>
+<p><code>/Library/Application Support/DeployCenter/managed.json</code> (Linux: <code>/etc/deploy-center/managed.json</code>)</p>
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Codebeispiel: Von deiner Organisation gesetzt (verwaltete Datei)"><code class="language-json">{"organizationName": "Example Org", "teamRepos": ["example-org/rules"], "observers": ["@example-org/interns"], "minApprovals": 1}</code></pre></div>
+<div class="tablewrap" role="region" aria-label="Tabelle: Von deiner Organisation gesetzt (verwaltete Datei)" tabindex="0"><table><thead><tr><th scope="col">Schlüssel</th><th scope="col">Wirkung</th></tr></thead><tbody><tr><td><code>teamRepos</code></td><td>Repos, deren <code>deploy-center.json</code> ohne <code>deploys team add</code> gilt. <code>team remove</code> und <code>team pin</code> nehmen sie nicht heraus.</td></tr><tr><td><code>teamFileRepo</code></td><td>Das eine zentrale Repo, vor <code>DEPLOYS_TEAM_FILE_REPO</code> und <code>team-file-repo</code>.</td></tr><tr><td><code>observers</code></td><td>GitHub-Logins oder <code>@org/team</code>, zusätzlich zu den Beobachtern der gemeinsamen Dateien.</td></tr><tr><td><code>minApprovals</code></td><td>Mindestens so viele Freigaben für jeden Produktions-Deploy, auch für ein Projekt, das keine Datei nennt.</td></tr><tr><td><code>organizationName</code></td><td><code>deploys config</code> und die App nennen damit, wer es gesetzt hat.</td></tr></tbody></table></div>
+<p>Die App zeigt diese Regeln unter <strong>Einstellungen → Team</strong>, mit „Von deiner Organisation gesetzt“.</p>
+<p><code>deploys team doctor</code> nennt die Datei und sagt, ob sie gilt, nicht zählt (falscher Besitzer oder für andere
+beschreibbar) oder nicht lesbar ist, und endet in den letzten beiden Fällen mit 1 (<code>managed</code> in <code>--json</code>), damit die IT
+einen Mac nach dem Ausrollen prüfen kann. <code>deploys compliance</code> und <code>deploys audit gaps</code> wenden <code>minApprovals</code> auch auf
+Produktions-Deploys von Projekten an, die keine Datei nennt, soweit die Journale sie kennen.</p>
+<p>Die Datei und jeder Ordner darüber müssen root gehören und dürfen für niemanden sonst beschreibbar sein, sonst zählt sie nicht (mit Warnung). Eine Datei, die nicht lesbar ist oder einen unbekannten Schlüssel oder Wert hat, macht den Mac zum Beobachter, bis sie repariert ist. Hat die Person selbst ein zentrales Repo gesetzt, spricht nur dessen Datei für die Projekte; <code>teamFileRepo</code> schließt das aus. <code>--force</code> übergeht eine fehlende Freigabe wie gewohnt und steht im Journal. Das hält ein Team bei denselben Regeln; es ist keine Grenze gegen jemanden, der das Programm selbst ändert.</p>
+<h2 id="2-beobachter-modus">2. Beobachter-Modus<a class="anchor" href="#2-beobachter-modus" aria-label="Link zum Abschnitt: 2. Beobachter-Modus">#</a></h2>
+<p>Eines davon macht einen Mac (oder einen CI-Job) zum Beobachter:</p>
+<ul><li>die Umgebungsvariable <code>DEPLOYS_READONLY=1</code>,</li><li>die Datei <code>~/.config/deploys/readonly</code> (<code>deploys readonly on</code> / <code>off</code>; der Schalter der App unter
+<strong>Einstellungen → Team</strong> macht dasselbe),</li><li>dein GitHub-Login oder ein Team, in dem du bist (<code>@org/team</code>), steht in <code>observers</code> in einer gemeinsamen Datei.</li></ul>
+<p>Die Mitglieder eines Teams werden von GitHub gelesen (<code>gh</code> braucht <code>read:org</code>) und eine Stunde behalten. Ist ein Team
+in <code>observers</code> nicht lesbar, weiß niemand, wer darin ist: Dieser Mac ist dann Beobachter.</p>
+<p>Ein Beobachter darf jeden Befehl nutzen, der nur liest. Befehle, die etwas bei Vercel,
+Render oder GitHub ändern, stoppen, bevor sie irgendetwas aufrufen:</p>
+<p><code>deploy</code>, <code>deploy-changed --yes</code>, die Verben jedes Providers, die etwas starten, stoppen oder umschalten
+(<code>deploy</code>, <code>deploy-json</code>, <code>rollback</code>, <code>cancel</code>, <code>map</code>, <code>autodeploy-off</code>, <code>autodeploy-on</code>, z. B.
+<code>vercel deploy</code> oder <code>netlify rollback</code>), <code>hook deploy</code> sowie <code>autofix</code> und <code>guard</code> (beide auch mit
+<code>--only</code>; jeder ist mit <code>--dry-run</code> erlaubt).</p>
+<div class="code"><pre tabindex="0" role="region" aria-label="Codebeispiel: 2. Beobachter-Modus"><code>Error: Observer mode (DEPLOYS_READONLY is set): "deploys vercel deploy" changes something and is refused. Observers can look, not deploy. To deploy from here: unset DEPLOYS_READONLY.</code></pre></div>
+<p>Die eigenen Einstellungen dieses Macs bleiben erlaubt: <code>ignore</code>, <code>team add</code>, <code>readonly</code>, Schlüssel und Logins.
+Der Beobachter-Modus schützt die Plattformen, nicht deine Sicht auf sie. In der App sind die Deploy-Buttons
+ausgeblendet, und die Fußzeile zeigt <strong>Beobachter</strong>.</p>
+<h2 id="3-zwei-personen-regel">3. Zwei-Personen-Regel<a class="anchor" href="#3-zwei-personen-regel" aria-label="Link zum Abschnitt: 3. Zwei-Personen-Regel">#</a></h2>
+<p>Setze <code>&quot;approvals&quot;: 1</code> (oder mehr) für ein Projekt oder ein ganzes Repo. Ein Produktions-Deploy dieses Projekts
+braucht dann so viele Freigaben für genau den Commit, der deployt wird, von anderen Personen als
+der, die deployt. Der geprüfte Commit ist im Deploy festgenagelt, sodass ein Push, der während der Prüfung eintrifft,
+nicht ohne Freigabe live geht.</p>
+<p>Jedes davon zählt einmal pro Person:</p>
+<ul><li><strong>Ein zustimmendes PR-Review</strong> an einem Pull Request, zu dem der Commit gehört. Nur das neueste Review
+dieser Person zählt. Eine Zustimmung, die später auf „Changes requested“ geändert wurde, zählt nicht.</li><li><strong>Das Label <code>deploy-approved-by:&lt;login&gt;</code></strong> an diesem Pull Request oder an einem offenen Issue, dessen Titel
+oder Text den Commit nennt (mindestens seine ersten 12 Zeichen). Es zählt nur, wenn <code>&lt;login&gt;</code> das Label selbst
+gesetzt hat; das wird aus den Ereignissen des Issues gelesen. Jeder kann ein Label mit dem Namen einer anderen Person
+anlegen, also beweist das allein nichts. Nimm das für Commits, die ohne PR kamen.</li></ul>
+<p>Deine eigenen Reviews und Labels zählen nie. Previews brauchen keine Freigabe.</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: 3. Zwei-Personen-Regel"><code class="language-bash">deploys deploy shop-web</code></pre></div>
+<div class="code"><pre tabindex="0" role="region" aria-label="Codebeispiel: 3. Zwei-Personen-Regel (2)"><code>Approvals for shop-web at 3f2a9c1 (acme/shop:deploy-center.json):
+  Found none. Your own reviews and labels do not count.
+  Any of these counts:
+    - an approving review on PR #42 (https://github.com/acme/shop/pull/42)
+    - the label deploy-approved-by:&lt;their login&gt; on that PR, or an open issue in acme/shop that names 3f2a9c1d84b7, added by that person
+  Or, deliberately: deploys deploy shop-web --force "reason" (written to the team journal)
+Error: shop-web needs 1 approval(s) from someone other than you (a-login) before 3f2a9c1 goes live.</code></pre></div>
+<p>Dieselbe Prüfung läuft überall, wo Produktions-Deploys starten: <code>deploys deploy</code>, <code>deploy-changed --yes</code>,
+<code>vercel deploy</code>, <code>render deploy</code> und die Buttons der App. Die App zeigt das Ende der Meldung;
+die ganze Meldung steht in ihrem Protokoll (Einstellungen → Hilfe → Fehlerprotokoll öffnen).</p>
+<p>Sie gilt bei jedem Host, auch bei Netlify, Cloudflare Pages, einem Deploy-Hook und den anderen. Manchen lässt sich
+nicht sagen, welchen Commit sie bauen: Dort wird der Kopf des Branches geprüft, und ein Push zwischen Prüfung und
+Build wird mitgebaut.</p>
+<p>In <code>deploy-changed --yes</code> ist ein Projekt, dem Freigaben fehlen, kein fehlgeschlagener Start: Es wird als
+übersprungen aufgeführt, die anderen starten, und der Lauf endet mit 0 (mit <code>--strict</code> mit 2).</p>
+<h3 id="von-der-freigabe-zum-deploy-schritt-für-schritt">Von der Freigabe zum Deploy, Schritt für Schritt<a class="anchor" href="#von-der-freigabe-zum-deploy-schritt-für-schritt" aria-label="Link zum Abschnitt: Von der Freigabe zum Deploy, Schritt für Schritt">#</a></h3>
+<p>Was <code>deploys deploy &lt;projekt&gt;</code> vor einem Produktions-Deploy prüft, in dieser Reihenfolge (<code>team_gate</code> in
+<code>lib/team.sh</code>). Der erste Schritt, der nein sagt, hält es an; bis dahin wurde nichts gestartet.</p>
+<div class="code"><pre tabindex="0" role="region" aria-label="Codebeispiel: Von der Freigabe zum Deploy, Schritt für Schritt"><code class="language-text">1. Beobachter?                  schauen, nicht deployen                          Halt
+2. breakGlassTeams, signierte Commits, requireTicket, cooldownMinutes            Halt (--force, wo es das sagt)
+3. Freeze oder Deploy-Fenster   jetzt zu                                         Halt, oder --force "Grund"
+4. requireRollbackPlan          kein früheres Produktions-Deploy als Rückweg     Halt, oder --force "Grund"
+5. Strengere Regeln (POLICY.md) können es aufhalten oder ändern, was es braucht
+6. Wie viele Freigaben          approvals, approvalsByDay                        0: Deploy, sonst nichts zu prüfen
+7. GitHub lesen                 Reviews und deploy-approved-by-Labels            nicht lesbar: Halt (nie „keine Freigaben“)
+8. Zählen                       nicht deine, kein Bot, mit Schreibrecht; approvalsValidHours,
+                                dismissStale, membersOnly, approvalComment
+9. Änderungen angefordert?      blockOnChangesRequested                          Halt, oder --force "Grund"
+10. Genug?                      ja: der freigegebene Commit geht live, im Journal
+                                nein: abgelehnt, „Waiting for approval: n of m“ im Journal, oder --force "Grund"</code></pre></div>
+<p>Der freigegebene Commit ist der Commit, der live geht: das Deploy ist auf ihn festgelegt. Ein Preview-Deploy folgt
+<code>previewPolicy</code>, ein Rollback <code>rollbackPolicy</code>. Beide wendet wie <code>bulkPolicy</code> die iPhone-App an; am Mac kennt sie bisher
+nur <code>deploys policy explain</code>.</p>
+<h3 id="freigaben-die-ablaufen">Freigaben, die ablaufen<a class="anchor" href="#freigaben-die-ablaufen" aria-label="Link zum Abschnitt: Freigaben, die ablaufen">#</a></h3>
+<p><code>&quot;approvalsValidHours&quot;: 24</code> (oben oder pro Projekt) lässt eine Freigabe 24 Stunden nach ihrer Abgabe zählen: die Zeit
+des Reviews oder wann die Person das Label gesetzt hat. Eine ältere wird in der Ablehnung genannt („Expired (approvals
+count for 24 h): dev-two (review on PR #12, 30 h ago). Ask again.“) und zählt nicht. <code>overrides.json</code> auf deinem Mac
+kann die Stunden verkürzen, nie verlängern. Das Team-Journal hält fest, wann jede Freigabe gegeben wurde, wie lange
+sie zählten und welche abgelaufen waren. Eine Freigabe, deren Zeit GitHub nicht nennt, zählt dann auch nicht.</p>
+<h3 id="freigaben-aus-verschiedenen-gruppen">Freigaben aus verschiedenen Gruppen<a class="anchor" href="#freigaben-aus-verschiedenen-gruppen" aria-label="Link zum Abschnitt: Freigaben aus verschiedenen Gruppen">#</a></h3>
+<p><code>&quot;approverGroups&quot;</code> (oben in der Datei) nennt Gruppen von Personen mit ihren GitHub-Logins, und
+<code>&quot;approvalsFromGroups&quot;: 2</code> (oben oder pro Projekt) verlangt Freigaben aus so vielen verschiedenen Gruppen. Jede Gruppe
+braucht eine Freigabe, also braucht es auch mindestens so viele Freigaben:</p>
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Codebeispiel: Freigaben aus verschiedenen Gruppen"><code class="language-json">{
+  "version": 1,
+  "approvals": 1,
+  "approverGroups": { "dev": ["dev-one", "dev-two"], "ops": ["ops-one"] },
+  "projects": { "shop-api": { "approvalsFromGroups": 2 } }
+}</code></pre></div>
+<p>Vier Freigaben aus <code>dev</code> werden trotzdem abgelehnt: „Groups (approvalsFromGroups): approvals from 2 different groups
+of approverGroups count; found 1 (dev). Still open: ops.“ Eine Freigabe von jemandem ohne Gruppe zählt für
+<code>approvals</code>, nicht für eine Gruppe. Eine Person gehört nur zu einer Gruppe: ein Login in zwei Gruppen (der beide allein
+abdecken würde) ist ein Fehler in der Datei. Logins passen unabhängig von Groß- und Kleinschreibung. Eine Gruppe darf
+auch ein GitHub-Team nennen (<code>@org/team</code>): Seine Mitglieder werden von GitHub gelesen und eine Stunde behalten. Wen
+Teams in zwei Gruppen bringen, der deckt nur eine davon ab. Ist ein Team nicht lesbar, bleibt das Deploy zu (<code>--force</code>
+zählt das Team dann als leer). Bei einem GitLab-Repo zählt ein GitHub-Team niemanden: Nenne die GitLab-Benutzernamen. <code>overrides.json</code> auf deinem Mac kann <code>approvalsFromGroups</code> erhöhen, nie senken,
+und keine eigenen Gruppen mitbringen. Eine Datei, die mehr Gruppen verlangt, als sie nennt, ist nie erfüllbar: das
+Deploy bleibt zu, bis die Datei behoben ist, und <code>--force</code> kommt an einer kaputten Datei nicht vorbei. Sonst geht
+<code>--force &quot;Grund&quot;</code> über eine fehlende Gruppe hinweg; das Team-Journal nennt die Gruppen,
+die freigegeben haben. <code>deploys team ask --json</code> hat <code>groups</code> (<code>need</code>, <code>have</code>, <code>missing</code>), und die iPhone-App lehnt
+dasselbe Deploy ab (<code>approval.groups</code>, <a href="/de/docs/policy/">Policy: why a deploy goes ahead</a>).</p>
+<h3 id="angeforderte-änderungen-halten-ein-deploy-auf">Angeforderte Änderungen halten ein Deploy auf<a class="anchor" href="#angeforderte-änderungen-halten-ein-deploy-auf" aria-label="Link zum Abschnitt: Angeforderte Änderungen halten ein Deploy auf">#</a></h3>
+<p><code>&quot;blockOnChangesRequested&quot;: true</code> (oben oder pro Projekt) verweigert ein Produktions-Deploy, solange jemand mit
+Schreibrecht in einem Pull Request des Commits Änderungen angefordert hat, egal wie viele Freigaben es gibt: „Für
+shop-web wurden Änderungen angefordert von dev-two (changes requested on PR #13)“. Es zählt das neueste Review dieser
+Person: eine spätere Freigabe oder ein Verwerfen hebt es auf, ein Kommentar nicht. Deine eigene Anforderung hält dich
+nicht auf. <code>overrides.json</code> auf deinem Mac kann es einschalten, nie aus. <code>--force &quot;Grund&quot;</code> geht darüber hinweg; das
+Team-Journal nennt, wer Änderungen angefordert hat. Die iPhone-App verweigert genauso.</p>
+<h3 id="freigaben-nur-für-den-neuesten-commit">Freigaben nur für den neuesten Commit<a class="anchor" href="#freigaben-nur-für-den-neuesten-commit" aria-label="Link zum Abschnitt: Freigaben nur für den neuesten Commit">#</a></h3>
+<p><code>&quot;dismissStale&quot;: true</code> (oben oder pro Projekt) zählt eine Freigabe nur für den neuesten Commit ihres Pull Requests.
+Ein Review zählt nur, wenn GitHub den Commit nennt, den es gesehen hat, und das die Spitze ist (ohne den Schalter zählt
+ein Review ohne Commit weiter). Ein Label <code>deploy-approved-by:</code> an einem Pull Request zählt nur, wenn es nach dem
+Commit an der Spitze gesetzt wurde: Wer nach einer Freigabe pusht, braucht eine neue. Ein Label an einem Issue, das den
+Commit nennt, bleibt, denn es nennt genau diesen Commit. <code>overrides.json</code> auf deinem Mac kann es einschalten, nie aus.
+Die iPhone-App zählt genauso.</p>
+<h3 id="freigaben-von-menschen-und-nur-aus-deiner-organisation">Freigaben von Menschen, und nur aus deiner Organisation<a class="anchor" href="#freigaben-von-menschen-und-nur-aus-deiner-organisation" aria-label="Link zum Abschnitt: Freigaben von Menschen, und nur aus deiner Organisation">#</a></h3>
+<p>Ein Bot gibt nie frei: Ein Review oder ein Label <code>deploy-approved-by:</code> von einem Konto, dessen Login auf <code>[bot]</code> endet, zählt
+nicht, egal was es pushen darf. <code>&quot;membersOnly&quot;: true</code> (oben oder pro Projekt) zählt nur Mitglieder der Organisation des
+Repos: ein Review, wenn GitHub seinen Autor <code>OWNER</code> oder <code>MEMBER</code> nennt, ein Label, wenn seine Person Mitglied ist (Deploy
+Center fragt <code>orgs/&lt;owner&gt;/members/&lt;login&gt;</code>; eine Antwort, die es nicht lesen kann, zählt als nein). Ein externer
+Mitarbeiter mit Schreibrecht gibt dann nicht mehr frei. In einem Repo einer Person statt einer Organisation zählt damit kein
+Label. <code>overrides.json</code> auf deinem Mac kann es einschalten, nie aus. Die iPhone-App zählt genauso (<code>ios/App/TeamRules.swift</code>).</p>
+<h3 id="mehr-freigaben-an-manchen-tagen-und-vom-handy">Mehr Freigaben an manchen Tagen und vom Handy<a class="anchor" href="#mehr-freigaben-an-manchen-tagen-und-vom-handy" aria-label="Link zum Abschnitt: Mehr Freigaben an manchen Tagen und vom Handy">#</a></h3>
+<p><code>&quot;approvalsByDay&quot;: {&quot;fri&quot;: 2, &quot;sat&quot;: 3, &quot;tz&quot;: &quot;Europe/Berlin&quot;}</code> (oben oder je Projekt) verlangt an diesen Wochentagen mehr
+Freigaben: Ein Deploy braucht dann den höheren Wert aus diesem und <code>approvals</code>. Der Tag gilt in <code>tz</code> (Standard UTC); eine
+Zeitzone, die Deploy Center nicht kennt, hält den Deploy zu, bis die Datei stimmt. Ein Tag mit 0 oder ohne Zahl lässt
+<code>approvals</code> stehen und senkt es nie. <code>overrides.json</code> auf deinem Mac kann einen Tag erhöhen, nie senken oder die Zeitzone
+ändern. <code>&quot;iphone&quot;: {&quot;approvals&quot;: 2}</code> verlangt dasselbe von einem Deploy aus der iPhone-App: Er braucht dann mindestens so
+viele. Der Mac liest es nicht. <code>deploys team ask</code> zeigt die Zahl von heute; die iPhone-App rechnet genauso
+(<code>ios/App/TeamRules.swift</code>).</p>
+<h3 id="freigaben-mit-begründung">Freigaben mit Begründung<a class="anchor" href="#freigaben-mit-begründung" aria-label="Link zum Abschnitt: Freigaben mit Begründung">#</a></h3>
+<p><code>&quot;approvalComment&quot;: true</code> (oben oder pro Projekt) zählt eine Freigabe nur mit einer geschriebenen Begründung, für das
+Audit. Ein Review braucht einen Text (ein leeres „Approve“ zählt nicht). Ein Label <code>deploy-approved-by:</code> braucht einen
+Kommentar derselben Person an diesem Issue oder Pull Request. Freigaben ohne Begründung werden in der Ablehnung und in
+<code>deploys team ask</code> genannt („Without a reason“), <code>unexplained</code> im JSON listet sie; sie zählen nicht. <code>overrides.json</code>
+auf deinem Mac kann es einschalten, nie aus. Die iPhone-App liest es noch nicht.</p>
+<h3 id="eine-freigabe-aus-dem-chat-anfragen">Eine Freigabe aus dem Chat anfragen<a class="anchor" href="#eine-freigabe-aus-dem-chat-anfragen" aria-label="Link zum Abschnitt: Eine Freigabe aus dem Chat anfragen">#</a></h3>
+<p><code>deploys team ask shop-web</code> sagt, was ein Produktions-Deploy von <code>shop-web</code> noch braucht: den Commit an der Spitze
+seines Branches, wie viele Freigaben er hat und braucht (abgelaufene mit Namen) und den Pull Request zum Freigeben.
+Es startet nichts; die Anfrage steht im Team-Journal (<code>asked</code>). <code>--json</code> gibt dasselbe als JSON. Mit <code>blockOnChangesRequested</code>
+nennt es auch, wer Änderungen angefordert hat (<code>changesRequested</code> im JSON), und der Commit ist erst <code>ready</code>, wenn das
+geklärt ist; <code>integrations/notify/notify.sh --ask</code> schreibt diese Zeile mit in die Chat-Nachricht. <code>phone</code> im JSON sagt, ob die
+iPhone-App es in Produktion deployen darf (<code>allowDeploy</code>, <code>hours</code> und woher sie kommen, aus <code>iphone</code>), und der Text nennt
+es, wenn das Handy eingeschränkt ist.</p>
+<p><code>integrations/notify/notify.sh --ask shop-web</code> schickt das in den Team-Chat (Slack, Teams, Discord, Telegram, ntfy
+oder E-Mail), mit dem Pull Request als Knopf. Wer ihn öffnet, gibt dort mit einem Review frei, wie GitHub ihn kennt;
+das nächste <code>deploys deploy shop-web</code> zählt es (innerhalb von <code>approvalsValidHours</code>, falls gesetzt). Ohne Pull
+Request öffnet der Knopf den Commit, und die Nachricht nennt den Weg über das Label. Sind die Freigaben da, wird
+nichts geschickt.</p>
+<p><code>deploys approval-wait</code> listet, was gefragt wurde und nach einigen Stunden noch wartet (<code>--hours 4</code>), und postet es mit
+<code>--remind --yes</code> noch einmal in den Chat. Ist es live, hinterlässt <code>deploys thanks shop-web --yes</code> ein Herz an den freigegebenen
+Pull Requests.</p>
+<p>Ein abgelehnter Deploy fragt von selbst: er steht im Journal (als skipped, mit den Freigaben, die er hat und braucht,
+und dem Pull Request), und <code>integrations/notify/watch.sh</code> schickt ihn als Ereignis <code>approval</code> in den Chat, einmal am
+Tag je Commit.</p>
+<h3 id="--force"><code>--force</code><a class="anchor" href="#--force" aria-label="Link zum Abschnitt: --force">#</a></h3>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: --force"><code class="language-bash">deploys deploy shop-web --force "hotfix for the checkout outage"</code></pre></div>
+<p>Der Grund ist Pflicht. Er landet zusammen mit dem Commit, wer deployt hat und welche Freigaben es gab, in
+<code>~/.config/deploys/team-journal.jsonl</code>. Freigegebene Deploys werden ebenfalls ins Journal geschrieben. Das Journal
+siehst du mit <code>deploys team journal</code> (<code>--json</code> für die rohen Zeilen). Das Journal liegt auf diesem
+Mac. Um das Team zu informieren, füge die Zeile in den PR oder deinen Kanal ein.</p>
+<h3 id="wer-erzwingen-darf-breakglassteams">Wer erzwingen darf: <code>breakGlassTeams</code><a class="anchor" href="#wer-erzwingen-darf-breakglassteams" aria-label="Link zum Abschnitt: Wer erzwingen darf: breakGlassTeams">#</a></h3>
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Codebeispiel: Wer erzwingen darf: breakGlassTeams"><code class="language-json">{ "breakGlassTeams": ["@acme/oncall"] }</code></pre></div>
+<p>Mit dieser Liste wirkt <code>--force</code> (und der Notfall-Zugang des iPhones) nur für einen Admin (siehe Rollen unten) oder
+ein Mitglied eines dieser GitHub-Teams. Alle anderen bekommen eine Ablehnung, und nichts startet. Kann <code>gh</code> nicht sagen, wer du bist, steht niemand in der
+Liste: Dann wird <code>--force</code> auch abgelehnt (<code>gh auth login</code>). Ohne die Liste bleibt es wie bisher.</p>
+<h2 id="personen-rollen-und-das-verzeichnis">Personen, Rollen und das Verzeichnis<a class="anchor" href="#personen-rollen-und-das-verzeichnis" aria-label="Link zum Abschnitt: Personen, Rollen und das Verzeichnis">#</a></h2>
+<p>Deploy Center hat keine eigenen Konten. Wer jemand ist, kommt von den Hosts: der GitHub-Login von <code>gh</code> (am Mac) oder
+des GitHub-Tokens (am iPhone). In welchen Teams jemand ist, kommt von GitHub, und die Verzeichnis-Synchronisierung einer
+Firma (SCIM, aus Entra ID, Okta oder Google) hält diese Teams aktuell. Deploy Center liest sie nur; um jemandem Rechte
+zu nehmen, die Person im Verzeichnis aus dem Team entfernen.</p>
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Codebeispiel: Personen, Rollen und das Verzeichnis"><code class="language-json">{
+  "identities": { "dev-one": { "vercel": "devone", "renderDomain": "example.com", "displayName": "Dev One" } },
+  "roles": { "@acme/release": "deployer", "@acme/all": "viewer", "dev-two": "admin" },
+  "phoneUsers": ["dev-one", "dev-two"],
+  "requireSignedCommits": true,
+  "allowedWebhookHosts": ["hooks.example.com"]
+}</code></pre></div>
+<ul><li><code>identities</code>: wer wer ist über die Hosts hinweg, nach GitHub-Login: der Vercel-Benutzername (ein Deploy, den Vercel
+als von <code>devone</code> gestartet zeigt, ist also von dev-one), die E-Mail-Domain bei Render und ein Anzeigename.
+<code>deploys identity of devone</code> antwortet <code>dev-one</code>; <code>deploys identity map</code> ergänzt Journal-Zeilen um <code>byGithub</code>.</li><li><code>roles</code>: eine Rolle je GitHub-Team (<code>@org/team</code>) oder Login: <code>viewer</code>, <code>deployer</code> oder <code>admin</code>. Die höchste passende
+gilt. Mit einer <code>roles</code>-Liste ist, wer zu nichts passt, Beobachter; ohne sie ist jede Person Deployer, wie bisher.
+Sind die Teams nicht lesbar (ein Token ohne <code>read:org</code>), gilt nur die Rolle des Logins selbst: im Zweifel zu. Die
+Geräteverwaltung der iPhone-App (<code>role</code>) kann die Rolle senken, nie anheben.</li><li><code>phoneUsers</code>: nur diese Logins deployen aus der iPhone-App; alle anderen können schauen (auch kein Zurückrollen,
+Abbrechen oder Neustarten). Die App lehnt ab, wenn sie die Teamdatei nicht lesen kann, oder den Login nicht lesen
+kann, obwohl die Datei <code>roles</code> oder <code>phoneUsers</code> hat. Nur das Abbrechen eines Builds geht weiter, wenn die Datei
+nicht lesbar ist und die App seit ihrem Start keine mit solchen Regeln gelesen hat.</li><li><code>requireSignedCommits</code> (oberste Ebene): ein Produktions-Deploy wird verweigert, wenn GitHub den Commit, der deployt
+werden soll, nicht als verifiziert zeigt.</li><li><code>allowedWebhookHosts</code>: die Hosts, an die die Webhooks der Repos senden dürfen; <code>deploys repo-access</code> nennt die anderen.</li></ul>
+<p><code>deploys team whoami</code> (oder <code>deploys identity</code>) zeigt deinen Login, deine Teams, die Rolle daraus und ob du vom
+iPhone deployen oder eine Regel übergehen darfst. Teams werden eine Stunde behalten.</p>
+<h3 id="wer-was-darf">Wer was darf<a class="anchor" href="#wer-was-darf" aria-label="Link zum Abschnitt: Wer was darf">#</a></h3>
+<div class="tablewrap" role="region" aria-label="Tabelle: Wer was darf" tabindex="0"><table><thead><tr><th scope="col">Aktion</th><th scope="col">Beobachter</th><th scope="col">Deployer</th><th scope="col">Admin</th></tr></thead><tbody><tr><td>Projekte, Builds und Logs sehen</td><td>ja</td><td>ja</td><td>ja</td></tr><tr><td>Eine Preview deployen</td><td>nein</td><td>ja</td><td>ja</td></tr><tr><td>In Produktion deployen</td><td>nein</td><td>ja</td><td>ja</td></tr><tr><td>Zurückrollen</td><td>nein</td><td>ja</td><td>ja</td></tr><tr><td>Einen Build abbrechen</td><td>nein</td><td>ja</td><td>ja</td></tr><tr><td>Im Freeze oder ohne Freigaben deployen (Notfall-Zugang)</td><td>nein</td><td>nein</td><td>ja</td></tr><tr><td>Die Teamdatei ändern</td><td>nein</td><td>nein</td><td>ja</td></tr></tbody></table></div>
+<p>Ein Mitglied eines <code>breakGlassTeams</code>-Teams darf den
+Notfall-Zugang ebenfalls nutzen. Beobachter sind unabhängig von ihrer Rolle Beobachter.
+<code>scripts/check-roles.py</code> prüft, dass diese Tabelle (Zeile für Zeile) und die der iPhone-App (<code>ios/App/Roles.swift</code>) übereinstimmen.</p>
+<p>Diese Rollen wenden die iPhone-App und der Mac (<code>deploys</code>) an. Am Mac ist ein Betrachter im Beobachter-Modus: Alles,
+was etwas ändert, wird abgelehnt, auch mit <code>--force</code>, und steht im Journal. Gibt es mehrere Team-Dateien mit <code>roles</code>,
+ist Beobachter, wer in jeder davon Betrachter ist; wer in der Datei eines Projekts Betrachter ist, kann dieses Projekt
+nicht deployen, abbrechen, zurückrollen oder promoten, bei keinem Anbieter. Ohne <code>breakGlassTeams</code> darf auch <code>--force</code> nutzen, wer deployen darf.</p>
+<h3 id="warum-jeder-punkt-von-deploys-org-hygiene">Warum jeder Punkt von <code>deploys org-hygiene</code><a class="anchor" href="#warum-jeder-punkt-von-deploys-org-hygiene" aria-label="Link zum Abschnitt: Warum jeder Punkt von deploys org-hygiene">#</a></h3>
+<div class="tablewrap" role="region" aria-label="Tabelle: Warum jeder Punkt von deploys org-hygiene" tabindex="0"><table><thead><tr><th scope="col">Punkt</th><th scope="col">Warum</th></tr></thead><tbody><tr><td>Zwei-Faktor-Anmeldung Pflicht</td><td>Ein gestohlenes Passwort allein öffnet dann nichts; ohne Pflicht reicht ein Mitglied ohne 2FA.</td></tr><tr><td>Jedes Mitglied nutzt 2FA</td><td>Zählt die Mitglieder, die die Pflicht noch nicht erfasst (ein Owner sieht sie).</td></tr><tr><td>Basisrechte lesen oder keine</td><td>Sonst kann jedes Mitglied in jedes Repository pushen, auch in die, die deployen.</td></tr><tr><td>Höchstens drei Owner</td><td>Owner können die Organisation löschen, ihre Einstellungen ändern und Schutz entfernen.</td></tr><tr><td>Keine öffentlichen Repos durch Mitglieder</td><td>Ein versehentlich öffentliches Repository veröffentlicht Code und manchmal Geheimnisse.</td></tr><tr><td>Keine externen Mitarbeiter</td><td>Personen außerhalb der Organisation erfasst weder ihr Verzeichnis noch SSO noch das Offboarding.</td></tr></tbody></table></div>
+<h2 id="weitere-regeln">Weitere Regeln<a class="anchor" href="#weitere-regeln" aria-label="Link zum Abschnitt: Weitere Regeln">#</a></h2>
+<p>Jede davon ist aus, bis <code>deploy-center.json</code> sie nennt, oben oder je Projekt (<code>docs/deploy-center.schema.json</code> hat
+alle). Jede hält nur einen Produktions-Deploy auf, und <code>deploys deploy</code> prüft jede, bevor etwas startet
+(<code>lib/teampolicy.sh</code>). <code>--force &quot;warum&quot;</code> geht an jeder vorbei und schreibt Regel und Grund ins Team-Journal; eine
+Ablehnung steht als <code>skipped</code> im Journal. Was eine Regel nicht lesen kann (GitHub nicht erreichbar, kein Zugriff auf die
+Alerts), gilt als nicht erfüllt: sie sperrt. Die <code>overrides.json</code> dieses Macs kann die <code>true</code>/<code>false</code>-Regeln nur
+einschalten, nie aus (<code>production</code> wird dort ignoriert).</p>
+<div class="tablewrap" role="region" aria-label="Tabelle: Weitere Regeln" tabindex="0"><table><thead><tr><th scope="col">Schlüssel</th><th scope="col">Hält einen Produktions-Deploy auf, wenn</th></tr></thead><tbody><tr><td><code>blockOnCriticalAlerts: true</code></td><td>das Repo einen offenen kritischen Dependabot-Alert hat (<code>deploys vulns</code> listet sie)</td></tr><tr><td><code>requireGreenMain: true</code></td><td>die Checks des neuesten Commits des Produktionszweigs fehlgeschlagen sind oder noch laufen</td></tr><tr><td><code>requireNoOpenIncident: true</code></td><td>ein Issue mit dem Label <code>incident</code> im Repo offen ist (ein Label <code>sev1</code>/<code>SEV-1</code>/<code>P1</code> sagt, wie schlimm)</td></tr><tr><td><code>lockWhileBuilding: true</code></td><td>ein GitHub-Deployment von <code>Production</code> (oder der Umgebung, die statt <code>true</code> steht) noch wartet oder baut</td></tr><tr><td><code>requireStaging: true</code></td><td>derselbe Commit noch kein erfolgreiches GitHub-Deployment auf <code>Staging</code> (oder dem genannten Namen) hat</td></tr><tr><td><code>bakeMinutes: 30</code></td><td>mit <code>requireStaging</code>: der Commit kürzer als das auf Staging ist</td></tr><tr><td><code>maxDeploysPerDay: 4</code></td><td>es heute (UTC) schon so viele Deploys des Projekts gab, gezählt im Journal dieses Macs</td></tr><tr><td><code>minMinutesBetweenDeploys: 15</code></td><td>der letzte Deploy vor weniger als dieser Zeit startete</td></tr><tr><td><code>noDeployAfterFailureMinutes: 15</code></td><td>ein Deploy vor weniger als dieser Zeit fehlschlug (ein Rollback wird nie aufgehalten)</td></tr><tr><td><code>requireLabel: &quot;client-approved&quot;</code></td><td>ein Pull Request zwischen dem Live-Commit und diesem das Label nicht trägt (das Ja von Kunde oder Fachseite zur Vorschau); ein Commit ohne Pull Request hat keins; der Live-Commit lässt sich nicht lesen (lesbar ist er bei Vercel und Render)</td></tr><tr><td><code>requirePreviewWhenRed: true</code></td><td>das Risiko des Wartenden rot ist (<code>deploys risk</code>: Migrationen) und derselbe Commit noch keine fertige Vorschau hat</td></tr><tr><td><code>quietDays: [&quot;2026-12-24&quot;]</code></td><td>heute einer dieser Tage ist: die Kurzform eines Freeze für den ganzen Tag</td></tr></tbody></table></div>
+<p>Vercel und Render schreiben für ein verbundenes Repo GitHub-Deployments (Production, Preview und eigene Umgebungen wie
+Staging); die liest <code>requireStaging</code> und <code>lockWhileBuilding</code>, deshalb gelten sie für beide.</p>
+<p>Diese Schlüssel ändern stattdessen die Freigaben:</p>
+<ul><li><code>sensitivePaths: [&quot;migrations/**&quot;, &quot;/infra/&quot;, &quot;.github/workflows/&quot;]</code>: eine Änderung an einem dieser Pfade (wie in
+CODEOWNERS: <code>/x</code> ab der Repo-Wurzel, <code>ordner/</code> alles darunter, <code>**</code> über Ordner hinweg) braucht eine Freigabe mehr.
+Die Pfade sind die der Pull Requests, zu denen der Commit gehört, sonst die des Commits selbst; eine umbenannte Datei zählt unter dem alten und dem neuen Namen.</li><li><code>revertsNeedApproval: false</code>: ein Revert-Commit (<code>Revert &quot;…&quot;</code>, <code>This reverts commit …</code>) braucht keine Freigabe, der
+schnelle Weg zurück. <code>&quot;incident&quot;</code>: nur solange ein Vorfall mit Label <code>sev1</code> offen ist. Ein Rollback auf der Plattform
+braucht nie eine. Die Nachricht allein zählt nicht: Der Commit muss genau den Commit davor zurücknehmen (dieselben
+Dateien wie vor diesem), und beim Anbieter muss einer der beiden live sein. Sonst gelten die Freigaben.</li><li><code>hotfixApprovals: 1</code>: Ein Commit, dessen Pull Request das Label <code>hotfix</code> oder <code>emergency</code> trägt, braucht stattdessen
+so viele Freigaben (nur je weniger; <code>approvalsByDay</code> gilt weiter). Im Journal als Art <code>hotfix</code>. Wer Labels setzen
+darf, kann es nutzen; also nur Leuten geben, denen ihr einen Notfall anvertraut.</li><li><code>requireCodeOwner: true</code>: Nur Freigaben eines Besitzers eines geänderten Pfads zählen (<code>CODEOWNERS</code>, die letzte
+passende Zeile gewinnt, mit Namen oder als aktives Mitglied eines <code>@org/team</code>). Ohne <code>CODEOWNERS</code>-Datei, oder wenn die
+geänderten Dateien nicht lesbar sind, zählt keine Freigabe. Die Ablehnung nennt, wer ohne Besitz freigegeben hat.</li><li><code>production: true</code> (je Projekt): Dieser Service ist Produktion. Render kennt kein solches Merkmal; die iPhone-App
+fragt nur für Produktion nach Freigaben.</li><li><code>version</code>: das Format der Datei. Eine Datei mit höherer Version, als dieses <code>deploys</code> kennt, wird abgelehnt, auch mit
+<code>--force</code>, bis du aktualisierst (sie kann Regeln enthalten, die dieses Skript nicht prüfen kann). Die iPhone-App tut
+dasselbe.</li></ul>
+<p>Zwei sind nur für Menschen: <code>escalation: [&quot;team-web&quot;, &quot;platform&quot;]</code> (wen man anruft, der Reihe nach) und <code>sbomUrl</code> (wo
+die Software-Stückliste liegt). <code>deploys changes &lt;projekt&gt;</code> zeigt die Eskalationskette mit dem Verlauf.</p>
+<p><code>budget: {&quot;monthlyUsd&quot;: 50}</code> (nur oben) ist der Monatsbetrag des Teams für Vercel-Build-Kosten: <code>deploys budget</code> und der Plan
+vergleichen damit, und <code>deploy-changed</code> warnt darüber. Er hält nichts an. Ein Mac mit eigenem Budget (<code>deploys budget set</code>)
+nimmt dieses, und das stoppt <code>deploy-changed --yes</code>. Bei mehreren Dateien zählt der niedrigste.</p>
+<p>Vor dem Commit: <code>deploys team validate deploy-center.json</code>. Ein unbekannter Schlüssel ist dort ein Fehler; App und
+<code>deploys</code> ignorieren ihn, damit eine neuere Datei eine ältere Kopie nicht aussperrt, während <code>version</code> der Schalter für
+eine Regel ist, die nicht ignoriert werden darf.</p>
+<h2 id="version-der-regeln">Version der Regeln<a class="anchor" href="#version-der-regeln" aria-label="Link zum Abschnitt: Version der Regeln">#</a></h2>
+<p><code>&quot;version&quot;: 1</code> oben in <code>deploy-center.json</code> sagt, welche Regeln die Datei nutzt. Ein Mac oder iPhone, das eine
+niedrigere Version kennt, verweigert Deploys der Projekte der Datei (auch mit <code>--force</code>) und bittet um ein Update: Die
+Datei kann eine Regel enthalten, die es nicht prüfen kann. Erhöhe sie nur, wenn du eine Regel nutzt, die sie braucht;
+die Versionshinweise sagen, mit welcher Version eine Regel kam.</p>
+<div class="tablewrap" role="region" aria-label="Tabelle: Version der Regeln" tabindex="0"><table><thead><tr><th scope="col">Version</th><th scope="col">Was sich änderte</th><th scope="col">Was zu tun ist</th></tr></thead><tbody><tr><td>1</td><td>Die erste Version (alle Regeln dieser Seite).</td><td>Nichts; eine Datei ohne <code>version</code> ist Version 1.</td></tr></tbody></table></div>
+<h2 id="freigaben-fünf-typische-fälle">Freigaben: fünf typische Fälle<a class="anchor" href="#freigaben-fünf-typische-fälle" aria-label="Link zum Abschnitt: Freigaben: fünf typische Fälle">#</a></h2>
+<ol><li><strong>Eine normale Änderung.</strong> <code>&quot;approvals&quot;: 1</code>: Jemand im Team gibt den Pull Request frei (oder setzt das Label), dann
+darf jede Person deployen.</li><li><strong>Eine Migration.</strong> <code>&quot;sensitivePaths&quot;: [&quot;migrations/&quot;]</code>: Ein Commit, der sie berührt, braucht eine Freigabe mehr.</li><li><strong>Ein Revert während eines Ausfalls.</strong> <code>&quot;revertsNeedApproval&quot;: &quot;incident&quot;</code>: Solange ein SEV1 offen ist, braucht ein
+Revert-Commit von git keine Freigabe. Mit <code>false</code> nie.</li><li><strong>Ein Rollback.</strong> Ein Plattform-Rollback stellt den vorigen Build wieder her; er braucht <code>rollbackPolicy.approvals</code>
+(ab Werk keine) und während eines SEV1 auf dem iPhone keine.</li><li><strong>Ein Freeze.</strong> Nichts geht raus; nur <code>--force</code> mit Grund (Break-Glass), das im Team-Journal steht.</li></ol>
+<p>Ein <em>Rollback</em> ändert keinen Code: Der Host liefert wieder einen früheren Build aus. Ein <em>Revert</em> ist ein neuer Commit;
+er wird gebaut und durchläuft jede Regel wie jeder andere, außer der Freigabe, wenn die Datei das erlaubt.</p>
+<h2 id="ein-tag-mit-deploy-center">Ein Tag mit Deploy Center<a class="anchor" href="#ein-tag-mit-deploy-center" aria-label="Link zum Abschnitt: Ein Tag mit Deploy Center">#</a></h2>
+<ul><li><strong>Morgens:</strong> <code>deploys morning</code> fasst die Nacht zusammen: deployt, gescheitert, gemergt und was auf den Livegang wartet.</li><li><strong>Beim Deployen:</strong> Freigaben, Freeze und Fenster werden geprüft, bevor etwas startet (siehe „Von der Freigabe zum
+Deploy“).</li><li><strong>Freeze:</strong> <code>deploys freeze ics</code> bringt Freezes und ruhige Tage in alle Kalender.</li><li><strong>Übergabe:</strong> <code>deploys handover</code> nennt Fehler, Notizen, Zahlen und das nächste Deploy-Fenster; die Übergabe-Notiz am
+iPhone (in den Auswertungen) nennt, was gescheitert ist, wartet oder baut, und die offenen Vorfälle.</li><li><strong>Abends:</strong> <code>deploys evening</code> nennt die Zahlen des Tages; <code>deploys team ack</code> hängt im Team-Journal dieses Macs eine
+Notiz an einen erzwungenen Deploy.</li></ul>
+<h2 id="gruppen">Gruppen<a class="anchor" href="#gruppen" aria-label="Link zum Abschnitt: Gruppen">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Gruppen"><code class="language-bash">deploys deploy shop</code></pre></div>
+<p>Das startet die Mitglieder von <code>groups.shop</code> der Reihe nach. Jedes wartet, bis das vorherige live ist
+(<code>deploys watch</code>). Ein Fehler stoppt den Rest. Jedes Mitglied durchläuft die Beobachter- und Freigabe-Prüfungen
+für sich.</p>
+<h2 id="wer-was-deployt-hat">Wer was deployt hat<a class="anchor" href="#wer-was-deployt-hat" aria-label="Link zum Abschnitt: Wer was deployt hat">#</a></h2>
+<p>Jede Zeile, die <code>deploys</code> ins Journal schreibt, nennt in <code>by</code>, wer sie ausgelöst hat: <code>DEPLOYS_BY</code>, wenn gesetzt
+(ein CI-Job trägt dort den GitHub-Actor ein), sonst dein GitHub-Login, wie <code>gh</code> ihn zuletzt nannte (aus dem Cache,
+ohne Netz), sonst das Konto auf diesem Mac. <code>deploys timeline</code> zeigt es („– by dev-one“), und
+<code>integrations/notify/watch.sh</code> schreibt es als „Started by“ / „Gestartet von“ in die Nachricht.</p>
+<p>Lässt sich niemand sauber benennen, steht dort <code>unknown</code>: jede Zeile sagt, wer, auch wenn es nicht bekannt ist.
+Gelten für ein Projekt Teamregeln, trägt jede Zeile in <code>policy</code> die ersten 16 Zeichen des SHA-256 dieser Regeln: so
+lässt sich später zeigen, welche Regeln bei einem Deploy galten (<code>deploys policy export</code> gibt sie aus).
+<code>DEPLOYS_CHANGE_CLASS</code> (<code>emergency</code>, <code>normal</code> oder <code>standard</code>, wie <code>deploys cab</code>) landet in <code>class</code>, <code>DEPLOYS_TICKET</code>
+(Buchstaben, Ziffern und <code># . _ / -</code>, z. B. <code>CHG-1234</code>) in <code>ticket</code>.</p>
+<p>Woher ein Start kam, steht in <code>source</code>: <code>DEPLOYS_SOURCE</code>, wenn gesetzt, ein kurzes Wort in Kleinbuchstaben. Der
+MCP-Server setzt <code>mcp</code>, die VS-Code-Erweiterung <code>vscode</code>, Raycast <code>raycast</code>, die GitHub-Action <code>action</code> und die <code>gh</code>-Erweiterung <code>gh</code>; ein
+eigenes Skript kann ein eigenes setzen (<code>DEPLOYS_SOURCE=nightly deploys deploy-changed --yes</code>). Ohne es kein <code>source</code>.</p>
+<p><strong>Bericht je Team.</strong> <code>deploys digest --by-owner</code> zählt das Journal dieses Macs nach dem Besitzer in <code>owners.json</code>
+(<code>deploys owners set &lt;projekt&gt; &lt;team&gt;</code>): Deploys, Fehlschläge, Rollbacks und erzwungene Starts, Projekte ohne
+Besitzer als eigene Gruppe. Gezählt werden die letzten 7 Tage (<code>--days &lt;n&gt;</code>) oder ein Zeitraum
+(<code>--since 2026-01-01 --until 2026-03-31</code>); <code>--json</code> für ein Skript, <code>--min-group</code> fasst Gruppen zusammen, die zu
+klein sind, um einzeln gezeigt zu werden.</p>
+<p><code>deploys history &lt;projekt&gt;</code> hat eine Spalte BY, wo die Plattform sagt, wer einen Deploy gestartet hat: Vercel (der
+Nutzer, bei einem Push der Commit-Autor laut GitHub) und Netlify (der Committer).</p>
+<h2 id="wenn-jemand-dazukommt-oder-geht">Wenn jemand dazukommt oder geht<a class="anchor" href="#wenn-jemand-dazukommt-oder-geht" aria-label="Link zum Abschnitt: Wenn jemand dazukommt oder geht">#</a></h2>
+<p>Owner, Vertretungen und Bereitschaft sind Dateien eines Rechners, nicht Teil von <code>deploy-center.json</code>.</p>
+<p><strong>Einstieg.</strong> <code>deploys team invite</code> druckt die Zeilen für die neue Person. Die Listen gibt eine Kollegin oder ein
+Kollege mit <code>deploys settings export --people --out team-people.json</code> weiter (nur <code>owners.json</code>, <code>deputies.json</code> und
+<code>oncall.json</code>; kein Budget, keine Notizen, keine anderen Einstellungen); die neue Person ruft
+<code>deploys settings import team-people.json --yes</code> auf.</p>
+<p><strong>Abwesend.</strong> <code>deploys deputies set &lt;Owner&gt; &lt;Vertretung&gt; --until &lt;Datum&gt;</code>. Ist auch die Vertretung weg, nennen
+<code>deputies who</code>, <code>owners</code>, <code>failing</code> und <code>handover</code> deren Vertretung. <code>deploys vacation end</code> nimmt die Vertretung
+zurück, die <code>vacation start</code> gesetzt hat.</p>
+<p><strong>Austritt.</strong> <code>deploys offboard &lt;Name&gt;</code> zeigt, wo der Name noch steht: eigene Projekte, Vertretungen,
+Bereitschaftstage und Tausche und die Stellen in den gemeinsamen Team-Dateien (<code>approverGroups</code>, <code>roles</code>, <code>observers</code>
+und so weiter). Nichts ändert sich.</p>
+<div class="code" data-lang="sh"><pre tabindex="0" role="region" aria-label="Codebeispiel: Wenn jemand dazukommt oder geht"><code class="language-sh">deploys offboard dev-ann --to dev-bo          # was eine Übergabe ändern würde
+deploys offboard dev-ann --to dev-bo --yes    # übergibt die drei Listen dieses Rechners (alte Datei als .bak)</code></pre></div>
+<p>Die gemeinsame Team-Datei wird dabei nie geschrieben: Nimm den Namen per Pull Request heraus, damit kein Schutz
+nebenbei gelockert wird. Entferne die Person aus der GitHub-Organisation oder den Teams und aus den Mitgliedern der
+Hosts. Bevor ihr Rechner zurückgeht, läuft dort <code>deploys audit export --logs --out &lt;Datei&gt;</code> und bei dir
+<code>deploys audit import &lt;Datei&gt;</code>: Journal und Freigaben liegen nur dort.</p>
+<h2 id="vorfälle">Vorfälle<a class="anchor" href="#vorfälle" aria-label="Link zum Abschnitt: Vorfälle">#</a></h2>
+<p>Am Mac sperrt <code>deploys incident start &quot;&lt;was kaputt ist&gt;&quot; [--rollback &lt;projekt&gt;] [--project &lt;projekt&gt;] --yes</code> die
+Deploys, kann ein Projekt zurückrollen und schreibt eine Postmortem-Vorlage, dazu eine Journalzeile, wenn ein Projekt
+genannt ist; <code>deploys incident end --yes</code> gibt die Deploys wieder frei.</p>
+<p>Auf dem iPhone bietet ein fehlgeschlagenes Projekt in seinen Details <strong>Vorfall starten</strong>. Der Vorfall führt eine
+Zeitachse auf dem Telefon: wann der Fehler bemerkt wurde, der Start (mit dem letzten guten Deploy), Rollbacks und Deploys
+aus der App, Notizen, der Schweregrad (SEV1–SEV4, in den Worten des Teams aus <code>severities</code>), ein Anbieter-Ausfall und wann
+es wieder live ist. Daraus teilt die App einen Eskalations-Text („shop ist seit 25 Min. gestört (SEV1), Rollback läuft.“),
+einen Statusseiten-Entwurf für Kunden (Untersuchung, Ursache gefunden, Beobachtung, behoben), die Zusammenfassung und eine
+Postmortem-Vorlage ohne Schuldzuweisung mit denselben Überschriften wie am Mac. Bei SEV1 schlägt sie vor, Deploys zu
+sperren; das Telefon sperrt selbst nichts. Beim Beenden fragt sie nach Auswirkung und vermuteter Ursache. Start und Ende
+stehen im Audit-Log der App; Insights zeigt MTTA (von der Fehler-Mitteilung bis zum Start) und MTTR (vom Fehler bis zum
+Ende) der letzten 30 Tage; die Übergabe-Notiz nennt offene Vorfälle; ein Vorfall, der einen Tag offen ist, erinnert einmal
+am Tag; das Widget „Ausfälle“ markiert ein Projekt mit offenem Vorfall. <strong>Zurückrollen …</strong> an einer Fehler-Mitteilung
+öffnet die Rollback-Frage in der App, die weiterhin nach Face ID fragt.</p>
+<p>Wer Bereitschaft hat (<code>deploys oncall</code>), kommt mit dem Feed des Macs aufs Telefon, samt dem Tag, an dem die nächste Person
+übernimmt. <strong>Ich habe Bereitschaft</strong> in den Einstellungen des iPhones lässt Prod-Fehler durch ein stummes Projekt, „heute
+stumm“, die Ruhezeiten und einen Fokus (als zeitkritische Mitteilung), bis der Plan übergibt. Auch die Gesundheitswerte
+des Macs (<code>deploys health --no-ci</code>) kommen mit dem Feed.</p>
+<h2 id="agenturen-und-kunden">Agenturen und Kunden<a class="anchor" href="#agenturen-und-kunden" aria-label="Link zum Abschnitt: Agenturen und Kunden">#</a></h2>
+<p>Eine Agentur hält mehrere Kunden mit dem auseinander, was schon da ist, und das iPhone gruppiert nach Kunde:</p>
+<ul><li><strong>Konten.</strong> Ein Vercel-Team oder Render-Workspace je Kunde, jedes mit eigenem Schlüssel und Etikett („Kunde Nord“).
+Um einen
+früheren Kunden nicht mehr abzufragen, entferne seine Konten. Regeln für einen beendeten Kunden stehen schon im Code
+der App (<code>ios/App/TenantAccounts.swift</code>), aber noch markiert kein Bildschirm einen Kunden als beendet.</li><li><strong>Zu welchem Kunden ein Projekt gehört.</strong> Die Kostenstelle aus <code>deploys cost-centers set &lt;projekt&gt; &lt;kunde&gt;</code> am Mac ist
+der Kunde; sie kommt mit dem Feed aufs iPhone. Auf dem iPhone setzt <strong>Kunde …</strong> im Menü eines Projekts ein Etikett,
+das Vorrang hat, für ein Konto mit mehreren Kunden. Das Etikett bleibt auf diesem iPhone.</li><li><strong>Die Liste.</strong> Ab zwei Kunden zählt eine Zeile über der Liste Projekte, Fehler und wartende Änderungen je Kunde,
+„Kunden mit Fehlern“ zuerst. Ein Tipp zeigt nur diesen Kunden (<code>kunde:nord</code>, englisch <code>client:north</code>; <code>-kunde:nord</code>
+lässt ihn weg). Das ist auch der Bildschirm für einen Kundentermin: nichts von einem anderen Kunden ist zu sehen. Ein
+Kunde kann Face ID verlangen, bevor seine Projekte erscheinen (seine Zeile gedrückt halten). Die Zeile warnt, wenn
+derselbe Projektname bei zwei Kunden vorkommt. Solange Namen verborgen sind, ist auch die Zeile verborgen.</li><li><strong>Kosten und Berichte.</strong> <code>deploys cost-centers</code> teilt Vercels Build-Kosten nach Kunden (bei Render die Deploys);
+<a href="/de/docs/savings/#kunden-einer-agentur"><code>deploys clients</code></a> ergänzt Aufschlag, vereinbarte Deploys und einen Monatsbericht. Der
+Code der App kann einen Bericht nur über die Deploys eines Kunden bauen (<code>ios/App/Tenants.swift</code>), aber noch bietet
+ihn kein Bildschirm an.</li><li><strong>Freeze und Freigaben je Kunde.</strong> Das Repo jedes Kunden hat seine eigene <code>deploy-center.json</code>: <code>freeze</code>, <code>window</code> und
+<code>approvals</code> gelten nur für seine Projekte, und Freigaben sind Reviews von Leuten mit Zugriff auf das Repo des Kunden.
+Der Kontakt des Kunden steht in <code>contactUrl</code>.</li></ul>
+<h2 id="die-kontrollen-für-ein-audit-prüfen">Die Kontrollen für ein Audit prüfen<a class="anchor" href="#die-kontrollen-für-ein-audit-prüfen" aria-label="Link zum Abschnitt: Die Kontrollen für ein Audit prüfen">#</a></h2>
+<p><code>deploys compliance</code> sagt, wie die Deploy-Kontrollen in den letzten 90 Tagen (<code>--days</code>) stehen, eine Zeile je Kontrolle,
+mit den SOC-2- und ISO-27001:2022-Kontrollen, bei denen sie hilft. Eine Hilfe fürs Audit, keine Zertifizierung.</p>
+<div class="tablewrap" role="region" aria-label="Tabelle: Die Kontrollen für ein Audit prüfen" tabindex="0"><table><thead><tr><th scope="col">Kontrolle</th><th scope="col">ok, wenn</th></tr></thead><tbody><tr><td>Produktions-Deploys brauchen eine Freigabe</td><td>jedes Projekt hat <code>&quot;approvals&quot;: 1</code> oder mehr</td></tr><tr><td>Freigaben laufen ab</td><td>jedes Projekt mit Freigaben hat <code>approvalsValidHours</code></td></tr><tr><td>Ein Freeze oder ein Deploy-Fenster ist gesetzt</td><td>mindestens ein Projekt hat eins (sonst nur ein Hinweis)</td></tr><tr><td>Die Hash-Kette des Journals hält</td><td><code>deploys journal verify</code> findet keine gebrochene Stelle und kein abgeschnittenes Ende</td></tr><tr><td>Die Hash-Kette des Team-Journals hält</td><td><code>deploys change verify</code> findet keine gebrochene Stelle (daraus werden Freigaben und <code>--force</code>-Gründe gelesen)</td></tr><tr><td>Eine aktuelle Kopie des Journals</td><td>die neueste <code>deploys journal backup</code> ist höchstens 14 Tage alt</td></tr><tr><td>Jede Journal-Zeile nennt, wer sie auslöste</td><td>jede Zeile des Zeitraums hat <code>by</code> (die Zeilen der App haben keins)</td></tr><tr><td>Deploys trotz fehlender Freigabe</td><td>kein <code>--force</code> im Zeitraum (jedes steht mit Grund in der Liste)</td></tr><tr><td>Produktions-Deploys mit Freigabe-Nachweis</td><td>jeder Produktions-Deploy eines Projekts mit Freigabepflicht hat eine Freigabe oder ein <code>--force</code> im Team-Journal in seiner Nähe (15 Minuten davor bis 5 danach)</td></tr></tbody></table></div>
+<p>Die letzte findet Deploys in den Journalen (dieses Macs und importierten) an der Regel vorbei: von einem Mac ohne
+Team-Konfiguration oder aus einer iPhone-App, die älter ist als die, die Freigaben prüft. Sie fragt keinen Anbieter:
+einen Deploy aus dessen Dashboard findet <code>deploys audit gaps</code>, nicht diese Prüfung. Exit <code>1</code>, wenn eine Kontrolle fehlschlägt, damit ein CI-Job
+darauf halten kann; <code>--exit-zero</code> meldet nur. GitHub wird nicht gefragt: die Team-Konfiguration kommt aus dem Cache.</p>
+<p><code>deploys compliance evidence --dir &lt;neuer Ordner&gt;</code> schreibt, was Prüfer fragen, in einen neuen Ordner (0700, Dateien
+0600): das Journal des Zeitraums als CSV, die Kettenprüfung, das Team-Journal (Gründe maskiert), die geltenden Regeln mit
+Datei und Commit, die Prüfung als JSON und eine Stichprobe von Produktions-Deploys mit ihren Freigaben. <code>--seed</code> zieht
+dieselbe Stichprobe noch einmal; <code>README.txt</code> nennt jede Datei mit SHA-256.</p>
+<h2 id="dateien">Dateien<a class="anchor" href="#dateien" aria-label="Link zum Abschnitt: Dateien">#</a></h2>
+<div class="tablewrap" role="region" aria-label="Tabelle: Dateien" tabindex="0"><table><thead><tr><th scope="col">Datei</th><th scope="col">Wo</th><th scope="col">Was</th></tr></thead><tbody><tr><td><code>deploy-center.json</code></td><td>Repo-Stamm</td><td>gemeinsame Konfiguration</td></tr><tr><td><code>overrides.json</code></td><td><code>~/.config/deploys/</code></td><td>Überschreibungen dieses Macs, gleiche Form</td></tr><tr><td><code>team-repos</code></td><td><code>~/.config/deploys/</code></td><td>mit <code>deploys team add</code> hinzugefügte Repos</td></tr><tr><td><code>readonly</code></td><td><code>~/.config/deploys/</code></td><td>vorhanden: Beobachter-Modus</td></tr><tr><td><code>team-cache/</code></td><td><code>~/.config/deploys/</code></td><td>die gemeinsamen Dateien, zehn Minuten; dein GitHub-Login, eine Stunde</td></tr><tr><td><code>team-journal.jsonl</code></td><td><code>~/.config/deploys/</code></td><td>freigegebene und erzwungene Deploys, Bitten um Freigabe und Nachträge</td></tr></tbody></table></div>
+<p><code>lib/team.sh</code> liegt neben dem <code>deploys</code>-Skript und ist in der App enthalten. Eine Kopie des
+Skripts ohne sie deployt weiterhin, aber ohne die gemeinsame Konfiguration und die Zwei-Personen-Regel. Der Beobachter-Modus
+über <code>DEPLOYS_READONLY</code> oder die Datei <code>readonly</code> gilt weiterhin.</p>
+</div>
+</main>
+</div>
+<footer><div class="bar">
+  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> </span>
+  <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
+</div></footer>
+<script src="/docs/assets/docs.js?v=0c0f115a09" defer></script>
+</body>
+</html>

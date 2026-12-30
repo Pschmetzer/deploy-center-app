@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YJrc1vPmfvT9VNg2a2pwLmfM4jtl/dF7Vg+tgK970bs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Den Mac vom iPhone steuern · Deploy Center Doku</title>
+<meta name="description" content="Die iPhone-App kann diesen Mac bitten, zu tun, was deploys kann: Claude-Sessions ansehen und ihnen schreiben, Pull Requests mergen und, wenn du es…">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/de/docs/remote/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/docs/remote/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/docs/remote/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/docs/remote/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:title" content="Den Mac vom iPhone steuern">
+<meta property="og:description" content="Die iPhone-App kann diesen Mac bitten, zu tun, was deploys kann: Claude-Sessions ansehen und ihnen schreiben, Pull Requests mergen und, wenn du es…">
+<meta property="og:url" content="https://deploycenter.app/de/docs/remote/">
+<meta property="og:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<meta property="og:locale" content="de_DE">
+<meta property="article:published_time" content="2026-12-19">
+<meta property="article:modified_time" content="2026-12-30">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Den Mac vom iPhone steuern">
+<meta name="twitter:description" content="Die iPhone-App kann diesen Mac bitten, zu tun, was deploys kann: Claude-Sessions ansehen und ihnen schreiben, Pull Requests mergen und, wenn du es…">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta name="twitter:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.de.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.de.xml">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Den Mac vom iPhone steuern", "name": "Den Mac vom iPhone steuern", "description": "Die iPhone-App kann diesen Mac bitten, zu tun, was deploys kann: Claude-Sessions ansehen und ihnen schreiben, Pull Requests mergen und, wenn du es…", "url": "https://deploycenter.app/de/docs/remote/", "mainEntityOfPage": "https://deploycenter.app/de/docs/remote/", "inLanguage": "de", "datePublished": "2026-12-19", "dateModified": "2026-12-30", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://deploycenter.app/de/"}, {"@type": "ListItem", "position": 2, "name": "Doku", "item": "https://deploycenter.app/de/docs/"}, {"@type": "ListItem", "position": 3, "name": "Den Mac vom iPhone steuern", "item": "https://deploycenter.app/de/docs/remote/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#content">Zum Inhalt springen</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="/de/"><img src="/img/icon-64.png" alt="" width="26" height="26">Deploy Center</a>
+  <a class="section" href="/de/docs/">Doku</a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Die Doku durchsuchen</label>
+    <input id="q" type="search" placeholder="Doku durchsuchen" autocomplete="off" spellcheck="false" aria-controls="results">
+    <div class="sr" id="rstatus" role="status" aria-live="polite"></div>
+    <kbd>/</kbd>
+    <ul id="results" hidden></ul>
+  </div>
+  <a class="nav" href="/de/anleitungen/">Anleitungen</a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <button class="theme" type="button" aria-label="Zum hellen Modus wechseln" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Herunterladen</a>
+</div></header>
+<div class="layout">
+<aside class="side"><details id="sidenav" open><summary>Doku-Menü</summary>
+<nav aria-label="Doku">
+<p class="group"><a href="/de/docs/">Doku-Start</a></p>
+<p class="group">Start</p><ul>
+<li><a href="/de/docs/getting-started/">Erste Schritte</a></li>
+<li><a href="/de/docs/howto/">Anleitungen nach Aufgabe</a></li>
+<li><a href="/de/docs/safe-start/">Sicher ausprobieren</a></li>
+<li><a href="/de/docs/first-start/">Erster Start</a></li>
+<li><a href="/de/docs/install-cli/">deploys</a></li>
+<li><a href="/de/docs/cli/">Kommandozeile</a></li>
+<li><a href="/de/docs/cheat-sheet/">Spickzettel</a></li>
+<li><a href="/de/docs/migrating/">Von Auto-Deploy auf Deploys per Hand umsteigen</a></li>
+</ul>
+<p class="group">Benutzen</p><ul>
+<li><a href="/de/docs/deploy-from-app/">Aus der App deployen</a></li>
+<li><a href="/de/docs/journal/">Das Deploy-Journal</a></li>
+<li><a href="/de/docs/search/">Suche und gespeicherte Suchen</a></li>
+<li><a href="/de/docs/auto-deploy/">Auto-Deploy ausschalten und wieder einschalten</a></li>
+<li><a href="/de/docs/autofix/">Autofix</a></li>
+<li><a href="/de/docs/state/">Projekt-Gedächtnis</a></li>
+<li><a href="/de/docs/worklog/">Arbeitsprotokoll eines Pull Requests</a></li>
+<li><a href="/de/docs/tasks/">Aufgaben</a></li>
+<li><a href="/de/docs/daily-ideas/">Tägliche Ideen</a></li>
+<li><a href="/de/docs/scan/">Bug-Scan</a></li>
+<li><a href="/de/docs/ads/">Anzeigen</a></li>
+<li><a href="/de/docs/live-errors/">Live-Fehler</a></li>
+<li><a href="/de/docs/iphone/">Die iPhone-App</a></li>
+<li><a href="/de/docs/remote/" aria-current="page">Den Mac vom iPhone steuern</a></li>
+<li><a href="/de/docs/widgets-ios/">Widgets und die iOS-App</a></li>
+<li><a href="/de/docs/safe-deploy/">Sichere Deploys</a></li>
+<li><a href="/de/docs/guard/">Der Auto-Deploy-Wächter und Auto-Deploy für eine Weile erlauben</a></li>
+<li><a href="/de/docs/test-logins/">Test-Logins</a></li>
+<li><a href="/de/docs/perf/">Leistungswächter</a></li>
+<li><a href="/de/docs/video-editor/">Video-Editor</a></li>
+<li><a href="/de/docs/local-sessions/">Sitzungszähler</a></li>
+<li><a href="/de/docs/claude-watch/">Claude-Code-Sitzungen im Blick</a></li>
+<li><a href="/de/docs/watchdog/">Wächter</a></li>
+<li><a href="/de/docs/prs/">Pull Requests pflegen</a></li>
+<li><a href="/de/docs/extras/">Zusatzbefehle</a></li>
+<li><a href="/de/docs/repos/">Repo-Pflege</a></li>
+<li><a href="/de/docs/savings/">Ersparnis</a></li>
+<li><a href="/de/docs/team/">Team-Modus</a></li>
+<li><a href="/de/docs/change-management/">Change-Management mit Deploy Center</a></li>
+<li><a href="/de/docs/keys/">Schlüssel und Tokens</a></li>
+<li><a href="/de/docs/enterprise/">Deploy Center im Unternehmen</a></li>
+<li><a href="/de/docs/policy/">Regeln</a></li>
+<li><a href="/de/docs/claude/">Claude in Deploy Center</a></li>
+<li><a href="/de/docs/chat/">Der Chat in der Mac-App</a></li>
+<li><a href="/de/docs/claude-code/">Deploy Center mit Claude Code</a></li>
+<li><a href="/de/docs/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/gitlab/">GitLab als Quelle</a></li>
+<li><a href="/de/docs/ci/">Beispiele</a></li>
+<li><a href="/de/docs/new-mac/">Deploy Center auf einem neuen Mac einrichten</a></li>
+<li><a href="/de/docs/uninstall/">Deinstallieren</a></li>
+<li><a href="/de/docs/upgrading/">Aktualisieren</a></li>
+<li><a href="/de/docs/recipes/">Rezepte</a></li>
+</ul>
+<p class="group">Hosts</p><ul>
+<li><a href="/de/docs/deploy-hooks/">Deploy-Hooks</a></li>
+<li><a href="/de/docs/vercel/">Vercel</a></li>
+<li><a href="/de/docs/render/">Render</a></li>
+<li><a href="/de/docs/netlify/">Netlify</a></li>
+<li><a href="/de/docs/cloudflare-pages/">Cloudflare Pages</a></li>
+<li><a href="/de/docs/argo-cd/">Argo CD in Deploy Center</a></li>
+<li><a href="/de/docs/cloudflare-workers/">Cloudflare Workers in Deploy Center</a></li>
+<li><a href="/de/docs/aws-amplify/">AWS Amplify Hosting</a></li>
+<li><a href="/de/docs/digitalocean/">DigitalOcean App Platform</a></li>
+<li><a href="/de/docs/coolify/">Coolify</a></li>
+<li><a href="/de/docs/hosts/">Hosts und was sie können</a></li>
+<li><a href="/de/docs/fly-io/">Fly.io in Deploy Center</a></li>
+<li><a href="/de/docs/railway/">Railway in Deploy Center</a></li>
+<li><a href="/de/docs/heroku/">Heroku in Deploy Center</a></li>
+<li><a href="/de/docs/firebase-hosting/">Firebase Hosting in Deploy Center</a></li>
+<li><a href="/de/docs/github-pages/">GitHub Pages in Deploy Center</a></li>
+<li><a href="/de/docs/koyeb/">Koyeb in Deploy Center</a></li>
+<li><a href="/de/docs/azureswa/">Azure Static Web Apps in Deploy Center</a></li>
+<li><a href="/de/docs/cloudrun/">Cloud Run in Deploy Center</a></li>
+<li><a href="/de/docs/northflank/">Northflank in Deploy Center</a></li>
+<li><a href="/de/docs/google-cloud-build/">Google Cloud Build in Deploy Center</a></li>
+<li><a href="/de/docs/sevalla/">Sevalla in Deploy Center</a></li>
+<li><a href="/de/docs/dokploy/">Dokploy in Deploy Center</a></li>
+<li><a href="/de/docs/scalingo/">Scalingo in Deploy Center</a></li>
+<li><a href="/de/docs/clevercloud/">Clever Cloud in Deploy Center</a></li>
+<li><a href="/de/docs/platformsh/">Platform.sh in Deploy Center</a></li>
+<li><a href="/de/docs/deno-deploy/">Deno Deploy in Deploy Center</a></li>
+</ul>
+<p class="group">Nachschlagen</p><ul>
+<li><a href="/de/docs/command-versions/">Seit welcher Version</a></li>
+<li><a href="/de/docs/architecture/">Architektur in zehn Minuten</a></li>
+<li><a href="/de/docs/security-model/">Sicherheitsmodell</a></li>
+<li><a href="/de/docs/iphone-data/">Die iPhone-App</a></li>
+<li><a href="/de/docs/privacy-enterprise/">Datenschutz im Unternehmen</a></li>
+<li><a href="/de/docs/compliance/">Compliance</a></li>
+<li><a href="/de/docs/audit/">Das Audit-Log der iPhone-App</a></li>
+<li><a href="/de/docs/security-questionnaire/">Sicherheitsfragebogen</a></li>
+<li><a href="/de/docs/mdm/">Verwaltete iPhones</a></li>
+<li><a href="/de/docs/settings/">Einstellungen, jeweils mit Beispiel</a></li>
+<li><a href="/de/docs/numbers/">Wie die App zählt</a></li>
+<li><a href="/de/docs/glossary/">Glossar</a></li>
+<li><a href="/de/docs/faq/">FAQ</a></li>
+<li><a href="/de/docs/troubleshooting/">Fehlerbehebung</a></li>
+<li><a href="/de/docs/providers/">Provider</a></li>
+<li><a href="/de/docs/git-hosts/">Einen Git-Host hinzufügen</a></li>
+<li><a href="/de/docs/verify/">Ein Release prüfen, bevor du es öffnest</a></li>
+</ul>
+<p class="group">Integrationen</p><ul>
+<li><a href="/de/docs/integrations/">Integrationen</a></li>
+<li><a href="/de/docs/integrations/action/">GitHub Action</a></li>
+<li><a href="/de/docs/integrations/badge/">Status-Badges</a></li>
+<li><a href="/de/docs/integrations/statuspage/">Statusseite</a></li>
+<li><a href="/de/docs/integrations/notify/">Tägliche Zusammenfassung</a></li>
+<li><a href="/de/docs/integrations/hooks/">pre-push-Hook</a></li>
+<li><a href="/de/docs/integrations/mcp/">MCP-Server für KI-Agenten</a></li>
+<li><a href="/de/docs/integrations/claude-code/">Claude-Code-Plugin</a></li>
+<li><a href="/de/docs/integrations/digest/">Agent-Digest und Freigabe</a></li>
+<li><a href="/de/docs/integrations/raycast/">Deploy Center für Raycast</a></li>
+<li><a href="/de/docs/integrations/vscode/">Deploy Center für VS Code, Cursor und Windsurf</a></li>
+<li><a href="/de/docs/integrations/neovim/">Deploy Center für Neovim</a></li>
+<li><a href="/de/docs/integrations/emacs/">Deploy Center für Emacs</a></li>
+<li><a href="/de/docs/integrations/ide/">Deploy Center in JetBrains-IDEs und Zed</a></li>
+<li><a href="/de/docs/integrations/fzf/">Ein Projekt mit fzf auswählen</a></li>
+<li><a href="/de/docs/integrations/rofi/">Deploys in rofi, wofi, fuzzel oder dmenu</a></li>
+<li><a href="/de/docs/integrations/alfred/">Alfred</a></li>
+<li><a href="/de/docs/integrations/swiftbar/">SwiftBar und xbar</a></li>
+<li><a href="/de/docs/integrations/prompt/">Shell-Prompt und tmux</a></li>
+<li><a href="/de/docs/integrations/streamdeck/">Stream Deck</a></li>
+<li><a href="/de/docs/integrations/vercel-shim/">vercel-Shim</a></li>
+<li><a href="/de/docs/integrations/docker/">Docker-Image</a></li>
+<li><a href="/de/docs/integrations/devcontainer/">deploys im Dev-Container oder Codespace</a></li>
+<li><a href="/de/docs/integrations/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/integrations/backstage/">Backstage-Karte</a></li>
+<li><a href="/de/docs/integrations/chat-command/">Slash-Befehl für Slack</a></li>
+<li><a href="/de/docs/integrations/discord-command/">Discord-Slash-Befehl</a></li>
+<li><a href="/de/docs/integrations/gh-extension/">gh deploys</a></li>
+<li><a href="/de/docs/integrations/hammerspoon/">Hammerspoon</a></li>
+<li><a href="/de/docs/integrations/oh-my-zsh/">Plugin für oh-my-zsh</a></li>
+<li><a href="/de/docs/integrations/protection-rule/">Deployment-Protection-Rule</a></li>
+<li><a href="/de/docs/integrations/worker/">Empfänger</a></li>
+</ul>
+</nav></details></aside>
+<main class="main">
+<div class="head">
+<nav aria-label="Brotkrumen"><ol class="crumbs"><li><a href="/de/">Start</a></li> <li><a href="/de/docs/">Doku</a></li> <li aria-current="page">Den Mac vom iPhone steuern</li></ol></nav>
+<h1 id="content" tabindex="-1">Den Mac vom iPhone steuern</h1>
+<p class="meta">Zuletzt geändert <time datetime="2026-12-30">30. Dezember 2026</time></p>
+</div>
+<details class="toc" id="toc" open><summary>Auf dieser Seite</summary><nav aria-label="Auf dieser Seite"><p class="group">Auf dieser Seite</p><ul><li class="l2"><a href="#übertragung">Übertragung</a></li><li class="l2"><a href="#kopplung">Kopplung</a></li><li class="l2"><a href="#ein-befehl">Ein Befehl</a></li><li class="l3"><a href="#schlüsselbund-items-je-eines-gleicher-dienst-und-gleiche-gruppe-wie-die-schlüssel">Schlüsselbund-Items (je eines, gleicher Dienst und gleiche Gruppe wie die Schlüssel)</a></li><li class="l3"><a href="#auf-dem-iphone">Auf dem iPhone</a></li><li class="l2"><a href="#klassen">Klassen</a></li><li class="l2"><a href="#was-läuft">Was läuft</a></li><li class="l2"><a href="#sprechen">Sprechen</a></li><li class="l2"><a href="#videos-vom-mac">Videos vom Mac</a></li><li class="l2"><a href="#siri-mac-aufwecken-widgets-watch">Siri, Mac aufwecken, Widgets, Watch</a></li><li class="l2"><a href="#was-hier-nicht-getestet-ist">Was hier nicht getestet ist</a></li><li class="l2"><a href="#stand-und-übergabe-für-die-nächste-session">Stand und Übergabe (für die nächste Session)</a></li><li class="l3"><a href="#vom-nutzer-gewünscht-ein-bereich-fehlersuche-auf-dem-iphone-pakete-46">Vom Nutzer gewünscht: ein Bereich „Fehlersuche“ auf dem iPhone (Pakete 4–6)</a></li><li class="l3"><a href="#so-funktioniert-der-bildschirm-paket-7">So funktioniert der Bildschirm (Paket 7)</a></li><li class="l3"><a href="#spätere-pakete-vom-nutzer-gewünscht-nach-6-je-ein-pull-request">Spätere Pakete, vom Nutzer gewünscht (nach 6, je ein Pull Request)</a></li></ul></nav></details>
+<div class="prose">
+
+<p>Die iPhone-App kann diesen Mac bitten, zu tun, was <code>deploys</code> kann: Claude-Sessions ansehen und ihnen schreiben, Pull
+Requests mergen und, wenn du es einschaltest, deployen und zurückrollen. Das iPhone bekommt nie eine Shell. Es signiert
+einen Befehl aus einer festen Liste; der Mac prüft ihn noch einmal und führt einen festen <code>deploys</code>-Befehl aus. Diese Seite ist
+die Spezifikation; <code>deploys remote</code> ist die Mac-Seite (<code>lib/x-remote.sh</code>).</p>
+<h2 id="übertragung">Übertragung<a class="anchor" href="#übertragung" aria-label="Link zum Abschnitt: Übertragung">#</a></h2>
+<p>Der iCloud-Schlüsselbund, in Gegenrichtung zum <a href="/de/docs/iphone/">Phone-Feed</a>: dieselbe Zugriffsgruppe wie Schlüssel und Feed,
+also kein neues Entitlement und kein neuer Host. Das iPhone schreibt je Befehl ein Item <code>cmd.&lt;uuid&gt;</code>; die Mac-App sieht alle 5
+Sekunden nach, gibt das Item an <code>deploys remote exec</code> auf stdin und schreibt die Antwort als <code>ack.&lt;uuid&gt;</code> (gekürzt, maskiert).
+Alte <code>cmd</code>- und <code>ack</code>-Items werden nach einem Tag entfernt. Läge die mittlere Verzögerung je über 30 Sekunden, wäre CloudKit der
+nächste Schritt; sonst ändert sich nichts.</p>
+<h2 id="kopplung">Kopplung<a class="anchor" href="#kopplung" aria-label="Link zum Abschnitt: Kopplung">#</a></h2>
+<ol><li>Das iPhone erzeugt einen P-256-Schlüssel in der Secure Enclave (er verlässt sie nie) und zeigt den öffentlichen Schlüssel.</li><li>Die Mac-App zeigt den Fingerabdruck dieses Schlüssels (<code>deploys remote fingerprint</code>): SHA-256 der DER-Form, in Vierergruppen
+Hex. Du vergleichst mit dem iPhone und bestätigst am Mac.</li><li><code>deploys remote pair &lt;gerät&gt; --name &lt;name&gt; --fingerprint &lt;fp&gt;</code> legt den öffentlichen Schlüssel nur auf diesem Mac unter
+<code>&lt;config&gt;/remote/devices/</code> ab, nicht synchronisiert. Ohne den bestätigten Fingerabdruck wird nichts gekoppelt.</li><li>Optional und empfohlen, bevor <code>live</code> oder <code>shell</code> eingeschaltet wird: „Live und Shell mit Face ID schützen“ auf dem
+iPhone erzeugt einen zweiten Schlüssel in der Secure Enclave, der erst nach Face ID, Touch ID oder Gerätecode signiert.
+Seinen Fingerabdruck am Mac bestätigen (<code>deploys remote pair &lt;gerät&gt; --faceid …</code>). Danach nimmt der Mac für <code>live</code> und
+<code>shell</code> keinen anderen Schlüssel.</li><li><code>deploys remote unpair &lt;gerät&gt;</code> entfernt beide. Das iPhone ist danach unbekannt.</li></ol>
+<p>Bei mehreren Macs in einem iCloud-Konto lässt die App eines Macs, der das iPhone nie gekoppelt hat, dessen Befehle liegen:
+keine Antwort, damit sie dem gekoppelten Mac nicht im Weg steht. Ein Befehl nennt keinen Mac, also kopple ein iPhone nur
+mit einem Mac: zwei gekoppelte Macs würden ihn beide ausführen.</p>
+<h2 id="ein-befehl">Ein Befehl<a class="anchor" href="#ein-befehl" aria-label="Link zum Abschnitt: Ein Befehl">#</a></h2>
+<p>Ein JSON-Objekt, nie ein Geheimnis darin:</p>
+<div class="code"><pre tabindex="0" role="region" aria-label="Codebeispiel: Ein Befehl"><code>{"args":{},"dev":"phone-a","exp":1797606240,"iat":1797606000,"id":"7b2f...","pin":null,"seq":12,"v":1,"verb":"status"}</code></pre></div>
+<p>Kanonische Form: Schlüssel sortiert, keine Leerzeichen, UTF-8, <code>/</code> nicht maskiert. Das iPhone signiert den SHA-256 genau dieser
+Bytes (ECDSA P-256, DER). Zum Mac geht der Umschlag <code>{&quot;c&quot;:&quot;&lt;der kanonische Text&gt;&quot;,&quot;s&quot;:&quot;&lt;Base64-Signatur&gt;&quot;}</code>; der Mac prüft die
+Bytes von <code>c</code> unverändert, es gibt also nichts zu normalisieren.</p>
+<p>Der Mac prüft in dieser Reihenfolge: Signatur, Gerät, <code>v</code> ist 1, <code>exp</code> in der Zukunft und höchstens 5 Minuten nach <code>iat</code>, <code>iat</code>
+höchstens eine Minute voraus, <code>seq</code> über dem letzten dieses Geräts, eine <code>id</code>, die er nicht im Journal hat, die Klasse an, das
+Verb, seine Argumente (feste Form: kein freies Argument, keins beginnt mit <code>-</code>) und bei <code>live</code> die Pin. Ein Befehl, der Signatur
+und Zeit besteht, verbraucht sein <code>seq</code>, was danach auch geschieht.</p>
+<h3 id="schlüsselbund-items-je-eines-gleicher-dienst-und-gleiche-gruppe-wie-die-schlüssel">Schlüsselbund-Items (je eines, gleicher Dienst und gleiche Gruppe wie die Schlüssel)<a class="anchor" href="#schlüsselbund-items-je-eines-gleicher-dienst-und-gleiche-gruppe-wie-die-schlüssel" aria-label="Link zum Abschnitt: Schlüsselbund-Items (je eines, gleicher Dienst und gleiche Gruppe wie die Schlüssel)">#</a></h3>
+<div class="tablewrap" role="region" aria-label="Tabelle: Schlüsselbund-Items (je eines, gleicher Dienst und gleiche Gruppe wie die Schlüssel)" tabindex="0"><table><thead><tr><th scope="col">Account</th><th scope="col">Geschrieben von</th><th scope="col">Inhalt</th></tr></thead><tbody><tr><td><code>pair.&lt;device&gt;</code></td><td>iPhone</td><td><code>{&quot;dev&quot;,&quot;name&quot;,&quot;pem&quot;}</code>: der zu koppelnde öffentliche Schlüssel; den Fingerabdruck berechnet der Mac selbst</td></tr><tr><td><code>pair.faceid.&lt;device&gt;</code></td><td>iPhone</td><td>dasselbe mit <code>&quot;kind&quot;:&quot;faceid&quot;</code>: der zweite Schlüssel, für <code>live</code> und <code>shell</code></td></tr><tr><td><code>cmd.&lt;uuid&gt;</code></td><td>iPhone</td><td>der Umschlag <code>{c, s}</code></td></tr><tr><td><code>ack.&lt;uuid&gt;</code></td><td>Mac</td><td>das Ergebnis von <code>deploys remote exec --json</code> (zuerst <code>{&quot;state&quot;:&quot;accepted&quot;}</code>)</td></tr><tr><td><code>remote.state</code></td><td>Mac</td><td><code>{v, at, classes, faceid}</code> alle zwei Minuten: „Mac zuletzt gesehen“ und die iPhones, deren zweiter Schlüssel gekoppelt ist</td></tr><tr><td><code>seen.&lt;macId&gt;.&lt;device&gt;</code></td><td>iPhone</td><td><code>{at, keys, name}</code>, einmal je neu gelesenem Schlüsselsatz (ohne Kopplung), bleibt bis die Verbindung ausgeschaltet wird: Einstellungen → iPhone auf dem Mac sagt, ob sie ankamen</td></tr></tbody></table></div>
+<p><code>deploys remote exec</code> endet mit 0, sobald es ein Ergebnis ausgegeben hat; alles Weitere sagt der Zustand im JSON. Items, die älter als ein Tag sind, werden entfernt.</p>
+<h3 id="auf-dem-iphone">Auf dem iPhone<a class="anchor" href="#auf-dem-iphone" aria-label="Link zum Abschnitt: Auf dem iPhone">#</a></h3>
+<p>Einstellungen → Mac-Fernsteuerung: „Mit dem Mac koppeln“ schreibt <code>pair.&lt;device&gt;</code> und zeigt den Fingerabdruck; der Mac zeigt denselben. „Verbindung testen“ sendet <code>status</code>. Der Signaturschlüssel entsteht in der Secure Enclave (im Simulator, der keine hat, ein Software-Schlüssel) und verlässt das Gerät nie; Face ID wird in der App verlangt, bevor ein Befehl der Klasse session, ops oder live signiert wird. Jeder Befehl wird als gesendet, angenommen, erledigt, fehlgeschlagen oder abgelehnt (mit Grund) angezeigt; eine Antwort wird auf dem iPhone noch einmal maskiert und lässt sich durchsuchen, kopieren und teilen. „Mac zuletzt gesehen“ kommt aus <code>remote.state</code>. Sessions: Liste laden, eine Zeile wischen, um ihr zu schreiben oder sie zu stoppen.</p>
+<h2 id="klassen">Klassen<a class="anchor" href="#klassen" aria-label="Link zum Abschnitt: Klassen">#</a></h2>
+<p>Jede ist am Mac ein- oder ausschaltbar (<code>deploys remote classes set &lt;klasse&gt; on|off</code>, und in den Einstellungen der Mac-App).</p>
+<div class="tablewrap" role="region" aria-label="Tabelle: Klassen" tabindex="0"><table><thead><tr><th scope="col">Klasse</th><th scope="col">Standard</th><th scope="col">Was</th></tr></thead><tbody><tr><td><code>read</code></td><td>an</td><td><code>status</code>, <code>list</code>, <code>changed</code>, <code>prs</code>, <code>speed.status</code>, <code>freeze.status</code>, <code>phone-feed</code>, <code>jobs</code>, <code>deploy-at.list</code> (geplante Deploys), <code>schedule.check</code> (der Morgen-Deploy: nächster Lauf, wartende PRs je Projekt und wie viele bis <code>minPRs</code> fehlen), <code>dispatch.status</code> (deine Aufgaben im Verteiler mit Zustand, die 30 neuesten), <code>dispatch.waiting</code> (die noch nicht vergebenen Aufgaben und warum), <code>claude.accounts</code> (je Claude-Konto Wochenverbrauch, nächstes frisches Kontingent und laufende Sitzungen; keine Adresse), <code>claude.forecast</code> (ob das Konto der Desktop-App vor dem Reset aufgebraucht ist), <code>vercel.budget</code> (Vercels eigenes Ausgabenbudget), <code>approvals</code> (die Claude-Code-Sitzungen, die auf deine Freigabe oder Antwort warten: Ordner und Minuten, nur zur Anzeige; vom Telefon wird nichts freigegeben), <code>dispatch.status</code> (deine Aufgaben im Verteiler mit Zustand, die 30 neuesten), <code>dispatch.waiting</code> (die noch nicht vergebenen Aufgaben und warum); Fehlersuche: <code>doctor</code>, <code>perf.status</code>, <code>failing</code>, <code>sim.status</code>, <code>local-sessions</code>, <code>remote.journal</code>, <code>why</code>, <code>explain</code>, <code>error-kind</code>, <code>logs</code> (50, 100 oder 200 Zeilen) und <code>diagnose</code>, das Paket der harmlosen Abfragen in einer maskierten Antwort (24000 Zeichen)</td></tr><tr><td><code>session</code></td><td>an</td><td><code>schedule.skiptoday</code> (der Computer startet an seinem heutigen Tag keinen geplanten Deploy mehr), <code>session.list</code>, <code>session.show</code>, <code>snippets.list</code>, <code>session.send</code> (Text über stdin), <code>questions</code> (die offenen Fragen deiner Sessions, die 12 ältesten), <code>questions.answer &lt;id&gt; &lt;Text&gt;</code> (die Antwort auf eine, Text über stdin), <code>session.stop</code>, <code>task.add &lt;Projekt&gt; &lt;Text&gt;</code> (eine Aufgabe in die Warteschlange von <code>deploys dispatch</code>; sie geht mit dem nächsten Tick raus), <code>dispatch.show &lt;Session&gt;</code> (eine Session des Verteilers mit ihren Aufgaben und Pull Requests), <code>dispatch.start &lt;Projekt&gt; &lt;Text&gt;</code> (startet Claude-Sessions, eine Aufgabe je Zeile, Text über stdin), <code>talk.open &lt;Schlüssel&gt;</code>, <code>talk.close</code> (siehe Sprechen), <code>claude.list</code> (die Cloud-Sessions mit Zustand und PRs, die ersten 40), <code>claude.archive &lt;id&gt;</code> (eine archivieren; nichts wird gelöscht). Ab hier verlangt das iPhone Face ID.</td></tr><tr><td><code>ops</code></td><td>an</td><td><code>prs.run</code>, <code>speed.on</code>, <code>speed.off</code>, <code>sim.test</code>, <code>feed.refresh</code> (Phone-Feed jetzt schreiben), <code>control.abort</code> (hängenden Test einer Session beenden), <code>autofix.dismiss</code>, <code>deploy-at.cancel</code> (einen geplanten Deploy zurücknehmen; nichts startet), <code>schedule.skip</code> (der tägliche Deploy startet heute nichts, der Job bleibt an), <code>todo.add &lt;text&gt;</code> (ein neuer Punkt auf deiner Liste), <code>todo.tick</code> (einen Punkt deiner Liste abhaken), <code>jobs.set</code> (nur prs, prs-cloud, autofix, autofix-persist, guard, loadguard, tasks, nightly, morning, evening)</td></tr><tr><td><code>live</code></td><td><strong>aus</strong></td><td><code>deploy &lt;projekt&gt; &lt;sha&gt;</code>, <code>rollback &lt;projekt&gt; &lt;id&gt;</code></td></tr><tr><td><code>shell</code></td><td><strong>aus</strong></td><td><code>shell.run &lt;Befehl&gt;</code>: ein beliebiger Befehl, als du, im Home-Ordner, höchstens 60 Sekunden, ohne Eingabe, Ausgabe schon beim Lesen bei 8000 Zeichen gekürzt (so füllt <code>yes</code> nichts) und maskiert; beim Zeitlimit endet die ganze Prozessgruppe, Kindprozesse eingeschlossen; jeder Befehl steht mit Text im Journal. Nur bewusst am Mac einzuschalten (<code>deploys remote classes set shell on --yes</code>, Warnung in der App). Das iPhone verlangt für jeden Face ID. Ein Befehl, der autoship oder <code>speed set deploy</code> nennt, wird abgelehnt, nachdem die Zeile so aufgelöst ist, wie die Shell sie liest (<code>auto&#x27;&#x27;ship</code>, <code>&quot;auto&quot;ship</code>, <code>auto\ship</code> und <code>AUTOSHIP</code> sind alle autoship). Ebenso eine Zeile, die Wörter erst beim Laufen baut (<code>eval</code>, <code>source</code>, <code>xargs</code>, ein Decoder wie <code>base64 -d</code>, eine Shell, die aus einer Pipe oder mit <code>-c</code> liest, Escapes wie <code>$&#x27;\x61&#x27;</code>, Klammerlisten, <code>${…}</code>-Operationen, eine an Buchstaben geklebte Ersetzung), und ein <code>deploys</code>-Befehl mit <code>$</code>, Backtick oder Platzhalter. Weiter eine Best-Effort-Regel, keine Mauer: ein freier Befehl hat deine Rechte, und zwei Befehle nacheinander (erst ein Skript schreiben, dann ausführen) kommen an jeder Prüfung einer einzelnen Zeile vorbei.</td></tr></tbody></table></div>
+<p><strong>Eine Session fragt:</strong> Die iPhone-App zeigt je neuer offener Frage eine Mitteilung (aus dem Feed des Macs, beim
+Aktualisieren im Hintergrund; Mitteilungen an). Sie nennt kein Projekt und zeigt keine Frage. Antippen öffnet die
+Fragen; „Antworten“ in der Mitteilung nimmt einen kurzen Text und sendet ihn als <code>questions.answer</code>, bei entsperrtem
+iPhone und mit Face ID wie in der App.</p>
+<p><strong>Ein Foto an eine Session:</strong> in „Sessions auf dem Mac“ eine Zeile wischen → Foto: Foto oder Screenshot wählen oder
+aufnehmen. Das iPhone macht es sehr klein (6 KB; kleine Schrift ist womöglich nicht lesbar), legt es mit <code>file.put</code> in
+einen freigegebenen Ordner (Klasse <code>files</code> an, <code>deploys mac folders add photos &lt;Ordner&gt;</code>) und schickt, sobald der Mac es
+bestätigt, deinen Text und den Pfad mit <code>session.send</code>. Face ID wird für beides gefragt.</p>
+<p>| <code>mac</code> | <strong>aus</strong> | <code>app.list</code>, <code>app.open\|front\|quit &lt;App&gt;</code>, <code>volume.set &lt;0-100&gt;</code>, <code>brightness.set &lt;0-100&gt;</code> (braucht <code>brew install brightness</code>), <code>dnd.set on\|off</code> (startet die Kurzbefehle „Deploy Center DND on“ / „Deploy Center DND off“, die du anlegst), <code>awake.set on\|off</code> (caffeinate, höchstens 8 Stunden), <code>awake.status</code>. Jedes wird zu <code>deploys mac …</code>, ein fester Befehl; der App-Name ist ein Argument (Buchstaben, Ziffern, Leerzeichen, <code>. _ + &amp; -</code>). |</p>
+<p>| <code>power</code> | <strong>aus</strong> | <code>mac.lock</code> (Display aus; sperrt sofort, wenn macOS das Passwort sofort verlangt), <code>mac.sleep</code>, <code>mac.restart</code>, <code>mac.shutdown</code>. Das iPhone fragt „Das jetzt am Mac tun?“ und dann Face ID. Neustart und Ausschalten kann eine App aufhalten, die zum Sichern fragt. |</p>
+<p>| <code>mac</code> (mehr) | <strong>aus</strong> | <code>clip.get</code>, <code>clip.set &lt;Text&gt;</code> (2000 Zeichen), <code>sys.stats</code> (CPU, RAM, Swap, Platte, Akku, Top-Prozesse), <code>proc.kill &lt;pid&gt;</code> (nur eigene Prozesse, ab Id 100), <code>shortcut.list</code>, <code>shortcut.run &lt;Kurzbefehl&gt;</code> (nur Kurzbefehle auf deiner Liste: <code>deploys mac shortcuts add &lt;Name&gt;</code>). |</p>
+<p>| <code>files</code> | <strong>aus</strong> | <code>file.find &lt;Name&gt;</code>, <code>file.get &lt;Ordner/Pfad&gt;</code>, <code>file.put &lt;Ordner/Pfad&gt; &lt;base64&gt;</code> in den Ordnern, die du freigibst (<code>deploys mac folders add &lt;Name&gt; &lt;Ordner&gt;</code>; zuerst keiner). Kein <code>..</code>, kein Link aus dem Ordner, nie überschreiben. Der Kanal trägt Text: eine Datei bis 12 KB kommt aufs iPhone, bis 6 KB auf den Mac. Größere Dateien: ⏭, sie brauchen einen zweiten Transport. <code>video.export &lt;Schnitt&gt;</code>: exportiert einen der letzten Videoschnitte des Mac; siehe unten. |</p>
+<p>| <code>screen</code> (mehr) | <strong>aus</strong> | <code>screenshot</code>: ein kleines JPEG (bis 16 KB) vom Bildschirm; braucht Bildschirmaufnahme für Deploy Center. |</p>
+<p>| <code>panic</code> | <strong>an</strong> | <code>panic</code>: Display sperren, alle Claude-Sessions bitten zu stoppen, alle Klassen aus außer <code>read</code> und <code>panic</code>. Das iPhone fragt vorher, dann Face ID. Die Klassen schaltest du am Mac wieder ein. |</p>
+<p>Ein <code>live</code>-Befehl trägt <code>pin: {project, sha}</code> (beim Rollback ist die sha die Deploy-ID), das seinen Argumenten entsprechen muss.
+Der Mac fragt noch einmal selbst, ohne dem iPhone zu trauen: ist das Deploy-Fenster offen (<code>deploys freeze status</code>), und sehen die
+wartenden Zeilen nach einem Geheimnis aus (<code>deploys secrets</code>). Eine Abweichung lehnt den Befehl ab.</p>
+<p>Nie über den Kanal, was auch gesendet wird: <code>speed set deploy on</code>, <code>autoship on</code>, <code>readonly off</code>, ein freier <code>deploys</code>-Befehl.
+Es sind keine Verben. <code>deploys remote verbs</code> listet jedes Verb mit Klasse und Argumenten.</p>
+<h2 id="was-läuft">Was läuft<a class="anchor" href="#was-läuft" aria-label="Link zum Abschnitt: Was läuft">#</a></h2>
+<p>Ein fester argv für <code>deploys</code>, keine Shell (<code>status</code> ist <code>deploys status --json --no-github</code>). Der Text einer Nachricht geht über
+stdin. Jeder Befehl hinterlässt eine Zeile in <code>&lt;config&gt;/remote/journal.jsonl</code> (Zeit, ID, Gerät, Verb, Stand, Grund; kein Text).
+Der Beobachtermodus (<code>deploys readonly on</code>) gilt weiter: der Kindbefehl lehnt ab.</p>
+<p><code>deploys remote exec --json</code> antwortet <code>{id, state, reason, exit, argv, output}</code>, <code>state</code> ist <code>done</code>, <code>failed</code>, <code>rejected</code> oder
+<code>dry-run</code> (<code>--dry-run</code> prüft und führt nichts aus und verbraucht kein <code>seq</code>). Die Ausgabe ist maskiert und bei 4000 Zeichen gekürzt.</p>
+<p>Das iPhone zeigt jeden Befehl als gesendet, angenommen, erledigt oder abgelehnt (mit Grund) und wann der Mac zuletzt gesehen wurde.</p>
+<h2 id="sprechen">Sprechen<a class="anchor" href="#sprechen" aria-label="Link zum Abschnitt: Sprechen">#</a></h2>
+<p>Einstellungen → Mac fernsteuern → <strong>Sprechen</strong> am iPhone: einstecken, Kopfhörer auf. Die Play-Taste nimmt auf, der Chat von Deploy
+Center am Mac antwortet, und das iPhone liest die Antwort und jede Mitteilung des Macs vor. Der Mac muss wach sein, mit
+offenem Deploy Center.</p>
+<p>Der gekoppelte Schlüssel kann bei gesperrtem iPhone nicht signieren. Deshalb nennt <code>talk.open</code> (damit signiert, nach Face ID,
+Klasse <code>session</code>) dem Mac die öffentliche Hälfte eines zweiten Schlüssels, der nur für diese Sitzung entsteht und im Speicher des iPhones bleibt.
+Gesagtes reist als <code>say.&lt;uuid&gt;</code>: <code>{&quot;c&quot;,&quot;s&quot;}</code> wie ein Befehl, mit <code>c</code> = <code>{&quot;at&quot;,&quot;lang&quot;,&quot;n&quot;,&quot;session&quot;,&quot;text&quot;}</code>, signiert mit diesem Schlüssel. Der
+Mac nimmt es nur für die offene Sitzung an, mit <code>n</code> über dem letzten und höchstens 5 Minuten alt, und löscht es. Antworten und Neues
+sind die letzten 20 Zeilen eines Eintrags, <code>talk.feed</code>. Eine Sitzung endet nach 6 Stunden, wenn die Mac-App endet, wenn das iPhone entkoppelt
+wird und wenn die Klasse <code>session</code> ausgeschaltet wird. Per Stimme vom iPhone geht nichts live: Das braucht den signierten Befehl <code>deploy</code> mit seinem Pin.</p>
+<p>Das Mikrofon bleibt während der Sitzung offen, weil iOS keiner App erlaubt, im Hintergrund eine Aufnahme zu beginnen; verwendet wird nur, was
+nach einem Druck gesagt wird. iOS macht daraus auf dem Gerät Text, wo es die Sprache dort kann, sonst macht es Apple; keine Aufnahme wird aufgehoben. Mit „Meine Musik weiterspielen“ gehört die Play-Taste der Musik: Sprich dann über den Kurzbefehl „Mit Claude sprechen“.</p>
+<h2 id="videos-vom-mac">Videos vom Mac<a class="anchor" href="#videos-vom-mac" aria-label="Link zum Abschnitt: Videos vom Mac">#</a></h2>
+<p>Am Mac legt <strong>Ans iPhone …</strong> neben einem fertigen Export das Video in denselben Ordner, mit Titel und Hashtags als
+Textdatei daneben; das iPhone zeigt den Text unter Videos zum Kopieren und Teilen.</p>
+<p>Einstellungen → Mac fernsteuern → <strong>Videos</strong> am iPhone zeigt die letzten Videoschnitte des Mac (bis zu zwölf, mit Ordnernamen)
+mit einem Knopf <strong>Exportieren</strong>. Das braucht die Klasse <code>files</code>; ist sie aus, nennt der Mac dem iPhone keine Namen. Der Befehl
+trägt eine Kennung, nie einen Pfad, und nur ein zuletzt geöffneter Schnitt lässt sich exportieren. Der Mac schreibt den zuletzt
+gesicherten Stand in der dort gewählten Qualität und legt das fertige Video in iCloud Drive in den Ordner <code>Deploy Center</code>, mit
+Datum im Namen; überschrieben wird nichts. <strong>Dateien öffnen</strong> am iPhone führt dorthin. Das Video geht in deine eigene iCloud und
+zählt zu deren Speicher; lösche es dort, wenn du fertig bist. Deploy Center muss am Mac offen und iCloud Drive eingeschaltet
+sein. macOS fragt am Mac eventuell einmal, ob Deploy Center iCloud Drive nutzen darf; bis du es erlaubst, schlägt der Export fehl.</p>
+<h2 id="siri-mac-aufwecken-widgets-watch">Siri, Mac aufwecken, Widgets, Watch<a class="anchor" href="#siri-mac-aufwecken-widgets-watch" aria-label="Link zum Abschnitt: Siri, Mac aufwecken, Widgets, Watch">#</a></h2>
+<ul><li><strong>Siri und Kurzbefehle</strong> (<code>ios/App/RemoteIntents.swift</code>): „Wie geht es dem Computer in Deploy Center“ (<code>perf.status</code>, ein Lesen), „Alle Sessions stoppen in Deploy Center“ (<code>session.stopall</code>, Klasse session, Face ID) und „Sperre den Computer mit Deploy Center“ (<code>mac.lock</code>, Klasse power, Face ID). Jeder wartet bis zu 24 Sekunden auf den Mac und sagt die Antwort; ist die Klasse am Mac aus, sagt er das. Nichts deployt.</li><li><strong>Wake-on-LAN</strong>: Die Mac-App legt die Adresse der Netzwerkkarte und die Broadcast-Adresse des Netzes (<code>deploys mac wolinfo</code>) in <code>remote.state</code>; der Knopf „Mac aufwecken“ am iPhone schickt das Magic Packet (UDP, Port 9 und 7) an diese Broadcast-Adresse. Es klappt im selben Netz, wenn am Mac „Bei Netzwerkzugriff aufwecken“ an ist. Allein über Tailscale lässt sich ein schlafender Mac nicht wecken: ein schlafender Mac hat kein Tailscale. Das iPhone meldet „Gesendet“ oder zeigt den Fehler des Systems. iOS erlaubt einen Broadcast nur Apps mit Apples Multicast-Recht (<code>com.apple.developer.networking.multicast</code>, bei Apple zu beantragen); das Projekt hat es nicht, darum wird der Knopf nicht gezeigt (<code>RemoteWake.permitted</code>; zusammen mit dem Entitlement einschalten, sobald Apple es erteilt hat). Nicht echt gelaufen (es braucht einen schlafenden Mac).</li><li><strong>Widgets und Live-Aktivität</strong>: Die Build-Widgets und die Live-Aktivität eines laufenden Builds gibt es schon (<code>DeployCenterWidgets</code>, <code>Common/DeployActivity.swift</code>). ⏭ Eine Live-Aktivität für eine laufende Claude-<em>Session</em>: Eine Live-Aktivität wird nur von der App im Vordergrund oder per Push aktualisiert, und dieser Kanal hat bewusst keinen Push-Server (nichts außerhalb von iCloud). Die Session-Liste und die Antworten bleiben im Remote-Bildschirm.</li><li><strong>Apple Watch</strong>: ⏭ Eine Watch-App ist ein zweites App-Target mit eigener Signierung und Provisionierung; ohne Watch lässt sie sich hier weder bauen noch prüfen. Der Notstopp geht vom iPhone (Befehl <code>panic</code> und der Siri-Satz, den auch Siri auf der Watch an die Kurzbefehle des iPhones weitergibt).</li></ul>
+<h2 id="was-hier-nicht-getestet-ist">Was hier nicht getestet ist<a class="anchor" href="#was-hier-nicht-getestet-ist" aria-label="Link zum Abschnitt: Was hier nicht getestet ist">#</a></h2>
+<p>Die Übergabe über iCloud zwischen echtem Mac und echtem iPhone lässt sich ohne beide nicht testen. Die Tests decken die Mac-Seite
+mit Fake-Schlüsseln und einem Ersatz für <code>deploys</code> ab.</p>
+<h2 id="stand-und-übergabe-für-die-nächste-session">Stand und Übergabe (für die nächste Session)<a class="anchor" href="#stand-und-übergabe-für-die-nächste-session" aria-label="Link zum Abschnitt: Stand und Übergabe (für die nächste Session)">#</a></h2>
+<p>Fertig: Pakete 1 bis 6 und 8 (CLI, Swift-Format mit Testvektoren, Mac-App-Postfach mit Kopplung und Schaltern, iPhone-Schlüssel, Kopplung,
+Ausgang, Fehlersuche, <code>ops</code>, <code>live</code> mit Pin, Befehlsliste, Klasse <code>shell</code> mit Terminal) und Paket 7 (Mac-Bildschirm am iPhone).</p>
+<p>Offen:</p>
+<ul><li><strong>Paket 7, der Mac-Bildschirm am iPhone</strong>: gebaut (<code>shared/ScreenLink.swift</code>, <code>app/RemoteScreen.swift</code>, <code>ios/App/RemoteScreenView.swift</code>, die Klassen <code>screen</code> und <code>control</code>), siehe „So funktioniert der Bildschirm“ unten. Nie echt gelaufen: braucht Bildschirmaufnahme (und zum Steuern Bedienungshilfen) für Deploy Center, ein echtes iPhone im gleichen Netz oder Tailscale und die installierte Mac-App. Bilder sind JPEG mit 5 pro Sekunde, höchstens 1280 breit; H.264 ist ein möglicher späterer Schritt.</li><li>Nie im Simulator oder auf einem Gerät angesehen: die iPhone-Bildschirme (Einstellungen → Mac-Fernsteuerung). <code>deploys sim ensure</code> ausführen, den Klon <code>xcrun simctl clone &quot;Deploy Center iPhone&quot; &quot;Deploy Center iPhone R&quot;</code> und <code>ios/build.sh --run</code>.</li><li>Nie über einen echten iCloud-Schlüsselbund zwischen Mac und iPhone probiert: Die erste echte Kopplung zeigt vielleicht Probleme bei Item-Größen, Verzögerung oder Zugriffsgruppe; Journal (<code>deploys remote journal</code>) und Ausgang des iPhones zeigen, was ankam.</li><li>Die Deploy-Center-App vom iPhone aus neu zu starten hat noch kein CLI-Verb (die Mac-App müsste es selbst tun).</li><li>Face ID vor einem Befehl ist eine Regel des iPhones: Der Mac kann sie nicht prüfen. Nur der zweite Schlüssel (Koppeln, Schritt 4)
+ist durch die Secure Enclave an Face ID oder Gerätecode gebunden, der erste nicht. Nie auf einem Gerät ausprobiert.</li></ul>
+<p>Bleibt: kein Verb für <code>speed set deploy on</code> oder <code>autoship on</code>; <code>live</code> und <code>shell</code> standardmäßig aus; der öffentliche Schlüssel verlässt den Mac nie; kein Geheimnis in Befehl oder Antwort. Jedes neue Verb gehört zusammen in <code>rm_verb_info</code>, <code>rm_argv</code>, <code>RemoteVerb.all</code>, die Wörter in <code>ios/App/RemoteCommandsView.swift</code> und die Verben-Fixture, mit einem Test.</p>
+<h3 id="vom-nutzer-gewünscht-ein-bereich-fehlersuche-auf-dem-iphone-pakete-46">Vom Nutzer gewünscht: ein Bereich „Fehlersuche“ auf dem iPhone (Pakete 4–6)<a class="anchor" href="#vom-nutzer-gewünscht-ein-bereich-fehlersuche-auf-dem-iphone-pakete-46" aria-label="Link zum Abschnitt: Vom Nutzer gewünscht: ein Bereich „Fehlersuche“ auf dem iPhone (Pakete 4–6)">#</a></h3>
+<p>Feste, harmlose Verben, kein freier Shell-Befehl. Ausgabe gekürzt und maskiert (<code>err_mask</code>), auf dem iPhone durchsuchbar, kopierbar und teilbar (maskiert).</p>
+<ul><li>Klasse <code>read</code>: <code>deploys doctor</code>, <code>perf status</code>, <code>failing</code>, <code>why &lt;project&gt;</code>, <code>why-not-live &lt;project&gt;</code>, <code>explain</code> / <code>error-kind</code>, <code>logs &lt;project&gt;</code> (letzte N Zeilen, N auf wenige Größen festgelegt), <code>status</code>, <code>sim status</code>, <code>local-sessions</code>, <code>control list</code>, die letzten Zeilen eines Session-Logs und der Zustand der Mac-App und dieses Kanals (letzte Abfrage, letzter Fehler, das Journal der letzten Befehle).</li><li>Klasse <code>ops</code>: die Deploy-Center-App neu starten, einen hängenden Test beenden (<code>control abort</code>), <code>sim test</code>, den Phone-Feed jetzt schreiben.</li><li>Ein Notfallknopf, „Diagnosepaket“: ein Verb, das die Lese-Punkte oben in eine maskierte Antwort sammelt.</li></ul>
+<p>Jedes neue Verb gehört zusammen in <code>rm_verb_info</code>, <code>rm_argv</code>, <code>RemoteVerb.all</code> und die Verben-Fixture, mit einem Test.</p>
+<h3 id="so-funktioniert-der-bildschirm-paket-7">So funktioniert der Bildschirm (Paket 7)<a class="anchor" href="#so-funktioniert-der-bildschirm-paket-7" aria-label="Link zum Abschnitt: So funktioniert der Bildschirm (Paket 7)">#</a></h3>
+<ol><li>Die Klassen <code>screen</code> (und <code>control</code>) sind am Mac standardmäßig aus. <code>screen.open</code> (signiert, Face ID am iPhone) führt <code>deploys remote screen grant</code> aus, das nur eine Anfrage schreibt, die 60 Sekunden gilt (<code>remote/screen.json</code>: Gerät, Steuerung ja oder nein). Die CLI lauscht auf nichts.</li><li>Die Mac-App sieht den angenommenen Befehl, prüft die Anfrage und öffnet einen <code>NWListener</code> nur mit TLS 1.3 und einem Zertifikat für diese Sitzung (ein Tag, Schlüssel nie aufbewahrt). Sie schreibt <code>screen.info</code> in den Kanal: Adressen des eigenen Netzes, Port, Fingerabdruck des Zertifikats, ein Einmal-Token, 60 Sekunden. Adressen außerhalb des eigenen Netzes oder von Tailscale (100.64.0.0/10) werden nie angeboten; eine Gegenstelle von außen wird beim Verbinden abgewiesen.</li><li>Das iPhone verbindet sich und vertraut genau diesem Fingerabdruck (keine CA). Der Mac sendet 16 Zufallsbytes; das iPhone signiert <code>token + challenge + fingerprint</code> mit seinem Secure-Enclave-Schlüssel; der Mac prüft das gegen den gespeicherten öffentlichen Schlüssel. Das Token gilt einmal. Solange sich eine Verbindung nicht angemeldet hat, belegt sie keinen Platz: Jede bekommt eine eigene Challenge und 15 Sekunden (höchstens 4 warten gleichzeitig), darf eine Anmeldenachricht und sonst nichts senden, und eine falsche Nachricht, eine schlechte Antwort oder Schweigen schließt nur diese Verbindung, nie die Sitzung. Jemand anderes im selben Netz kann weder die Sitzung beenden noch den Platz des iPhones einnehmen. Meldet sich in 75 Sekunden kein iPhone an, endet die Sitzung.</li><li>Danach JPEG-Bilder. Am iPhone zoomen und verschieben zwei Finger das Bild, ein Finger tippt und zieht. Tippen, Ziehen, Scrollen, eingegebener Text oder eine der Tasten Eingabe, Löschen, Esc und Tab kommt nur zurück, wenn <code>control</code> an ist und die Bedienungshilfen erlaubt sind; Positionen sind Bruchteile des Bildschirms, Text wird bei 200 Zeichen gekürzt.</li><li>Die Menüleiste zeigt „iPhone sieht zu“ mit „Jetzt trennen“. Eine Sitzung endet nach 30 Minuten, wenn das iPhone weg ist oder entfernt wird, oder mit <code>deploys remote screen revoke</code>. Jeder Start und jedes Ende ist eine Journalzeile (<code>screen: ...</code>).</li></ol>
+<h3 id="spätere-pakete-vom-nutzer-gewünscht-nach-6-je-ein-pull-request">Spätere Pakete, vom Nutzer gewünscht (nach 6, je ein Pull Request)<a class="anchor" href="#spätere-pakete-vom-nutzer-gewünscht-nach-6-je-ein-pull-request" aria-label="Link zum Abschnitt: Spätere Pakete, vom Nutzer gewünscht (nach 6, je ein Pull Request)">#</a></h3>
+<ol start="7"><li><strong>Mac-Bildschirm am iPhone.</strong> Die Mac-App überträgt den Bildschirm (ScreenCaptureKit, H.264 oder MJPEG, adaptiv) über einen kleinen Listener (Network.framework). Sicherheitsmodell: nur TLS 1.3, mit einem Zertifikat, das der Mac selbst erzeugt; sein Fingerabdruck erreicht das gekoppelte iPhone über diesen Kanal (gepinnt, keine CA, kein Klartext). Zugriff nur für das gekoppelte Gerät: ein Einmal-Token je Sitzung, 60 s gültig, an den Secure-Enclave-Schlüssel des iPhones gebunden (Challenge und Response), dazu Face ID vor jedem Öffnen. Der Listener bindet nur an LAN- oder Tailscale-Schnittstellen (100.64.0.0/10), nie an eine öffentliche Adresse, und nur solange eine Sitzung angefordert ist. Unterwegs: Tailscale (WireGuard), in der App erklärt; keine Portweiterleitung, kein eigenes Relay. Adresse, Port und Token kommen über den Kanal, nicht über das Netz. Am Mac: der Schalter „Bildschirm teilen“ ist standardmäßig aus, ein Hinweis „iPhone sieht zu“ in der Menüleiste mit „Jetzt trennen“, ein Zeitlimit (zum Beispiel 30 Minuten), eine Journalzeile je Sitzung. Steuerung (Tippen = Klick, Ziehen, Tastatur, Scrollen über CGEvent) hat einen eigenen Schalter. Die Person erlaubt Bildschirmaufnahme und Bedienungshilfen am Mac. iOS braucht vielleicht <code>NSLocalNetworkUsageDescription</code> und eine Ausnahme für private Adressen in <code>ios/Tests/check-hosts.py</code>, mit Begründung.</li><li><strong>Klasse <code>shell</code></strong> (freie Befehle): standardmäßig aus, bewusst am Mac eingeschaltet, Face ID für jeden Befehl, als der Benutzer mit Zeitlimit ausgeführt, Ausgabe durch LogMask, jeder Befehl im Journal; ein einfaches Terminal mit Verlauf auf dem iPhone. Das ist die einzige Klasse ohne festen argv: Sie braucht eine eigene Prüfung, bevor sie gebaut wird.</li></ol>
+<p>Was auch hinzukommt: <code>speed set deploy on</code> und <code>autoship on</code> sind nie fernsteuerbar (eine feste Regel des Nutzers).</p>
+</div>
+</main>
+</div>
+<footer><div class="bar">
+  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> </span>
+  <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
+</div></footer>
+<script src="/docs/assets/docs.js?v=0c0f115a09" defer></script>
+</body>
+</html>

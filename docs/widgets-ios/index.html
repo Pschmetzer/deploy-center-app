@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YJrc1vPmfvT9VNg2a2pwLmfM4jtl/dF7Vg+tgK970bs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Widgets and the iOS app: the decisions · Deploy Center docs</title>
+<meta name="description" content="The Mac widgets and the iPhone and iPad app: where they get their data, what they show and how to build them.">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/docs/widgets-ios/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/docs/widgets-ios/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/docs/widgets-ios/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/docs/widgets-ios/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:title" content="Widgets and the iOS app: the decisions">
+<meta property="og:description" content="The Mac widgets and the iPhone and iPad app: where they get their data, what they show and how to build them.">
+<meta property="og:url" content="https://deploycenter.app/docs/widgets-ios/">
+<meta property="og:image" content="https://deploycenter.app/img/og-docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center docs: the app, the CLI and every host.">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-11-10">
+<meta property="article:modified_time" content="2026-12-30">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Widgets and the iOS app: the decisions">
+<meta name="twitter:description" content="The Mac widgets and the iPhone and iPad app: where they get their data, what they show and how to build them.">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-docs.png">
+<meta name="twitter:image:alt" content="Deploy Center docs: the app, the CLI and every host.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.xml">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Widgets and the iOS app: the decisions", "name": "Widgets and the iOS app: the decisions", "description": "The Mac widgets and the iPhone and iPad app: where they get their data, what they show and how to build them.", "url": "https://deploycenter.app/docs/widgets-ios/", "mainEntityOfPage": "https://deploycenter.app/docs/widgets-ios/", "inLanguage": "en", "datePublished": "2026-11-10", "dateModified": "2026-12-30", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://deploycenter.app/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://deploycenter.app/docs/"}, {"@type": "ListItem", "position": 3, "name": "Widgets and iPhone app", "item": "https://deploycenter.app/docs/widgets-ios/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="/"><img src="/img/icon-64.png" alt="" width="26" height="26">Deploy Center</a>
+  <a class="section" href="/docs/">Docs</a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Search the docs</label>
+    <input id="q" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-controls="results">
+    <div class="sr" id="rstatus" role="status" aria-live="polite"></div>
+    <kbd>/</kbd>
+    <ul id="results" hidden></ul>
+  </div>
+  <a class="nav" href="/guides/">Guides</a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <button class="theme" type="button" aria-label="Switch to light mode" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Download</a>
+</div></header>
+<div class="layout">
+<aside class="side"><details id="sidenav" open><summary>Docs menu</summary>
+<nav aria-label="Docs">
+<p class="group"><a href="/docs/">Docs home</a></p>
+<p class="group">Start</p><ul>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/howto/">How to, by task</a></li>
+<li><a href="/docs/safe-start/">Try it safely</a></li>
+<li><a href="/docs/first-start/">First start</a></li>
+<li><a href="/docs/install-cli/">Install the CLI</a></li>
+<li><a href="/docs/cli/">CLI reference</a></li>
+<li><a href="/docs/cheat-sheet/">Cheat sheet</a></li>
+<li><a href="/docs/migrating/">Moving from auto-deploy</a></li>
+</ul>
+<p class="group">Using it</p><ul>
+<li><a href="/docs/deploy-from-app/">Deploying from the app</a></li>
+<li><a href="/docs/journal/">The deploy journal</a></li>
+<li><a href="/docs/search/">Search and saved searches</a></li>
+<li><a href="/docs/auto-deploy/">Auto-deploy off and on</a></li>
+<li><a href="/docs/autofix/">Autofix</a></li>
+<li><a href="/docs/state/">Project memory</a></li>
+<li><a href="/docs/worklog/">Worklog of a pull request</a></li>
+<li><a href="/docs/tasks/">Tasks</a></li>
+<li><a href="/docs/daily-ideas/">Daily ideas</a></li>
+<li><a href="/docs/scan/">Bug scan and security check</a></li>
+<li><a href="/docs/ads/">Ads</a></li>
+<li><a href="/docs/live-errors/">Live errors</a></li>
+<li><a href="/docs/iphone/">The iPhone app</a></li>
+<li><a href="/docs/remote/">Control the Mac from the iPhone</a></li>
+<li><a href="/docs/widgets-ios/" aria-current="page">Widgets and iPhone app</a></li>
+<li><a href="/docs/safe-deploy/">Safe deploys</a></li>
+<li><a href="/docs/guard/">Auto-deploy guard</a></li>
+<li><a href="/docs/test-logins/">Test logins</a></li>
+<li><a href="/docs/perf/">Performance guard</a></li>
+<li><a href="/docs/video-editor/">Video editor</a></li>
+<li><a href="/docs/local-sessions/">Local session counter</a></li>
+<li><a href="/docs/claude-watch/">Watching Claude Code sessions</a></li>
+<li><a href="/docs/watchdog/">Watchdog</a></li>
+<li><a href="/docs/prs/">Pull request upkeep</a></li>
+<li><a href="/docs/extras/">Extra commands</a></li>
+<li><a href="/docs/repos/">Repo upkeep</a></li>
+<li><a href="/docs/savings/">Savings: simulate and ledger</a></li>
+<li><a href="/docs/team/">Team mode</a></li>
+<li><a href="/docs/change-management/">Change management</a></li>
+<li><a href="/docs/keys/">Keys and tokens</a></li>
+<li><a href="/docs/enterprise/">Deploy Center in a company</a></li>
+<li><a href="/docs/policy/">Policy: why a deploy goes ahead</a></li>
+<li><a href="/docs/claude/">Claude in the app</a></li>
+<li><a href="/docs/chat/">Chat in the app</a></li>
+<li><a href="/docs/claude-code/">Claude Code</a></li>
+<li><a href="/docs/agent-rules/">Rules for coding agents</a></li>
+<li><a href="/docs/gitlab/">GitLab as a source</a></li>
+<li><a href="/docs/ci/">Deploy from CI</a></li>
+<li><a href="/docs/new-mac/">Set up a new Mac</a></li>
+<li><a href="/docs/uninstall/">Uninstall</a></li>
+<li><a href="/docs/upgrading/">Upgrading</a></li>
+<li><a href="/docs/recipes/">Recipes</a></li>
+<li><a href="/docs/answers/">Answers for forums</a></li>
+<li><a href="/docs/missing-guides/">Guides that are missing</a></li>
+</ul>
+<p class="group">Hosts</p><ul>
+<li><a href="/docs/deploy-hooks/">Deploy hooks (any host)</a></li>
+<li><a href="/docs/vercel/">Vercel</a></li>
+<li><a href="/docs/render/">Render</a></li>
+<li><a href="/docs/netlify/">Netlify</a></li>
+<li><a href="/docs/cloudflare-pages/">Cloudflare Pages</a></li>
+<li><a href="/docs/argo-cd/">Argo CD</a></li>
+<li><a href="/docs/cloudflare-workers/">Cloudflare Workers</a></li>
+<li><a href="/docs/aws-amplify/">AWS Amplify</a></li>
+<li><a href="/docs/digitalocean/">DigitalOcean App Platform</a></li>
+<li><a href="/docs/coolify/">Coolify</a></li>
+<li><a href="/docs/hosts/">Hosts and what they can do</a></li>
+<li><a href="/docs/fly-io/">Fly.io</a></li>
+<li><a href="/docs/railway/">Railway</a></li>
+<li><a href="/docs/heroku/">Heroku</a></li>
+<li><a href="/docs/firebase-hosting/">Firebase Hosting</a></li>
+<li><a href="/docs/github-pages/">GitHub Pages</a></li>
+<li><a href="/docs/koyeb/">Koyeb</a></li>
+<li><a href="/docs/azureswa/">Azure Static Web Apps</a></li>
+<li><a href="/docs/cloudrun/">Cloud Run</a></li>
+<li><a href="/docs/northflank/">Northflank</a></li>
+<li><a href="/docs/google-cloud-build/">Google Cloud Build</a></li>
+<li><a href="/docs/sevalla/">Sevalla</a></li>
+<li><a href="/docs/dokploy/">Dokploy</a></li>
+<li><a href="/docs/scalingo/">Scalingo</a></li>
+<li><a href="/docs/clevercloud/">Clever Cloud</a></li>
+<li><a href="/docs/platformsh/">Platform.sh</a></li>
+<li><a href="/docs/deno-deploy/">Deno Deploy</a></li>
+</ul>
+<p class="group">Reference</p><ul>
+<li><a href="/docs/command-versions/">Since which version</a></li>
+<li><a href="/docs/architecture/">Architecture in ten minutes</a></li>
+<li><a href="/docs/security-model/">Security model</a></li>
+<li><a href="/docs/iphone-data/">iPhone app: data and network</a></li>
+<li><a href="/docs/privacy-enterprise/">Data protection in a company</a></li>
+<li><a href="/docs/compliance/">Compliance (SOC 2, ISO 27001)</a></li>
+<li><a href="/docs/audit/">iPhone audit log</a></li>
+<li><a href="/docs/security-questionnaire/">Security questionnaire</a></li>
+<li><a href="/docs/mdm/">Managed iPhones (MDM)</a></li>
+<li><a href="/docs/settings/">Settings with examples</a></li>
+<li><a href="/docs/numbers/">Numbers explained</a></li>
+<li><a href="/docs/glossary/">Glossary</a></li>
+<li><a href="/docs/changelog/">Changelog</a></li>
+<li><a href="/docs/faq/">FAQ</a></li>
+<li><a href="/docs/troubleshooting/">Troubleshooting</a></li>
+<li><a href="/docs/providers/">Adding a host</a></li>
+<li><a href="/docs/git-hosts/">Adding a git host</a></li>
+<li><a href="/docs/verify/">Verify a release</a></li>
+</ul>
+<p class="group">Integrations</p><ul>
+<li><a href="/docs/integrations/">Overview</a></li>
+<li><a href="/docs/integrations/action/">GitHub Action</a></li>
+<li><a href="/docs/integrations/badge/">Status badges</a></li>
+<li><a href="/docs/integrations/statuspage/">Status page</a></li>
+<li><a href="/docs/integrations/notify/">Daily summary</a></li>
+<li><a href="/docs/integrations/hooks/">pre-push hook</a></li>
+<li><a href="/docs/integrations/mcp/">MCP server</a></li>
+<li><a href="/docs/integrations/claude-code/">Claude Code plugin</a></li>
+<li><a href="/docs/integrations/digest/">Agent digest</a></li>
+<li><a href="/docs/integrations/raycast/">Raycast extension</a></li>
+<li><a href="/docs/integrations/vscode/">VS Code extension</a></li>
+<li><a href="/docs/integrations/neovim/">Neovim plugin</a></li>
+<li><a href="/docs/integrations/emacs/">Emacs package</a></li>
+<li><a href="/docs/integrations/ide/">JetBrains IDEs and Zed</a></li>
+<li><a href="/docs/integrations/fzf/">fzf picker</a></li>
+<li><a href="/docs/integrations/rofi/">rofi, wofi and dmenu</a></li>
+<li><a href="/docs/integrations/alfred/">Alfred workflow</a></li>
+<li><a href="/docs/integrations/swiftbar/">SwiftBar and xbar</a></li>
+<li><a href="/docs/integrations/prompt/">Shell prompt and tmux</a></li>
+<li><a href="/docs/integrations/streamdeck/">Stream Deck</a></li>
+<li><a href="/docs/integrations/vercel-shim/">vercel shim</a></li>
+<li><a href="/docs/integrations/docker/">Docker image</a></li>
+<li><a href="/docs/integrations/devcontainer/">Dev container feature</a></li>
+<li><a href="/docs/integrations/agent-rules/">agent-rules</a></li>
+<li><a href="/docs/integrations/backstage/">backstage</a></li>
+<li><a href="/docs/integrations/chat-command/">chat-command</a></li>
+<li><a href="/docs/integrations/discord-command/">discord-command</a></li>
+<li><a href="/docs/integrations/gh-extension/">gh-extension</a></li>
+<li><a href="/docs/integrations/hammerspoon/">hammerspoon</a></li>
+<li><a href="/docs/integrations/oh-my-zsh/">oh-my-zsh</a></li>
+<li><a href="/docs/integrations/protection-rule/">protection-rule</a></li>
+<li><a href="/docs/integrations/worker/">worker</a></li>
+</ul>
+</nav></details></aside>
+<main class="main">
+<div class="head">
+<nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li> <li><a href="/docs/">Docs</a></li> <li aria-current="page">Widgets and iPhone app</li></ol></nav>
+<h1 id="content" tabindex="-1">Widgets and the iOS app: the decisions</h1>
+<p class="meta">Last updated <time datetime="2026-12-30">December 30, 2026</time></p>
+</div>
+<details class="toc" id="toc" open><summary>On this page</summary><nav aria-label="On this page"><p class="group">On this page</p><ul><li class="l2"><a href="#decision-1-how-the-mac-widget-gets-into-the-app">Decision 1: how the Mac widget gets into the app</a></li><li class="l3"><a href="#how-the-mac-widget-gets-its-data">How the Mac widget gets its data</a></li><li class="l2"><a href="#decision-2-where-the-ios-app-gets-its-data-and-how-it-deploys">Decision 2: where the iOS app gets its data, and how it deploys</a></li><li class="l3"><a href="#notes-while-the-app-is-closed">Notes while the app is closed</a></li><li class="l3"><a href="#tokens-and-face-id">Tokens and Face ID</a></li><li class="l2"><a href="#decision-3-how-the-ios-app-is-built">Decision 3: how the iOS app is built</a></li><li class="l2"><a href="#decision-4-the-iphone-app-connects-to-the-mac-app">Decision 4: the iPhone app connects to the Mac app</a></li><li class="l3"><a href="#the-qr-code-what-it-holds-and-who-can-read-it">The QR code: what it holds and who can read it</a></li><li class="l3"><a href="#when-icloud-keychain-brings-nothing">When iCloud Keychain brings nothing</a></li><li class="l3"><a href="#what-else-the-iphone-app-does-reads-only-unless-it-says-face-id">What else the iPhone app does (reads only, unless it says Face ID)</a></li><li class="l3"><a href="#privacy-manifest-ios-114">Privacy manifest (IOS-114)</a></li><li class="l2"><a href="#what-was-verified-and-what-not">What was verified, and what not</a></li><li class="l3"><a href="#test-plan-for-real-deploys-owner-with-a-throwaway-project">Test plan for real deploys (owner, with a throwaway project)</a></li><li class="l3"><a href="#test-list-before-the-next-version">Test list before the next version</a></li><li class="l2"><a href="#steps-only-the-owner-can-do-apple-developer-account">Steps only the owner can do (Apple Developer account)</a></li></ul></nav></details>
+<div class="prose">
+
+<p>Status:</p>
+<ul><li><strong>Mac widget:</strong> builds, and is signed locally. Small, medium and large.</li><li><strong>iOS app:</strong> list, details, deploy, cancel and rollback with Face ID, background notes, widgets on the
+Home Screen (small to extra large) and the Lock Screen. Connects to the Mac app through iCloud
+Keychain or a QR code. In TestFlight; the QR code was tried on a real iPhone (see "What was verified").</li></ul>
+<p>The iPhone app and its widgets show <strong>Vercel and Render</strong> projects only; the other hosts are on the Mac and in the CLI.</p>
+<p>The Mac widget is decision 1; everything after it is about the iOS app.</p>
+<p>Steps in the owner's Apple Developer account are listed at the end and in <code>docs/APP-STORE.md</code>.</p>
+<h2 id="decision-1-how-the-mac-widget-gets-into-the-app">Decision 1: how the Mac widget gets into the app<a class="anchor" href="#decision-1-how-the-mac-widget-gets-into-the-app" aria-label="Link to section: Decision 1: how the Mac widget gets into the app">#</a></h2>
+<p><strong>Chosen: build the extension with <code>swiftc</code> in <code>build.sh</code>, opt-in with <code>--widgets</code>.</strong></p>
+<div class="tablewrap" role="region" aria-label="Table: Decision 1: how the Mac widget gets into the app" tabindex="0"><table><thead><tr><td></td><th scope="col">swiftc in build.sh (chosen)</th><th scope="col">XcodeGen for the extension</th><th scope="col">Whole Mac build as an Xcode project</th></tr></thead><tbody><tr><td>New tools</td><td>none</td><td>XcodeGen on every build Mac</td><td>none, but a <code>.xcodeproj</code></td></tr><tr><td>Plain build</td><td>unchanged, no Xcode needed</td><td>unchanged</td><td>needs Xcode; everything changes</td></tr><tr><td>Signing</td><td>in our script, visible</td><td>Xcode's automatic signing</td><td>Xcode's</td></tr><tr><td>Risk</td><td>Xcode-only steps later (App Intents metadata for configurable or interactive widgets)</td><td>a second build system</td><td>the biggest change</td></tr></tbody></table></div>
+<ul><li><code>./build.sh</code> without the flag builds what it built before. There is no <code>PlugIns</code> folder. The exception: <code>--install</code> with a
+signing identity always builds the widgets too.</li><li><code>./build.sh --widgets</code> compiles <code>widgets/*.swift</code> and <code>shared/*.swift</code> into
+<code>Contents/PlugIns/DeployCenterWidgets.appex</code>. It signs in this order:
+<ol><li>the extension, with the sandbox and the App Group;</li><li>the app, with the App Group, without <code>--deep</code>.</li></ol></li><li>A WidgetKit extension needs nothing Xcode-only:
+<ul><li><code>-application-extension</code>;</li><li>a normal <code>@main</code> (<code>LC_MAIN</code>, like Apple's own widgets);</li><li><code>CFBundlePackageType = XPC!</code>;</li><li><code>NSExtensionPointIdentifier = com.apple.widgetkit-extension</code>.</li></ul></li></ul>
+<h3 id="how-the-mac-widget-gets-its-data">How the Mac widget gets its data<a class="anchor" href="#how-the-mac-widget-gets-its-data" aria-label="Link to section: How the Mac widget gets its data">#</a></h3>
+<p>After each reload of the lists or the costs, the app writes <code>snapshot.json</code> into the App Group
+container. The file is a few KB; its format is <code>shared/DeploySnapshot.swift</code>. The app then asks
+WidgetKit to reload, and only when something changed.</p>
+<ul><li><strong>App Group:</strong> <code>&lt;TEAMID&gt;.app.deploycenter</code>. On macOS a group prefixed with the team id needs no
+provisioning profile.
+<ul><li><code>build.sh</code> takes the team id from the signing identity.</li><li>It writes the team id into the entitlements and into an Info.plist key (<code>DCAppGroup</code>).</li><li>No team id lives in the repo.</li></ul></li><li><strong>Ad hoc build</strong> (<code>DEVELOPER_ID=-</code>): there is no group, so nothing is written. The gallery preview
+shows sample numbers.</li><li><strong>Demo mode</strong> masks names and commit messages in the snapshot.</li><li><strong>A tap</strong> opens <code>deploycenter://</code>.</li><li><strong>Small widget:</strong> waiting PRs, projects, building and failed. <strong>Medium:</strong> the same, plus the top 3
+projects and the saving a month.</li></ul>
+<h2 id="decision-2-where-the-ios-app-gets-its-data-and-how-it-deploys">Decision 2: where the iOS app gets its data, and how it deploys<a class="anchor" href="#decision-2-where-the-ios-app-gets-its-data-and-how-it-deploys" aria-label="Link to section: Decision 2: where the iOS app gets its data, and how it deploys">#</a></h2>
+<p>The goal: see what waits, deploy, roll back and get notes on the go, also while the Mac sleeps.
+There is no server of ours.</p>
+<div class="tablewrap" role="region" aria-label="Table: Decision 2: where the iOS app gets its data, and how it deploys" tabindex="0"><table><thead><tr><td></td><th scope="col"><strong>A: the phone talks to the APIs (chosen)</strong></th><th scope="col">B: a command queue in iCloud, the Mac runs it</th></tr></thead><tbody><tr><td>Works with the Mac asleep or off</td><td>yes</td><td>no, waits for the Mac</td></tr><tr><td>Tokens on the phone</td><td>yes, in the keychain, this device only</td><td>no</td></tr><tr><td>Apple account steps</td><td>none beyond the App ID</td><td>iCloud container + Developer ID profile for the Mac app</td></tr><tr><td>Same "waiting" rule as the Mac</td><td>ported from <code>deploys</code></td><td>the Mac's own</td></tr><tr><td>Deploy safety</td><td>Face ID on the phone, then the provider's API</td><td>the Mac would have to confirm (remote execution)</td></tr></tbody></table></div>
+<p><strong>Chosen: A.</strong> The app calls <code>api.vercel.com</code>, <code>api.render.com</code> and <code>api.github.com</code> with the
+person's own tokens. These are the endpoints the <code>deploys</code> CLI uses:</p>
+<ul><li><strong>Vercel</strong>
+<ul><li>Lists: <code>/v10/projects</code>, and <code>/v6/deployments?target=production</code> for the newest attempt.</li><li>Deploy: <code>POST /v13/deployments</code> with <code>gitSource {type: github, ref, repoId}</code>.</li><li>Status: <code>GET /v13/deployments/{id}</code>.</li><li>Rollback: <code>POST /v1/projects/{id}/rollback/{deployment}</code>. The target is the previous READY
+production deploy of a different commit.</li><li>Turning auto-deploy off removes the Git link. The repo then comes from the live deploy's
+<code>meta.githubCommit*</code>.</li></ul></li><li><strong>Render</strong>
+<ul><li>Lists: <code>/services</code> and <code>/services/{id}/deploys</code>.</li><li>Deploy: <code>POST /services/{id}/deploys</code>.</li><li>Rollback: <code>POST /services/{id}/rollback</code>. The target is the newest deactivated deploy of
+another commit.</li><li>POSTs are never retried.</li></ul></li><li><strong>GitHub</strong>
+<ul><li>The branch head, and <code>compare/{live}...{branch}</code> for the commits that wait.</li><li>PR numbers from the commit messages: <code>(#12)</code> or <code>Merge pull request #12</code>.</li><li>For up to ten commits without a number: <code>commits/{sha}/pulls</code>.</li></ul></li><li><strong>"Waiting"</strong> uses the rule from <code>deploys</code>. A project waits when all of these hold:
+<ul><li>it is deployable and not paused;</li><li>it is not building;</li><li>its head is known and there was no read error;</li><li>it is not behind;</li><li>the live commit differs from the head.</li></ul></li></ul>
+<p>Also considered, and not chosen: a GitHub workflow (<code>integrations/action</code> with <code>deploy: true</code>),
+started by <code>workflow_dispatch</code>.</p>
+<ul><li>It needs a workflow file in each repo.</li><li>It needs a token with <code>actions:write</code>.</li><li>It deploys every changed project, not the one tapped.</li></ul>
+<p><strong>B stays optional</strong> and is not built. It only helps people who do not want tokens on the phone,
+and it needs the iCloud account steps.</p>
+<h3 id="notes-while-the-app-is-closed">Notes while the app is closed<a class="anchor" href="#notes-while-the-app-is-closed" aria-label="Link to section: Notes while the app is closed">#</a></h3>
+<p>Without a server this is best effort.</p>
+<ul><li><strong>Background refresh:</strong> a <code>BGAppRefreshTask</code> reads the lists and posts a local notification for
+what newly waits or failed. iOS decides when it runs, usually a few times an hour at most. The
+settings screen says so.</li><li><strong>Following a deploy:</strong> the app polls the deploy it started. When it goes to the background, a
+background task buys about half a minute, and on iOS 26 a continued processing task keeps going with
+a progress in the system, until the deploy ends or iOS stops it. The end comes as a notification.</li><li><strong>Live Activity:</strong> a deploy or rollback started in the app shows on the lock screen and in the
+Dynamic Island (IOS-122, below). Without a server it updates only while the app runs; one that
+updates while the app is closed would need push from a server (APNs).</li></ul>
+<h3 id="tokens-and-face-id">Tokens and Face ID<a class="anchor" href="#tokens-and-face-id" aria-label="Link to section: Tokens and Face ID">#</a></h3>
+<ul><li>Tokens typed on the phone are stored with <code>kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly</code>:
+<ul><li>never synced, and not in backups;</li><li>readable by the background refresh after the first unlock.</li></ul></li><li>Tokens from the Mac come through iCloud Keychain (decision 4). A token typed on the phone wins.</li><li>Every deploy, cancel and rollback asks twice:
+<ol><li>a confirmation that names what goes live (the newest commit, how many commits and PRs);</li><li><code>LAContext</code> with <code>.deviceOwnerAuthentication</code>: Face ID, Touch ID or the passcode.</li></ol></li><li>What Face ID protects, honestly: a deploy started by a slip of the finger, or by someone holding the
+unlocked phone for a moment. It is a check in the app, not a lock on the keys: whoever controls the
+unlocked device (or a jailbroken one) can read the app's keychain items without it.</li><li>The app follows the language iOS picks for it (Settings → Deploy Center → Language), English or
+German; the widgets follow the app.</li></ul>
+<h2 id="decision-3-how-the-ios-app-is-built">Decision 3: how the iOS app is built<a class="anchor" href="#decision-3-how-the-ios-app-is-built" aria-label="Link to section: Decision 3: how the iOS app is built">#</a></h2>
+<p><strong>Chosen: a small hand-written Xcode project, <code>ios/DeployCenter.xcodeproj</code>. No XcodeGen.</strong></p>
+<ul><li>It uses Xcode 16+ folder-synchronized groups. The project file names four folders and no
+single file:
+<ul><li><code>ios/App</code>;</li><li><code>ios/Common</code> (built into the app and the extension);</li><li><code>widgets</code> (the same widget code as the Mac);</li><li><code>shared</code>.</li></ul></li><li>An App Store build needs a project anyway: archive, export, provisioning.</li><li>The earlier <code>swiftc</code> script for the simulator is gone. <code>ios/build.sh</code> now wraps <code>xcodebuild</code>.</li><li>Two Info.plist entries cannot be generated from build settings. They live in <code>ios/Config/</code>:
+<ul><li>the background refresh keys, in <code>Info.plist</code>;</li><li>the widget's <code>NSExtension</code>, in <code>Widgets-Info.plist</code>.</li></ul></li></ul>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Decision 3: how the iOS app is built"><code class="language-bash">ios/build.sh --run</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Decision 3: how the iOS app is built (2)"><code class="language-bash">ios/build.sh --archive</code></pre></div>
+<p>What <code>--archive</code> does:</p>
+<ul><li>it takes the team id at build time from <code>TEAM_ID</code>, else the one saved with <code>deploys apple</code>, else the
+signing identity;</li><li>it exports an <code>.ipa</code> and uploads nothing;</li><li>it uses <code>-allowProvisioningUpdates</code>, which may register the App IDs and profiles in the account.
+So it only runs after the owner agrees.</li></ul>
+<p>More about the iOS build:</p>
+<ul><li><strong>iOS App Group:</strong> <code>group.app.deploycenter</code>. There is no team id in the name. It has to be
+registered once.</li><li><strong>iOS widget:</strong> the Mac widget's code, built for iOS. The app writes the snapshot after each
+reload. In the simulator the widget installs with the app; on a device it needs the App Group
+registered.</li></ul>
+<h2 id="decision-4-the-iphone-app-connects-to-the-mac-app">Decision 4: the iPhone app connects to the Mac app<a class="anchor" href="#decision-4-the-iphone-app-connects-to-the-mac-app" aria-label="Link to section: Decision 4: the iPhone app connects to the Mac app">#</a></h2>
+<p><strong>Chosen: the Apple ID is the account. The Mac hands its keys over through iCloud Keychain, or as a
+QR code. No account and no server of ours.</strong></p>
+<p>An own account with a server would hold every user's deploy tokens: a large liability, and the end
+of "Data Not Collected".</p>
+<ul><li><strong>iCloud Keychain</strong> (<code>shared/PhoneLink.swift</code>): Mac app → Settings → iPhone → "Connect the iPhone
+app". It writes one synchronizable keychain item in the team's keychain group
+<code>&lt;TEAMID&gt;.app.deploycenter.shared</code>: the Vercel token made for the phone, the Vercel team id, the
+Render key and the gh CLI's GitHub token. iCloud Keychain carries it, end-to-end encrypted, to the
+devices with the same Apple ID. Turning the switch off removes it everywhere.
+<ul><li>The phone only reads GitHub, but the gh CLI's token usually has <code>repo</code> and <code>workflow</code> rights.
+The phone's settings show a classic token's scopes (<code>X-OAuth-Scopes</code>) and, when it can write,
+suggest a fine-grained token with read-only access to contents and pull requests, typed on the
+phone (a key typed there wins over the Mac's).</li><li>The vercel CLI's own login is short-lived (it has <code>expiresAt</code>), so the phone gets a separate,
+long-lived Vercel token, saved in the Mac app.</li><li>macOS allows the keychain group only with an embedded provisioning profile: the Developer ID
+profile of <code>app.deploycenter.mac</code>. <code>build.sh</code> embeds it from <code>DC_MAC_PROFILE</code> or
+<code>~/.config/deploys/mac-developer-id.provisionprofile</code> (never in the repo, it names the team).
+Without it the Mac app builds without the iCloud link.</li><li>iOS: <code>keychain-access-groups</code> in <code>ios/Config/DeployCenter.entitlements</code>; the group name comes
+from the Info.plist key <code>DCKeychainGroup</code> (<code>$(DEVELOPMENT_TEAM)</code>), so simulator builds without a
+team have no link. <code>ios/build.sh --archive</code> fills in <code>$(AppIdentifierPrefix)</code> before its ad hoc
+signature.</li></ul></li><li><strong>QR code</strong>: the Mac shows the same keys as a QR code for 60 seconds, on request. The iPhone app
+scans it in "Connect to the Mac" (camera inside the app; or "Paste" for the code's text), shows what
+the code holds, and keeps the keys on the phone only after "Connect".</li></ul>
+<h3 id="the-qr-code-what-it-holds-and-who-can-read-it">The QR code: what it holds and who can read it<a class="anchor" href="#the-qr-code-what-it-holds-and-who-can-read-it" aria-label="Link to section: The QR code: what it holds and who can read it">#</a></h3>
+<ul><li><strong>What is in it:</strong> the Vercel token made for the phone, the Vercel team id, the Render key, the gh
+CLI's GitHub token, and the time it was made. Base64 JSON behind <code>deploycenter-link:1:</code>. Not
+encrypted: anyone who can read the code has the keys.</li><li><strong>Who can read it:</strong> any camera that sees the Mac's screen while it shows (60 seconds): a person
+behind you, a video call sharing the screen, a screen recording. The Mac says "show it to no one".</li><li><strong>How long it works:</strong> the iPhone app refuses a code made more than 90 seconds ago (the Mac shows it for 60; the rest is for
+scanning and for clocks that differ a little). A photo of the screen is useless after that, to this app. The keys
+in it stay valid as long as the provider keeps them.</li><li><strong>How to revoke:</strong> delete the token at Vercel (Account → Tokens), the key at Render (Account
+Settings → API Keys), or the GitHub token. On the phone, "Delete keys typed or scanned here" removes
+the copies there.</li><li><strong>Not done:</strong> encrypting the code with a short number typed on the phone. It would cost a step for
+everyone; the 90-second limit only stops an old code from being imported into this app: a photo of the code still holds the keys, unencrypted, and they work until you revoke them.</li></ul>
+<h3 id="when-icloud-keychain-brings-nothing">When iCloud Keychain brings nothing<a class="anchor" href="#when-icloud-keychain-brings-nothing" aria-label="Link to section: When iCloud Keychain brings nothing">#</a></h3>
+<div class="tablewrap" role="region" aria-label="Table: When iCloud Keychain brings nothing" tabindex="0"><table><thead><tr><th scope="col">What you see</th><th scope="col">Usual cause</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>"Not available in this build"</td><td>the build has no team id (simulator, a build from source)</td><td>use the QR code</td></tr><tr><td>"Nothing arrived yet" for minutes</td><td>iCloud Keychain (Passwords) is off on the Mac or the iPhone</td><td>System Settings / Settings → Apple Account → iCloud → Passwords</td></tr><tr><td>The same, with Passwords on</td><td>the Mac and the iPhone use different Apple Accounts</td><td>sign in with the same one, or use the QR code</td></tr><tr><td>The Mac says it could not write (error −34018)</td><td>the Mac app was built without its Developer ID profile</td><td>install the released app, or use the QR code</td></tr><tr><td>"The key from the Mac was refused"</td><td>the Mac's token was deleted or expired</td><td>make a new one in the Mac app (Settings → iPhone)</td></tr></tbody></table></div>
+<h3 id="what-else-the-iphone-app-does-reads-only-unless-it-says-face-id">What else the iPhone app does (reads only, unless it says Face ID)<a class="anchor" href="#what-else-the-iphone-app-does-reads-only-unless-it-says-face-id" aria-label="Link to section: What else the iPhone app does (reads only, unless it says Face ID)">#</a></h3>
+<ul><li><strong>Build log (IOS-118).</strong> A failed project, and each deploy in its history, shows the build log from
+shortly before the first error line (else the last lines). Vercel: the deployment's events, Render:
+the build logs in the deploy's time window, the same calls as <code>deploys logs</code>. Secrets are masked by
+<code>ios/App/LogMask.swift</code>, a port of <code>af_mask</code> in <code>deploys</code> with the same rules in the same order.
+The whole log is masked before anything is cut, kept, shown or copied; if a pattern does not
+compile, nothing is shown. "Copy" puts the masked log on this device's clipboard only, for ten
+minutes. Tests: <code>ios/Tests/run.sh</code> (swiftc, no simulator) compares the port line for line with
+<code>af_mask</code>'s own output for the same text (<code>ios/Tests/fixtures/mask-out.txt</code>). When <code>af_mask</code>
+changes, regenerate that file with it and keep the port in step.</li><li><strong>History (IOS-120).</strong> The last 15 production deploys; a built one can go live again (a rollback to
+it, with Face ID).</li><li><strong>Render services (IOS-132).</strong> Pause, resume, restart, each with Face ID.</li><li><strong>Live Activity (IOS-122).</strong> A deploy or rollback started in the app shows on the lock screen and
+in the Dynamic Island, with its state and a running clock; the compact island shows a running deploy as a ring (queued,
+building, going live). There is no push server: it is updated
+only while the app runs; after 90 seconds without an update it says how old it is and to open the
+app. <code>ios/Common/DeployActivity.swift</code> is built into the app and the extension.</li><li><strong>Siri and Shortcuts (IOS-123).</strong> "What waits in Deploy Center", "Failed deploys in Deploy Center":
+answered from the state the app saved last, with its age. No deploy by voice: a deploy asks for
+Face ID in the app.</li><li><strong>Quick actions, Spotlight, Handoff (IOS-133, IOS-129).</strong> The app icon's menu has Reload and the
+projects that need a look. Projects are in Spotlight (not in demo mode). An open project continues on
+another iPhone or iPad; the Mac app does not take it yet.</li><li><strong>Notification actions (IOS-124).</strong> They depend on the note: Open; "Deploy with Face ID" (waiting);
+"View log", "Roll back …" and "Deploy again with Face ID" (failed); "Open Settings" (refused key); and
+mutes: for today, for an hour, or this project (news from the background refresh only; the end of a
+deploy started in the app still comes).</li><li><strong>Next scheduled deploy.</strong> A third widget shows the project a schedule deploys next and a live countdown (<code>Text(date, style: .relative)</code>); small and medium, Mac only (the schedule lives on the Mac; the iPhone snapshot never carries it, so a widget there would always say "No deploy planned"). It reads the optional <code>nextScheduled</code> of the snapshot; without it, or when the time has passed, it says "No deploy planned" (or "Out of date" for an old snapshot). The Mac app fills the field from <code>deploys schedule daily</code>; it is read only and never starts a deploy.</li><li><strong>Today.</strong> A Mac-only widget (small, medium, large) with the day at a glance: Claude Code sessions (running, waiting on you, done but open, stopped; summed over every account, plus the cloud ones), deploys that went live or failed today and the ones building now, pull requests merged today and open with a conflict, and the Mac's load level with the free memory in GB. The large size lists what needs a look first. It reads the optional <code>today</code> of the snapshot, which the app fills from what it already reads (<code>desktop-sessions</code>, <code>sessions</code>, <code>prs</code>, the perf guard and the journal); a source that is off or did not answer shows "–", never 0, and yesterday's numbers show as unknown after midnight. A tap opens the app.</li><li><strong>Mac load.</strong> A Mac-only widget (small, medium) for the load guard: its level as a colour, a shape (circle, triangle, square, as in the menu bar) and a word, load per core, the CPU temperature, swap, the free memory and disk in GB, how warm the Mac runs (the system's thermal state), the last three hours as bars of ten minutes (highest load, worst level; a gap where nothing was measured), the heavy checks running against their cap, and whether the load brake is paused and until when (<code>deploys perf brake</code>). It reads the same <code>today.mac</code> part of the snapshot and is reloaded with "Today"; a pause shows only until its end, even when the app is closed. Load and temperature change in the widget once they moved by 0.3 per core or 3 °C, so it is not reloaded for every reading. Without a fresh reading, or once the app has not run for a while, it asks to open the app. It only shows: nothing is stopped, started or paused from it. A tap opens the app.</li><li><strong>Backlog and the speed mode control.</strong> A Mac-only widget (small, medium), "Backlog": the open pull requests, how many were merged today, conflicts, and in medium the backlog of the last hours as a line; at the bottom whether speed mode is on, or "Claude at its limit". On macOS 26 a Control Center control, "Speed mode", shows whether it is on. Both read only the <code>autopilot</code> part of the snapshot; a tap opens the app, where the switch is and asks first. Without that part the widget asks to open the app.</li><li><strong>Deploy from a note.</strong> The "is waiting" note has the action "Deploy with Face ID" (needs the unlocked device, opens the app). The app reloads if needed, deploys only when the project still waits, and goes through the same Face ID step as a tap in the list.</li><li><strong>Widgets.</strong> A second widget, "Failed deploys", lists only what failed or builds (Mac and iPhone). On the iPhone, its medium and large size have "Mark as read": the shown failures turn pale.
+On iOS 18 a control for Control Center, the lock screen and the Action button shows the waiting PRs
+and opens the app; it reads the snapshot only, the extension holds no keys.</li></ul>
+<h3 id="privacy-manifest-ios-114">Privacy manifest (IOS-114)<a class="anchor" href="#privacy-manifest-ios-114" aria-label="Link to section: Privacy manifest (IOS-114)">#</a></h3>
+<p><code>ios/App/PrivacyInfo.xcprivacy</code> declares the required-reason APIs the app uses: <code>UserDefaults</code>
+(CA92.1, the app's own settings) and file timestamps (C617.1: the modification date of the app's own
+<code>last-projects.json</code>, for "as of"). The widget extension has no manifest of its own because it uses none
+of these APIs: it reads the snapshot file's contents, not its dates, and no <code>UserDefaults</code>. Check
+again when the extension or <code>shared/</code> start using <code>UserDefaults</code>, file dates, disk space or uptime.</p>
+<h2 id="what-was-verified-and-what-not">What was verified, and what not<a class="anchor" href="#what-was-verified-and-what-not" aria-label="Link to section: What was verified, and what not">#</a></h2>
+<p>Verified on this Mac:</p>
+<ul><li><strong>Plain build:</strong> <code>./build.sh --fast</code> builds without <code>PlugIns</code>. App tests pass; shellcheck is clean.</li><li><strong>Widget build:</strong> <code>./build.sh --fast --widgets</code> with the Developer ID.
+<ul><li>The app carries the App Group.</li><li>The extension carries the sandbox and the App Group.</li><li><code>codesign --verify --strict --deep</code> passes.</li><li><code>pluginkit</code> lists the extension.</li></ul></li><li><strong>Real accounts, read-only:</strong> the app's API code (<code>ios/App/Clients.swift</code>, <code>Project.swift</code>),
+compiled for macOS, read the owner's Vercel, Render and GitHub accounts with GET requests only:
+<ul><li>it found the same waiting projects as <code>deploys changed --json</code>;</li><li>it found the same commit and PR counts for each of them;</li><li>it had no read errors.
+Deploy and rollback were not tried against real accounts.</li></ul></li><li><strong>iOS:</strong> the app and its widget extension build with <code>xcodebuild</code> for the simulator. They run in
+demo mode on an iPhone 17 Pro Max and an iPad Pro 13" simulator. The screenshots are in
+<code>ios/AppStore/screenshots/</code>.</li><li><strong>Mac link:</strong> the Mac app, signed with the Developer ID profile, launches, and writes and reads
+the synchronizable item in the shared keychain group.</li><li><strong>New in this round (simulator only):</strong> everything above builds for the simulator and the Mac
+widget still builds with <code>./build.sh --widgets</code>. The build log with its masking was seen in demo
+mode. The Live Activity, the control, quick actions, Siri and the notification actions were not tried
+on a device, and the log, history and Render calls not against real accounts.</li><li><strong>QR code:</strong> TestFlight build 2 on the owner's iPhone connected to the Mac app by scanning its
+code.</li></ul>
+<h3 id="test-plan-for-real-deploys-owner-with-a-throwaway-project">Test plan for real deploys (owner, with a throwaway project)<a class="anchor" href="#test-plan-for-real-deploys-owner-with-a-throwaway-project" aria-label="Link to section: Test plan for real deploys (owner, with a throwaway project)">#</a></h3>
+<p>Use one Vercel project and one Render service made for this, with auto-deploy off.</p>
+<ol><li><strong>Deploy:</strong> push a commit, wait for "waiting", deploy from the phone. Expect "is live" and the row
+back in "Up to date".</li><li><strong>Cancel:</strong> deploy again, tap "Cancel the build" while it builds. Expect "canceled", and the old
+deploy still live.</li><li><strong>Rollback:</strong> roll back. Expect the previous commit live (Vercel: the domain points to it; Render:
+a new deploy of the old commit).</li><li><strong>Background:</strong> start a deploy and lock the phone. Expect a notification at the end (iOS 26), or
+the right state when the app opens again.</li><li><strong>Lost answer:</strong> start a deploy in Airplane Mode right after tapping "Deploy" (hard to time):
+the app should find the running deploy instead of saying it failed.</li><li><strong>Timeout:</strong> a build longer than 20 minutes ends with "no final state", not silence.</li></ol>
+<p>Not verified:</p>
+<ul><li><strong>iCloud Keychain between Mac and iPhone:</strong> needs TestFlight build 2 on a real iPhone.</li><li><strong>The widget gallery:</strong> the Mac widget was not opened there. That needs the screen, and this
+session had no access to it. To check: right-click the desktop → Edit Widgets → search "Deploy".</li><li><strong>Real deploys:</strong> deploy, cancel, rollback and the status polling never ran against real accounts
+(test plan above). <code>ios/test.sh</code> checks the rollback targets, the rule and the GitHub reads against
+made-up answers only. The continued processing task (iOS 26) builds but was not tried on a device.</li><li><strong>Vercel teams:</strong> with several teams and no team id set, the app lists every team and the personal account.
+The settings screen has a field for the team id.</li><li><strong>Simulator:</strong> Face ID, the background refresh, notifications, the Lock Screen widgets and the iOS
+widget on the Home Screen were not tried. To start the background refresh in the debugger: pause
+the app and run
+<code>e -l objc -- (void)[[BGTaskScheduler sharedScheduler] _simulateLaunchForTaskWithIdentifier:@&quot;app.deploycenter.ios.refresh&quot;]</code>,
+then continue. VoiceOver was not tried either. Large text (accessibility sizes) was
+checked: the summary switches to two rows.</li><li><strong>Device and store:</strong> no device build from here. The archive is built unsigned, gets an ad hoc signature and is re-signed by the export (see <code>ios/build.sh</code>); status: <code>docs/APP-STORE.md</code>.</li></ul>
+<h3 id="test-list-before-the-next-version">Test list before the next version<a class="anchor" href="#test-list-before-the-next-version" aria-label="Link to section: Test list before the next version">#</a></h3>
+<p>With one throwaway project on Vercel and one on Render (nothing anyone relies on), on a real iPhone. Every point is open since 2026-11-10; owner: the maintainer. When you try one, tick it and
+write the date and the build behind it (for example <code>[x] 2026-12-01, build 3</code>):</p>
+<ul><li>[ ] Deploy from the list (context menu) and from the details; Face ID asks once, the row follows the
+build to "live", and the phone gives a success tap.</li><li>[ ] Deploy a project that is up to date: the question says "Nothing new to deploy".</li><li>[ ] Roll back on Vercel: the question names the commit and its date; the phone says it is back on
+the previous version once the domain points to it.</li><li>[ ] Roll back on Render: the same, once the new deploy of the old commit is live.</li><li>[ ] A wrong token: the list says the key was refused and offers the settings; "Test the keys"
+shows the same.</li><li>[ ] Flight mode: the list says "Offline" with the time of the data, and reloads when the network is back.</li><li>[ ] iCloud Keychain: turn on "Connect the iPhone app" on the Mac; the phone shows "Connected to the
+Mac" within a few minutes.</li><li>[ ] Widget on the Home Screen: numbers match the app; after three hours without the app its time turns orange (iPhone only).</li><li>[ ] A background note: with notifications on, a failed build shows up as a note.</li></ul>
+<h2 id="steps-only-the-owner-can-do-apple-developer-account">Steps only the owner can do (Apple Developer account)<a class="anchor" href="#steps-only-the-owner-can-do-apple-developer-account" aria-label="Link to section: Steps only the owner can do (Apple Developer account)">#</a></h2>
+<ol><li><strong>Mac App Group.</strong> Decide whether a Mac release may carry the App Group
+(<code>&lt;TEAMID&gt;.app.deploycenter</code>). Then run one notarized test build with <code>--widgets</code>.</li><li><strong>iOS App IDs.</strong> Register the App IDs <code>app.deploycenter.ios</code> and <code>app.deploycenter.ios.widgets</code>,
+and the App Group <code>group.app.deploycenter</code>. <code>ios/build.sh --archive</code> can also do this, through
+<code>-allowProvisioningUpdates</code>.</li><li><strong>App Store Connect.</strong> Create the record (free, Developer Tools). Fill in:
+<ul><li>the texts from <code>ios/AppStore/</code>;</li><li>the privacy answers ("Data Not Collected");</li><li>the review notes.</li></ul></li><li><strong>Release.</strong> Upload the build, test it in TestFlight, then submit. Details: <code>docs/APP-STORE.md</code>.</li></ol>
+</div>
+</main>
+</div>
+<footer><div class="bar">
+  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/privacy.html">Privacy</a> </span>
+  <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
+</div></footer>
+<script src="/docs/assets/docs.js?v=0c0f115a09" defer></script>
+</body>
+</html>

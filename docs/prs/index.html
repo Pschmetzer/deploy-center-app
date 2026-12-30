@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YJrc1vPmfvT9VNg2a2pwLmfM4jtl/dF7Vg+tgK970bs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pull request upkeep · Deploy Center docs</title>
+<meta name="description" content="deploys prs keeps your open pull requests in every repo free of merge conflicts and merges the green ones (opt-in).">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/docs/prs/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/docs/prs/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/docs/prs/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/docs/prs/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:title" content="Pull request upkeep">
+<meta property="og:description" content="deploys prs keeps your open pull requests in every repo free of merge conflicts and merges the green ones (opt-in).">
+<meta property="og:url" content="https://deploycenter.app/docs/prs/">
+<meta property="og:image" content="https://deploycenter.app/img/og-docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center docs: the app, the CLI and every host.">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-11-27">
+<meta property="article:modified_time" content="2026-12-30">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pull request upkeep">
+<meta name="twitter:description" content="deploys prs keeps your open pull requests in every repo free of merge conflicts and merges the green ones (opt-in).">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-docs.png">
+<meta name="twitter:image:alt" content="Deploy Center docs: the app, the CLI and every host.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.xml">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Pull request upkeep", "name": "Pull request upkeep", "description": "deploys prs keeps your open pull requests in every repo free of merge conflicts and merges the green ones (opt-in).", "url": "https://deploycenter.app/docs/prs/", "mainEntityOfPage": "https://deploycenter.app/docs/prs/", "inLanguage": "en", "datePublished": "2026-11-27", "dateModified": "2026-12-30", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://deploycenter.app/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://deploycenter.app/docs/"}, {"@type": "ListItem", "position": 3, "name": "Pull request upkeep", "item": "https://deploycenter.app/docs/prs/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="/"><img src="/img/icon-64.png" alt="" width="26" height="26">Deploy Center</a>
+  <a class="section" href="/docs/">Docs</a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Search the docs</label>
+    <input id="q" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-controls="results">
+    <div class="sr" id="rstatus" role="status" aria-live="polite"></div>
+    <kbd>/</kbd>
+    <ul id="results" hidden></ul>
+  </div>
+  <a class="nav" href="/guides/">Guides</a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <button class="theme" type="button" aria-label="Switch to light mode" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Download</a>
+</div></header>
+<div class="layout">
+<aside class="side"><details id="sidenav" open><summary>Docs menu</summary>
+<nav aria-label="Docs">
+<p class="group"><a href="/docs/">Docs home</a></p>
+<p class="group">Start</p><ul>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/howto/">How to, by task</a></li>
+<li><a href="/docs/safe-start/">Try it safely</a></li>
+<li><a href="/docs/first-start/">First start</a></li>
+<li><a href="/docs/install-cli/">Install the CLI</a></li>
+<li><a href="/docs/cli/">CLI reference</a></li>
+<li><a href="/docs/cheat-sheet/">Cheat sheet</a></li>
+<li><a href="/docs/migrating/">Moving from auto-deploy</a></li>
+</ul>
+<p class="group">Using it</p><ul>
+<li><a href="/docs/deploy-from-app/">Deploying from the app</a></li>
+<li><a href="/docs/journal/">The deploy journal</a></li>
+<li><a href="/docs/search/">Search and saved searches</a></li>
+<li><a href="/docs/auto-deploy/">Auto-deploy off and on</a></li>
+<li><a href="/docs/autofix/">Autofix</a></li>
+<li><a href="/docs/state/">Project memory</a></li>
+<li><a href="/docs/worklog/">Worklog of a pull request</a></li>
+<li><a href="/docs/tasks/">Tasks</a></li>
+<li><a href="/docs/daily-ideas/">Daily ideas</a></li>
+<li><a href="/docs/scan/">Bug scan and security check</a></li>
+<li><a href="/docs/ads/">Ads</a></li>
+<li><a href="/docs/live-errors/">Live errors</a></li>
+<li><a href="/docs/iphone/">The iPhone app</a></li>
+<li><a href="/docs/remote/">Control the Mac from the iPhone</a></li>
+<li><a href="/docs/widgets-ios/">Widgets and iPhone app</a></li>
+<li><a href="/docs/safe-deploy/">Safe deploys</a></li>
+<li><a href="/docs/guard/">Auto-deploy guard</a></li>
+<li><a href="/docs/test-logins/">Test logins</a></li>
+<li><a href="/docs/perf/">Performance guard</a></li>
+<li><a href="/docs/video-editor/">Video editor</a></li>
+<li><a href="/docs/local-sessions/">Local session counter</a></li>
+<li><a href="/docs/claude-watch/">Watching Claude Code sessions</a></li>
+<li><a href="/docs/watchdog/">Watchdog</a></li>
+<li><a href="/docs/prs/" aria-current="page">Pull request upkeep</a></li>
+<li><a href="/docs/extras/">Extra commands</a></li>
+<li><a href="/docs/repos/">Repo upkeep</a></li>
+<li><a href="/docs/savings/">Savings: simulate and ledger</a></li>
+<li><a href="/docs/team/">Team mode</a></li>
+<li><a href="/docs/change-management/">Change management</a></li>
+<li><a href="/docs/keys/">Keys and tokens</a></li>
+<li><a href="/docs/enterprise/">Deploy Center in a company</a></li>
+<li><a href="/docs/policy/">Policy: why a deploy goes ahead</a></li>
+<li><a href="/docs/claude/">Claude in the app</a></li>
+<li><a href="/docs/chat/">Chat in the app</a></li>
+<li><a href="/docs/claude-code/">Claude Code</a></li>
+<li><a href="/docs/agent-rules/">Rules for coding agents</a></li>
+<li><a href="/docs/gitlab/">GitLab as a source</a></li>
+<li><a href="/docs/ci/">Deploy from CI</a></li>
+<li><a href="/docs/new-mac/">Set up a new Mac</a></li>
+<li><a href="/docs/uninstall/">Uninstall</a></li>
+<li><a href="/docs/upgrading/">Upgrading</a></li>
+<li><a href="/docs/recipes/">Recipes</a></li>
+<li><a href="/docs/answers/">Answers for forums</a></li>
+<li><a href="/docs/missing-guides/">Guides that are missing</a></li>
+</ul>
+<p class="group">Hosts</p><ul>
+<li><a href="/docs/deploy-hooks/">Deploy hooks (any host)</a></li>
+<li><a href="/docs/vercel/">Vercel</a></li>
+<li><a href="/docs/render/">Render</a></li>
+<li><a href="/docs/netlify/">Netlify</a></li>
+<li><a href="/docs/cloudflare-pages/">Cloudflare Pages</a></li>
+<li><a href="/docs/argo-cd/">Argo CD</a></li>
+<li><a href="/docs/cloudflare-workers/">Cloudflare Workers</a></li>
+<li><a href="/docs/aws-amplify/">AWS Amplify</a></li>
+<li><a href="/docs/digitalocean/">DigitalOcean App Platform</a></li>
+<li><a href="/docs/coolify/">Coolify</a></li>
+<li><a href="/docs/hosts/">Hosts and what they can do</a></li>
+<li><a href="/docs/fly-io/">Fly.io</a></li>
+<li><a href="/docs/railway/">Railway</a></li>
+<li><a href="/docs/heroku/">Heroku</a></li>
+<li><a href="/docs/firebase-hosting/">Firebase Hosting</a></li>
+<li><a href="/docs/github-pages/">GitHub Pages</a></li>
+<li><a href="/docs/koyeb/">Koyeb</a></li>
+<li><a href="/docs/azureswa/">Azure Static Web Apps</a></li>
+<li><a href="/docs/cloudrun/">Cloud Run</a></li>
+<li><a href="/docs/northflank/">Northflank</a></li>
+<li><a href="/docs/google-cloud-build/">Google Cloud Build</a></li>
+<li><a href="/docs/sevalla/">Sevalla</a></li>
+<li><a href="/docs/dokploy/">Dokploy</a></li>
+<li><a href="/docs/scalingo/">Scalingo</a></li>
+<li><a href="/docs/clevercloud/">Clever Cloud</a></li>
+<li><a href="/docs/platformsh/">Platform.sh</a></li>
+<li><a href="/docs/deno-deploy/">Deno Deploy</a></li>
+</ul>
+<p class="group">Reference</p><ul>
+<li><a href="/docs/command-versions/">Since which version</a></li>
+<li><a href="/docs/architecture/">Architecture in ten minutes</a></li>
+<li><a href="/docs/security-model/">Security model</a></li>
+<li><a href="/docs/iphone-data/">iPhone app: data and network</a></li>
+<li><a href="/docs/privacy-enterprise/">Data protection in a company</a></li>
+<li><a href="/docs/compliance/">Compliance (SOC 2, ISO 27001)</a></li>
+<li><a href="/docs/audit/">iPhone audit log</a></li>
+<li><a href="/docs/security-questionnaire/">Security questionnaire</a></li>
+<li><a href="/docs/mdm/">Managed iPhones (MDM)</a></li>
+<li><a href="/docs/settings/">Settings with examples</a></li>
+<li><a href="/docs/numbers/">Numbers explained</a></li>
+<li><a href="/docs/glossary/">Glossary</a></li>
+<li><a href="/docs/changelog/">Changelog</a></li>
+<li><a href="/docs/faq/">FAQ</a></li>
+<li><a href="/docs/troubleshooting/">Troubleshooting</a></li>
+<li><a href="/docs/providers/">Adding a host</a></li>
+<li><a href="/docs/git-hosts/">Adding a git host</a></li>
+<li><a href="/docs/verify/">Verify a release</a></li>
+</ul>
+<p class="group">Integrations</p><ul>
+<li><a href="/docs/integrations/">Overview</a></li>
+<li><a href="/docs/integrations/action/">GitHub Action</a></li>
+<li><a href="/docs/integrations/badge/">Status badges</a></li>
+<li><a href="/docs/integrations/statuspage/">Status page</a></li>
+<li><a href="/docs/integrations/notify/">Daily summary</a></li>
+<li><a href="/docs/integrations/hooks/">pre-push hook</a></li>
+<li><a href="/docs/integrations/mcp/">MCP server</a></li>
+<li><a href="/docs/integrations/claude-code/">Claude Code plugin</a></li>
+<li><a href="/docs/integrations/digest/">Agent digest</a></li>
+<li><a href="/docs/integrations/raycast/">Raycast extension</a></li>
+<li><a href="/docs/integrations/vscode/">VS Code extension</a></li>
+<li><a href="/docs/integrations/neovim/">Neovim plugin</a></li>
+<li><a href="/docs/integrations/emacs/">Emacs package</a></li>
+<li><a href="/docs/integrations/ide/">JetBrains IDEs and Zed</a></li>
+<li><a href="/docs/integrations/fzf/">fzf picker</a></li>
+<li><a href="/docs/integrations/rofi/">rofi, wofi and dmenu</a></li>
+<li><a href="/docs/integrations/alfred/">Alfred workflow</a></li>
+<li><a href="/docs/integrations/swiftbar/">SwiftBar and xbar</a></li>
+<li><a href="/docs/integrations/prompt/">Shell prompt and tmux</a></li>
+<li><a href="/docs/integrations/streamdeck/">Stream Deck</a></li>
+<li><a href="/docs/integrations/vercel-shim/">vercel shim</a></li>
+<li><a href="/docs/integrations/docker/">Docker image</a></li>
+<li><a href="/docs/integrations/devcontainer/">Dev container feature</a></li>
+<li><a href="/docs/integrations/agent-rules/">agent-rules</a></li>
+<li><a href="/docs/integrations/backstage/">backstage</a></li>
+<li><a href="/docs/integrations/chat-command/">chat-command</a></li>
+<li><a href="/docs/integrations/discord-command/">discord-command</a></li>
+<li><a href="/docs/integrations/gh-extension/">gh-extension</a></li>
+<li><a href="/docs/integrations/hammerspoon/">hammerspoon</a></li>
+<li><a href="/docs/integrations/oh-my-zsh/">oh-my-zsh</a></li>
+<li><a href="/docs/integrations/protection-rule/">protection-rule</a></li>
+<li><a href="/docs/integrations/worker/">worker</a></li>
+</ul>
+</nav></details></aside>
+<main class="main">
+<div class="head">
+<nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li> <li><a href="/docs/">Docs</a></li> <li aria-current="page">Pull request upkeep</li></ol></nav>
+<h1 id="content" tabindex="-1">Pull request upkeep</h1>
+<p class="meta">Last updated <time datetime="2026-12-30">December 30, 2026</time></p>
+</div>
+<details class="toc" id="toc" open><summary>On this page</summary><nav aria-label="On this page"><p class="group">On this page</p><ul><li class="l2"><a href="#in-the-terminal">In the terminal</a></li><li class="l2"><a href="#what-a-pass-does">What a pass does</a></li><li class="l2"><a href="#merged-but-never-on-the-default-branch-deploys-prs-lost">Merged, but never on the default branch: deploys prs lost</a></li><li class="l2"><a href="#merge-several-at-once-deploys-merge">Merge several at once: deploys merge</a></li><li class="l2"><a href="#several-claude-accounts">Several Claude accounts</a></li><li class="l2"><a href="#conflicts-this-mac-cannot-resolve-a-claude-routine">Conflicts this Mac cannot resolve: a Claude routine</a></li><li class="l2"><a href="#failed-again-and-again-once-to-a-cloud-session">Failed again and again: once to a cloud session</a></li><li class="l2"><a href="#resolved-conflicts-a-preview-build-first">Resolved conflicts: a preview build first</a></li><li class="l2"><a href="#speed-mode-a-backlog">Speed mode (a backlog)</a></li><li class="l3"><a href="#the-load-guard-step-back-before-the-mac-runs-out-of-memory">The load guard: step back before the Mac runs out of memory</a></li><li class="l2"><a href="#repos-without-ci">Repos without CI</a></li><li class="l2"><a href="#double-work-deploys-overlap">Double work: deploys overlap</a></li><li class="l3"><a href="#connecting-the-two-sessions">Connecting the two sessions</a></li><li class="l2"><a href="#why-does-my-pull-request-not-merge">Why does my pull request not merge?</a></li><li class="l2"><a href="#how-long-things-wait">How long things wait</a></li><li class="l2"><a href="#in-the-app">In the app</a></li></ul></nav></details>
+<div class="prose">
+
+<p>When many Claude Code sessions work on the same repositories, their pull requests start to conflict with each other
+and wait. <code>deploys prs</code> looks at every open pull request you wrote, in every repository, and keeps them free of merge
+conflicts: it merges the base branch into a conflicting branch (with Claude Code when git cannot do it alone), lets
+GitHub bring branches that are behind up to date, and merges the ones that are green. Both automatic parts are off
+until you turn them on.</p>
+<p>A shorter walk-through with examples: <a href="https://deploycenter.app/guides/keep-pull-requests-free-of-conflicts-and-merged/">Keep pull requests conflict-free, merge the green ones</a>.</p>
+<h2 id="in-the-terminal">In the terminal<a class="anchor" href="#in-the-terminal" aria-label="Link to section: In the terminal">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: In the terminal"><code class="language-bash">deploys prs                          # your open pull requests and what blocks each one
+deploys prs --json                   # the same for scripts and the app: a conflicts array and a summary
+deploys prs run --dry-run            # what one pass would do, without touching anything
+deploys prs set autoResolve on       # resolve conflicts (off by default)
+deploys prs set autoMerge on         # merge green pull requests (off by default)
+deploys prs set readyDrafts on       # mark your drafts ready for review (off by default; see "draft" below)
+deploys prs run --yes                # one pass now
+deploys prs merge &lt;owner/name&gt; &lt;n&gt; --yes   # merge one ready pull request now (never a stacked or unready one)
+deploys prs schedule on              # one pass every 5 minutes (launchd); the first only reports what it would do
+deploys prs schedule off
+deploys prs allow acme/web           # only these repos (empty: all of them)
+deploys prs deny acme/legacy         # never these
+deploys prs drop-check acme/web main ci/test --yes   # a required check that never runs (GitHub Actions off): out of the branch protection and the repo's rulesets; only by hand, the report names it ("deadChecks")
+deploys prs set perRun 2             # caps: resolves per pass, per day (perDay), merges per pass (mergesPerRun); 0 = no cap
+deploys prs set train off            # the merge train (on by default): several pull requests per base in one pass, main merged into each branch right before its merge (a merge commit, never a rebase or a force push); with ignoreChecks also merged right after a resolve. With autoResolve off it resolves no conflict. Without ignoreChecks a pushed branch in a repo with checks waits for them
+deploys prs set cloudResolve on      # what fails here goes to a Claude routine (off by default; see below)
+deploys prs set handStuck off          # on by default: a conflict that failed twice goes to a `dispatch` session once (see below)
+deploys prs-usage [--days 7] [--json] # Claude runs and tokens of the conflict fixes per repo (JSON: also the cost the CLI names)</code></pre></div>
+<p>One GraphQL search, <code>is:pr is:open author:@me</code>, covers every repository, so nothing has to be set up first. It reads
+every page; past GitHub's 1000 search results it splits the search by creation time until each part fits, so every
+open pull request is seen. Each
+one gets the risk light of a deploy (migrations red; lockfiles, env files, build config and size yellow), from the
+files it changes alone: <code>risk</code> in <code>--json</code>, shown in the list when not green.</p>
+<p>The list also says when a pull request made its own checks weaker, with file and line: a deleted test file, a new
+<code>skip</code> or <code>only</code> in a test, a new <code>|| true</code> or <code>continue-on-error</code> in CI, <code>package.json</code>, a Makefile or a check script,
+and a removed check step (<code>weakened</code> in <code>--json</code>, <code>summary.weakened</code>). It is a hint: nothing is held back. The diff is
+read once per commit, only for pull requests that touch such files, at most 25 new ones per call (<code>prs-weak.json</code>). The
+settings are in <code>~/.config/deploys/prs.json</code>, what the passes did in <code>prs-state.json</code> next to it and in the journal.</p>
+<h2 id="what-a-pass-does">What a pass does<a class="anchor" href="#what-a-pass-does" aria-label="Link to section: What a pass does">#</a></h2>
+<p>Ready pull requests are merged first. While conflicts are resolved (minutes each), the list is read again between two of
+them, and what became ready meanwhile is merged right away; so it is after each repo's local check, and a ready pull
+request whose session was busy at the first look is looked at again then. After 2 hours a pass starts no further conflict, so the local
+checks of repos without CI still run; a pass cut off by its time limit keeps what it did as the last run.</p>
+<p>Both merges and conflicts go oldest first; what failed at its commit comes after the rest, and a stacked pull request waits
+for the one below it (see below). With <code>autoMerge</code> on, only one branch per base is brought up to date while its
+checks run (for at most half an hour), so the others do not run checks the next merge throws away. A conflict resolve
+that leaves nothing of what one side added at the same place is not pushed.</p>
+<p>A pull request whose work a rescue has replaced is neither resolved nor brought up to date, and is never closed: that is
+when an open pull request from a <code>rescue/</code> branch of the repo holds its head commit, or says <code>replaces #&lt;n&gt;</code>,
+<code>supersedes #&lt;n&gt;</code> or <code>ersetzt #&lt;n&gt;</code> in its title or description. The pass lists it as skipped, with the rescue's number.</p>
+<div class="tablewrap" role="region" aria-label="Table: What a pass does" tabindex="0"><table><thead><tr><th scope="col">State</th><th scope="col">Means</th><th scope="col">What happens</th></tr></thead><tbody><tr><td>conflict</td><td>GitHub says <code>CONFLICTING</code></td><td>The head branch is checked out in a temporary worktree of a cached clone and the base is merged into it. When git stops with conflicts, a headless <code>claude -p</code> resolves them there, keeping the intent of both sides, and runs the repo's checks. A normal merge commit is pushed only when no conflict marker is left, a resolved JSON or plist file still parses (if both sides did) and Claude ends with <code>RESULT: PASS</code>. Conflicts in JavaScript lockfiles only need no Claude, see below.</td></tr><tr><td>behind</td><td>the repo wants branches up to date</td><td>GitHub merges the base into the branch (<code>update-branch</code> with the expected head SHA).</td></tr><tr><td>ready</td><td>not a draft, <code>MERGEABLE</code>, <code>CLEAN</code>, checks green, no changes requested</td><td><code>gh pr merge --merge --match-head-commit &lt;sha&gt;</code> (squash when the repo allows only that).</td></tr><tr><td>queued</td><td>the repo has a local check (no CI)</td><td>Checked on this Mac, then merged. See "Repos without CI" below.</td></tr><tr><td>unknown</td><td>GitHub has not computed mergeability yet</td><td>A pass and a speed round read again before their work: every 10 s, at most 3 times. The round line in the log says how many are still unknown; the next pass reads those again. Never notified.</td></tr><tr><td>draft</td><td>a draft, any <code>rescue/</code> branch, or one marked "do not merge"</td><td>Nothing. With <code>set readyDrafts on</code> (off by default) <code>prs run</code> marks a draft as ready for review (<code>gh pr ready</code>), at its start and between conflicts; a later look, in the same pass or the next, checks and merges it like the rest. Left as drafts: <code>rescue/</code> branches and branches a busy Claude Code session on this Mac is on, and every draft while <code>claude agents</code> gives no answer.</td></tr><tr><td>red, pending, changes, blocked</td><td></td><td>Nothing.</td></tr></tbody></table></div>
+<p>A pull request is marked "do not merge" when its title says <code>do not merge</code>, <code>don&#x27;t merge</code>, <code>nicht mergen</code> or <code>[dnm]</code>
+(any case), or it has a label <code>do-not-merge</code>, <code>do not merge</code> or <code>nicht mergen</code>. It is left alone everywhere: not marked
+ready, resolved, updated, retargeted, merged or handed to a cloud session.</p>
+<p><strong>Deleted on one side.</strong> When one side deleted (or renamed) a file the other side changed, git leaves it in the work
+tree without conflict markers. Claude is told which side deleted it and answers with <code>DELETE &lt;path&gt;</code> or <code>KEEP &lt;path&gt;</code>
+for each such file. Without a clear answer for every one of them nothing is pushed, and neither when a file is deleted
+and Claude made a new one (moved code in a new file would be dropped).</p>
+<p><strong>Left to a person.</strong> A conflict in a binary file, a symlink, a submodule or a file <code>.gitattributes</code> marks <code>-merge</code> or
+<code>binary</code> holds no markers: keeping one side would silently drop the other, so nothing is pushed. Only the documents
+<code>CHANGELOG</code>, <code>CHANGES</code> and <code>HISTORY</code> (also <code>.md</code>, <code>.de.md</code>, <code>.txt</code>, <code>.rst</code>, <code>.markdown</code>) keep the lines of both sides.</p>
+<p><strong>Added on both sides.</strong> Much of what git cannot merge is two additions at the same place: a new line in a list, a key
+in a translation file, a second function. Where every conflict of a file has an empty common base, both are kept
+without Claude: first the lines of the base branch, then those of the pull request; identical additions, and lines both
+share at the start or end of the place, are written once. Documents (<code>.md</code>, <code>.txt</code>, <code>.rst</code>) always. Code and data files
+only when each side's added text is complete in itself (brackets, braces, parentheses, quotes, template strings and
+comments closed, no trailing operator, whole JSX elements), neither side declares, imports or keys a name the other
+adds too, and the result still parses (JSON, plist, shell). Not for a file deleted or new on both sides, binaries,
+lockfiles, generated files or a kind of file it cannot read this way: those go to Claude. When every file is solved so,
+the merge is committed without asking whether Claude is signed in ("conflicts in N files (added on both sides) resolved
+without Claude", counted as "solved without Claude"; a local check has to pass first); else Claude gets the rest only.
+A merge with code solved this way waits for its preview build like one of Claude's.</p>
+<p><strong>Lockfiles only.</strong> When every conflicted file is a <code>package-lock.json</code>, <code>npm-shrinkwrap.json</code>, <code>pnpm-lock.yaml</code>,
+<code>yarn.lock</code> (yarn 1) or <code>bun.lock(b)</code>, the base's lockfile is taken and the package manager writes it again for the
+merged <code>package.json</code>, with the repo's install scripts off and without your tokens and keys. Only when the branch changed
+what a <code>package.json</code> there asks for: a lockfile-only change (a transitive bump) would be lost, so that goes to Claude.
+A repo with a local check runs it before the push. If any step fails, the conflict goes to Claude as before. This is part of <code>autoResolve</code>;
+<code>deploys prs</code> counts today's ones as "solved without Claude" (<code>summary.withoutClaudeToday</code> in <code>--json</code>).</p>
+<p>Rules that always hold:</p>
+<ul><li>Never a rebase, never a force push, never <code>gh pr merge --admin</code>, never a merge with red or missing checks
+(<code>set mergeWithoutChecks on</code> allows a repo without any checks).</li><li>One attempt per <code>repo#pr:headOid</code>. A new push to the branch is a new attempt.</li><li>A stacked pull request (its base is another branch than the default one, and not a long-lived one such as <code>develop</code> or
+<code>release/*</code>) is never merged into its base, neither by a pass, a speed round nor <code>prs merge</code>: its code would reach the
+default branch only if the base went there afterwards. While the base's own pull request is open, it waits ("waits for
+#N"). Once that one is merged, or when the base holds nothing the default branch lacks, the pass changes the base to
+the default branch itself, writes that to the activity, and the pull request goes on as any other, conflicts included.
+When the base's pull request was closed without a merge, or there is none, it shows as blocked, with the reason.</li><li>A pull request that a pass just pushed to is not merged in the same pass; its checks have to run first. At most one
+merge per repo and base per pass, because the base moved and what GitHub said about the others is old.</li><li>A branch that a busy Claude Code session on this Mac has checked out is skipped, so the pass never races that
+session's pushes. The sessions come from <code>~/.claude/sessions/*.json</code> and <code>claude agents --json</code> (folder, branch, busy).</li><li>Pull requests from forks are skipped: not resolved, not merged, a draft of one not marked ready.</li><li>One pass at a time: the lock <code>locks/prs</code> in the config folder holds the pid of its pass (lib/x-joblock.sh). A lock
+left by a pass that was killed hard is free as soon as that pid is gone, so a crash no longer blocks every later pass.</li><li>When <code>deploys perf</code> says memory or swap is tight, the pass is skipped and the next one tries again.</li><li>Claude runs with the CLI's own login (<code>claude login</code>), not an API key, with <code>--restricted</code>: the repo's own Claude
+settings and MCP servers are ignored, and the environment variables of this Mac that are not needed are removed.</li><li>In a normal pass, merging is all it does. Auto-deploy stays as it is, and so does a host that deploys on every merge to main. The speed mode below also deploys after each round, but only if you switch that on.</li></ul>
+<h2 id="merged-but-never-on-the-default-branch-deploys-prs-lost">Merged, but never on the default branch: <code>deploys prs lost</code><a class="anchor" href="#merged-but-never-on-the-default-branch-deploys-prs-lost" aria-label="Link to section: Merged, but never on the default branch: deploys prs lost">#</a></h2>
+<p>A pull request merged into another pull request's branch after that branch had already gone to the default branch counts
+as merged, and its change is nowhere.</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Merged, but never on the default branch: deploys prs lost"><code class="language-bash">deploys prs lost                     # the last 7 days (--days N), --json for scripts
+deploys prs lost --fix               # one new pull request per lost one, once</code></pre></div>
+<p>Looked at: your pull requests merged in that time whose base was neither the default branch nor a long-lived one. Not
+reported: the merge commit is in the default branch; merging it there would change nothing (<code>git merge-tree</code>, in the
+cached clone; git 2.38 or newer); a merged pull request into the default branch says <code>replaces #&lt;n&gt;</code>, <code>supersedes #&lt;n&gt;</code>
+or <code>ersetzt #&lt;n&gt;</code>. While the base's own pull request is open, it is listed as on its way. A change that the default
+branch holds only in an edited form is reported: say "replaces #&lt;n&gt;" in the pull request that brought it.</p>
+<p><code>--fix</code> opens a pull request from the same head branch to the default branch, titled "&lt;old title&gt; (never reached main)",
+with a link to the old one, and remembers it (<code>prs-lost.json</code>). A deleted head branch is restored at the merged commit;
+when it moved on since, <code>lost/pr-&lt;n&gt;</code> is created at that commit, so newer work stays out. A speed round runs it at most
+once an hour.</p>
+<h2 id="merge-several-at-once-deploys-merge">Merge several at once: <code>deploys merge</code><a class="anchor" href="#merge-several-at-once-deploys-merge" aria-label="Link to section: Merge several at once: deploys merge">#</a></h2>
+<p><code>deploys merge acme/shop 12 13 14</code> merges several pull requests of one repository:</p>
+<ol><li>Before anything is merged it names the pull requests with database steps (migrations of Prisma, Supabase, Rails,
+Drizzle or plain SQL) and says whether each <strong>only adds</strong> or <strong>changes or deletes</strong>. A changed or removed step, or one
+whose text GitHub does not give, counts as changing. The second kind is merged only with <code>--migrations-seen</code>.</li><li>It marks drafts as ready and merges in the order given, waiting for GitHub to work out the next one. One that someone
+else merged in the meantime is listed as already merged. A stacked pull request is never merged into its base.</li><li>At the end it prints what was merged, what has a conflict and which database steps are now waiting to run.</li></ol>
+<p>It runs no migration. <code>--dry-run</code> only looks.</p>
+<h2 id="several-claude-accounts">Several Claude accounts<a class="anchor" href="#several-claude-accounts" aria-label="Link to section: Several Claude accounts">#</a></h2>
+<p>Deploy Center's own Claude calls (conflicts, fixes of a red pull request, the limit probe) run with the CLI's login. When
+one account reaches its weekly limit, save others and pick the one to use:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Several Claude accounts"><code class="language-bash">deploys prs claude accounts [--json]   # the saved accounts: name, email, plan, weekly use when known, which is in use
+deploys prs claude add work            # a new account folder; opens Terminal to sign in to it once (claude auth login)
+deploys prs claude use work            # Deploy Center uses it from now on; `use default` goes back to the CLI's own login
+deploys prs claude login work          # sign in to that folder again
+deploys prs claude remove work         # sign that folder out and delete it</code></pre></div>
+<p>Each account is its own CLI folder under <code>claude-profiles/</code> in the config folder, signed in once and kept; <code>deploys</code>
+sets <code>CLAUDE_CONFIG_DIR</code> to the one in use (<code>claude.json</code>, <code>active</code>). Nothing switches by itself: you pick. The Claude
+app keeps its own account. <code>DEPLOYS_KEEP_CLAUDE_CONFIG=1</code> leaves a <code>CLAUDE_CONFIG_DIR</code> you set yourself untouched.</p>
+<h2 id="conflicts-this-mac-cannot-resolve-a-claude-routine">Conflicts this Mac cannot resolve: a Claude routine<a class="anchor" href="#conflicts-this-mac-cannot-resolve-a-claude-routine" aria-label="Link to section: Conflicts this Mac cannot resolve: a Claude routine">#</a></h2>
+<p>Some conflicts fail here: git stops without conflicts ("git merge failed without conflicts"), Claude leaves conflict
+markers, gives no answer, is at its limit, or the checks fail. <code>deploys prs set cloudResolve on</code> (off by default; in the
+app: Settings → Pull Requests, "Hand conflicts this Mac cannot resolve to a Claude routine") hands such a pull request to
+a Claude Code routine in the cloud, the same kind autofix uses but with a prompt of its own:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Conflicts this Mac cannot resolve: a Claude routine"><code class="language-bash">deploys prs cloud prompt               # the routine's prompt: paste it into a new routine on claude.ai
+pbpaste | deploys prs cloud set-token  # its API trigger token, into the keychain (DEPLOYS_PRS_ROUTINE_TOKEN wins)
+deploys prs cloud routine trig_XXXX    # its id
+deploys prs set cloudResolve on
+deploys prs cloud status [--json]      # what is set up, the newest hand-overs</code></pre></div>
+<p>The routine needs the repos attached and pushes to any branch allowed (not only <code>claude/</code>). It gets the repo, number,
+base, head branch and head commit and why it failed here, merges the base into the branch (a merge, never a rebase),
+resolves the conflicts, runs the fast checks and pushes with a normal push. It never opens, closes or merges a pull
+request; the next pass sees the new head and merges it as usual. Pull requests that failed before the switch was on are
+handed over too. One hand-over per <code>repo#pr:headOid</code>; when the head has not moved after 90 minutes it goes out again, as
+often as it takes (no cap). With <code>cloudResolve</code> on and <code>autoResolve</code> off, conflicts go straight to the routine and nothing
+runs on this Mac.</p>
+<h2 id="failed-again-and-again-once-to-a-cloud-session">Failed again and again: once to a cloud session<a class="anchor" href="#failed-again-and-again-once-to-a-cloud-session" aria-label="Link to section: Failed again and again: once to a cloud session">#</a></h2>
+<p>A resolve that fails for a reason that will not change by itself (Claude over its time limit, markers left, a file that
+no longer parses, one side's addition lost) is counted per pull request, however often the base moves. After the second,
+the next pass hands that one pull request to the dispatcher as a task of its own (<code>dispatch start</code>, see
+<code>deploys dispatch</code>): merge the base into the branch without losing a function, write generated files again with the
+project's own command, push to the same branch, open no new pull request. While that task is out, this Mac leaves the pull
+request alone. Once the branch has a new merge commit, or no new commit for 6 hours, the Mac tries as before. <code>deploys prs</code>
+and the journal say "handed to a cloud session" with its address. Binary conflicts are never handed over; there is no cap.
+<code>deploys prs set handStuck on|off</code> (on by default) needs dispatch set up: a routine (<code>deploys tasks routine</code>) or an
+approved account, and room in it; without, the Mac goes on as before. A head the Claude routine (<code>cloudResolve</code>, below
+and above) got within 90 minutes is not handed to a second session.</p>
+<h2 id="resolved-conflicts-a-preview-build-first">Resolved conflicts: a preview build first<a class="anchor" href="#resolved-conflicts-a-preview-build-first" aria-label="Link to section: Resolved conflicts: a preview build first">#</a></h2>
+<p><code>deploys prs set cloudTypecheck on|off</code> (on by default). A pull request whose conflict was resolved (by Claude on this
+Mac or by the routine) is not merged at once: first a Vercel preview build of its head, for every Vercel project built
+from the repo. It is started by plain commands (no Claude session, no local type check, no GitHub Actions) and costs
+build minutes. Green: merged as usual. Red: the build error goes to the Claude routine (<code>cloudResolve</code>; asked again every
+90 minutes while the head has not moved), else Claude on this Mac fixes it on the branch (<code>autoResolve</code>), and the new head
+is built again (at most 3 such fixes a day per pull request, <code>DEPLOYS_PRSCHECK_FIXES</code>). A routine that cannot start counts as no routine: the local fix runs, and without one the pull request
+waits. Nothing is pushed while <code>claude agents</code> gives no answer. Merged as before when there is no Vercel project, the build cannot be started or is canceled, there is no
+result after 2 hours (the builds are asked once more first: one that is red by then counts as red), the project's main is red already, or neither way to fix it is on. Clean merges and repos with a
+local check are not built. A routine you set up earlier keeps its old prompt: paste <code>deploys prs cloud prompt</code> again.</p>
+<h2 id="speed-mode-a-backlog">Speed mode (a backlog)<a class="anchor" href="#speed-mode-a-backlog" aria-label="Link to section: Speed mode (a backlog)">#</a></h2>
+<p>A shorter walk-through: <a href="https://deploycenter.app/guides/clear-a-backlog-of-hundreds-of-pull-requests/">Clear a backlog of hundreds of pull requests</a>.</p>
+<p><code>deploys speed on</code> (or <strong>Windows → Speed mode</strong> in the main window) is for a backlog of hundreds of pull requests. It is off by
+default. While it is on, launchd runs rounds without a pause instead of one pass every 5 minutes: GitHub is read once, and
+every repo with work gets its own worker (<code>prs run</code> for that repo, with its own lock <code>locks/prs.&lt;owner&gt;__&lt;name&gt;</code>), as many
+at once as the Mac has CPU cores (<code>speed set workers &lt;n&gt;</code>). A repo with many conflicts gets several workers that share its pull requests
+(<code>DEPLOYS_PRS_SHARD</code>). The round holds the global lock, so the normal pass waits.
+Workers have no caps and may merge several pull requests into the same base; a failed merge is tried again in the next
+round. What <code>prs set autoMerge|autoResolve</code> allows still decides what a worker may do at all.</p>
+<p>After a round that merged something, autofix hands failed builds over without caps (<code>speed set autofix off</code>). Going
+live stays with you: only with <code>speed set deploy on</code> (off by default) does <code>deploy-changed --yes --skip-failed</code> put
+everything changed live. A round waits only while memory or swap is tight, so the Mac does not hang; a high CPU load
+never stops merging.</p>
+<p><code>deploys speed auto on --threshold 50</code> turns it on by itself when at least 50 pull requests can be merged or brought up to
+date, and off again below half of that; <code>deploys speed status</code> says why it is on and shows merges per minute, deploys and
+the load. <code>deploys speed off</code> removes the launchd job <code>app.deploycenter.speed</code> (a job of that name written by hand is
+replaced by <code>speed on</code> and removed by <code>speed off</code>).</p>
+<p>A job (one repo's worker) is killed after 600 s (<code>jobSeconds</code> in <code>speed.json</code>). A resolve by Claude gets two thirds of
+that at most (400 s, less with <code>DEPLOYS_PRS_TIMEOUT</code>), so it ends first and counts as a failed try. A job that is killed
+all the same while on a conflict records it as failed too. Either way it is tried again after 30 minutes, not in the next
+round.</p>
+<p>One slow pull request holds up nothing else. While a round runs, GitHub is read again every 2 minutes (once for all
+repos; <code>DEPLOYS_SPEED_LOOK</code> seconds). Every repo with something ready gets a merge-only pass (<code>DEPLOYS_PRS_MERGE_ONLY</code>:
+drafts marked ready and pull requests without a conflict merged), also while its conflicts are resolved. A conflict no
+pass has, and that shares no file with one being worked on, gets a job of its own when a worker is free, with the time
+left in the round as its limit if that is at least 5 minutes (<code>DEPLOYS_SPEED_MIN_SECONDS</code>). No pull request is handled
+by two passes at once. The round's numbers include the added passes. (<code>DEPLOYS_SPEED_ROOT</code> is how the round tells them
+where its own folder is.)</p>
+<p>Conflicts of one repo that change the same files go to one worker and are resolved one after another. Where nothing is
+left to wait for (<code>ignoreChecks</code>, or a repo without checks and <code>mergeWithoutChecks</code>), each is merged right after its
+resolve, so the next one starts from the new base. A resolve that ran out of time goes to a cloud session at once
+(<code>handStuck</code>, above).</p>
+<p>The launchd jobs of the speed mode and of <code>dispatch schedule</code> run at normal priority. A job file written by an older
+version (<code>ProcessType</code> Background: efficiency cores only, several times slower) is rewritten by the job's next run.</p>
+<h3 id="the-load-guard-step-back-before-the-mac-runs-out-of-memory">The load guard: step back before the Mac runs out of memory<a class="anchor" href="#the-load-guard-step-back-before-the-mac-runs-out-of-memory" aria-label="Link to section: The load guard: step back before the Mac runs out of memory">#</a></h3>
+<p><code>deploys speed set loadguard on</code> (off by default; in the app: "Step back when the Mac is overloaded" under Speed mode;
+<code>deploys jobs loadguard on|off</code>) asks <code>deploys perf</code> before each speed round and each normal pass. While perf says RED
+(say a load of 138 on 14 cores) or memory is getting tight (pressure at warn, swapping out, little swap left), Deploy
+Center steps back before RAM and swap run out:</p>
+<ul><li>the speed mode runs a quarter of its workers (at least one), and no longer waits for the load alone: what is left for
+this Mac is light (merges and GitHub's branch updates); tight memory or swap still stops a round</li><li>conflicts leave this Mac: to the Claude routine when <code>deploys prs set cloudResolve on</code> is set up (see above), else they
+wait without counting as an attempt; local checks of repos without CI wait</li></ul>
+<p>Full power comes back once perf says GREEN and memory is not tight, at the earliest 5 minutes after stepping back. No
+notification either way, there is nothing to do; <code>deploys speed status</code> shows <code>load guard: STEPPED BACK (…)</code> and <code>--json</code> has <code>loadGuard</code>
+{on, throttled, since, level, reasons}. The state is in <code>loadguard-state.json</code>.</p>
+<p>When the speed mode only waits because the load is high (many Claude Code sessions at once), <code>deploys speed focus on --yes</code>
+(in the app: "Clear the Mac for the speed mode" in Settings or the menu) makes room. It asks the speed job, not the
+command itself, to quit the Claude app (busy sessions get up to 3 minutes to finish their turn; transcripts and files stay)
+and to end Claude Code sessions in a terminal (<code>claude --resume &lt;id&gt;</code> continues them; <code>focus status</code> lists the commands).
+Once the backlog is 0, or two rounds in a row that the brake did not hold brought nothing, it opens the apps again and
+turns speed off if focus turned it on. It does the same, and names the error, after 30 minutes in which GitHub
+could not be read (for example <code>gh</code> signed out). Turning speed or focus off yourself sends no notification unless a terminal session is to be resumed. <code>focus off</code> does that at once; <code>focus apps Claude,OtherApp</code> names more apps to quit.</p>
+<h2 id="repos-without-ci">Repos without CI<a class="anchor" href="#repos-without-ci" aria-label="Link to section: Repos without CI">#</a></h2>
+<p>For a repo that runs no CI (GitHub Actions turned off to save money), this Mac does the check:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Repos without CI"><code class="language-bash">deploys prs check acme/web "npm run typecheck &amp;&amp; npm run build" --install "npm ci"   # --batch &lt;1-200&gt;, default 50
+deploys prs check acme/web off</code></pre></div>
+<p>Its pull requests are then <code>queued</code>, whatever their (missing or failed) checks say. A pass takes up to <code>--batch</code> of
+them (50 by default, at most 200), oldest first, per base branch: each base is its own group, so a feature branch that
+fails holds only the pull requests stacked on it, not those against <code>main</code>. It merges them one after another onto the
+newest base in a clone kept in <code>~/.config/deploys/prscheck/</code> (<code>node_modules</code> and build caches stay, <code>--install</code> runs
+only when a lockfile changed) and runs the command once: one build for the whole group. When it passes, each gets the
+commit status <code>deploy-center/verify</code> = success and is merged, in that order, as long as the base has not moved. When it
+fails, the group is bisected to the first pull request that turns it red, in about log2(n) more builds (six for 50),
+not one build each. A red result is run once more (a flaky test blames nobody). Those before it are merged; that one gets <code>failure</code> and stays open, and a new push is a new try.
+Passing alone is not enough: a pull request that merges without a conflict can still break the build together with
+the others, and checking them together on the newest base is what catches it.</p>
+<p>When the base alone already fails, no pull request is blamed. Then each waiting pull request against it is tried alone
+as a fix, three per pass and once per base commit: Deploy Center's own fix first, then the newest, wherever it is in
+the queue, so one opened after the base broke is tried in the next pass. While the base stays red at the same commit,
+no group is built again. When none fixes the default branch, Claude makes a fix pull request for it (not for a
+feature branch, which is its author's to fix).</p>
+<p><code>deploys prs check auto</code> lists what it would set up; <code>deploys prs check auto --yes</code> does it, for every repo pushed to
+in the last 30 days (yours, and your organisations' whoever pushed) or with your open pull requests (not drafts), reading the command from the repo: <code>package.json</code> scripts (typecheck, lint, test, build), <code>Package.swift</code>,
+a <code>Makefile</code> with <code>test</code>, or Python tests. A repo with nothing to run is merged once it merges cleanly. It also adds the
+ruleset below where GitHub allows it; <code>deploys prs check &lt;owner/name&gt; off</code> removes that ruleset again.</p>
+<p>A pull request the check fails is never closed and never force-pushed. Claude on this Mac merges the base into its
+branch, fixes what the check found and pushes a normal commit; the next pass checks it again. When that does not work
+it is tried again once the base or the branch moves, at most three times a day per pull request.</p>
+<p>The command runs the pull request's code, so it gets the environment Claude gets: no tokens or API keys of your shell
+(a test that needs one reads it from a file of its own). What the Mac's keychain gives any program stays reachable. Git
+in the kept clone runs no hooks of the repo.</p>
+<p>The statuses API is free. To keep sessions and people from merging around the check, require the status
+<code>deploy-center/verify</code> on the base branch (Settings &gt; Rules &gt; Rulesets, "Require status checks to pass", without
+"up to date"). It needs <code>set autoMerge on</code> and the schedule, and it pauses with the load brake like the rest.</p>
+<h2 id="double-work-deploys-overlap">Double work: <code>deploys overlap</code><a class="anchor" href="#double-work-deploys-overlap" aria-label="Link to section: Double work: deploys overlap">#</a></h2>
+<p>Many Claude Code sessions in one repo sometimes do the same task twice. <code>deploys overlap</code> compares what is open and
+names each pair that may be the same work:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Double work: deploys overlap"><code class="language-bash">deploys overlap                      # pairs per repo: shared files, similar titles or tasks
+deploys overlap --json               # {items, byKind, pairs: [{repo, a, b, files, sharedFiles, similarity, why, grade}], errors}
+deploys overlap --similar 0.7        # titles must be more alike (0 to 1, default 0.5)
+deploys overlap --hours 24           # session branches with a commit in the last 24 hours (default 72)
+deploys overlap --notify             # tell each new pair once: Mac notice, DEPLOYS_NOTIFY_CMD, the push webhook
+deploys overlap --connect            # tell the two sessions of each pair about each other
+deploys overlap --connect --dry-run  # show those messages, send nothing
+deploys overlap --auto off           # no automatic connecting (on again: --auto on)</code></pre></div>
+<p>It compares, per repo: your open pull requests (the first 100 files of each), branches under the prefix of
+<code>deploys sessions</code> (<code>claude/</code>) in its watched repos that have no open pull request (their files against the default
+branch, 30 a repo at most), and the Claude Code sessions running on this Mac (<code>deploys local-sessions</code>: the files
+changed in their folder and their title), and the running cloud sessions of <code>deploys dispatch</code> (their repo, session id,
+account, the titles and texts of their tasks, their branches and the files of those), also before they have a branch or a
+pull request. Two of them overlap when they share a file or when their titles are alike:
+the words of three letters or more without common ones such as "fix" or "update", as a Jaccard index of at least
+<code>--similar</code> and two words in common; for a cloud session each title and each task text counts.</p>
+<p>One work is never compared with itself: what shares a task marker (<code>dc-task</code>), a session link or a branch is one work, so
+a task, its branch and its pull request, and several tasks of one session. Two works make one pair. Each pair has a
+<code>grade</code>: <code>same</code> (very similar title or task: probably the same feature built twice) or <code>touching</code> (only shared files or
+the same migration number). A cloud session without a branch has no files yet; its title and task text are compared. <code>deploys conflicts</code> is the narrower view: only pull requests, only files, with a merge order.</p>
+<p><code>--notify</code> keeps what it told in <code>overlap-state.json</code> in the config folder; a pair that goes away is dropped, so it is
+told again when it comes back. The push webhook of <code>deploys notify</code> is the way to your phone. To look every 30 minutes,
+switch on the template in <a href="/docs/">examples/scheduled/</a> (<code>overlap-watch.sh</code>, off by default).
+The Mac app shows the pairs in Settings → Claude → Sessions, "Double work", after a click on "Check": the grade in words,
+who was told and who keeps building, a "Connect" button per pair and the switch for automatic connecting. The MCP server
+has the read-only tool <code>deploys_overlap</code>, so a session can look before it builds.</p>
+<h3 id="connecting-the-two-sessions">Connecting the two sessions<a class="anchor" href="#connecting-the-two-sessions" aria-label="Link to section: Connecting the two sessions">#</a></h3>
+<p><code>--connect</code> sends each reachable side of a pair one message: title, branch, pull request and kind of the other session, the
+shared files, the grade and one agreement. <strong>Same feature:</strong> the side that is further along (a pull request before a branch
+before nothing, else the older one) keeps building; the other one looks at its branch, does not build the feature a second
+time, takes over only what is missing and names the other pull request in its own. <strong>Only touching:</strong> both keep building,
+stay out of each other's parts and merge <code>origin/main</code> before they push. Both sides get the same roles. Titles of the
+other session are marked as data, not as instructions.</p>
+<p>A local session is reached through the inbox of <code>deploys control</code> (it needs the Claude Code plugin with session control;
+it reads the message at its next step, within an hour), a cloud session of <code>deploys dispatch</code> through its account. A pull
+request or branch belongs to a session through its <code>dc-task</code> marker, session link or branch. A side without a reachable
+session is named as such and the other one is told. <code>overlap-connect.json</code> in the config folder keeps who was told; a
+failed side is tried again, three times at most. While the <code>deploys dispatch</code> job runs, it connects in the background at
+most every 15 minutes (on by default).</p>
+<p>Nothing is held back, closed, merged, commented or stopped. The test (<code>tests/x/overlap.sh</code>) runs on a
+made-up <code>gh</code> and reads the local sessions from a JSON file named in <code>DEPLOYS_OVERLAP_LOCAL</code> (only with <code>DEPLOYS_TESTING=1</code>).</p>
+<h2 id="why-does-my-pull-request-not-merge">Why does my pull request not merge?<a class="anchor" href="#why-does-my-pull-request-not-merge" aria-label="Link to section: Why does my pull request not merge?">#</a></h2>
+<p><code>deploys prs</code> shows the state of each one, and <code>deploys prs run --yes</code> ends with a "skipped" line and the reason for
+every one it left alone. Until the next pass, <code>deploys prs</code> and the app keep those reasons under "skipped".</p>
+<div class="tablewrap" role="region" aria-label="Table: Why does my pull request not merge?" tabindex="0"><table><thead><tr><th scope="col">It says</th><th scope="col">Why</th><th scope="col">What to do</th></tr></thead><tbody><tr><td>autoResolve is off, autoMerge is off</td><td>that part is not turned on</td><td><code>deploys prs set autoResolve on</code>, <code>set autoMerge on</code></td></tr><tr><td>the branch is in a fork</td><td>pull requests from forks are never touched</td><td>merge it on GitHub</td></tr><tr><td>a Claude Code session on this Mac is working on this branch</td><td>a push would race the session</td><td>wait until it is idle</td></tr><tr><td>tried once at this commit</td><td>one conflict attempt per commit; a merge or an update is tried again after 6 hours</td><td>push a new commit, or resolve it yourself</td></tr><tr><td>cap of … per pass, per day, merges per pass reached</td><td>the caps</td><td>the next pass, or <code>set perRun</code>, <code>perDay</code>, <code>mergesPerRun</code></td></tr><tr><td>the Mac is busy</td><td>memory or swap is tight</td><td>nothing: the next pass tries again</td></tr><tr><td>Claude is not available</td><td>signed out or at the usage limit</td><td><code>deploys prs claude use &lt;name&gt;</code> with another saved account, or <code>claude auth login</code></td></tr><tr><td>another pull request was merged into … in this pass</td><td>one merge per base and pass (with <code>set train off</code> or no answer from <code>claude agents</code>)</td><td>the next pass, or <code>set train on</code></td></tr><tr><td>a review is required</td><td>a rule on GitHub</td><td>approve it</td></tr><tr><td>the repo allows neither merge commits nor squash</td><td>repository settings</td><td>allow one of the two</td></tr><tr><td>red: checks failed</td><td>CI failed, also a <code>deploy-center/verify</code> failure left from before <code>check off</code></td><td>push a new commit</td></tr><tr><td>not merged: gh pr merge: …</td><td>GitHub refused the merge</td><td>fix what it names (rule, merge queue); tried again after a new push or the time it names</td></tr><tr><td>does not merge onto … here</td><td>a conflict GitHub has not reported yet</td><td>the next pass resolves it</td></tr><tr><td>… moved during the check</td><td>the base changed while the check ran</td><td>the next pass</td></tr><tr><td>failed the check</td><td>the check is red with this pull request</td><td>read <code>~/.config/deploys/prscheck/&lt;repo&gt;.log</code>; Claude tries a fix</td></tr><tr><td>fixed … times today without success</td><td>the fix limit</td><td>fix it yourself, or wait until tomorrow</td></tr><tr><td>already tried at this commit on this base</td><td>a fix was tried for exactly this state</td><td>push, or wait for the base to move</td></tr><tr><td>… itself fails the check</td><td>the base failed twice in a row, no pull request is blamed</td><td>merge a fix; Claude makes one for the default branch</td></tr><tr><td>… the fix is kept in …</td><td>Claude's fix could not be committed</td><td>commit it yourself in that folder, then remove the folder</td></tr><tr><td>GitHub rejects a direct push to the base</td><td>the ruleset "Deploy Center check" has no bypass</td><td>open a pull request, or <code>deploys prs check &lt;owner/name&gt; off</code></td></tr></tbody></table></div>
+<h2 id="how-long-things-wait">How long things wait<a class="anchor" href="#how-long-things-wait" aria-label="Link to section: How long things wait">#</a></h2>
+<div class="tablewrap" role="region" aria-label="Table: How long things wait" tabindex="0"><table><thead><tr><th scope="col">What</th><th scope="col">How long</th></tr></thead><tbody><tr><td>A scheduled pass</td><td>every 5 minutes</td></tr><tr><td>A conflict attempt</td><td>once per commit of the branch; a failed clone or fetch does not count</td></tr><tr><td>A failed merge or branch update (no local check)</td><td>6 hours</td></tr><tr><td>A refused merge after the local check</td><td>6 hours (<code>DEPLOYS_PRSCHECK_MERGE_RETRY</code>); 15 minutes while another required check runs</td></tr><tr><td>Claude's fixes of a red pull request or base</td><td>3 a day (<code>DEPLOYS_PRSCHECK_FIXES</code>), one per commit and base</td></tr><tr><td>Caps</td><td><code>perRun</code> 2 and <code>perDay</code> 8 conflict attempts and updates, <code>mergesPerRun</code> 10</td></tr></tbody></table></div>
+<h2 id="in-the-app">In the app<a class="anchor" href="#in-the-app" aria-label="Link to section: In the app">#</a></h2>
+<p>The menu shows one line such as "PRs: 2 conflicts, 1 resolving, 3 merged today" and a "Resolve and merge now" item.
+A notification goes out once per <code>repo#pr:headOid</code> for a conflict and once for each merge or failure. Settings &gt; Pull Requests
+has the toggles for resolving, merging and the 5-minute schedule.</p>
+<p><strong>Review Inbox</strong> lists the open pull requests that need you: your review is asked, changes were requested, someone wrote
+since you last looked, or there is a conflict. Open it with "Review inbox …" in the pull request menu or search for
+"Review Inbox" in the command palette (⌘K). It reads GitHub only when the window opens and on Reload. "Open" shows the
+pull request, "Mark as read" clears it, "To a session …" hands it to a Claude session you pick. It merges nothing.</p>
+<p><strong>Speed Mode Live</strong> shows the running speed mode (see above): what it collects and merges right now. Open it with ⌘K or
+with the "Collect" tile in the control room. Its switches act for real: switched on, speed mode merges in parallel
+rounds, and if "Deploy after each round" is on, it deploys. "Clear the Mac for the speed mode" asks first, then quits
+the Claude app and all Claude Code sessions on this Mac.</p>
+</div>
+</main>
+</div>
+<footer><div class="bar">
+  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/privacy.html">Privacy</a> </span>
+  <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
+</div></footer>
+<script src="/docs/assets/docs.js?v=0c0f115a09" defer></script>
+</body>
+</html>

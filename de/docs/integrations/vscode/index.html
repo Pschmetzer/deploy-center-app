@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YJrc1vPmfvT9VNg2a2pwLmfM4jtl/dF7Vg+tgK970bs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deploy Center für VS Code, Cursor und Windsurf</title>
+<meta name="description" content="Was gemergt, aber nicht live ist, und ein Deploy von Hand, in VS Code, Cursor und Windsurf. Auf Englisch und Deutsch.">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/de/docs/integrations/vscode/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/docs/integrations/vscode/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/docs/integrations/vscode/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/docs/integrations/vscode/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:title" content="Deploy Center für VS Code, Cursor und Windsurf">
+<meta property="og:description" content="Was gemergt, aber nicht live ist, und ein Deploy von Hand, in VS Code, Cursor und Windsurf. Auf Englisch und Deutsch.">
+<meta property="og:url" content="https://deploycenter.app/de/docs/integrations/vscode/">
+<meta property="og:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<meta property="og:locale" content="de_DE">
+<meta property="article:published_time" content="2026-12-13">
+<meta property="article:modified_time" content="2026-12-28">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Deploy Center für VS Code, Cursor und Windsurf">
+<meta name="twitter:description" content="Was gemergt, aber nicht live ist, und ein Deploy von Hand, in VS Code, Cursor und Windsurf. Auf Englisch und Deutsch.">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta name="twitter:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.de.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.de.xml">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Deploy Center für VS Code, Cursor und Windsurf", "name": "Deploy Center für VS Code, Cursor und Windsurf", "description": "Was gemergt, aber nicht live ist, und ein Deploy von Hand, in VS Code, Cursor und Windsurf. Auf Englisch und Deutsch.", "url": "https://deploycenter.app/de/docs/integrations/vscode/", "mainEntityOfPage": "https://deploycenter.app/de/docs/integrations/vscode/", "inLanguage": "de", "datePublished": "2026-12-13", "dateModified": "2026-12-28", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://deploycenter.app/de/"}, {"@type": "ListItem", "position": 2, "name": "Doku", "item": "https://deploycenter.app/de/docs/"}, {"@type": "ListItem", "position": 3, "name": "Integrationen", "item": "https://deploycenter.app/de/docs/integrations/"}, {"@type": "ListItem", "position": 4, "name": "Deploy Center für VS Code, Cursor und Windsurf", "item": "https://deploycenter.app/de/docs/integrations/vscode/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#content">Zum Inhalt springen</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="/de/"><img src="/img/icon-64.png" alt="" width="26" height="26">Deploy Center</a>
+  <a class="section" href="/de/docs/">Doku</a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Die Doku durchsuchen</label>
+    <input id="q" type="search" placeholder="Doku durchsuchen" autocomplete="off" spellcheck="false" aria-controls="results">
+    <div class="sr" id="rstatus" role="status" aria-live="polite"></div>
+    <kbd>/</kbd>
+    <ul id="results" hidden></ul>
+  </div>
+  <a class="nav" href="/de/anleitungen/">Anleitungen</a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <button class="theme" type="button" aria-label="Zum hellen Modus wechseln" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Herunterladen</a>
+</div></header>
+<div class="layout">
+<aside class="side"><details id="sidenav" open><summary>Doku-Menü</summary>
+<nav aria-label="Doku">
+<p class="group"><a href="/de/docs/">Doku-Start</a></p>
+<p class="group">Start</p><ul>
+<li><a href="/de/docs/getting-started/">Erste Schritte</a></li>
+<li><a href="/de/docs/howto/">Anleitungen nach Aufgabe</a></li>
+<li><a href="/de/docs/safe-start/">Sicher ausprobieren</a></li>
+<li><a href="/de/docs/first-start/">Erster Start</a></li>
+<li><a href="/de/docs/install-cli/">deploys</a></li>
+<li><a href="/de/docs/cli/">Kommandozeile</a></li>
+<li><a href="/de/docs/cheat-sheet/">Spickzettel</a></li>
+<li><a href="/de/docs/migrating/">Von Auto-Deploy auf Deploys per Hand umsteigen</a></li>
+</ul>
+<p class="group">Benutzen</p><ul>
+<li><a href="/de/docs/deploy-from-app/">Aus der App deployen</a></li>
+<li><a href="/de/docs/journal/">Das Deploy-Journal</a></li>
+<li><a href="/de/docs/search/">Suche und gespeicherte Suchen</a></li>
+<li><a href="/de/docs/auto-deploy/">Auto-Deploy ausschalten und wieder einschalten</a></li>
+<li><a href="/de/docs/autofix/">Autofix</a></li>
+<li><a href="/de/docs/state/">Projekt-Gedächtnis</a></li>
+<li><a href="/de/docs/worklog/">Arbeitsprotokoll eines Pull Requests</a></li>
+<li><a href="/de/docs/tasks/">Aufgaben</a></li>
+<li><a href="/de/docs/daily-ideas/">Tägliche Ideen</a></li>
+<li><a href="/de/docs/scan/">Bug-Scan</a></li>
+<li><a href="/de/docs/ads/">Anzeigen</a></li>
+<li><a href="/de/docs/live-errors/">Live-Fehler</a></li>
+<li><a href="/de/docs/iphone/">Die iPhone-App</a></li>
+<li><a href="/de/docs/remote/">Den Mac vom iPhone steuern</a></li>
+<li><a href="/de/docs/widgets-ios/">Widgets und die iOS-App</a></li>
+<li><a href="/de/docs/safe-deploy/">Sichere Deploys</a></li>
+<li><a href="/de/docs/guard/">Der Auto-Deploy-Wächter und Auto-Deploy für eine Weile erlauben</a></li>
+<li><a href="/de/docs/test-logins/">Test-Logins</a></li>
+<li><a href="/de/docs/perf/">Leistungswächter</a></li>
+<li><a href="/de/docs/video-editor/">Video-Editor</a></li>
+<li><a href="/de/docs/local-sessions/">Sitzungszähler</a></li>
+<li><a href="/de/docs/claude-watch/">Claude-Code-Sitzungen im Blick</a></li>
+<li><a href="/de/docs/watchdog/">Wächter</a></li>
+<li><a href="/de/docs/prs/">Pull Requests pflegen</a></li>
+<li><a href="/de/docs/extras/">Zusatzbefehle</a></li>
+<li><a href="/de/docs/repos/">Repo-Pflege</a></li>
+<li><a href="/de/docs/savings/">Ersparnis</a></li>
+<li><a href="/de/docs/team/">Team-Modus</a></li>
+<li><a href="/de/docs/change-management/">Change-Management mit Deploy Center</a></li>
+<li><a href="/de/docs/keys/">Schlüssel und Tokens</a></li>
+<li><a href="/de/docs/enterprise/">Deploy Center im Unternehmen</a></li>
+<li><a href="/de/docs/policy/">Regeln</a></li>
+<li><a href="/de/docs/claude/">Claude in Deploy Center</a></li>
+<li><a href="/de/docs/chat/">Der Chat in der Mac-App</a></li>
+<li><a href="/de/docs/claude-code/">Deploy Center mit Claude Code</a></li>
+<li><a href="/de/docs/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/gitlab/">GitLab als Quelle</a></li>
+<li><a href="/de/docs/ci/">Beispiele</a></li>
+<li><a href="/de/docs/new-mac/">Deploy Center auf einem neuen Mac einrichten</a></li>
+<li><a href="/de/docs/uninstall/">Deinstallieren</a></li>
+<li><a href="/de/docs/upgrading/">Aktualisieren</a></li>
+<li><a href="/de/docs/recipes/">Rezepte</a></li>
+</ul>
+<p class="group">Hosts</p><ul>
+<li><a href="/de/docs/deploy-hooks/">Deploy-Hooks</a></li>
+<li><a href="/de/docs/vercel/">Vercel</a></li>
+<li><a href="/de/docs/render/">Render</a></li>
+<li><a href="/de/docs/netlify/">Netlify</a></li>
+<li><a href="/de/docs/cloudflare-pages/">Cloudflare Pages</a></li>
+<li><a href="/de/docs/argo-cd/">Argo CD in Deploy Center</a></li>
+<li><a href="/de/docs/cloudflare-workers/">Cloudflare Workers in Deploy Center</a></li>
+<li><a href="/de/docs/aws-amplify/">AWS Amplify Hosting</a></li>
+<li><a href="/de/docs/digitalocean/">DigitalOcean App Platform</a></li>
+<li><a href="/de/docs/coolify/">Coolify</a></li>
+<li><a href="/de/docs/hosts/">Hosts und was sie können</a></li>
+<li><a href="/de/docs/fly-io/">Fly.io in Deploy Center</a></li>
+<li><a href="/de/docs/railway/">Railway in Deploy Center</a></li>
+<li><a href="/de/docs/heroku/">Heroku in Deploy Center</a></li>
+<li><a href="/de/docs/firebase-hosting/">Firebase Hosting in Deploy Center</a></li>
+<li><a href="/de/docs/github-pages/">GitHub Pages in Deploy Center</a></li>
+<li><a href="/de/docs/koyeb/">Koyeb in Deploy Center</a></li>
+<li><a href="/de/docs/azureswa/">Azure Static Web Apps in Deploy Center</a></li>
+<li><a href="/de/docs/cloudrun/">Cloud Run in Deploy Center</a></li>
+<li><a href="/de/docs/northflank/">Northflank in Deploy Center</a></li>
+<li><a href="/de/docs/google-cloud-build/">Google Cloud Build in Deploy Center</a></li>
+<li><a href="/de/docs/sevalla/">Sevalla in Deploy Center</a></li>
+<li><a href="/de/docs/dokploy/">Dokploy in Deploy Center</a></li>
+<li><a href="/de/docs/scalingo/">Scalingo in Deploy Center</a></li>
+<li><a href="/de/docs/clevercloud/">Clever Cloud in Deploy Center</a></li>
+<li><a href="/de/docs/platformsh/">Platform.sh in Deploy Center</a></li>
+<li><a href="/de/docs/deno-deploy/">Deno Deploy in Deploy Center</a></li>
+</ul>
+<p class="group">Nachschlagen</p><ul>
+<li><a href="/de/docs/command-versions/">Seit welcher Version</a></li>
+<li><a href="/de/docs/architecture/">Architektur in zehn Minuten</a></li>
+<li><a href="/de/docs/security-model/">Sicherheitsmodell</a></li>
+<li><a href="/de/docs/iphone-data/">Die iPhone-App</a></li>
+<li><a href="/de/docs/privacy-enterprise/">Datenschutz im Unternehmen</a></li>
+<li><a href="/de/docs/compliance/">Compliance</a></li>
+<li><a href="/de/docs/audit/">Das Audit-Log der iPhone-App</a></li>
+<li><a href="/de/docs/security-questionnaire/">Sicherheitsfragebogen</a></li>
+<li><a href="/de/docs/mdm/">Verwaltete iPhones</a></li>
+<li><a href="/de/docs/settings/">Einstellungen, jeweils mit Beispiel</a></li>
+<li><a href="/de/docs/numbers/">Wie die App zählt</a></li>
+<li><a href="/de/docs/glossary/">Glossar</a></li>
+<li><a href="/de/docs/faq/">FAQ</a></li>
+<li><a href="/de/docs/troubleshooting/">Fehlerbehebung</a></li>
+<li><a href="/de/docs/providers/">Provider</a></li>
+<li><a href="/de/docs/git-hosts/">Einen Git-Host hinzufügen</a></li>
+<li><a href="/de/docs/verify/">Ein Release prüfen, bevor du es öffnest</a></li>
+</ul>
+<p class="group">Integrationen</p><ul>
+<li><a href="/de/docs/integrations/">Integrationen</a></li>
+<li><a href="/de/docs/integrations/action/">GitHub Action</a></li>
+<li><a href="/de/docs/integrations/badge/">Status-Badges</a></li>
+<li><a href="/de/docs/integrations/statuspage/">Statusseite</a></li>
+<li><a href="/de/docs/integrations/notify/">Tägliche Zusammenfassung</a></li>
+<li><a href="/de/docs/integrations/hooks/">pre-push-Hook</a></li>
+<li><a href="/de/docs/integrations/mcp/">MCP-Server für KI-Agenten</a></li>
+<li><a href="/de/docs/integrations/claude-code/">Claude-Code-Plugin</a></li>
+<li><a href="/de/docs/integrations/digest/">Agent-Digest und Freigabe</a></li>
+<li><a href="/de/docs/integrations/raycast/">Deploy Center für Raycast</a></li>
+<li><a href="/de/docs/integrations/vscode/" aria-current="page">Deploy Center für VS Code, Cursor und Windsurf</a></li>
+<li><a href="/de/docs/integrations/neovim/">Deploy Center für Neovim</a></li>
+<li><a href="/de/docs/integrations/emacs/">Deploy Center für Emacs</a></li>
+<li><a href="/de/docs/integrations/ide/">Deploy Center in JetBrains-IDEs und Zed</a></li>
+<li><a href="/de/docs/integrations/fzf/">Ein Projekt mit fzf auswählen</a></li>
+<li><a href="/de/docs/integrations/rofi/">Deploys in rofi, wofi, fuzzel oder dmenu</a></li>
+<li><a href="/de/docs/integrations/alfred/">Alfred</a></li>
+<li><a href="/de/docs/integrations/swiftbar/">SwiftBar und xbar</a></li>
+<li><a href="/de/docs/integrations/prompt/">Shell-Prompt und tmux</a></li>
+<li><a href="/de/docs/integrations/streamdeck/">Stream Deck</a></li>
+<li><a href="/de/docs/integrations/vercel-shim/">vercel-Shim</a></li>
+<li><a href="/de/docs/integrations/docker/">Docker-Image</a></li>
+<li><a href="/de/docs/integrations/devcontainer/">deploys im Dev-Container oder Codespace</a></li>
+<li><a href="/de/docs/integrations/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/integrations/backstage/">Backstage-Karte</a></li>
+<li><a href="/de/docs/integrations/chat-command/">Slash-Befehl für Slack</a></li>
+<li><a href="/de/docs/integrations/discord-command/">Discord-Slash-Befehl</a></li>
+<li><a href="/de/docs/integrations/gh-extension/">gh deploys</a></li>
+<li><a href="/de/docs/integrations/hammerspoon/">Hammerspoon</a></li>
+<li><a href="/de/docs/integrations/oh-my-zsh/">Plugin für oh-my-zsh</a></li>
+<li><a href="/de/docs/integrations/protection-rule/">Deployment-Protection-Rule</a></li>
+<li><a href="/de/docs/integrations/worker/">Empfänger</a></li>
+</ul>
+</nav></details></aside>
+<main class="main">
+<div class="head">
+<nav aria-label="Brotkrumen"><ol class="crumbs"><li><a href="/de/">Start</a></li> <li><a href="/de/docs/">Doku</a></li> <li><a href="/de/docs/integrations/">Integrationen</a></li> <li aria-current="page">Deploy Center für VS Code, Cursor und Windsurf</li></ol></nav>
+<h1 id="content" tabindex="-1">Deploy Center für VS Code, Cursor und Windsurf</h1>
+<p class="meta">Zuletzt geändert <time datetime="2026-12-28">28. Dezember 2026</time></p>
+</div>
+<details class="toc" id="toc" open><summary>Auf dieser Seite</summary><nav aria-label="Auf dieser Seite"><p class="group">Auf dieser Seite</p><ul><li class="l2"><a href="#was-sie-zeigt">Was sie zeigt</a></li><li class="l2"><a href="#befehle">Befehle</a></li><li class="l2"><a href="#werkzeuge-für-den-agenten-des-editors">Werkzeuge für den Agenten des Editors</a></li><li class="l2"><a href="#aufgaben">Aufgaben</a></li><li class="l2"><a href="#sprachen">Sprachen</a></li><li class="l2"><a href="#voraussetzungen">Voraussetzungen</a></li><li class="l2"><a href="#einstellungen">Einstellungen</a></li><li class="l2"><a href="#wie-es-funktioniert">Wie es funktioniert</a></li><li class="l2"><a href="#entwickeln">Entwickeln</a></li></ul></nav></details>
+<div class="prose">
+
+<p>Die deutsche Fassung von <a href="/docs/integrations/vscode/">VS Code extension</a>.</p>
+<p>Sieh, was bei Vercel, Render und jeder anderen Plattform, die <code>deploys</code> kennt, gemergt, aber nicht live ist, direkt dort, wo
+du programmierst, und deploye es mit einem Klick von Hand. Das ist die Editor-Seite von <a href="https://deploycenter.app">Deploy Center</a>:
+Auto-Deploy bleibt aus, und nichts baut, solange du nicht auf <strong>Deployen</strong> klickst und bestätigst.</p>
+<p>Gemacht für das Programmieren mit KI. Merged Claude Code oder Cursor ein paar PRs, sagt die Statusleiste <code>⏳ 7 Commits warten</code>.
+Schlägt ein Build fehl, legt <strong>Für KI kopieren</strong> den ersten Fehlerblock in die Zwischenablage, bereit, um ihn dem Agenten
+zurückzugeben.</p>
+<p>Eine Anleitung: <a href="https://deploycenter.app/de/anleitungen/aus-vs-code-cursor-oder-windsurf-deployen/">Aus VS Code, Cursor oder Windsurf deployen</a>.</p>
+<h2 id="was-sie-zeigt">Was sie zeigt<a class="anchor" href="#was-sie-zeigt" aria-label="Link zum Abschnitt: Was sie zeigt">#</a></h2>
+<ul><li><strong>Statusleiste:</strong> <code>⏳ 7 Commits warten</code> (<code>⏳ 3 wartend</code>, dann werden Projekte gezählt, wenn nicht für alle eine Zahl von Commits
+bekannt ist) für die Projekte, deren Repo zum Git-Remote dieses Ordners passt (oder alle Projekte, wenn keins passt), dazu
+<code>1 fehlgeschlagen</code> und <code>2 im Build</code>, wenn es welche gibt. Ein Klick darauf bietet <strong>Deployen</strong> (mit Bestätigung), <strong>Seite öffnen</strong>,
+<strong>Log zeigen</strong> und <strong>Release Notes kopieren</strong>.</li><li><strong>Kosten des Monats:</strong> ein zweiter Eintrag in der Statusleiste, <code>$ 12.35</code>, mit den Vercel-Kosten dieses Monats (aus
+<code>deploys costs</code>; ein <code>+</code> heißt, dass sich einige Tage nicht lesen ließen). Er wird höchstens alle 30 Minuten gelesen; die
+Einstellung <code>deployCenter.showCosts</code> schaltet ihn ab.</li><li><strong>Deploy-Freeze:</strong> Hat <code>window.json</code> Sperrzeiten (<code>deploys freeze</code>), sagt ein Eintrag in der Statusleiste <code>Deploys gesperrt</code>
+(mit den Regeln und dem Grund im Tooltip) oder <code>Deploy-Fenster offen</code>. Der Haupt-Tooltip wiederholt es, solange gesperrt ist.
+Ohne Sperrzeiten wird nichts gezeigt.</li><li><strong>Ansicht „Wartende Commits“</strong> im Explorer: jedes wartende Projekt mit der Zahl seiner Commits, die meisten zuerst. Klapp eines
+auf für die Nachricht des neuesten Commits, die Pull Requests, wie lange es schon wartet und sein Repo.</li><li><strong>Baum „Deploy Center“</strong> im Explorer: jedes Projekt mit seinen wartenden Commits und PRs, wie lange sie schon warten und ob es
+baut oder fehlgeschlagen ist. Aktualisieren steht in der Titelleiste der Ansicht.</li><li><strong>Fehlgeschlagene Builds:</strong> <strong>Build-Log zeigen</strong> öffnet das Build-Log als schreibgeschütztes Dokument (der Ausgabekanal
+„Deploy Center“ behält seine Warnungen und Deploy-Ergebnisse). <strong>Für KI kopieren</strong> kopiert den ersten Fehler und die Zeilen
+drumherum, mit maskierten Tokens und Schlüsseln. Schlägt ein Build fehl, während du arbeitest, meldet die Erweiterung
+das einmal, egal wer ihn gestartet hat.</li><li><strong>Ein Log mit Farben:</strong> Fehler, Warnungen und Links heben sich ab, und das Log eines fehlgeschlagenen Builds öffnet beim ersten Fehler (nach der Regel von <strong>Für KI kopieren</strong>). <strong>Zum ersten Fehler</strong> in der Titelleiste des Logs springt dorthin zurück.</li><li><strong>Werkzeuge für den Agenten des Editors:</strong> siehe <a href="#werkzeuge-für-den-agenten-des-editors">unten</a>.</li></ul>
+<h2 id="befehle">Befehle<a class="anchor" href="#befehle" aria-label="Link zum Abschnitt: Befehle">#</a></h2>
+<div class="tablewrap" role="region" aria-label="Tabelle: Befehle" tabindex="0"><table><thead><tr><th scope="col">Befehl</th><th scope="col">Was er tut</th></tr></thead><tbody><tr><td>Deploy Center: Wartende Projekte dieses Repos deployen</td><td>Jedes wartende Projekt aus dem Repo dieses Ordners, nach einer Bestätigung</td></tr><tr><td>Deploy Center: Aktualisieren</td><td>Die Projekte neu lesen</td></tr><tr><td>Deploy Center: Aktionen zeigen</td><td>Die Schnellauswahl der Statusleiste</td></tr><tr><td>Deploy Center: Build-Log zeigen / Build-Fehler für KI kopieren / Release Notes kopieren / Seite öffnen / Dashboard öffnen</td><td>Für ein Projekt</td></tr><tr><td>Deploy Center: Zum ersten Fehler</td><td>In einem offenen Build-Log: setzt den Cursor auf die erste Fehlerzeile</td></tr><tr><td>Deploy Center: Wartende Änderungen zeigen</td><td>Für ein Projekt, bei dem etwas wartet: warum es als geändert zählt und die Commits und Dateien, die noch nicht live sind (<code>deploys explain</code>, <code>deploys diff</code>), als schreibgeschütztes Dokument. Liest nur</td></tr><tr><td>Deploy Center: Wartendes Projekt zurückstellen</td><td>Nimmt ein wartendes Projekt für 6 Stunden bis eine Woche aus „wartend“ und aus <code>deploy-changed</code> heraus (<code>deploys snooze</code>); es kommt von selbst zurück, und die Meldung hat Rückgängig. Deployt nichts</td></tr><tr><td>Deploy Center: Vorschau deployen</td><td>Wo die Plattform Vorschauen hat (Vercel, Cloudflare Pages, AWS Amplify): den neuesten Commit unter einer Vorschau-Adresse, nach einer Bestätigung; die Produktion bleibt</td></tr><tr><td>Deploy Center: Rollback-Vorschau</td><td>Wo die Plattform zurückrollen kann: worauf ein Rollback zurückginge, aus <code>deploys rollback &lt;p&gt; --dry-run --json</code> (Vercel und Render nennen genau den Deploy), mit einer älteren CLI eine Vermutung aus dem Deploy-Verlauf. Ändert nichts; sein Knopf „Zurückrollen …“ öffnet nur die Bestätigung von Produktion zurückrollen</td></tr><tr><td>Deploy Center: Letzte Deploys zeigen</td><td>Die letzten 7 Tage aus dem Journal (<code>deploys timeline --json</code>, eine lokale Datei): Deploys, Fehlschläge, Rollbacks, Abbrüche, das Neueste zuerst, nur die Projekte dieses Repos, wenn der Ordner zu einem passt. Wähl einen Eintrag für die Aktionen seines Projekts. Auch der Verlaufs-Knopf in der Titelleiste des Baums</td></tr><tr><td>Deploy Center: Deploy-Freeze anzeigen / Kosten des Monats anzeigen</td><td>Die Sperrzeiten und die Kosten des Monats, jetzt gelesen</td></tr><tr><td>Deploy Center: Zurückgestellte Projekte zeigen</td><td>Was bis wann aus „wartend“ herausgenommen ist (<code>deploys snooze --list</code>); wählst du eines, zählt es wieder als wartend. Deployt nichts</td></tr><tr><td>Deploy Center: Offene Ausfälle zeigen</td><td>Die fehlgeschlagenen Deploys, nach denen kein Deploy kam, wie sie der Eintrag in der Statusleiste listet</td></tr><tr><td>Deploy Center: Laufzeit-Log zeigen</td><td>Wo die Plattform eines hat (Vercel, Render, Railway u. a.): das Log des laufenden Dienstes (<code>deploys logs &lt;p&gt; --runtime</code>), maskiert, als schreibgeschütztes Dokument</td></tr><tr><td>Deploy Center: Einrichtung prüfen</td><td>Werkzeuge und Zugänge, je eine Zeile mit der Abhilfe (<code>deploys doctor --text</code>). Auch im Menü, wenn sich die Projekte nicht lesen lassen</td></tr><tr><td>Deploy Center: Ist dieser Commit schon live?</td><td>Der hier ausgecheckte Commit (oder <code>#42</code>), je Projekt: live seit wann oder noch nicht (<code>deploys is-live</code>). Liest nur</td></tr><tr><td>Deploy Center: Produktionsseiten prüfen</td><td>DNS, Suchmaschinen, Sicherheits-Header, Weiterleitungen, gemischte Inhalte, Cookies, Caching, Komprimierung, Head-Tags, TLS-Versionen, fehlende Seiten, security.txt, Bilder, die Sitemap und Barrierefreiheit in einem Lauf, mit dem, was einen Blick braucht (<code>deploys site-check</code>). Liest nur; Kopieren kopiert den Text</td></tr><tr><td>Deploy Center: Repos prüfen</td><td>Sicherheitswarnungen, Secret- und Code-Scanning, Branch-Schutz, riskante Workflows, Laufzeiten, Repo-Hygiene und Bot-Pull-Requests der GitHub-Repos deiner Projekte in einem Lauf (<code>deploys repo-check</code>). Liest nur; Kopieren kopiert die Markdown-Liste</td></tr><tr><td>Deploy Center: Warum ist es nicht live?</td><td>Für ein wartendes oder fehlgeschlagenes Projekt: was es aufhält (Snooze, Sperre, Deploy-Fenster, ein fehlgeschlagener Build, eine Halte-Regel, nichts Neues), jeweils mit dem Befehl, der es aufhebt (<code>deploys why</code>). Auch im Projektmenü und im Kontextmenü des Baums. Liest nur; „Befehle kopieren“ kopiert diese Befehle und führt keinen aus</td></tr><tr><td>Deploy Center: Produktion zurückrollen</td><td>Wo die Plattform zurückrollen kann: die Produktion zurück auf den Deploy davor, nach einer Bestätigung</td></tr><tr><td>Deploy Center: Laufenden Build abbrechen</td><td>Ein Projekt, das baut, wo die Plattform abbrechen kann: stoppt diesen Build nach einer Bestätigung; die Produktion bleibt. Auch der Knopf ⏹ an einem bauenden Projekt im Baum</td></tr></tbody></table></div>
+<p>Welche Plattform was kann (Vorschau, Rollback, einen Build stoppen, genau den Commit deployen), kommt aus
+<code>deploys providers --json</code>, einmal gelesen (lokal, ohne Netz). Mit einer CLI, die dafür zu alt ist, antwortet eine eingebaute
+Liste der Plattformen, die mit Deploy Center kommen.</p>
+<h2 id="werkzeuge-für-den-agenten-des-editors">Werkzeuge für den Agenten des Editors<a class="anchor" href="#werkzeuge-für-den-agenten-des-editors" aria-label="Link zum Abschnitt: Werkzeuge für den Agenten des Editors">#</a></h2>
+<p>Ab VS Code 1.95 kann der Agent-Modus von Copilot drei Werkzeuge nutzen, ohne dass du einen MCP-Server einrichtest
+(andere Editoren, wo sie dieselbe Schnittstelle <code>vscode.lm</code> anbieten). Im Chat kannst du sie auch nennen:</p>
+<div class="tablewrap" role="region" aria-label="Tabelle: Werkzeuge für den Agenten des Editors" tabindex="0"><table><thead><tr><th scope="col">Werkzeug</th><th scope="col">Was der Agent bekommt</th></tr></thead><tbody><tr><td><code>#deploysWaiting</code></td><td>Die Projekte, deren gemergte Commits noch nicht live sind, mit dem neuesten Commit</td></tr><tr><td><code>#deploysStatus</code></td><td>Jedes Projekt mit dem Stand seines neuesten Deploys</td></tr><tr><td><code>#deploysLog</code></td><td>Den ersten Fehlerblock im neuesten Build-Log eines Projekts, Tokens und Schlüssel maskiert</td></tr></tbody></table></div>
+<p>Sie lesen nur; keines kann deployen oder zurückrollen. Was sie liefern, geht an das Modell deines Editors:
+Projektnamen, Commit-Nachrichten und beim Log Zeilen aus dem Build. Der <a href="/de/docs/integrations/mcp/">MCP-Server</a> kann mehr.</p>
+<h2 id="aufgaben">Aufgaben<a class="anchor" href="#aufgaben" aria-label="Link zum Abschnitt: Aufgaben">#</a></h2>
+<p>Terminal → Aufgabe ausführen → deploys zeigt lesende Aufgaben: <code>changed</code>, <code>status</code>, <code>site-check</code> und
+<code>logs &lt;Plattform:Name&gt;</code> je Projekt. Eine Aufgabe startet die CLI als Prozess (keine Shell). In einem Build-Log
+werden Zeilen wie <code>src/app.ts:42:7 - error …</code> zu Problemen (Problem-Matcher <code>$deploys-build</code>): ein Klick öffnet
+die Datei an der Zeile. In <code>tasks.json</code>: <code>{ &quot;type&quot;: &quot;deploys&quot;, &quot;command&quot;: &quot;logs&quot;, &quot;project&quot;: &quot;vercel:web&quot; }</code>.
+Keine Aufgabe deployt oder rollt zurück.</p>
+<h2 id="sprachen">Sprachen<a class="anchor" href="#sprachen" aria-label="Link zum Abschnitt: Sprachen">#</a></h2>
+<p>Englisch und Deutsch, nach der Anzeigesprache des Editors (<code>Configure Display Language</code>). Der Text, den <strong>Für KI kopieren</strong> in
+die Zwischenablage legt, bleibt englisch.</p>
+<h2 id="voraussetzungen">Voraussetzungen<a class="anchor" href="#voraussetzungen" aria-label="Link zum Abschnitt: Voraussetzungen">#</a></h2>
+<p>Die CLI <code>deploys</code>, die mit der kostenlosen Mac-App kommt. Sie wird in dieser Reihenfolge gesucht:</p>
+<ol><li>die Einstellung <code>deployCenter.cliPath</code>,</li><li><code>/Applications/Deploy Center.app/Contents/Resources/deploys</code>,</li><li><code>~/Applications/Deploy Center.app/Contents/Resources/deploys</code>,</li><li><code>deploys</code> im <code>PATH</code> (auch <code>/opt/homebrew/bin</code> und <code>/usr/local/bin</code>).</li></ol>
+<p>Ohne sie sagt die Statusleiste <code>deploys nicht gefunden</code> und bietet den Download und die Einstellung an.</p>
+<p><code>deploys</code> bekommt nur einen Teil der Umgebung des Editors: die Grundlagen des Systems, Proxys, <code>DEPLOYS_*</code> und die Schlüssel der
+Hosts (<code>VERCEL_TOKEN</code>, <code>RENDER_API_KEY</code>, <code>FLY_API_TOKEN</code> … und ihre <code>&lt;NAME&gt;_CMD</code>). Braucht ein Schlüssel-Befehl mehr (<code>op read</code>
+mit <code>OP_SERVICE_ACCOUNT_TOKEN</code>, <code>VAULT_ADDR</code> von Vault), nenne diese Namen in <code>DEPLOYS_PASS_ENV</code>, durch Kommas getrennt, in der
+Umgebung, mit der der Editor startet.</p>
+<p>In einem Remote-Fenster (SSH, WSL, Dev Container) läuft die Erweiterung auf deinem eigenen Rechner, wo die App und deine
+Anmeldungen sind (<code>extensionKind: ui</code>). Von dort kann sie die Git-Remotes des entfernten Ordners nicht lesen, also zeigt sie mit
+<code>deployCenter.scope</code> auf <code>auto</code> jedes Projekt.</p>
+<h2 id="einstellungen">Einstellungen<a class="anchor" href="#einstellungen" aria-label="Link zum Abschnitt: Einstellungen">#</a></h2>
+<div class="tablewrap" role="region" aria-label="Tabelle: Einstellungen" tabindex="0"><table><thead><tr><th scope="col">Einstellung</th><th scope="col">Standard</th><td></td></tr></thead><tbody><tr><td><code>deployCenter.cliPath</code></td><td>leer</td><td>Voller Pfad zu <code>deploys</code></td></tr><tr><td><code>deployCenter.scope</code></td><td><code>auto</code></td><td><code>auto</code>: die Projekte dieses Repos, sonst alle. <code>repo</code>: nur die dieses Repos. <code>all</code>: jedes Projekt</td></tr><tr><td><code>deployCenter.pollMinutes</code></td><td><code>5</code></td><td>Wie oft geprüft wird, solange das Fenster den Fokus hat. Es prüft auch, wenn das Fenster den Fokus wiederbekommt (höchstens einmal in der Minute)</td></tr><tr><td><code>deployCenter.timeoutSeconds</code></td><td><code>120</code></td><td>Wie lange ein Aufruf der CLI dauern darf</td></tr><tr><td><code>deployCenter.logLines</code></td><td><code>200</code></td><td>Wie viele Zeilen des Build-Logs gezeigt werden</td></tr><tr><td><code>deployCenter.showCosts</code></td><td><code>true</code></td><td>Die Vercel-Kosten des Monats in der Statusleiste</td></tr><tr><td><code>deployCenter.previewBeforeDeploy</code></td><td><code>true</code></td><td>Vor der Deploy-Frage <code>deploys preview</code> lesen und ihr Risiko, ein geschlossenes Deploy-Fenster, eine Hold-Regel, das Budget und deine Checkliste ergänzen</td></tr></tbody></table></div>
+<h2 id="wie-es-funktioniert">Wie es funktioniert<a class="anchor" href="#wie-es-funktioniert" aria-label="Link zum Abschnitt: Wie es funktioniert">#</a></h2>
+<p>Alle paar Minuten führt sie <code>deploys changed --json</code> (was wartet, von GitHub) und <code>deploys status --json --no-github</code> (was baut
+und fehlgeschlagen ist, ohne GitHub-Aufrufe) aus, mit <code>execFile</code>, einer Argumentliste und einem Timeout, nie über eine Shell. Vor
+der Deploy-Frage liest sie <code>deploys preview &lt;name&gt; --json</code> (startet nichts; höchstens 30 s, wird weggelassen, wenn es scheitert).
+Ein Deploy ist <code>deploys &lt;platform&gt; deploy-json &lt;name&gt;</code>, das dieselbe Startsperre von einer Minute nimmt wie die App, also kann
+ein Doppelklick nicht zwei Builds starten. Logs, Release Notes und die Adresse der Seite kommen aus <code>deploys logs</code>,
+<code>deploys notes</code> und <code>deploys open</code>; ein Rollback ist <code>deploys &lt;platform&gt; rollback &lt;name&gt; --yes</code> und das Stoppen eines Builds
+<code>deploys &lt;platform&gt; cancel &lt;name&gt; --yes</code>, beides nur nach einer Bestätigung.</p>
+<p>Sie liest und sendet sonst nichts. Keine Telemetrie.</p>
+<h2 id="entwickeln">Entwickeln<a class="anchor" href="#entwickeln" aria-label="Link zum Abschnitt: Entwickeln">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Entwickeln"><code class="language-bash">cd integrations/vscode
+npm ci
+npm test          # Unit-Tests gegen ein Stellvertreter-deploys
+npm run build     # dist/extension.js
+npm run package   # deploy-center-&lt;version&gt;.vsix</code></pre></div>
+<p>Drück in VS Code mit diesem Ordner F5, um es in einem Extension Development Host auszuprobieren, oder installiere die <code>.vsix</code>
+mit <strong>Extensions: Install from VSIX…</strong> (auch in Cursor und Windsurf). Veröffentlichen: <a href="/docs/">PUBLISHING.md</a>.</p>
+</div>
+</main>
+</div>
+<footer><div class="bar">
+  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> </span>
+  <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
+</div></footer>
+<script src="/docs/assets/docs.js?v=0c0f115a09" defer></script>
+</body>
+</html>

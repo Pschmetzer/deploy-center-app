@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YJrc1vPmfvT9VNg2a2pwLmfM4jtl/dF7Vg+tgK970bs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watching Claude Code sessions · Deploy Center docs</title>
+<meta name="description" content="deploys claude-usage, model-check, long-sessions and claude-report: tokens and estimated cost per Claude Code session, sessions whose model does not fit the…">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/docs/claude-watch/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/docs/claude-watch/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/docs/claude-watch/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/docs/claude-watch/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:title" content="Watching Claude Code sessions">
+<meta property="og:description" content="deploys claude-usage, model-check, long-sessions and claude-report: tokens and estimated cost per Claude Code session, sessions whose model does not fit the…">
+<meta property="og:url" content="https://deploycenter.app/docs/claude-watch/">
+<meta property="og:image" content="https://deploycenter.app/img/og-docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center docs: the app, the CLI and every host.">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-19">
+<meta property="article:modified_time" content="2026-12-30">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Watching Claude Code sessions">
+<meta name="twitter:description" content="deploys claude-usage, model-check, long-sessions and claude-report: tokens and estimated cost per Claude Code session, sessions whose model does not fit the…">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-docs.png">
+<meta name="twitter:image:alt" content="Deploy Center docs: the app, the CLI and every host.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.xml">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Watching Claude Code sessions", "name": "Watching Claude Code sessions", "description": "deploys claude-usage, model-check, long-sessions and claude-report: tokens and estimated cost per Claude Code session, sessions whose model does not fit the…", "url": "https://deploycenter.app/docs/claude-watch/", "mainEntityOfPage": "https://deploycenter.app/docs/claude-watch/", "inLanguage": "en", "datePublished": "2026-12-19", "dateModified": "2026-12-30", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://deploycenter.app/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://deploycenter.app/docs/"}, {"@type": "ListItem", "position": 3, "name": "Watching Claude Code sessions", "item": "https://deploycenter.app/docs/claude-watch/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="/"><img src="/img/icon-64.png" alt="" width="26" height="26">Deploy Center</a>
+  <a class="section" href="/docs/">Docs</a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Search the docs</label>
+    <input id="q" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-controls="results">
+    <div class="sr" id="rstatus" role="status" aria-live="polite"></div>
+    <kbd>/</kbd>
+    <ul id="results" hidden></ul>
+  </div>
+  <a class="nav" href="/guides/">Guides</a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <button class="theme" type="button" aria-label="Switch to light mode" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Download</a>
+</div></header>
+<div class="layout">
+<aside class="side"><details id="sidenav" open><summary>Docs menu</summary>
+<nav aria-label="Docs">
+<p class="group"><a href="/docs/">Docs home</a></p>
+<p class="group">Start</p><ul>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/howto/">How to, by task</a></li>
+<li><a href="/docs/safe-start/">Try it safely</a></li>
+<li><a href="/docs/first-start/">First start</a></li>
+<li><a href="/docs/install-cli/">Install the CLI</a></li>
+<li><a href="/docs/cli/">CLI reference</a></li>
+<li><a href="/docs/cheat-sheet/">Cheat sheet</a></li>
+<li><a href="/docs/migrating/">Moving from auto-deploy</a></li>
+</ul>
+<p class="group">Using it</p><ul>
+<li><a href="/docs/deploy-from-app/">Deploying from the app</a></li>
+<li><a href="/docs/journal/">The deploy journal</a></li>
+<li><a href="/docs/search/">Search and saved searches</a></li>
+<li><a href="/docs/auto-deploy/">Auto-deploy off and on</a></li>
+<li><a href="/docs/autofix/">Autofix</a></li>
+<li><a href="/docs/state/">Project memory</a></li>
+<li><a href="/docs/worklog/">Worklog of a pull request</a></li>
+<li><a href="/docs/tasks/">Tasks</a></li>
+<li><a href="/docs/daily-ideas/">Daily ideas</a></li>
+<li><a href="/docs/scan/">Bug scan and security check</a></li>
+<li><a href="/docs/ads/">Ads</a></li>
+<li><a href="/docs/live-errors/">Live errors</a></li>
+<li><a href="/docs/iphone/">The iPhone app</a></li>
+<li><a href="/docs/remote/">Control the Mac from the iPhone</a></li>
+<li><a href="/docs/widgets-ios/">Widgets and iPhone app</a></li>
+<li><a href="/docs/safe-deploy/">Safe deploys</a></li>
+<li><a href="/docs/guard/">Auto-deploy guard</a></li>
+<li><a href="/docs/test-logins/">Test logins</a></li>
+<li><a href="/docs/perf/">Performance guard</a></li>
+<li><a href="/docs/video-editor/">Video editor</a></li>
+<li><a href="/docs/local-sessions/">Local session counter</a></li>
+<li><a href="/docs/claude-watch/" aria-current="page">Watching Claude Code sessions</a></li>
+<li><a href="/docs/watchdog/">Watchdog</a></li>
+<li><a href="/docs/prs/">Pull request upkeep</a></li>
+<li><a href="/docs/extras/">Extra commands</a></li>
+<li><a href="/docs/repos/">Repo upkeep</a></li>
+<li><a href="/docs/savings/">Savings: simulate and ledger</a></li>
+<li><a href="/docs/team/">Team mode</a></li>
+<li><a href="/docs/change-management/">Change management</a></li>
+<li><a href="/docs/keys/">Keys and tokens</a></li>
+<li><a href="/docs/enterprise/">Deploy Center in a company</a></li>
+<li><a href="/docs/policy/">Policy: why a deploy goes ahead</a></li>
+<li><a href="/docs/claude/">Claude in the app</a></li>
+<li><a href="/docs/chat/">Chat in the app</a></li>
+<li><a href="/docs/claude-code/">Claude Code</a></li>
+<li><a href="/docs/agent-rules/">Rules for coding agents</a></li>
+<li><a href="/docs/gitlab/">GitLab as a source</a></li>
+<li><a href="/docs/ci/">Deploy from CI</a></li>
+<li><a href="/docs/new-mac/">Set up a new Mac</a></li>
+<li><a href="/docs/uninstall/">Uninstall</a></li>
+<li><a href="/docs/upgrading/">Upgrading</a></li>
+<li><a href="/docs/recipes/">Recipes</a></li>
+<li><a href="/docs/answers/">Answers for forums</a></li>
+<li><a href="/docs/missing-guides/">Guides that are missing</a></li>
+</ul>
+<p class="group">Hosts</p><ul>
+<li><a href="/docs/deploy-hooks/">Deploy hooks (any host)</a></li>
+<li><a href="/docs/vercel/">Vercel</a></li>
+<li><a href="/docs/render/">Render</a></li>
+<li><a href="/docs/netlify/">Netlify</a></li>
+<li><a href="/docs/cloudflare-pages/">Cloudflare Pages</a></li>
+<li><a href="/docs/argo-cd/">Argo CD</a></li>
+<li><a href="/docs/cloudflare-workers/">Cloudflare Workers</a></li>
+<li><a href="/docs/aws-amplify/">AWS Amplify</a></li>
+<li><a href="/docs/digitalocean/">DigitalOcean App Platform</a></li>
+<li><a href="/docs/coolify/">Coolify</a></li>
+<li><a href="/docs/hosts/">Hosts and what they can do</a></li>
+<li><a href="/docs/fly-io/">Fly.io</a></li>
+<li><a href="/docs/railway/">Railway</a></li>
+<li><a href="/docs/heroku/">Heroku</a></li>
+<li><a href="/docs/firebase-hosting/">Firebase Hosting</a></li>
+<li><a href="/docs/github-pages/">GitHub Pages</a></li>
+<li><a href="/docs/koyeb/">Koyeb</a></li>
+<li><a href="/docs/azureswa/">Azure Static Web Apps</a></li>
+<li><a href="/docs/cloudrun/">Cloud Run</a></li>
+<li><a href="/docs/northflank/">Northflank</a></li>
+<li><a href="/docs/google-cloud-build/">Google Cloud Build</a></li>
+<li><a href="/docs/sevalla/">Sevalla</a></li>
+<li><a href="/docs/dokploy/">Dokploy</a></li>
+<li><a href="/docs/scalingo/">Scalingo</a></li>
+<li><a href="/docs/clevercloud/">Clever Cloud</a></li>
+<li><a href="/docs/platformsh/">Platform.sh</a></li>
+<li><a href="/docs/deno-deploy/">Deno Deploy</a></li>
+</ul>
+<p class="group">Reference</p><ul>
+<li><a href="/docs/command-versions/">Since which version</a></li>
+<li><a href="/docs/architecture/">Architecture in ten minutes</a></li>
+<li><a href="/docs/security-model/">Security model</a></li>
+<li><a href="/docs/iphone-data/">iPhone app: data and network</a></li>
+<li><a href="/docs/privacy-enterprise/">Data protection in a company</a></li>
+<li><a href="/docs/compliance/">Compliance (SOC 2, ISO 27001)</a></li>
+<li><a href="/docs/audit/">iPhone audit log</a></li>
+<li><a href="/docs/security-questionnaire/">Security questionnaire</a></li>
+<li><a href="/docs/mdm/">Managed iPhones (MDM)</a></li>
+<li><a href="/docs/settings/">Settings with examples</a></li>
+<li><a href="/docs/numbers/">Numbers explained</a></li>
+<li><a href="/docs/glossary/">Glossary</a></li>
+<li><a href="/docs/changelog/">Changelog</a></li>
+<li><a href="/docs/faq/">FAQ</a></li>
+<li><a href="/docs/troubleshooting/">Troubleshooting</a></li>
+<li><a href="/docs/providers/">Adding a host</a></li>
+<li><a href="/docs/git-hosts/">Adding a git host</a></li>
+<li><a href="/docs/verify/">Verify a release</a></li>
+</ul>
+<p class="group">Integrations</p><ul>
+<li><a href="/docs/integrations/">Overview</a></li>
+<li><a href="/docs/integrations/action/">GitHub Action</a></li>
+<li><a href="/docs/integrations/badge/">Status badges</a></li>
+<li><a href="/docs/integrations/statuspage/">Status page</a></li>
+<li><a href="/docs/integrations/notify/">Daily summary</a></li>
+<li><a href="/docs/integrations/hooks/">pre-push hook</a></li>
+<li><a href="/docs/integrations/mcp/">MCP server</a></li>
+<li><a href="/docs/integrations/claude-code/">Claude Code plugin</a></li>
+<li><a href="/docs/integrations/digest/">Agent digest</a></li>
+<li><a href="/docs/integrations/raycast/">Raycast extension</a></li>
+<li><a href="/docs/integrations/vscode/">VS Code extension</a></li>
+<li><a href="/docs/integrations/neovim/">Neovim plugin</a></li>
+<li><a href="/docs/integrations/emacs/">Emacs package</a></li>
+<li><a href="/docs/integrations/ide/">JetBrains IDEs and Zed</a></li>
+<li><a href="/docs/integrations/fzf/">fzf picker</a></li>
+<li><a href="/docs/integrations/rofi/">rofi, wofi and dmenu</a></li>
+<li><a href="/docs/integrations/alfred/">Alfred workflow</a></li>
+<li><a href="/docs/integrations/swiftbar/">SwiftBar and xbar</a></li>
+<li><a href="/docs/integrations/prompt/">Shell prompt and tmux</a></li>
+<li><a href="/docs/integrations/streamdeck/">Stream Deck</a></li>
+<li><a href="/docs/integrations/vercel-shim/">vercel shim</a></li>
+<li><a href="/docs/integrations/docker/">Docker image</a></li>
+<li><a href="/docs/integrations/devcontainer/">Dev container feature</a></li>
+<li><a href="/docs/integrations/agent-rules/">agent-rules</a></li>
+<li><a href="/docs/integrations/backstage/">backstage</a></li>
+<li><a href="/docs/integrations/chat-command/">chat-command</a></li>
+<li><a href="/docs/integrations/discord-command/">discord-command</a></li>
+<li><a href="/docs/integrations/gh-extension/">gh-extension</a></li>
+<li><a href="/docs/integrations/hammerspoon/">hammerspoon</a></li>
+<li><a href="/docs/integrations/oh-my-zsh/">oh-my-zsh</a></li>
+<li><a href="/docs/integrations/protection-rule/">protection-rule</a></li>
+<li><a href="/docs/integrations/worker/">worker</a></li>
+</ul>
+</nav></details></aside>
+<main class="main">
+<div class="head">
+<nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li> <li><a href="/docs/">Docs</a></li> <li aria-current="page">Watching Claude Code sessions</li></ol></nav>
+<h1 id="content" tabindex="-1">Watching Claude Code sessions</h1>
+<p class="meta">Last updated <time datetime="2026-12-30">December 30, 2026</time></p>
+</div>
+<details class="toc" id="toc" open><summary>On this page</summary><nav aria-label="On this page"><p class="group">On this page</p><ul><li class="l2"><a href="#tokens-and-cost-per-session">Tokens and cost per session</a></li><li class="l3"><a href="#figures-that-outlast-the-transcripts">Figures that outlast the transcripts</a></li><li class="l3"><a href="#the-index-of-the-transcripts">The index of the transcripts</a></li><li class="l3"><a href="#who-used-it-subagents-skills-mcp-servers">Who used it: subagents, skills, MCP servers</a></li><li class="l3"><a href="#loaded-never-used">Loaded, never used</a></li><li class="l2"><a href="#does-the-model-fit-the-task">Does the model fit the task?</a></li><li class="l3"><a href="#warning-while-a-chat-runs">Warning while a chat runs</a></li><li class="l3"><a href="#a-new-model-without-a-compaction-window">A new model without a compaction window</a></li><li class="l3"><a href="#model-pilot">Model pilot</a></li><li class="l2"><a href="#sessions-that-turn-in-circles">Sessions that turn in circles</a></li><li class="l2"><a href="#sessions-that-grew-too-long">Sessions that grew too long</a></li><li class="l2"><a href="#where-tokens-could-be-saved">Where tokens could be saved</a></li><li class="l2"><a href="#the-daily-report">The daily report</a></li></ul></nav></details>
+<div class="prose">
+
+<p>What the Claude Code sessions on this Mac use, and which of them need a look. Everything here only reads the local
+transcripts (<code>~/.claude/projects</code>, or <code>DEPLOYS_CLAUDE_PROJECTS</code>) and shows or tells: nothing is capped, blocked, ended
+or archived. No message text is shown or kept, only numbers, models, folders and times.</p>
+<p>German: <a href="/de/docs/claude-watch/">Watching Claude Code sessions</a></p>
+<h2 id="tokens-and-cost-per-session">Tokens and cost per session<a class="anchor" href="#tokens-and-cost-per-session" aria-label="Link to section: Tokens and cost per session">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Tokens and cost per session"><code class="language-bash">deploys claude-usage                 # the last 7 days: per model, project, day and the dearest sessions
+deploys claude-usage --today         # since midnight (the menu bar's daily sum)
+deploys claude-usage --days 30 --project shop-web --top 5
+deploys claude-usage --session 3f2a  # one session (its id or the start of it)
+deploys claude-usage --today --json  # {days, from, to, priced, answers, total, subagents, byAgent, bySkill, byMcpServer, byDay, byModel, byProject, sessions, loaded}</code></pre></div>
+<p>Each answer of Claude carries its token counts in the transcript: input, output, cache write and cache read. One answer
+written as several lines (streaming) counts once. Subagent transcripts count for the session that started them. The
+numbers are as current as the transcripts, so a session that is still working shows what it has used so far.</p>
+<p>The cost is an <strong>estimate at API list prices</strong> in USD per million tokens. A Claude subscription does not bill per
+token, so read it as the weight of a session, not as a bill. The built-in table knows the current Opus, Sonnet, Haiku
+and Fable models and falls back to the family for others. Your own prices go into <code>~/.config/deploys/claude-prices.json</code>;
+the longest key that starts the model id wins:</p>
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Code example: Tokens and cost per session (2)"><code class="language-json">{ "claude-opus-5-5": { "in": 4, "out": 20, "cacheWrite": 5, "cacheRead": 0.2 } }</code></pre></div>
+<p>A model with no price shows <code>-</code> and <code>priced</code> is <code>false</code> in the JSON. A 1-hour cache write costs twice the input price
+(or <code>cacheWrite1h</code> in your price file).</p>
+<h3 id="figures-that-outlast-the-transcripts">Figures that outlast the transcripts<a class="anchor" href="#figures-that-outlast-the-transcripts" aria-label="Link to section: Figures that outlast the transcripts">#</a></h3>
+<p>Old transcripts are packed and deleted (<code>deploys disk transcript-days</code>). Their numbers are kept in
+<code>~/.config/deploys/claude-days.jsonl</code> (readable by you only), written once a day by the perf agent, before transcripts
+are retired, and by <code>deploys claude-usage --archive</code>: one line per finished day, session, project folder, model, main
+chat or subagent, agent type, skill, server and effort, with the number of answers and the token sums. No prompt and no
+message. A day in the archive is read from it only, every other day from the transcripts only. Days older than 90 are
+dropped. <code>claude-usage</code>, <code>claude-report</code> and <code>digest</code> read both; in the session list an archived day counts as noon.
+When the data starts later than the days you asked for, the text says "Data only from …". The "loaded, never used"
+block needs the transcripts themselves.</p>
+<h3 id="the-index-of-the-transcripts">The index of the transcripts<a class="anchor" href="#the-index-of-the-transcripts" aria-label="Link to section: The index of the transcripts">#</a></h3>
+<p>With <code>python3</code> there, <code>claude-usage</code>, <code>long-sessions</code>, <code>model-check</code> (and <code>warn</code>), <code>cost-per-pr</code>, <code>claude-report</code>,
+<code>quota-forecast</code>, <code>cache-cost</code> and <code>digest</code> share one index, <code>~/.config/deploys/usage-index/</code> (readable by you only).
+Per transcript it keeps size, change time and how far it was read, the largest and last context and the compactions,
+and per request its time, ids, model, folder and token numbers; the sums per day, model, session, folder, main chat or
+subagent are added up from those. It holds numbers, ids and names (model, tool, skill, agent, server, branch,
+repository, folder), never the text of a prompt or an answer. Only new bytes are read; a transcript that got shorter or
+was replaced is read again; a request counts once, also when two files hold it; a removed transcript keeps its numbers.
+When much is new (the first time), the reading runs in the background at low priority: the command answers at once with
+what is known and says that it is still counting (JSON: <code>indexing: {done, total}</code>). Without <code>python3</code> the transcripts
+are read as before (and a removed one takes its numbers with it).</p>
+<h3 id="who-used-it-subagents-skills-mcp-servers">Who used it: subagents, skills, MCP servers<a class="anchor" href="#who-used-it-subagents-skills-mcp-servers" aria-label="Link to section: Who used it: subagents, skills, MCP servers">#</a></h3>
+<p>The share of the subagents is shown for the total, each model and each session. Three tables follow, the dearest 10
+rows each: <strong>agent types</strong> (<code>attributionAgent</code> of subagent answers), <strong>skills</strong> (<code>attributionSkill</code>) and <strong>MCP servers</strong>
+(<code>attributionMcpServer</code>). For skills and servers a row counts the answers where the skill was active or a result of the
+server was processed: it is neither the cost of the tool nor what you would save, and the tables must not be added up.
+An answer without the field is <code>unknown</code>. These fields are not documented by Claude Code and may change.</p>
+<h3 id="loaded-never-used">Loaded, never used<a class="anchor" href="#loaded-never-used" aria-label="Link to section: Loaded, never used">#</a></h3>
+<p>The same command ends with what every session loads for nothing: the median size of the first answer (input, cache read
+and write) of main chats and subagents, and the skills, agent types and MCP servers that were listed but not used in the
+time shown, with a count and estimated tokens (4 characters each). Used means: a skill by the Skill tool,
+<code>attributionSkill</code> or a <code>/command</code>; an agent by <code>attributionAgent</code>; a server by a call of <code>mcp__&lt;server&gt;__…</code>. Never
+listed as unused: built-in agents and servers, and plugins that bring hooks, a language server or an interface of their
+own (or are not in the CLI's list of installed plugins). Servers count only when you set them up. Without a skill list in
+the transcripts it says "not recorded". No saving per skill is named: the list is capped at 1 % of the context window.
+<code>/skill-doctor</code> in Claude Code helps to clean up.</p>
+<ul><li><strong>Mac app:</strong> in the menu, "Menu bar shows" → "Claude tokens today" puts the day's sum next to the icon; the
+menu has a line with tokens and the estimate.</li><li><strong>MCP:</strong> <code>deploys_claude_usage(days?, today?, project?, top?)</code>.</li></ul>
+<h2 id="does-the-model-fit-the-task">Does the model fit the task?<a class="anchor" href="#does-the-model-fit-the-task" aria-label="Link to section: Does the model fit the task?">#</a></h2>
+<p>Your rule as a default: Haiku for small things (looking up, formatting, a status, a simple fix), Sonnet for normal
+implementation, Opus for architecture and hard or repeated errors. <code>deploys model-check</code> finds the sessions that do
+not follow it.</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Does the model fit the task?"><code class="language-bash">deploys model-check                  # today's sessions with a hint: Opus to look something up, Haiku editing many files
+deploys model-check --days 3 --all   # every session of three days, the fitting ones too
+deploys model-check rule             # the rule in force
+deploys model-check --json           # {rule, hints, sessions: [{..., model, effort, size, why, verdict, suggest, effortHint}], subagents}</code></pre></div>
+<p>Each session's main transcript is read: the model most of its
+answers came from, its first prompt (only matched against the rule's words, never shown or kept), the answers, the
+tools it used, the files it edited and its failed tool calls. That gives a size:</p>
+<div class="tablewrap" role="region" aria-label="Table: Does the model fit the task?" tabindex="0"><table><thead><tr><th scope="col">Size</th><th scope="col">When</th><th scope="col">Fits</th></tr></thead><tbody><tr><td>hard</td><td>the first prompt has a word of <code>hardWords</code> (architecture, migration, security, "schon wieder" …) or <code>hardMinErrors</code> (6) failed tool calls</td><td>Opus</td></tr><tr><td>large</td><td><code>largeMinFiles</code> (8) edited files or <code>largeMinAnswers</code> (80) answers</td><td>Sonnet</td></tr><tr><td>small</td><td>at most <code>smallMaxFiles</code> (2) files and <code>smallMaxAnswers</code> (25) answers, and a word of <code>smallWords</code> or no edit at all</td><td>Haiku</td></tr><tr><td>normal</td><td>anything else</td><td>Sonnet</td></tr></tbody></table></div>
+<p>Opus on small, normal or large work and Haiku on large or hard work are a <strong>hint</strong> (<code>use …</code>, with the model the size fits); Sonnet on small
+work (<code>maybe haiku</code>) and on hard work (<code>maybe opus</code>) only a note. Change any key in <code>~/.config/deploys/model-rule.json</code>;
+the others keep their default:</p>
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Code example: Does the model fit the task? (2)"><code class="language-json">{ "large": "opus", "smallWords": ["look up", "format", "status"], "hardMinErrors": 4 }</code></pre></div>
+<p><strong>Effort:</strong> <code>xhigh</code> or <code>max</code> (<code>effortHint</code> in the rule) is a hint too, unless the first prompt has a word of
+<code>hardWords</code>; failed tool calls do not count here.</p>
+<p><strong>Subagents</strong> are judged by the same size rule on their own task and listed in one line per agent type, model and
+effort: runs, estimated cost, the suggested model and what it would save. Above them stands what was taken over from the
+main chat: runs whose model nobody named (<code>modelNotNamed</code> in the transcript's <code>.meta.json</code>) and runs on the main chat's
+effort, with their cost. Name <code>model</code> and <code>effort</code> in the Agent call, the workflow script or the agent file, or set
+<code>CLAUDE_CODE_SUBAGENT_EFFORT</code> in the <code>env</code> block of <code>settings.json</code> (Claude Code 2.1.315 or newer). "Taken over" is read
+from equal values, as transcripts do not say where an effort came from; missing fields are <code>unknown</code>. <code>long-sessions</code>
+leaves subagents out. The first 600 characters of a first prompt are kept in a cache in the config folder (readable by
+you only, up to 40 days), so a transcript is read once.</p>
+<p>Nothing is switched: a session changes its own model with <code>/model</code>. MCP: <code>deploys_model_check(days?, all?)</code>.</p>
+<h3 id="warning-while-a-chat-runs">Warning while a chat runs<a class="anchor" href="#warning-while-a-chat-runs" aria-label="Link to section: Warning while a chat runs">#</a></h3>
+<p><code>deploys model-check warn</code> looks at the local chats of the Claude desktop app (model and effort from their session files)
+about 15 seconds after the first message, and again when model or effort go up. The Mac app shows each warning as a popup:
+chat, current setting, why it is too much, an estimate of how many times the usage of the suggestion it needs (list
+prices), one or two settings with the best preselected, and <strong>Switch</strong>, <strong>Keep</strong>, <strong>Don't ask again for tasks like
+this</strong>. Switch off under Settings → Claude → Sessions; the popup does not take the keyboard until you click it or open it
+from the menu.</p>
+<p>The size comes from the prompt by the rule above: a word of <code>hardWords</code> means no warning, a word of <code>smallWords</code> in a
+prompt of up to 300 characters means small. Otherwise Haiku is asked once per chat with at most the first 500 characters
+(your Claude login, through <code>claude -p</code>). Never warned: Haiku, Sonnet at medium or below, subagents, scheduled chats,
+chats started by another chat, and chats Deploy Center started. Switch sends a message (<code>deploys control send</code>, plugin
+deploy-center with <code>session_control</code>) that asks the chat to call <code>set_session_model</code> and <code>set_session_effort</code> for itself;
+it counts only once the session file shows it, else the popup says that it did not work: a minute after the chat read the message, or 3 minutes when it did not read it. The popup shows each step; when Claude refused only the effort, it says so. A chat between
+turns reads the message only at its next step.</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Warning while a chat runs"><code class="language-bash">deploys model-check warn [--json]                                   # open warnings
+deploys model-check warn --quick [--json]                           # only how requested switches stand
+deploys model-check warn switch &lt;id&gt; [--to sonnet:medium] [--yes]   # ask the chat to switch
+deploys model-check warn keep &lt;id&gt;                                  # asked again only when the setting goes up
+deploys model-check warn mute &lt;id&gt;                                  # never for tasks of that size
+deploys model-check warn reset                                      # ask again</code></pre></div>
+<h3 id="a-new-model-without-a-compaction-window">A new model without a compaction window<a class="anchor" href="#a-new-model-without-a-compaction-window" aria-label="Link to section: A new model without a compaction window">#</a></h3>
+<p><code>autoCompactWindow</code> is set per model version (<code>modelSettings.&lt;model&gt;</code> in <code>~/.claude/settings.json</code>), so a new version has
+none and long chats are summarised much later. When a model used in the last 24 hours has no entry while others have
+one, or the entries differ, the model warning says which, at how many tokens it was summarised last and at how many it
+would be with the value most others have (<code>CLAUDE_AUTOCOMPACT_PCT_OVERRIDE</code> in <code>env</code> is the percentage of the window).
+The app offers <strong>Add the same value</strong>; in the terminal <code>deploys model-check window --yes</code>. Only that key changes, a copy
+of the file stays beside it (<code>settings.json.bak-…</code>), and running chats take it over when they start again. One message
+per model, never again once dismissed. A settings file that cannot be read gives no message and is not touched.</p>
+<h3 id="model-pilot">Model pilot<a class="anchor" href="#model-pilot" aria-label="Link to section: Model pilot">#</a></h3>
+<p><code>deploys model-pilot</code> looks at the running Claude desktop sessions of this Mac and says which model fits what each one is doing now. It reads local files only (transcript, desktop session file, heartbeat of the plugin); no model is called, so looking costs no tokens. It is off until <code>deploys model-pilot on</code>; then the perf agent looks every 5 minutes and asks. <code>--yes</code> asks now, <code>status --json</code> lists every session with its advice, the last ask and the last switch. The Mac app shows the same per running session (Claude Code window) and has the switch and the estimated saving under Settings → Model warning.</p>
+<ul><li>One model up (Haiku, Sonnet, Opus): the same error twice, three check runs in a row failed, one file changed four times since the last green check with a red one in between, or the next open step of the task list is a hard one (architecture, migration, security: the <code>hardWords</code> above).</li><li>One model down: every open step is small (documentation, renaming, formatting, changelog, pull request, merge), none of the last ten tool results is an error, and the open steps would save more than reading the history again costs (a switch drops the prompt cache). Prices as in <code>deploys claude-usage</code>.</li><li>Unclear means nothing. Never down within 20 minutes of a switch, never to a model whose context window is smaller than the history. Left alone: plan mode, and a session whose model you changed by hand. Pinned sessions count.</li></ul>
+<p><strong>Switching.</strong> A shell command cannot change another session's model, so the session is asked with <code>deploys control send</code> to switch itself (<code>set_session_model</code> with <code>&quot;self&quot;</code>) at the end of its current step. Work is never stopped, and the session may decline. A switch counts only once the desktop file names the new model; a session that does not follow is not asked again until there is a new occasion (<code>status --json</code>: <code>unread</code>, <code>sent</code>, <code>not-followed</code>). Only a session that will read the message is asked: one in the middle of a turn, or a resting one with the plugin's <code>wake_resting</code>. This needs the plugin with <code>session_control</code>.</p>
+<p>While the pilot is on, <code>deploys opus-saver</code> asks nobody: the week's budget counts here. When it is tight, a session goes up to Opus only for a repeated error or a hard step, and down from Opus as soon as no hard step is left.</p>
+<h2 id="sessions-that-turn-in-circles">Sessions that turn in circles<a class="anchor" href="#sessions-that-turn-in-circles" aria-label="Link to section: Sessions that turn in circles">#</a></h2>
+<p>A session that runs the same failing test again and again, or makes the same call over and over, burns tokens and
+time without getting anywhere. Deploy Center marks it:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Sessions that turn in circles"><code class="language-bash">deploys control loops                # every session, with or without the plugin: the same error or call 3 times in 10 min
+deploys control loops --n 4 --min 30 # stricter or wider
+deploys control list                 # plugin sessions: ↻ in front and an "in circles: …" line under it
+deploys control list --loops         # only those; exit 1 while one turns in circles (for a script)
+deploys control alert                # one notification per loop (watch --notify runs it every round)</code></pre></div>
+<p>It reads the last 600 lines of each transcript written in the window (subagents left out) and counts:</p>
+<ul><li><strong>the same error</strong>: tool results marked as errors with the same text, numbers and spaces aside (<code>expected 200 got 501</code> and <code>… got 502</code> are one error);</li><li><strong>the same call</strong>: tool calls with the same name and the same input. Read, Grep, Glob and the to-do tools do not
+count: reading one file three times is no loop.</li></ul>
+<p>The defaults are 3 times (<code>DEPLOYS_CONTROL_LOOP_N</code>) within 10 minutes (<code>DEPLOYS_CONTROL_LOOP_MIN</code>). What came again is
+cut to 100 characters, with keys masked. The Mac app shows the hint on the session's row, lists it in the menu and
+sends one notification per loop (quiet hours and muted sessions as for stuck ones). Nothing is stopped; to change a
+session's course, send it a word: <code>deploys control send &lt;session&gt; &quot;stop and rethink&quot;</code>. This is separate from
+<code>control nudge</code>, which acts only when you ask with <code>--yes</code>. MCP: <code>deploys_control_loops(n?, min?)</code>, and <code>loop</code> in
+<code>deploys_control_list</code>.</p>
+<h2 id="sessions-that-grew-too-long">Sessions that grew too long<a class="anchor" href="#sessions-that-grew-too-long" aria-label="Link to section: Sessions that grew too long">#</a></h2>
+<p>One task, one session, then archive it: a session that goes on and on carries a huge context into every answer and
+mixes tasks. <code>deploys long-sessions</code> names the ones to archive and start anew:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Sessions that grew too long"><code class="language-bash">deploys long-sessions                # sessions of the last two days over a limit, with the reasons
+deploys long-sessions --all --json   # every session, with context, tokens, answers, prompts, tasks and reasons
+deploys long-sessions limits         # the limits in force</code></pre></div>
+<div class="tablewrap" role="region" aria-label="Table: Sessions that grew too long" tabindex="0"><table><thead><tr><th scope="col">Limit</th><th scope="col">Default</th><th scope="col">Counts</th></tr></thead><tbody><tr><td><code>contextMax</code></td><td>200000</td><td>the context of the last answer (input, cache read and write)</td></tr><tr><td><code>tokensMax</code></td><td>40000000</td><td>all tokens of the session</td></tr><tr><td><code>answersMax</code></td><td>400</td><td>answers of Claude</td></tr><tr><td><code>promptsMax</code></td><td>30</td><td>prompts you typed (tool results do not count)</td></tr><tr><td><code>compactionsMax</code></td><td>1</td><td>how often it was compacted</td></tr><tr><td><code>branchesMax</code></td><td>1</td><td>git branches it ran on: more is more than one task</td></tr><tr><td><code>prsMax</code></td><td>1</td><td>pull requests it linked</td></tr><tr><td><code>taskGapMin</code></td><td>45</td><td>a prompt of 40 characters or more after this many quiet minutes counts as a new task</td></tr></tbody></table></div>
+<p>Change any of them in <code>~/.config/deploys/long-sessions.json</code> (<code>{&quot;contextMax&quot;: 300000}</code>). The advice is always the same:
+archive it and start a new session with a short handover. Nothing is archived or ended here.
+MCP: <code>deploys_long_sessions(days?, all?)</code>.</p>
+<h2 id="where-tokens-could-be-saved">Where tokens could be saved<a class="anchor" href="#where-tokens-could-be-saved" aria-label="Link to section: Where tokens could be saved">#</a></h2>
+<p><code>deploys tokens</code> measures, per day and helper type, what a setting or a habit would have saved: helpers on Opus instead
+of Sonnet, context above 200,000 tokens (read again with every answer), and helpers that load every tool
+(<code>general-purpose</code>, <code>claude</code>, workflow helpers without a type) above the start of a slim one. The causes overlap, so they
+are not added up; USD are list prices.</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Where tokens could be saved"><code class="language-bash">deploys tokens --days 7              # the causes, per day and per helper type
+deploys tokens settings              # the saving settings, and which account folder differs
+deploys tokens set BASH_MAX_OUTPUT_LENGTH 15000   # change one on purpose, in every account ("-": no longer managed)</code></pre></div>
+<p>The settings are <code>env</code> keys in the <code>settings.json</code> of <code>~/.claude</code> and of every saved account; the wanted values are in
+<code>~/.config/deploys/tokens.json</code>, first taken over from <code>~/.claude/settings.json</code>. The watchdog writes a value that drifted
+back and says so. Once a day it names a cause that grew clearly against the week before. Nothing is held back or ended.</p>
+<h2 id="the-daily-report">The daily report<a class="anchor" href="#the-daily-report" aria-label="Link to section: The daily report">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: The daily report"><code class="language-bash">deploys claude-report               # today
+deploys claude-report --yesterday   # yesterday
+deploys claude-report --push        # and the one line to your phone (deploys notify)</code></pre></div>
+<div class="code"><pre tabindex="0" role="region" aria-label="Code example: The daily report (2)"><code>Claude Code, today (2027-01-05)
+  Sessions: 2, 6k tokens, $0.06 (estimate, API list prices)
+  Models: claude-opus-5-5 5k ($0.05), claude-sonnet-5-5 1k ($0.01)
+  Pull requests: 2 linked, 1 merged
+  Failed builds: 1
+    shop (vercel): Build failed
+  Waited for you: 4 h 30 min
+  Top wasters:
+    1. shop s1-opus  $0.05  5k tokens  claude-opus-5-5
+       Opus for a small task (the task names "status"): Haiku would do
+Only a report: nothing was stopped, switched or archived.</code></pre></div>
+<p>A line "Subagents: … % of the cost, most: …" shows when subagents answered. Once a week at most, and only with 7 days of
+usage data and 5,000 unused tokens or more, the report of today adds a line about what is loaded and never used.</p>
+<div class="tablewrap" role="region" aria-label="Table: The daily report" tabindex="0"><table><thead><tr><th scope="col">Line</th><th scope="col">From</th></tr></thead><tbody><tr><td>Tokens, cost, models</td><td>the same reading as <code>deploys claude-usage</code> (an estimate at API list prices)</td></tr><tr><td>Pull requests</td><td>the pull requests the sessions linked that day; whether each is merged is asked with <code>gh api</code> (20 at most; <code>--offline</code> leaves it out)</td></tr><tr><td>Failed builds</td><td>the journal lines of that day with the result <code>failed</code></td></tr><tr><td>Waited for you</td><td>the time between a session's last step and your next prompt; one pause counts up to 4 hours, so a night away is not waiting</td></tr><tr><td>Top wasters</td><td>the sessions of that day by cost; first those with a hint: the model does not fit the task (<code>model-check</code>), too long or several tasks (<code>long-sessions</code>), 20 answers or more with no file edited and no pull request</td></tr></tbody></table></div>
+<p><code>deploys morning</code> adds yesterday's line ("Claude Code yesterday: ..."), and <code>deploys digest</code> the Claude Code tokens of
+its days. <code>--push</code> sends the line through <code>deploys notify</code> (the Mac, <code>DEPLOYS_NOTIFY_CMD</code> and the push webhook,
+whichever is set up). The report starts, stops and archives nothing. MCP: <code>deploys_claude_report(yesterday?, offline?)</code>.</p>
+<p>Tests use made-up transcripts (<code>DEPLOYS_CLAUDE_PROJECTS</code>) and a fixed clock (<code>DEPLOYS_CLAUDE_USAGE_NOW</code>, for loops <code>DEPLOYS_CONTROL_LOOP_NOW</code>, epoch seconds).</p>
+</div>
+</main>
+</div>
+<footer><div class="bar">
+  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/privacy.html">Privacy</a> </span>
+  <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
+</div></footer>
+<script src="/docs/assets/docs.js?v=0c0f115a09" defer></script>
+</body>
+</html>

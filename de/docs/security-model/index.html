@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YJrc1vPmfvT9VNg2a2pwLmfM4jtl/dF7Vg+tgK970bs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sicherheitsmodell: was Deploy Center liest, speichert und…</title>
+<meta name="description" content="Was Deploy Center liest, speichert und sendet: keine eigenen Server, Keys im Schlüsselbund, nichts ohne Klick.">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/de/docs/security-model/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/docs/security-model/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/docs/security-model/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/docs/security-model/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:title" content="Sicherheitsmodell: was Deploy Center liest, speichert und sendet">
+<meta property="og:description" content="Was Deploy Center liest, speichert und sendet: keine eigenen Server, Keys im Schlüsselbund, nichts ohne Klick.">
+<meta property="og:url" content="https://deploycenter.app/de/docs/security-model/">
+<meta property="og:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<meta property="og:locale" content="de_DE">
+<meta property="article:published_time" content="2026-11-23">
+<meta property="article:modified_time" content="2026-12-29">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sicherheitsmodell: was Deploy Center liest, speichert und sendet">
+<meta name="twitter:description" content="Was Deploy Center liest, speichert und sendet: keine eigenen Server, Keys im Schlüsselbund, nichts ohne Klick.">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta name="twitter:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.de.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.de.xml">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Sicherheitsmodell: was Deploy Center liest, speichert und sendet", "name": "Sicherheitsmodell: was Deploy Center liest, speichert und sendet", "description": "Was Deploy Center liest, speichert und sendet: keine eigenen Server, Keys im Schlüsselbund, nichts ohne Klick.", "url": "https://deploycenter.app/de/docs/security-model/", "mainEntityOfPage": "https://deploycenter.app/de/docs/security-model/", "inLanguage": "de", "datePublished": "2026-11-23", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://deploycenter.app/de/"}, {"@type": "ListItem", "position": 2, "name": "Doku", "item": "https://deploycenter.app/de/docs/"}, {"@type": "ListItem", "position": 3, "name": "Sicherheitsmodell", "item": "https://deploycenter.app/de/docs/security-model/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#content">Zum Inhalt springen</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="/de/"><img src="/img/icon-64.png" alt="" width="26" height="26">Deploy Center</a>
+  <a class="section" href="/de/docs/">Doku</a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Die Doku durchsuchen</label>
+    <input id="q" type="search" placeholder="Doku durchsuchen" autocomplete="off" spellcheck="false" aria-controls="results">
+    <div class="sr" id="rstatus" role="status" aria-live="polite"></div>
+    <kbd>/</kbd>
+    <ul id="results" hidden></ul>
+  </div>
+  <a class="nav" href="/de/anleitungen/">Anleitungen</a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <button class="theme" type="button" aria-label="Zum hellen Modus wechseln" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Herunterladen</a>
+</div></header>
+<div class="layout">
+<aside class="side"><details id="sidenav" open><summary>Doku-Menü</summary>
+<nav aria-label="Doku">
+<p class="group"><a href="/de/docs/">Doku-Start</a></p>
+<p class="group">Start</p><ul>
+<li><a href="/de/docs/getting-started/">Erste Schritte</a></li>
+<li><a href="/de/docs/howto/">Anleitungen nach Aufgabe</a></li>
+<li><a href="/de/docs/safe-start/">Sicher ausprobieren</a></li>
+<li><a href="/de/docs/first-start/">Erster Start</a></li>
+<li><a href="/de/docs/install-cli/">deploys</a></li>
+<li><a href="/de/docs/cli/">Kommandozeile</a></li>
+<li><a href="/de/docs/cheat-sheet/">Spickzettel</a></li>
+<li><a href="/de/docs/migrating/">Von Auto-Deploy auf Deploys per Hand umsteigen</a></li>
+</ul>
+<p class="group">Benutzen</p><ul>
+<li><a href="/de/docs/deploy-from-app/">Aus der App deployen</a></li>
+<li><a href="/de/docs/journal/">Das Deploy-Journal</a></li>
+<li><a href="/de/docs/search/">Suche und gespeicherte Suchen</a></li>
+<li><a href="/de/docs/auto-deploy/">Auto-Deploy ausschalten und wieder einschalten</a></li>
+<li><a href="/de/docs/autofix/">Autofix</a></li>
+<li><a href="/de/docs/state/">Projekt-Gedächtnis</a></li>
+<li><a href="/de/docs/worklog/">Arbeitsprotokoll eines Pull Requests</a></li>
+<li><a href="/de/docs/tasks/">Aufgaben</a></li>
+<li><a href="/de/docs/daily-ideas/">Tägliche Ideen</a></li>
+<li><a href="/de/docs/scan/">Bug-Scan</a></li>
+<li><a href="/de/docs/ads/">Anzeigen</a></li>
+<li><a href="/de/docs/live-errors/">Live-Fehler</a></li>
+<li><a href="/de/docs/iphone/">Die iPhone-App</a></li>
+<li><a href="/de/docs/remote/">Den Mac vom iPhone steuern</a></li>
+<li><a href="/de/docs/widgets-ios/">Widgets und die iOS-App</a></li>
+<li><a href="/de/docs/safe-deploy/">Sichere Deploys</a></li>
+<li><a href="/de/docs/guard/">Der Auto-Deploy-Wächter und Auto-Deploy für eine Weile erlauben</a></li>
+<li><a href="/de/docs/test-logins/">Test-Logins</a></li>
+<li><a href="/de/docs/perf/">Leistungswächter</a></li>
+<li><a href="/de/docs/video-editor/">Video-Editor</a></li>
+<li><a href="/de/docs/local-sessions/">Sitzungszähler</a></li>
+<li><a href="/de/docs/claude-watch/">Claude-Code-Sitzungen im Blick</a></li>
+<li><a href="/de/docs/watchdog/">Wächter</a></li>
+<li><a href="/de/docs/prs/">Pull Requests pflegen</a></li>
+<li><a href="/de/docs/extras/">Zusatzbefehle</a></li>
+<li><a href="/de/docs/repos/">Repo-Pflege</a></li>
+<li><a href="/de/docs/savings/">Ersparnis</a></li>
+<li><a href="/de/docs/team/">Team-Modus</a></li>
+<li><a href="/de/docs/change-management/">Change-Management mit Deploy Center</a></li>
+<li><a href="/de/docs/keys/">Schlüssel und Tokens</a></li>
+<li><a href="/de/docs/enterprise/">Deploy Center im Unternehmen</a></li>
+<li><a href="/de/docs/policy/">Regeln</a></li>
+<li><a href="/de/docs/claude/">Claude in Deploy Center</a></li>
+<li><a href="/de/docs/chat/">Der Chat in der Mac-App</a></li>
+<li><a href="/de/docs/claude-code/">Deploy Center mit Claude Code</a></li>
+<li><a href="/de/docs/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/gitlab/">GitLab als Quelle</a></li>
+<li><a href="/de/docs/ci/">Beispiele</a></li>
+<li><a href="/de/docs/new-mac/">Deploy Center auf einem neuen Mac einrichten</a></li>
+<li><a href="/de/docs/uninstall/">Deinstallieren</a></li>
+<li><a href="/de/docs/upgrading/">Aktualisieren</a></li>
+<li><a href="/de/docs/recipes/">Rezepte</a></li>
+</ul>
+<p class="group">Hosts</p><ul>
+<li><a href="/de/docs/deploy-hooks/">Deploy-Hooks</a></li>
+<li><a href="/de/docs/vercel/">Vercel</a></li>
+<li><a href="/de/docs/render/">Render</a></li>
+<li><a href="/de/docs/netlify/">Netlify</a></li>
+<li><a href="/de/docs/cloudflare-pages/">Cloudflare Pages</a></li>
+<li><a href="/de/docs/argo-cd/">Argo CD in Deploy Center</a></li>
+<li><a href="/de/docs/cloudflare-workers/">Cloudflare Workers in Deploy Center</a></li>
+<li><a href="/de/docs/aws-amplify/">AWS Amplify Hosting</a></li>
+<li><a href="/de/docs/digitalocean/">DigitalOcean App Platform</a></li>
+<li><a href="/de/docs/coolify/">Coolify</a></li>
+<li><a href="/de/docs/hosts/">Hosts und was sie können</a></li>
+<li><a href="/de/docs/fly-io/">Fly.io in Deploy Center</a></li>
+<li><a href="/de/docs/railway/">Railway in Deploy Center</a></li>
+<li><a href="/de/docs/heroku/">Heroku in Deploy Center</a></li>
+<li><a href="/de/docs/firebase-hosting/">Firebase Hosting in Deploy Center</a></li>
+<li><a href="/de/docs/github-pages/">GitHub Pages in Deploy Center</a></li>
+<li><a href="/de/docs/koyeb/">Koyeb in Deploy Center</a></li>
+<li><a href="/de/docs/azureswa/">Azure Static Web Apps in Deploy Center</a></li>
+<li><a href="/de/docs/cloudrun/">Cloud Run in Deploy Center</a></li>
+<li><a href="/de/docs/northflank/">Northflank in Deploy Center</a></li>
+<li><a href="/de/docs/google-cloud-build/">Google Cloud Build in Deploy Center</a></li>
+<li><a href="/de/docs/sevalla/">Sevalla in Deploy Center</a></li>
+<li><a href="/de/docs/dokploy/">Dokploy in Deploy Center</a></li>
+<li><a href="/de/docs/scalingo/">Scalingo in Deploy Center</a></li>
+<li><a href="/de/docs/clevercloud/">Clever Cloud in Deploy Center</a></li>
+<li><a href="/de/docs/platformsh/">Platform.sh in Deploy Center</a></li>
+<li><a href="/de/docs/deno-deploy/">Deno Deploy in Deploy Center</a></li>
+</ul>
+<p class="group">Nachschlagen</p><ul>
+<li><a href="/de/docs/command-versions/">Seit welcher Version</a></li>
+<li><a href="/de/docs/architecture/">Architektur in zehn Minuten</a></li>
+<li><a href="/de/docs/security-model/" aria-current="page">Sicherheitsmodell</a></li>
+<li><a href="/de/docs/iphone-data/">Die iPhone-App</a></li>
+<li><a href="/de/docs/privacy-enterprise/">Datenschutz im Unternehmen</a></li>
+<li><a href="/de/docs/compliance/">Compliance</a></li>
+<li><a href="/de/docs/audit/">Das Audit-Log der iPhone-App</a></li>
+<li><a href="/de/docs/security-questionnaire/">Sicherheitsfragebogen</a></li>
+<li><a href="/de/docs/mdm/">Verwaltete iPhones</a></li>
+<li><a href="/de/docs/settings/">Einstellungen, jeweils mit Beispiel</a></li>
+<li><a href="/de/docs/numbers/">Wie die App zählt</a></li>
+<li><a href="/de/docs/glossary/">Glossar</a></li>
+<li><a href="/de/docs/faq/">FAQ</a></li>
+<li><a href="/de/docs/troubleshooting/">Fehlerbehebung</a></li>
+<li><a href="/de/docs/providers/">Provider</a></li>
+<li><a href="/de/docs/git-hosts/">Einen Git-Host hinzufügen</a></li>
+<li><a href="/de/docs/verify/">Ein Release prüfen, bevor du es öffnest</a></li>
+</ul>
+<p class="group">Integrationen</p><ul>
+<li><a href="/de/docs/integrations/">Integrationen</a></li>
+<li><a href="/de/docs/integrations/action/">GitHub Action</a></li>
+<li><a href="/de/docs/integrations/badge/">Status-Badges</a></li>
+<li><a href="/de/docs/integrations/statuspage/">Statusseite</a></li>
+<li><a href="/de/docs/integrations/notify/">Tägliche Zusammenfassung</a></li>
+<li><a href="/de/docs/integrations/hooks/">pre-push-Hook</a></li>
+<li><a href="/de/docs/integrations/mcp/">MCP-Server für KI-Agenten</a></li>
+<li><a href="/de/docs/integrations/claude-code/">Claude-Code-Plugin</a></li>
+<li><a href="/de/docs/integrations/digest/">Agent-Digest und Freigabe</a></li>
+<li><a href="/de/docs/integrations/raycast/">Deploy Center für Raycast</a></li>
+<li><a href="/de/docs/integrations/vscode/">Deploy Center für VS Code, Cursor und Windsurf</a></li>
+<li><a href="/de/docs/integrations/neovim/">Deploy Center für Neovim</a></li>
+<li><a href="/de/docs/integrations/emacs/">Deploy Center für Emacs</a></li>
+<li><a href="/de/docs/integrations/ide/">Deploy Center in JetBrains-IDEs und Zed</a></li>
+<li><a href="/de/docs/integrations/fzf/">Ein Projekt mit fzf auswählen</a></li>
+<li><a href="/de/docs/integrations/rofi/">Deploys in rofi, wofi, fuzzel oder dmenu</a></li>
+<li><a href="/de/docs/integrations/alfred/">Alfred</a></li>
+<li><a href="/de/docs/integrations/swiftbar/">SwiftBar und xbar</a></li>
+<li><a href="/de/docs/integrations/prompt/">Shell-Prompt und tmux</a></li>
+<li><a href="/de/docs/integrations/streamdeck/">Stream Deck</a></li>
+<li><a href="/de/docs/integrations/vercel-shim/">vercel-Shim</a></li>
+<li><a href="/de/docs/integrations/docker/">Docker-Image</a></li>
+<li><a href="/de/docs/integrations/devcontainer/">deploys im Dev-Container oder Codespace</a></li>
+<li><a href="/de/docs/integrations/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/integrations/backstage/">Backstage-Karte</a></li>
+<li><a href="/de/docs/integrations/chat-command/">Slash-Befehl für Slack</a></li>
+<li><a href="/de/docs/integrations/discord-command/">Discord-Slash-Befehl</a></li>
+<li><a href="/de/docs/integrations/gh-extension/">gh deploys</a></li>
+<li><a href="/de/docs/integrations/hammerspoon/">Hammerspoon</a></li>
+<li><a href="/de/docs/integrations/oh-my-zsh/">Plugin für oh-my-zsh</a></li>
+<li><a href="/de/docs/integrations/protection-rule/">Deployment-Protection-Rule</a></li>
+<li><a href="/de/docs/integrations/worker/">Empfänger</a></li>
+</ul>
+</nav></details></aside>
+<main class="main">
+<div class="head">
+<nav aria-label="Brotkrumen"><ol class="crumbs"><li><a href="/de/">Start</a></li> <li><a href="/de/docs/">Doku</a></li> <li aria-current="page">Sicherheitsmodell</li></ol></nav>
+<h1 id="content" tabindex="-1">Sicherheitsmodell: was Deploy Center liest, speichert und sendet</h1>
+<p class="meta">Zuletzt geändert <time datetime="2026-12-29">29. Dezember 2026</time></p>
+</div>
+<details class="toc" id="toc" open><summary>Auf dieser Seite</summary><nav aria-label="Auf dieser Seite"><p class="group">Auf dieser Seite</p><ul><li class="l2"><a href="#was-es-liest">Was es liest</a></li><li class="l2"><a href="#was-es-speichert">Was es speichert</a></li><li class="l2"><a href="#was-es-sendet-und-wohin">Was es sendet, und wohin</a></li><li class="l2"><a href="#was-es-nicht-von-selbst-tut">Was es nicht von selbst tut</a></li><li class="l2"><a href="#die-iphone-app-und-die-teamregeln">Die iPhone-App und die Teamregeln</a></li><li class="l2"><a href="#bedrohungen-auf-dem-iphone">Bedrohungen auf dem iPhone</a></li><li class="l2"><a href="#voreinstellungen-auf-dem-iphone">Voreinstellungen auf dem iPhone</a></li><li class="l2"><a href="#so-bleibt-es-dicht">So bleibt es dicht</a></li></ul></nav></details>
+<div class="prose">
+
+<p>Die deutsche Fassung von <a href="/docs/security-model/">Security model</a>. Verlinkte Seiten ohne eigene deutsche Fassung sind englisch.</p>
+<p>Kürzer und mit Beispielen: <a href="https://deploycenter.app/de/anleitungen/was-deploy-center-liest-speichert-und-sendet/">Was Deploy Center liest, speichert und sendet, und wo deine Schlüssel liegen</a>.</p>
+<p>Deploy Center ist eine Mac-App und ein Bash-Skript, die als du laufen, mit deinen eigenen Logins. Es gibt keinen Server, kein Konto und keine Telemetrie. Diese Seite ist die Kurzfassung; <a href="/docs/">SECURITY.md</a> im Hauptverzeichnis hat das ganze Bedrohungsmodell, jeden Host, mit dem es spricht, und wie man ein Problem meldet.</p>
+<h2 id="was-es-liest">Was es liest<a class="anchor" href="#was-es-liest" aria-label="Link zum Abschnitt: Was es liest">#</a></h2>
+<ul><li><strong>Deine Hosts</strong>: Projekt- und Service-Listen, Deploys, Build-Logs und die Auto-Deploy-Einstellung von Vercel, Render und den Hosts zum Zuschalten (<a href="/de/docs/hosts/">Hosts and what they can do</a>), über den Login der <code>vercel</code>-CLI oder einen API-Key, den du angegeben hast.</li><li><strong>Deine Git-Hosts</strong>: Commits, Vergleiche, Pull Requests, Check-Runs und Workflow-Dateinamen von GitHub (Login der <code>gh</code>-CLI) und für Repos dort von GitLab (<a href="/de/docs/gitlab/">GitLab as a source</a>). Quellcode auf deiner Platte liest es nicht von selbst; für einen Bug-Scan oder Sicherheitscheck startet es Werkzeuge auf einem Klon, den du gewählt hast (<a href="/de/docs/scan/">Bug scan and security check</a>). Bei <code>deploys codex</code> liest die Codex CLI eine temporäre Kopie des Standard-Branches.</li><li><strong>Deine eigenen Seiten</strong>: ihre Icons und ein einfaches GET nach einem Deploy, wenn du <code>deploys verify</code> nutzt.</li><li><strong>Die Konfiguration auf deinem Mac</strong>: <code>~/.config/deploys</code> (siehe unten) und die CLI-Logins, die schon da sind.</li></ul>
+<p>Alles, was von außen kommt (Projektnamen, Commit-Nachrichten, Build-Logs, eine <code>deploy-center.json</code> in einem Repo), gilt als Daten, nie als Code: Es geht als Argument an <code>jq</code>, erst nach einer Namensprüfung in API-Pfade und beim MCP-Server als einfache Argumentliste.</p>
+<h2 id="was-es-speichert">Was es speichert<a class="anchor" href="#was-es-speichert" aria-label="Link zum Abschnitt: Was es speichert">#</a></h2>
+<div class="tablewrap" role="region" aria-label="Tabelle: Was es speichert" tabindex="0"><table><thead><tr><th scope="col">Was</th><th scope="col">Wo</th><th scope="col">Hinweis</th></tr></thead><tbody><tr><td>Der Render-Key, das Claude-Routine-Token, dein Anthropic-Key, die Keys der zuschaltbaren Hosts (u. a. Fly.io, Railway, Heroku, Firebase Hosting, GitHub Pages, Koyeb, Northflank, Scalingo, Azure Static Web Apps, Cloud Run, Clever Cloud, Platform.sh, Deno Deploy), Deploy-Hook-URLs</td><td>der macOS-Schlüsselbund, Einträge <code>deploy-center-…</code></td><td>Beim Setzen von stdin gelesen, an <code>curl</code> über stdin weitergegeben. Nie ein Kommandozeilenargument, nie ausgegeben. In CI kommen sie aus Umgebungsvariablen.</td></tr><tr><td>Aus welchem Repo und Branch ein Vercel-Projekt deployt hat, die Ignorierliste, Einstellungen, Sperren</td><td><code>~/.config/deploys</code> (Modus <code>0700</code>)</td><td>Keine API-Keys darin. Behalte <code>vercel-repos.json</code>, bis Git wieder verbunden ist (<a href="/de/docs/auto-deploy/">Auto-deploy off and on</a>).</td></tr><tr><td>Was App und CLI gestartet, zurückgerollt oder abgebrochen haben</td><td>das Deploy-Journal, eine Zeile je Eintrag, per Hash verkettet</td><td>Verlässt den Mac nie; Fehlertexte sind maskiert (<a href="/de/docs/journal/">The deploy journal</a>).</td></tr><tr><td>App-Einstellungen</td><td>die Einstellungen der App</td><td><a href="/de/docs/settings/">Settings with examples</a></td></tr><tr><td>Keys für die iPhone-App</td><td>ein Eintrag im iCloud-Schlüsselbund oder ein QR-Code</td><td>Nur wenn du es einschaltest. Ohne Passwort ist der QR-Code nicht verschlüsselt: Wer ihn fotografiert, hat die Keys. Nimm Keys nur für das Telefon (<a href="/docs/">SECURITY.md</a>).</td></tr><tr><td>Testkonten (<code>deploys logins test</code>)</td><td>der macOS-Schlüsselbund (ein Internet-Passwort mit dem Namen „Deploy Center test login“); <code>~/.config/deploys/test-logins.json</code> hat Projekt, Benutzername, Adresse und Datum</td><td>Das Passwort wird zufällig erzeugt, über <code>security -i</code> (stdin) geschrieben und nie angezeigt, geloggt, ins Journal oder auf eine Kommandozeile gelegt. Nur für Testadressen (localhost, <code>*.test</code>, staging, dev, …); ein vorhandener Login wird nie ersetzt.</td></tr><tr><td>Zugänge, die du für den eingebauten Browser gespeichert hast</td><td>der macOS-Schlüsselbund</td><td>Nur du tippst oder importierst sie. Ausgefüllt wird auf deinen Klick nach Touch ID, nur auf dem exakten https-Host. Für die Seiten, die du unter „Automatisch anmelden“ auswählst (anfangs keine), gibt es eine zweite Kopie, die Deploy Center ohne Touch ID liest.</td></tr></tbody></table></div>
+<p><code>deploys where</code> zeigt, woher die Keys kommen; <code>deploys creds</code> zeigt, ob jeder funktioniert und wie alt er ist. Keiner von beiden gibt einen Key aus.</p>
+<h2 id="was-es-sendet-und-wohin">Was es sendet, und wohin<a class="anchor" href="#was-es-sendet-und-wohin" aria-label="Link zum Abschnitt: Was es sendet, und wohin">#</a></h2>
+<div class="tablewrap" role="region" aria-label="Tabelle: Was es sendet, und wohin" tabindex="0"><table><thead><tr><th scope="col">An</th><th scope="col">Was</th><th scope="col">Wann</th></tr></thead><tbody><tr><td>Vercel, Render und die Hosts, die du zugeschaltet hast</td><td>die Aufrufe, die du auch im Dashboard machen würdest: Listen, Deploys, Logs, Starts und Rollbacks</td><td>immer, mit deinem Login; Starts nur per Klick oder einem Start-Befehl, den du ausführst</td></tr><tr><td>GitHub, GitLab</td><td>die Aufrufe für Commits, Pull Requests und Checks</td><td>mit deinem <code>gh</code>- oder <code>glab</code>-Login oder Token</td></tr><tr><td>deine eigenen Domains</td><td>ein GET für das Icon und die Seitenprüfung</td><td>nach einem Deploy mit <code>verify</code> und für Icons</td></tr><tr><td>die Statusseiten von Vercel, Render, GitHub und den Hosts, die du zugeschaltet hast (Netlify, Cloudflare, DigitalOcean), von GitLab bei Repos dort</td><td>ein einfaches GET, nichts von dir</td><td>die App, um zu sagen, ob ein Host gestört ist; <code>deploys provider-status</code> fragt sie und die von Heroku, wenn du es ausführst</td></tr><tr><td><code>deploycenter.app/appcast.xml</code></td><td>eine Update-Prüfung, ohne Systemprofil</td><td>einmal am Tag, abschaltbar; das Update selbst kommt von GitHub</td></tr><tr><td>Anthropic</td><td>ein maskierter Log-Ausschnitt oder Commit-Titel, nur mit deinem eigenen Key oder deiner Routine</td><td>erst nachdem du Claude in der App, Autofix oder einen Scan eingerichtet hast, und nur wenn du fragst (<a href="/docs/claude/#privacy">Claude in the app</a>, <a href="/de/docs/autofix/">Autofix</a>)</td></tr><tr><td>Anthropic, für Konflikte in Pull Requests</td><td>der Code eines PR-Branches mit Konflikt, über die <code>claude</code>-CLI mit deinem Login</td><td>erst nachdem du die Konfliktlösung von <code>deploys prs</code> eingeschaltet hast, die standardmäßig aus ist (<a href="/de/docs/prs/">Pull request upkeep</a>)</td></tr><tr><td>deine Claude-Routine, für Konflikte in Pull Requests</td><td>Repo, PR-Nummer und -Link, Base- und Head-Branch, Head-Commit und der Grund des Fehlschlags; die Routine holt den Code selbst</td><td>nur mit <code>cloudResolve</code> an (standardmäßig aus); ist dann <code>autoResolve</code> aus, geht ein Konflikt direkt an die Routine, ohne die <code>claude</code>-CLI auf dem Mac (<a href="/de/docs/prs/">Pull request upkeep</a>)</td></tr><tr><td>deine Claude-Routine, für einen roten Preview-Build nach einem Konflikt</td><td>dieselben Angaben und das Ende des Build-Logs, maskiert</td><td>nur mit <code>cloudResolve</code> an; <code>deploys prs set cloudTypecheck off</code> stoppt die Preview-Builds (<a href="/de/docs/prs/">Pull request upkeep</a>)</td></tr><tr><td>OpenAI, über deine Codex CLI</td><td>der Code deiner Repos, den Codex liest</td><td>nur <code>deploys codex</code>: gestartet, geplant oder aus der App</td></tr><tr><td><code>rdap.org</code> (leitet an die Registry der Domain weiter)</td><td>die Namen deiner eigenen Domains</td><td><code>deploys domains-expiry</code>, wenn du es ausführst; einmal am Tag bei eingeschalteter iPhone-Verbindung</td></tr><tr><td><code>www.cisa.gov</code></td><td>ein einfaches GET des öffentlichen Katalogs ausgenutzter Lücken, nichts von dir</td><td><code>deploys vulns</code> (auch „Sicherheitswarnungen“ in der App), höchstens einmal am Tag, nur wenn eine Warnung eine CVE hat</td></tr><tr><td><code>registry.npmjs.org</code></td><td>die Namen neu hinzugefügter npm-Pakete</td><td>nur <code>deploys new-deps</code></td></tr><tr><td>Supabase oder Render</td><td>eine Projekt-Kennung oder Datenbank-ID</td><td>nur <code>deploys backup-check</code></td></tr><tr><td>OSV und Semgrep</td><td>Paketnamen und -versionen; das Regelwerk wird heruntergeladen</td><td>nur für den Sicherheitscheck (<a href="/de/docs/scan/">Bug scan and security check</a>)</td></tr><tr><td>ein Webhook deiner Wahl</td><td>Projektnamen und Zahlen</td><td>nur wenn du die tägliche Zusammenfassung startest</td></tr></tbody></table></div>
+<p>Dazu kommen die GitHub- und GitLab-Aufrufe von <code>deploys prs</code> und <code>deploys repos rescue</code> (das einen Branch pusht und einen Pull Request als Entwurf öffnet) und deine geplanten Prompts an eine Claude-Routine (<code>deploys tasks</code>). Sonst verlässt nichts den Mac. Das Maskieren von Build-Logs (Tokens, Passwörter, Keys) ist eine Hilfe, keine Garantie: Kann ein Build Geheimnisse in ungewöhnlicher Form ausgeben, schalte Autofix nicht ein.</p>
+<h2 id="was-es-nicht-von-selbst-tut">Was es nicht von selbst tut<a class="anchor" href="#was-es-nicht-von-selbst-tut" aria-label="Link zum Abschnitt: Was es nicht von selbst tut">#</a></h2>
+<ul><li>Einen Build, einen Rollback oder einen Abbruch starten: nur ein Klick oder ein Befehl, den du ausführst (<code>deploys deploy</code>, <code>rollback</code> und <code>cancel</code> handeln beim Ausführen; <code>deploy-changed</code>, Gruppenläufe und Wiederherstellungen warten auf <code>--yes</code>), außer den Automatiken, die du selbst einschaltest: geplante Deploys (<code>deploys schedule</code>, <code>deploys deploy-at</code>), Autoship (<code>deploys autoship</code>), der Speed-Modus mit <code>deploys speed set deploy on</code>, der dann nach jeder Runde deployt, was sich geändert hat, Autofix, das seinen gemergten Fix deployt, solange der Build noch rot ist, und <code>deploys prepare</code>, wenn du es mit <code>--yes</code> einrichtest. Ein <code>deploycenter://</code>-Link zeigt nur etwas (ein Projekt, ein Build-Log, ein Panel, eine Seite der Einstellungen, einen Schnitt im Video-Editor); er startet, hakt ab und rollt nichts zurück. <a href="/docs/">SECURITY.md</a> listet jeden Job.</li><li>Etwas mergen, es sei denn, du schaltest das Mergen grüner Pull Requests ein (<code>deploys prs set autoMerge on</code>, standardmäßig aus) oder den Speed-Modus, der in Runden mergt. Autofix und Scans öffnen Pull Requests und mergen sie nie; siehe <a href="/de/docs/prs/">Pull request upkeep</a>.</li><li>Von einem KI-Agenten aus deployen: Der MCP-Server ist nur lesend, es sei denn, du startest ihn mit <code>DEPLOYS_MCP_ALLOW_DEPLOY=1</code>, und selbst dann fragt er dich standardmäßig bei jedem (mit <code>DEPLOYS_MCP_CONFIRM=client</code> ist die Freigabe des Clients das einzige Ja) (<a href="/docs/integrations/mcp/#safety">integrations/mcp</a>).</li><li>Auto-Deploy wieder einschalten: Das kannst nur du, und der <a href="/de/docs/guard/">Wächter</a> schaltet es wieder aus.</li><li>Guthaben ausgeben oder aufladen: „Verbinden“ in der Guthaben-Karte (Einstellungen → Kosten &amp; Guthaben) behält die Cookies einer Abrechnungsseite, auf der du dich selbst angemeldet hast, je Konto getrennt, und öffnet diese Seite jede Stunde unsichtbar. Nur der Betrag verlässt die Seite; es wird nichts geklickt oder getippt, und Claude-Sessions können diese Anmeldungen nicht nutzen. „Trennen“ löscht die Cookies. Ein Key, den du dort eingibst, geht an Vercel (ein Anthropic-Key vorher zur Prüfung an Anthropic) und wird nicht aufgehoben. „Neuen Key holen“ liest die Anthropic-Seite nur, während du dort einen Key erstellst, und sichert ihn erst nach deiner Bestätigung; die App erstellt selbst nie einen. Kommt der Key aus einem anderen Konto, wird die alte <code>ANTHROPIC_WORKSPACE_ID</code> des Projekts mit aus der Produktion entfernt.</li><li>Chromes Cookies von sich aus lesen: „Aus Chrome anmelden“ und „Überall aus Chrome anmelden“ laufen nur auf deinen Klick, und macOS fragt, bevor Chromes Schlüssel den Schlüsselbund verlässt. Übernommen werden nur die Cookies von Claude, ChatGPT, der Anthropic-Konsole oder der Apps im Fenster „Anmeldungen“, nie die anderer Seiten, und kein Passwort.</li><li>Deinen Bildschirm sehen: Eine Claude-Session kann den ganzen Bildschirm ansehen (<code>deploys screen</code>), aber erst, wenn du es in Deploy Center erlaubst, für 8 Stunden oder nach Touch ID dauerhaft; „Immer alles erlauben“ gilt dafür nicht. macOS braucht die Bildschirmaufnahme für Deploy Center. Passwort-Apps und Deploy Center selbst sind nicht im Bild; alles andere Sichtbare schon, und Claude bekommt es. Die Bilder liegen auf diesem Mac, nur für dich lesbar, und werden zehn Minuten nach dem letzten Blick gelöscht. „Session-Zugriff beenden“ unter Anmeldungen beendet es.</li><li>Sich anmelden oder ein Formular abschicken: Zugangsdaten werden nur nach deinem Klick und Touch ID ausgefüllt, den Anmelde-Knopf drückst du selbst. Eine Claude-Session kann um eine Anmeldung bitten (<code>deploys logins request</code>) und im eingebauten Browser Seiten deiner eigenen Apps lesen (<code>page</code>) oder dort klicken und tippen (<code>click</code>, <code>type</code>), aber erst, wenn du den Host freigibst: Lesen und Klicken getrennt, 8 Stunden oder bis Deploy Center beendet wird. „Immer erlauben“ merkt sich diese Antwort nach Touch ID für diese eine Seite, auch nach einem Neustart, bis du unter Anmeldungen „Session-Zugriff beenden“ drückst; für Banken und Postfächer gibt es den Knopf nicht, und gespeichert wird im eigenen Schlüsselbund der App, nicht in einer Datei, die eine Session ändern könnte. Ab dann darf jede Session auf diesem Mac dort ohne Rückfrage lesen (bzw. klicken und tippen). Klicks, die nach Löschen, Bezahlen, Senden oder Veröffentlichen aussehen, werden jedes Mal gefragt. Der Schalter „Immer alles erlauben“ unter Anmeldungen und in der Rückfrage selbst (ab Werk aus, Einschalten mit Touch ID, im selben Schlüsselbund gemerkt) beendet alle diese Rückfragen auf jeder Seite, auch bei Banken, Postfächern und solchen Klicks; für Sessions gesperrte Hosts bleiben gesperrt, und Touch ID kommt weiter, wenn ein gespeichertes Passwort ausgefüllt oder ein Schlüssel übergeben wird. Ausschalten beendet jeden Session-Zugriff, außer auf Seiten mit automatischer Anmeldung. Auf einer Seite mit Passwort-, Code- oder Tokenfeld darf eine Session nur in einem echten Formular tippen, das kein solches Feld enthält, und dort nur dessen Absende-Knopf und Häkchen klicken: keine Links, keine anderen Knöpfe, nichts außerhalb. Steht eines dieser Felder in keinem form-Element, bleibt die ganze Seite gesperrt. Ein Feld bleibt geheim, auch wenn die Seite es zu Text macht. Diese Felder werden nie ausgefüllt oder genannt, und Anmelde-, Registrier-, Passwort-, Zahlungs- und Einmalcode-Seiten (jedes Passwortfeld, das nicht als Token oder Schlüssel benannt ist) sowie die zentralen Anmeldeseiten von Google und Shopify bleiben ganz gesperrt. Das geht nach Aufbau und Wörtern der Seite und ist nicht lückenlos: Ein Skript der Seite kann einen Knopf trotzdem an ein Feld an anderer Stelle binden.
+<ul><li><code>deploys logins handover</code> überträgt einen Schlüssel zwischen zwei dieser Seiten. Es wird jedes Mal gefragt, mit beiden Adressen und Touch ID, auch auf Seiten mit automatischer Anmeldung; bei „Immer alles erlauben“ fragt nur noch Touch ID und nennt die zwei Hosts ohne Pfade. Der Schlüssel kommt nur in ein Passwortfeld, liegt nur im Arbeitsspeicher, und beide Seiten sind in Tabs, die keine Session lesen kann. Wem die zweite Seite gehört, der bekommt den Schlüssel: Prüfe diese Adresse.</li><li>Ausnahme, anfangs aus: Auf den Seiten, die du unter Anmeldungen &gt; „Automatisch anmelden …“ auswählst (ein Touch ID für die ganze Auswahl; Bank, Zahlungsdienste und E-Mail sind nicht angehakt), füllt Deploy Center aus, drückt den Anmelde-Knopf und meldet sich nach dem Ablauf wieder an, und Sessions dürfen dort ohne Rückfrage lesen, klicken und tippen. Jedes Programm, das unter deinem Benutzer läuft, kann diese Seiten dann über Deploy Center nutzen, und eine von einer Seite getäuschte Session könnte dort handeln; Löschen, Bezahlen, Senden und Veröffentlichen wird weiter gefragt, erkannt am Text des Knopfs. Zweiter Faktor, CAPTCHA und ein abgelehntes Passwort bleiben bei dir, Sessions bekommen nie ein Passwort, und jede Nutzung ist eine Zeile in <code>logins.log</code> (Zeit, Host, was, Session). Google und Shopify melden auf einer zentralen Seite an (<code>accounts.google.com</code>, <code>accounts.shopify.com</code>): den Zugang für diese Adresse hinterlegen und ankreuzen, dann gilt er für deren Seiten, wenn der Eintrag dasselbe Konto nennt. Auf der zentralen Seite selbst fragen Sessions weiterhin, weil dort Zugriff auf ein ganzes Konto erteilt werden kann.</li></ul></li><li><p>Einen Befehl aus einem Repo ausführen: <code>deploys logins test create</code> legt ein Testkonto an, indem es den Befehl ausführt, den ein Repo (oder deine eigenen Einstellungen) nennt, mit dem neuen Passwort auf stdin. Er läuft erst, nachdem du genau diesen Text, die Adresse und den Benutzernamen einmal bestätigt hast (<code>deploys logins test approve</code>); eine Änderung fragt neu; nichts startet ihn von selbst. Testkonten gibt es nur für Testadressen (localhost, 127.0.0.1, <code>[::1]</code>, <code>*.localhost</code>, <code>*.test</code> oder ein Name mit staging, dev, test, qa, sandbox oder preview als eigenem Teil); Produktionsadressen und fremde Dienste lehnt der Code ab, und ein Login, den du schon hast, wird nie überschrieben oder benutzt. „Zum Anmelden verwenden“ im Fenster Anmeldungen kopiert ein Testkonto (nach Touch ID) in die gewöhnlichen Zugänge des eingebauten Browsers, für https-Testadressen und, als einzige Ausnahme von „nur https“, für http auf <code>localhost</code>, <code>127.0.0.1</code>, <code>*.localhost</code> und <code>*.test</code> (jeder Port; nicht <code>[::1]</code>); das automatische Anmelden bleibt aus, bis du diesen Zugang unter „Automatisch anmelden …“ anhakst, mit dem einen Touch ID, und alle seine Grenzen gelten unverändert. Die Ausnahme gilt nur für ein Testkonto, das die App selbst so kopiert hat (sie merkt sich Host und Benutzername dieser Kopien); ein von Hand hinterlegter Zugang für <code>localhost</code>, jeder andere Host und Namen, die nur lokal aussehen (<code>localhost.example.com</code>), bekommen kein http. Sitzungen von Claude erreichen eine solche lokale Adresse auf demselben Weg und nur sie. http zu jedem anderen Host bleibt verboten.</p>
+<p>Grenzen dabei: Solche Klicks werden am Text des Knopfs erkannt, also nicht lückenlos. Der Name der Session ist ihre eigene Angabe, und jeder Prozess deines Benutzers kann fragen; es zählt deine Freigabe. Eine Freigabe gilt für alle Sessions auf diesem Mac. Der gelesene Text geht an die Session und damit an den KI-Anbieter; Geheimnisse darin werden maskiert, soweit sie erkennbar sind. GitHub, die Hoster, Claude und ChatGPT sind für Sessions geschlossen. Passwörter, Cookies und Codes gehen nie an eine Session.</p></li></ul>
+<h2 id="die-iphone-app-und-die-teamregeln">Die iPhone-App und die Teamregeln<a class="anchor" href="#die-iphone-app-und-die-teamregeln" aria-label="Link zum Abschnitt: Die iPhone-App und die Teamregeln">#</a></h2>
+<p>Die iPhone-App ruft die APIs der Anbieter selbst auf und prüft deshalb vor jedem Schreiben selbst. Jeder Deploy, Rollback,
+Abbruch und jede Render-Dienstaktion im Store der App fragt zuerst die Rolle des iPhones und die Grenzen des MDM
+(<code>ManagedConfig</code>: <code>role</code>, <code>allowDeployFromPhone</code>, <code>blockedProjects</code>, <code>maxBulkDeploy</code> …), und <code>ios/Tests/check-role-gates.py</code>
+schlägt fehl, wenn ein Schreiben das nicht tut. Die Regeln aus <code>deploy-center.json</code> (der <code>iphone</code>-Block, Beobachter,
+Freeze, Fenster, Freigaben) entscheidet das iPhone mit derselben Logik und denselben Testfällen wie die CLI
+(<code>ios/App/TeamRules.swift</code>); auf dem iPhone greifen sie, sobald es die Datei von GitHub liest, was es noch nicht tut, darum
+setzt sie weiter ein Mac durch. Eine Datei, die nicht lesbar ist, oder ein Wert mit falschem Typ lehnt einen
+Produktions-Deploy ab (fail closed). Nichts davon ist Zugriffskontrolle: der Schlüssel kann, was seine Rolle beim Anbieter
+erlaubt, darum bekommt ein iPhone, das nur schaut, dort einen Schlüssel mit Viewer-Rolle
+(<a href="/de/docs/iphone/#welche-rolle-jeder-anbieter-braucht">The iPhone app</a>).</p>
+<h2 id="bedrohungen-auf-dem-iphone">Bedrohungen auf dem iPhone<a class="anchor" href="#bedrohungen-auf-dem-iphone" aria-label="Link zum Abschnitt: Bedrohungen auf dem iPhone">#</a></h2>
+<p>Wogegen die iPhone-App schützt, und was sie jeweils tut:</p>
+<ul><li><strong>Ein verlorenes oder gestohlenes iPhone.</strong> Jeder Deploy, Rollback und Abbruch verlangt Face ID oder den Code; mit „App sperren“ bleiben die Projekte bis Face ID verborgen. Schlüssel liegen im Schlüsselbund nur dieses Geräts (nie in einem Backup oder in iCloud). Sofort handeln: das iPhone mit „Wo ist?“ oder eurem MDM sperren oder löschen, dann die Schlüssel beim Anbieter widerrufen (Vercel › Account Settings › Tokens, Render › Account Settings › API Keys, GitHub › Settings › Developer settings › Personal access tokens). Einstellungen › Mit dem Mac verbinden in der App verlinkt dieselben Seiten.</li><li><strong>Jemand schaut über die Schulter oder nimmt den Bildschirm auf.</strong> „Namen verbergen“ maskiert Projektnamen; während der Bildschirm aufgenommen oder gespiegelt wird, verdeckt die App Namen und Logs; der App-Umschalter zeigt ein Deckblatt; nach einem Screenshot bietet die App an, die Namen zu verbergen (einmal am Tag). Mit „App sperren“ sperrt die App auch nach 5 Minuten ohne Berührung wieder (Einstellungen › Sperren ohne Berührung).</li><li><strong>Ein neues Gesicht in Face ID.</strong> Ändern sich die eingerichteten Gesichter oder Finger, hält die nächste Face-ID-Frage einmal an und sagt es; nichts startet, bis du es noch einmal versuchst (die App behält nur einen Hash des Zustands). Drei fehlgeschlagene Face-ID-Versuche lassen Deploys fünf Minuten ruhen.</li><li><strong>Der QR-Code vom Mac.</strong> Der Code gilt 90 Sekunden und einmal; Mac und iPhone zeigen nach dem Scan dieselben vier Prüfwörter, sodass ein fremder Code nicht unbemerkt durchgeht. Schlüssel vom Mac ersetzen die eigenen nie ohne Nachfrage: Das iPhone zeigt, was der Code ersetzt, und wartet auf „Verbinden“.</li><li><strong>Ein Phishing-Link.</strong> <code>deploycenter://</code>-Links öffnen nur Seiten oder die Deploy-Frage, nie einen Deploy; ein Link mit unbekannten Teilen oder versteckten Zeichen wird abgelehnt. Links in Commit-Nachrichten und Logs zu einem Host, den die App nicht kennt, fragen vor dem Öffnen; <code>http:</code>- und <code>javascript:</code>-Links öffnen nie. Richtungs- und unsichtbare Zeichen werden aus Projektnamen und Commit-Titeln entfernt.</li><li><strong>Ein iPhone mit Jailbreak.</strong> Die App sucht nach Anzeichen, warnt über der Liste und unter Einstellungen › Sicherheits-Check und lässt Deploys ruhen, wenn euer MDM es verlangt (<code>jailbreakPolicy</code> block). Das ist ein Hinweis, kein Schutz.</li><li><strong>Eine Tastatur aus einer anderen App.</strong> Mit strengem Schlüsselschutz lässt die App nur Apples Tastaturen zu: Eine Tastatur-App könnte einen Schlüssel beim Tippen mitlesen.</li><li><strong>Das Netzwerk.</strong> Nur HTTPS, TLS 1.2 oder neuer, keine Ausnahmen in App Transport Security, Schlüssel nur im Authorization-Header, nie in einer URL. Kein Zertifikats-Pinning: Die Anbieter wechseln Zertifikate ohne Ankündigung, und eine gepinnte App würde ausfallen; ein TLS-Proxy der Firma funktioniert, wenn das Gerät seinem Zertifikat vertraut.</li><li><strong>Kopien.</strong> Kopien aus der App bleiben auf diesem iPhone (kein Universal Clipboard) und laufen nach 2 bis 10 Minuten ab.</li></ul>
+<p>Vieles davon kann ein Unternehmen zentral festlegen: <a href="/de/docs/mdm/">Managed iPhones (MDM)</a>.</p>
+<h2 id="voreinstellungen-auf-dem-iphone">Voreinstellungen auf dem iPhone<a class="anchor" href="#voreinstellungen-auf-dem-iphone" aria-label="Link zum Abschnitt: Voreinstellungen auf dem iPhone">#</a></h2>
+<p>Was eine neue Installation an- oder ausgeschaltet hat. <code>scripts/check-defaults.py</code> vergleicht diese Tabelle mit dem
+Code der App.</p>
+<div class="tablewrap" role="region" aria-label="Tabelle: Voreinstellungen auf dem iPhone" tabindex="0"><table><thead><tr><th scope="col">Einstellung</th><th scope="col">Schlüssel</th><th scope="col">Ab Werk</th></tr></thead><tbody><tr><td>Beim Öffnen sperren</td><td><code>lockOnOpen</code></td><td>aus</td></tr><tr><td>Nur Face ID, kein Gerätecode</td><td><code>biometricsOnly</code></td><td>aus</td></tr><tr><td>Projektnamen verbergen</td><td><code>maskNames</code></td><td>aus</td></tr><tr><td>Projekte nicht in Spotlight</td><td><code>noSpotlight</code></td><td>aus</td></tr><tr><td>Mitteilungen</td><td><code>notify</code></td><td>aus</td></tr></tbody></table></div>
+<p>Die Geräteverwaltung kann die strengen davon für eine ganze Firma einschalten (<a href="/de/docs/enterprise/">Deploy Center in a company</a>).
+Deploys, Rollbacks und Abbrüche fragen immer vorher, egal was hier steht.</p>
+<h2 id="so-bleibt-es-dicht">So bleibt es dicht<a class="anchor" href="#so-bleibt-es-dicht" aria-label="Link zum Abschnitt: So bleibt es dicht">#</a></h2>
+<ul><li>Lege Keys nur für diese App an und widerrufe sie, wenn du sie deinstallierst (<a href="/de/docs/uninstall/">Uninstall</a>).</li><li>Schalte den Beobachter-Modus ein (<code>deploys readonly on</code>) auf Macs, die nur ansehen sollen (<a href="/de/docs/team/">Team mode</a>). Er verhindert Ausrutscher; er ist keine Zugriffskontrolle.</li><li>Prüfe einen Download, bevor du ihn öffnest (<a href="/de/docs/verify/">Verify a release</a>).</li><li>Melde ein Problem über ein privates Security Advisory, nicht über ein öffentliches Issue (<a href="/docs/">SECURITY.md</a>).</li></ul>
+</div>
+</main>
+</div>
+<footer><div class="bar">
+  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> </span>
+  <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
+</div></footer>
+<script src="/docs/assets/docs.js?v=0c0f115a09" defer></script>
+</body>
+</html>

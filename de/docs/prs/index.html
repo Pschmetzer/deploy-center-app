@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YJrc1vPmfvT9VNg2a2pwLmfM4jtl/dF7Vg+tgK970bs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pull Requests pflegen · Deploy Center Doku</title>
+<meta name="description" content="deploys prs hält deine offenen Pull Requests in jedem Repo frei von Merge-Konflikten und mergt die grünen (opt-in).">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/de/docs/prs/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/docs/prs/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/docs/prs/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/docs/prs/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:title" content="Pull Requests pflegen">
+<meta property="og:description" content="deploys prs hält deine offenen Pull Requests in jedem Repo frei von Merge-Konflikten und mergt die grünen (opt-in).">
+<meta property="og:url" content="https://deploycenter.app/de/docs/prs/">
+<meta property="og:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<meta property="og:locale" content="de_DE">
+<meta property="article:published_time" content="2026-11-27">
+<meta property="article:modified_time" content="2026-12-30">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pull Requests pflegen">
+<meta name="twitter:description" content="deploys prs hält deine offenen Pull Requests in jedem Repo frei von Merge-Konflikten und mergt die grünen (opt-in).">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta name="twitter:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.de.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.de.xml">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Pull Requests pflegen", "name": "Pull Requests pflegen", "description": "deploys prs hält deine offenen Pull Requests in jedem Repo frei von Merge-Konflikten und mergt die grünen (opt-in).", "url": "https://deploycenter.app/de/docs/prs/", "mainEntityOfPage": "https://deploycenter.app/de/docs/prs/", "inLanguage": "de", "datePublished": "2026-11-27", "dateModified": "2026-12-30", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://deploycenter.app/de/"}, {"@type": "ListItem", "position": 2, "name": "Doku", "item": "https://deploycenter.app/de/docs/"}, {"@type": "ListItem", "position": 3, "name": "Pull Requests pflegen", "item": "https://deploycenter.app/de/docs/prs/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#content">Zum Inhalt springen</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="/de/"><img src="/img/icon-64.png" alt="" width="26" height="26">Deploy Center</a>
+  <a class="section" href="/de/docs/">Doku</a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Die Doku durchsuchen</label>
+    <input id="q" type="search" placeholder="Doku durchsuchen" autocomplete="off" spellcheck="false" aria-controls="results">
+    <div class="sr" id="rstatus" role="status" aria-live="polite"></div>
+    <kbd>/</kbd>
+    <ul id="results" hidden></ul>
+  </div>
+  <a class="nav" href="/de/anleitungen/">Anleitungen</a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <button class="theme" type="button" aria-label="Zum hellen Modus wechseln" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Herunterladen</a>
+</div></header>
+<div class="layout">
+<aside class="side"><details id="sidenav" open><summary>Doku-Menü</summary>
+<nav aria-label="Doku">
+<p class="group"><a href="/de/docs/">Doku-Start</a></p>
+<p class="group">Start</p><ul>
+<li><a href="/de/docs/getting-started/">Erste Schritte</a></li>
+<li><a href="/de/docs/howto/">Anleitungen nach Aufgabe</a></li>
+<li><a href="/de/docs/safe-start/">Sicher ausprobieren</a></li>
+<li><a href="/de/docs/first-start/">Erster Start</a></li>
+<li><a href="/de/docs/install-cli/">deploys</a></li>
+<li><a href="/de/docs/cli/">Kommandozeile</a></li>
+<li><a href="/de/docs/cheat-sheet/">Spickzettel</a></li>
+<li><a href="/de/docs/migrating/">Von Auto-Deploy auf Deploys per Hand umsteigen</a></li>
+</ul>
+<p class="group">Benutzen</p><ul>
+<li><a href="/de/docs/deploy-from-app/">Aus der App deployen</a></li>
+<li><a href="/de/docs/journal/">Das Deploy-Journal</a></li>
+<li><a href="/de/docs/search/">Suche und gespeicherte Suchen</a></li>
+<li><a href="/de/docs/auto-deploy/">Auto-Deploy ausschalten und wieder einschalten</a></li>
+<li><a href="/de/docs/autofix/">Autofix</a></li>
+<li><a href="/de/docs/state/">Projekt-Gedächtnis</a></li>
+<li><a href="/de/docs/worklog/">Arbeitsprotokoll eines Pull Requests</a></li>
+<li><a href="/de/docs/tasks/">Aufgaben</a></li>
+<li><a href="/de/docs/daily-ideas/">Tägliche Ideen</a></li>
+<li><a href="/de/docs/scan/">Bug-Scan</a></li>
+<li><a href="/de/docs/ads/">Anzeigen</a></li>
+<li><a href="/de/docs/live-errors/">Live-Fehler</a></li>
+<li><a href="/de/docs/iphone/">Die iPhone-App</a></li>
+<li><a href="/de/docs/remote/">Den Mac vom iPhone steuern</a></li>
+<li><a href="/de/docs/widgets-ios/">Widgets und die iOS-App</a></li>
+<li><a href="/de/docs/safe-deploy/">Sichere Deploys</a></li>
+<li><a href="/de/docs/guard/">Der Auto-Deploy-Wächter und Auto-Deploy für eine Weile erlauben</a></li>
+<li><a href="/de/docs/test-logins/">Test-Logins</a></li>
+<li><a href="/de/docs/perf/">Leistungswächter</a></li>
+<li><a href="/de/docs/video-editor/">Video-Editor</a></li>
+<li><a href="/de/docs/local-sessions/">Sitzungszähler</a></li>
+<li><a href="/de/docs/claude-watch/">Claude-Code-Sitzungen im Blick</a></li>
+<li><a href="/de/docs/watchdog/">Wächter</a></li>
+<li><a href="/de/docs/prs/" aria-current="page">Pull Requests pflegen</a></li>
+<li><a href="/de/docs/extras/">Zusatzbefehle</a></li>
+<li><a href="/de/docs/repos/">Repo-Pflege</a></li>
+<li><a href="/de/docs/savings/">Ersparnis</a></li>
+<li><a href="/de/docs/team/">Team-Modus</a></li>
+<li><a href="/de/docs/change-management/">Change-Management mit Deploy Center</a></li>
+<li><a href="/de/docs/keys/">Schlüssel und Tokens</a></li>
+<li><a href="/de/docs/enterprise/">Deploy Center im Unternehmen</a></li>
+<li><a href="/de/docs/policy/">Regeln</a></li>
+<li><a href="/de/docs/claude/">Claude in Deploy Center</a></li>
+<li><a href="/de/docs/chat/">Der Chat in der Mac-App</a></li>
+<li><a href="/de/docs/claude-code/">Deploy Center mit Claude Code</a></li>
+<li><a href="/de/docs/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/gitlab/">GitLab als Quelle</a></li>
+<li><a href="/de/docs/ci/">Beispiele</a></li>
+<li><a href="/de/docs/new-mac/">Deploy Center auf einem neuen Mac einrichten</a></li>
+<li><a href="/de/docs/uninstall/">Deinstallieren</a></li>
+<li><a href="/de/docs/upgrading/">Aktualisieren</a></li>
+<li><a href="/de/docs/recipes/">Rezepte</a></li>
+</ul>
+<p class="group">Hosts</p><ul>
+<li><a href="/de/docs/deploy-hooks/">Deploy-Hooks</a></li>
+<li><a href="/de/docs/vercel/">Vercel</a></li>
+<li><a href="/de/docs/render/">Render</a></li>
+<li><a href="/de/docs/netlify/">Netlify</a></li>
+<li><a href="/de/docs/cloudflare-pages/">Cloudflare Pages</a></li>
+<li><a href="/de/docs/argo-cd/">Argo CD in Deploy Center</a></li>
+<li><a href="/de/docs/cloudflare-workers/">Cloudflare Workers in Deploy Center</a></li>
+<li><a href="/de/docs/aws-amplify/">AWS Amplify Hosting</a></li>
+<li><a href="/de/docs/digitalocean/">DigitalOcean App Platform</a></li>
+<li><a href="/de/docs/coolify/">Coolify</a></li>
+<li><a href="/de/docs/hosts/">Hosts und was sie können</a></li>
+<li><a href="/de/docs/fly-io/">Fly.io in Deploy Center</a></li>
+<li><a href="/de/docs/railway/">Railway in Deploy Center</a></li>
+<li><a href="/de/docs/heroku/">Heroku in Deploy Center</a></li>
+<li><a href="/de/docs/firebase-hosting/">Firebase Hosting in Deploy Center</a></li>
+<li><a href="/de/docs/github-pages/">GitHub Pages in Deploy Center</a></li>
+<li><a href="/de/docs/koyeb/">Koyeb in Deploy Center</a></li>
+<li><a href="/de/docs/azureswa/">Azure Static Web Apps in Deploy Center</a></li>
+<li><a href="/de/docs/cloudrun/">Cloud Run in Deploy Center</a></li>
+<li><a href="/de/docs/northflank/">Northflank in Deploy Center</a></li>
+<li><a href="/de/docs/google-cloud-build/">Google Cloud Build in Deploy Center</a></li>
+<li><a href="/de/docs/sevalla/">Sevalla in Deploy Center</a></li>
+<li><a href="/de/docs/dokploy/">Dokploy in Deploy Center</a></li>
+<li><a href="/de/docs/scalingo/">Scalingo in Deploy Center</a></li>
+<li><a href="/de/docs/clevercloud/">Clever Cloud in Deploy Center</a></li>
+<li><a href="/de/docs/platformsh/">Platform.sh in Deploy Center</a></li>
+<li><a href="/de/docs/deno-deploy/">Deno Deploy in Deploy Center</a></li>
+</ul>
+<p class="group">Nachschlagen</p><ul>
+<li><a href="/de/docs/command-versions/">Seit welcher Version</a></li>
+<li><a href="/de/docs/architecture/">Architektur in zehn Minuten</a></li>
+<li><a href="/de/docs/security-model/">Sicherheitsmodell</a></li>
+<li><a href="/de/docs/iphone-data/">Die iPhone-App</a></li>
+<li><a href="/de/docs/privacy-enterprise/">Datenschutz im Unternehmen</a></li>
+<li><a href="/de/docs/compliance/">Compliance</a></li>
+<li><a href="/de/docs/audit/">Das Audit-Log der iPhone-App</a></li>
+<li><a href="/de/docs/security-questionnaire/">Sicherheitsfragebogen</a></li>
+<li><a href="/de/docs/mdm/">Verwaltete iPhones</a></li>
+<li><a href="/de/docs/settings/">Einstellungen, jeweils mit Beispiel</a></li>
+<li><a href="/de/docs/numbers/">Wie die App zählt</a></li>
+<li><a href="/de/docs/glossary/">Glossar</a></li>
+<li><a href="/de/docs/faq/">FAQ</a></li>
+<li><a href="/de/docs/troubleshooting/">Fehlerbehebung</a></li>
+<li><a href="/de/docs/providers/">Provider</a></li>
+<li><a href="/de/docs/git-hosts/">Einen Git-Host hinzufügen</a></li>
+<li><a href="/de/docs/verify/">Ein Release prüfen, bevor du es öffnest</a></li>
+</ul>
+<p class="group">Integrationen</p><ul>
+<li><a href="/de/docs/integrations/">Integrationen</a></li>
+<li><a href="/de/docs/integrations/action/">GitHub Action</a></li>
+<li><a href="/de/docs/integrations/badge/">Status-Badges</a></li>
+<li><a href="/de/docs/integrations/statuspage/">Statusseite</a></li>
+<li><a href="/de/docs/integrations/notify/">Tägliche Zusammenfassung</a></li>
+<li><a href="/de/docs/integrations/hooks/">pre-push-Hook</a></li>
+<li><a href="/de/docs/integrations/mcp/">MCP-Server für KI-Agenten</a></li>
+<li><a href="/de/docs/integrations/claude-code/">Claude-Code-Plugin</a></li>
+<li><a href="/de/docs/integrations/digest/">Agent-Digest und Freigabe</a></li>
+<li><a href="/de/docs/integrations/raycast/">Deploy Center für Raycast</a></li>
+<li><a href="/de/docs/integrations/vscode/">Deploy Center für VS Code, Cursor und Windsurf</a></li>
+<li><a href="/de/docs/integrations/neovim/">Deploy Center für Neovim</a></li>
+<li><a href="/de/docs/integrations/emacs/">Deploy Center für Emacs</a></li>
+<li><a href="/de/docs/integrations/ide/">Deploy Center in JetBrains-IDEs und Zed</a></li>
+<li><a href="/de/docs/integrations/fzf/">Ein Projekt mit fzf auswählen</a></li>
+<li><a href="/de/docs/integrations/rofi/">Deploys in rofi, wofi, fuzzel oder dmenu</a></li>
+<li><a href="/de/docs/integrations/alfred/">Alfred</a></li>
+<li><a href="/de/docs/integrations/swiftbar/">SwiftBar und xbar</a></li>
+<li><a href="/de/docs/integrations/prompt/">Shell-Prompt und tmux</a></li>
+<li><a href="/de/docs/integrations/streamdeck/">Stream Deck</a></li>
+<li><a href="/de/docs/integrations/vercel-shim/">vercel-Shim</a></li>
+<li><a href="/de/docs/integrations/docker/">Docker-Image</a></li>
+<li><a href="/de/docs/integrations/devcontainer/">deploys im Dev-Container oder Codespace</a></li>
+<li><a href="/de/docs/integrations/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/integrations/backstage/">Backstage-Karte</a></li>
+<li><a href="/de/docs/integrations/chat-command/">Slash-Befehl für Slack</a></li>
+<li><a href="/de/docs/integrations/discord-command/">Discord-Slash-Befehl</a></li>
+<li><a href="/de/docs/integrations/gh-extension/">gh deploys</a></li>
+<li><a href="/de/docs/integrations/hammerspoon/">Hammerspoon</a></li>
+<li><a href="/de/docs/integrations/oh-my-zsh/">Plugin für oh-my-zsh</a></li>
+<li><a href="/de/docs/integrations/protection-rule/">Deployment-Protection-Rule</a></li>
+<li><a href="/de/docs/integrations/worker/">Empfänger</a></li>
+</ul>
+</nav></details></aside>
+<main class="main">
+<div class="head">
+<nav aria-label="Brotkrumen"><ol class="crumbs"><li><a href="/de/">Start</a></li> <li><a href="/de/docs/">Doku</a></li> <li aria-current="page">Pull Requests pflegen</li></ol></nav>
+<h1 id="content" tabindex="-1">Pull Requests pflegen</h1>
+<p class="meta">Zuletzt geändert <time datetime="2026-12-30">30. Dezember 2026</time></p>
+</div>
+<details class="toc" id="toc" open><summary>Auf dieser Seite</summary><nav aria-label="Auf dieser Seite"><p class="group">Auf dieser Seite</p><ul><li class="l2"><a href="#im-terminal">Im Terminal</a></li><li class="l2"><a href="#was-ein-durchlauf-tut">Was ein Durchlauf tut</a></li><li class="l2"><a href="#gemergt-aber-nie-im-standard-branch-deploys-prs-lost">Gemergt, aber nie im Standard-Branch: deploys prs lost</a></li><li class="l2"><a href="#mehrere-auf-einmal-mergen-deploys-merge">Mehrere auf einmal mergen: deploys merge</a></li><li class="l2"><a href="#mehrere-claude-konten">Mehrere Claude-Konten</a></li><li class="l2"><a href="#konflikte-die-dieser-mac-nicht-lösen-kann-eine-claude-routine">Konflikte, die dieser Mac nicht lösen kann: eine Claude-Routine</a></li><li class="l2"><a href="#immer-wieder-gescheitert-einmal-an-eine-cloud-sitzung">Immer wieder gescheitert: einmal an eine Cloud-Sitzung</a></li><li class="l2"><a href="#gelöste-konflikte-erst-ein-preview-build">Gelöste Konflikte: erst ein Preview-Build</a></li><li class="l2"><a href="#speed-modus-ein-rückstau">Speed-Modus (ein Rückstau)</a></li><li class="l3"><a href="#der-lastwächter-zurücktreten-bevor-dem-mac-der-speicher-ausgeht">Der Lastwächter: zurücktreten, bevor dem Mac der Speicher ausgeht</a></li><li class="l2"><a href="#repos-ohne-ci">Repos ohne CI</a></li><li class="l2"><a href="#doppelarbeit-deploys-overlap">Doppelarbeit: deploys overlap</a></li><li class="l3"><a href="#die-beiden-sitzungen-verbinden">Die beiden Sitzungen verbinden</a></li><li class="l2"><a href="#warum-merged-mein-pull-request-nicht">Warum merged mein Pull Request nicht?</a></li><li class="l2"><a href="#wie-lange-was-wartet">Wie lange was wartet</a></li><li class="l2"><a href="#in-der-app">In der App</a></li></ul></nav></details>
+<div class="prose">
+
+<p>Arbeiten viele Claude-Code-Sitzungen an denselben Repos, geraten ihre Pull Requests in Konflikt und bleiben liegen.
+<code>deploys prs</code> sieht sich jeden offenen Pull Request an, den du geschrieben hast, in jedem Repo, und hält sie frei von
+Merge-Konflikten: Bei einem Konflikt merged es die Basis in den Branch (mit Claude Code, wenn git es nicht allein
+schafft), lässt GitHub zurückliegende Branches aktualisieren und merged die grünen. Beide automatischen Teile sind aus,
+bis du sie einschaltest. Die englische Seite <a href="/docs/prs/">Pull request upkeep</a> ist maßgeblich, wenn sich beide unterscheiden.</p>
+<p>Kürzer und mit Beispielen: <a href="https://deploycenter.app/de/anleitungen/pull-requests-konfliktfrei-halten-und-mergen/">Viele Pull Requests konfliktfrei halten und die grünen mergen</a>.</p>
+<h2 id="im-terminal">Im Terminal<a class="anchor" href="#im-terminal" aria-label="Link zum Abschnitt: Im Terminal">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Im Terminal"><code class="language-bash">deploys prs                          # deine offenen Pull Requests und was jeden aufhält
+deploys prs --json                   # dasselbe für Skripte und die App: ein Array conflicts und eine Zusammenfassung
+deploys prs run --dry-run            # was ein Durchlauf täte, ohne etwas anzufassen
+deploys prs set autoResolve on       # Konflikte lösen (Standard: aus)
+deploys prs set autoMerge on         # grüne Pull Requests mergen (Standard: aus)
+deploys prs set readyDrafts on       # deine Entwürfe als bereit markieren (Standard: aus; siehe „draft“ unten)
+deploys prs run --yes                # jetzt einen Durchlauf
+deploys prs merge &lt;owner/name&gt; &lt;n&gt; --yes   # genau einen bereiten Pull Request jetzt mergen (nie gestapelt oder unfertig)
+deploys prs schedule on              # alle 5 Minuten ein Durchlauf (launchd); der erste zeigt nur, was er täte
+deploys prs schedule off
+deploys prs allow acme/web           # nur diese Repos (leer: alle)
+deploys prs drop-check acme/web main ci/test --yes   # ein Pflicht-Check, der nie läuft (GitHub Actions aus): aus Branch-Schutz und Rulesets des Repos; nur von Hand, der Bericht nennt ihn ("deadChecks")
+deploys prs deny acme/legacy         # diese nie
+deploys prs set train off            # der Merge-Zug (Standard: an): mehrere Pull Requests je Basis in einem Durchlauf, main wird direkt vor jedem Merge in den Branch gemergt (Merge-Commit, nie Rebase oder Force-Push); mit ignoreChecks auch gleich nach einer Konfliktlösung. Mit autoResolve aus löst er keine Konflikte. Ohne ignoreChecks wartet ein gepushter Branch in einem Repo mit Checks auf diese
+deploys prs set perRun 2             # Grenzen: Lösungen je Durchlauf, je Tag (perDay), Merges je Durchlauf (mergesPerRun); 0 = keine Grenze
+deploys prs set cloudResolve on      # was hier scheitert, geht an eine Claude-Routine (Standard: aus; siehe unten)
+deploys prs set handStuck off          # standardmäßig an: ein zweimal gescheiterter Konflikt geht einmal an eine `dispatch`-Sitzung (siehe unten)
+deploys prs-usage [--days 7] [--json] # Claude-Läufe und Tokens der Konfliktlösungen je Repo (JSON: auch die Kosten, die die CLI nennt)</code></pre></div>
+<p>Eine GraphQL-Suche, <code>is:pr is:open author:@me</code>, deckt jedes Repo ab; vorher muss nichts eingerichtet werden. Sie liest
+jede Seite; über GitHubs 1000 Suchergebnisse hinaus teilt sie die Suche nach Erstellungszeit, bis jeder Teil passt, so
+dass jeder offene Pull Request gesehen wird. Jeder bekommt die Risiko-Ampel eines Deploys (Migrationen rot; Lockfiles,
+Env-Dateien, Build-Konfiguration und Größe gelb oder rot), allein aus den Dateien, die er ändert: <code>risk</code> in <code>--json</code>,
+in der Liste gezeigt, wenn nicht grün.</p>
+<p>Die Liste sagt auch, wenn ein Pull Request seine eigenen Prüfungen abgeschwächt hat, mit Datei und Zeile: eine
+gelöschte Testdatei, ein neues <code>skip</code> oder <code>only</code> in einem Test, ein neues <code>|| true</code> oder <code>continue-on-error</code> in CI,
+<code>package.json</code>, Makefile oder Prüfskript, und ein gestrichener Prüfschritt (<code>weakened</code> in <code>--json</code>,
+<code>summary.weakened</code>). Es ist ein Hinweis: nichts wird zurückgehalten. Das Diff wird je Commit einmal gelesen, nur für
+Pull Requests, die solche Dateien anfassen, höchstens 25 neue je Aufruf (<code>prs-weak.json</code>). Die Einstellungen stehen in <code>~/.config/deploys/prs.json</code>, was die Durchläufe
+taten, in <code>prs-state.json</code> daneben und im Journal.</p>
+<h2 id="was-ein-durchlauf-tut">Was ein Durchlauf tut<a class="anchor" href="#was-ein-durchlauf-tut" aria-label="Link zum Abschnitt: Was ein Durchlauf tut">#</a></h2>
+<p>Zuerst werden die fertigen Pull Requests gemergt. Während Konflikte gelöst werden (je Minuten), wird die Liste zwischen
+zwei Konflikten neu gelesen, und was inzwischen fertig wurde, wird sofort gemergt; ebenso nach der lokalen Prüfung
+jedes Repos, und ein fertiger Pull Request, dessen Sitzung beim ersten Blick beschäftigt war, wird dann erneut
+angesehen. Nach 2 Stunden beginnt ein Durchlauf
+keinen weiteren Konflikt, damit die lokalen Prüfungen der Repos ohne CI noch laufen; ein vom Zeitlimit abgebrochener
+Durchlauf behält, was er getan hat, als letzten Durchlauf.</p>
+<p>Merges und Konflikte gehen nach Alter, die ältesten zuerst; was an seinem Commit schon scheiterte, kommt nach dem Rest,
+und ein gestapelter Pull Request wartet auf den unter ihm (siehe unten). Mit <code>autoMerge</code> an wird je Basis nur ein
+Branch auf den neuesten Stand gebracht, solange seine Checks laufen (höchstens eine halbe Stunde), damit die anderen keine
+Checks laufen lassen, die der nächste Merge verwirft. Eine Konfliktlösung, die nichts von dem übrig lässt, was eine Seite
+an derselben Stelle ergänzt hat, wird nicht gepusht.</p>
+<p>Ein Pull Request, dessen Arbeit ein Rescue ersetzt hat, wird weder gelöst noch aktualisiert und nie geschlossen: Das ist
+der Fall, wenn ein offener Pull Request von einem <code>rescue/</code>-Branch desselben Repos seinen Head-Commit enthält oder in
+Titel oder Beschreibung <code>replaces #&lt;n&gt;</code>, <code>supersedes #&lt;n&gt;</code> oder <code>ersetzt #&lt;n&gt;</code> sagt. Der Durchlauf führt ihn als
+übersprungen, mit der Nummer des Rescue.</p>
+<div class="tablewrap" role="region" aria-label="Tabelle: Was ein Durchlauf tut" tabindex="0"><table><thead><tr><th scope="col">Zustand</th><th scope="col">Bedeutet</th><th scope="col">Was passiert</th></tr></thead><tbody><tr><td>conflict</td><td>GitHub sagt <code>CONFLICTING</code></td><td>Der Head-Branch wird in einem temporären Worktree eines zwischengespeicherten Klons ausgecheckt und die Basis hineingemergt. Hält git mit Konflikten an, löst ein headless <code>claude -p</code> sie dort, behält die Absicht beider Seiten und führt die Checks des Repos aus. Ein normaler Merge-Commit wird nur gepusht, wenn kein Konfliktmarker übrig ist, eine gelöste JSON- oder plist-Datei noch lesbar ist (sofern beide Seiten es waren) und Claude mit <code>RESULT: PASS</code> endet. Konflikte nur in JavaScript-Lockfiles brauchen kein Claude, siehe unten.</td></tr><tr><td>behind</td><td>das Repo will aktuelle Branches</td><td>GitHub merged die Basis in den Branch (<code>update-branch</code> mit dem erwarteten Head-SHA).</td></tr><tr><td>ready</td><td>kein Entwurf, <code>MERGEABLE</code>, <code>CLEAN</code>, Checks grün, keine Änderungen verlangt</td><td><code>gh pr merge --merge --match-head-commit &lt;sha&gt;</code> (Squash, wenn das Repo nur das erlaubt).</td></tr><tr><td>queued</td><td>das Repo hat einen lokalen Check (kein CI)</td><td>Auf diesem Mac geprüft, dann gemergt. Siehe „Repos ohne CI“ unten.</td></tr><tr><td>unknown</td><td>GitHub hat die Mergebarkeit noch nicht berechnet</td><td>Durchlauf und Speed-Runde lesen vor der Arbeit neu: alle 10 s, höchstens 3 mal. Die Rundenzeile im Log nennt, wie viele noch unbekannt sind; der nächste Durchlauf liest diese neu. Nie eine Mitteilung.</td></tr><tr><td>draft</td><td>ein Entwurf, jeder <code>rescue/</code>-Branch oder einer mit der Marke „nicht mergen“</td><td>Nichts. Mit <code>set readyDrafts on</code> (Standard: aus) markiert <code>prs run</code> einen Entwurf als bereit zur Prüfung (<code>gh pr ready</code>), zu Beginn und zwischen den Konflikten; ein späterer Blick, im selben oder im nächsten Durchlauf, prüft und merged ihn wie die anderen. Entwürfe bleiben: <code>rescue/</code>-Branches und Branches, an denen gerade eine Claude-Code-Sitzung auf diesem Mac arbeitet, und jeder Entwurf, solange <code>claude agents</code> nicht antwortet.</td></tr><tr><td>red, pending, changes, blocked</td><td></td><td>Nichts.</td></tr></tbody></table></div>
+<p>Die Marke „nicht mergen“: Der Titel sagt <code>do not merge</code>, <code>don&#x27;t merge</code>, <code>nicht mergen</code> oder <code>[dnm]</code> (Groß und klein
+egal), oder ein Label heißt <code>do-not-merge</code>, <code>do not merge</code> oder <code>nicht mergen</code>. So ein Pull Request bleibt überall in
+Ruhe: nicht als bereit markiert, gelöst, aktualisiert, umgehängt, gemergt oder an eine Cloud-Sitzung gegeben.</p>
+<p><strong>Auf einer Seite gelöscht.</strong> Hat eine Seite eine Datei gelöscht (oder umbenannt), die die andere geändert hat, lässt git
+sie ohne Konfliktmarker im Worktree. Claude erfährt, welche Seite sie gelöscht hat, und antwortet je Datei mit
+<code>DELETE &lt;Pfad&gt;</code> oder <code>KEEP &lt;Pfad&gt;</code>. Ohne klare Antwort für jede davon wird nichts gepusht, ebenso wenig, wenn eine
+Datei gelöscht wird und Claude eine neue angelegt hat (verschobener Code in einer neuen Datei ginge verloren).</p>
+<p><strong>Bleibt bei dir.</strong> Ein Konflikt in einer Binärdatei, einem Symlink, einem Submodul oder einer Datei, die
+<code>.gitattributes</code> mit <code>-merge</code> oder <code>binary</code> markiert, hat keine Marker: Eine Seite zu behalten würde die andere still
+verwerfen, also wird nichts gepusht. Nur die Dokumente <code>CHANGELOG</code>, <code>CHANGES</code> und <code>HISTORY</code> (auch <code>.md</code>, <code>.de.md</code>,
+<code>.txt</code>, <code>.rst</code>, <code>.markdown</code>) behalten die Zeilen beider Seiten.</p>
+<p><strong>Auf beiden Seiten ergänzt.</strong> Vieles, was git nicht mergen kann, sind zwei Ergänzungen an derselben Stelle: eine neue
+Zeile in einer Liste, ein Schlüssel in einer Übersetzungsdatei, eine zweite Funktion. Hat jeder Konflikt einer Datei eine
+leere gemeinsame Basis, bleibt beides ohne Claude erhalten: erst die Zeilen des Basis-Branches, dann die des Pull
+Requests; gleiche Ergänzungen und Zeilen, die beide am Anfang oder Ende der Stelle teilen, stehen einmal da. Dokumente
+(<code>.md</code>, <code>.txt</code>, <code>.rst</code>) immer. Code- und Datendateien nur, wenn der ergänzte Text jeder Seite für sich vollständig ist
+(eckige, geschweifte und runde Klammern, Anführungszeichen, Template-Strings und Kommentare geschlossen, kein Operator am
+Ende, ganze JSX-Elemente), keine Seite einen Namen deklariert, importiert oder als Schlüssel setzt, den die andere auch
+ergänzt, und das Ergebnis noch lesbar ist (JSON, plist, Shell). Nicht für Dateien, die auf einer Seite gelöscht oder auf
+beiden neu sind, Binärdateien, Lockfiles, generierte Dateien oder eine Dateiart, die sich so nicht lesen lässt: die
+gehen an Claude. Ist jede Datei so gelöst, wird der Merge committet, ohne zu fragen, ob Claude angemeldet ist
+(„conflicts in N files (added on both sides) resolved without Claude“, zählt als ohne Claude gelöst; ein lokaler Check
+muss vorher bestehen); sonst bekommt Claude nur den Rest. Ein Merge mit so gelöstem Code wartet auf seinen Preview-Build
+wie einer von Claude.</p>
+<p><strong>Nur Lockfiles.</strong> Ist jede Konfliktdatei eine <code>package-lock.json</code>, <code>npm-shrinkwrap.json</code>, <code>pnpm-lock.yaml</code>,
+<code>yarn.lock</code> (yarn 1) oder <code>bun.lock(b)</code>, wird das Lockfile der Basis übernommen und vom Paketmanager für die
+zusammengeführte <code>package.json</code> neu geschrieben, ohne die Installationsskripte des Repos und ohne deine Tokens und
+Schlüssel. Nur wenn der Branch geändert hat, was eine <code>package.json</code> dort verlangt: Eine reine Lockfile-Änderung (ein
+transitives Update) ginge sonst verloren und geht an Claude. Ein Repo mit lokalem Check führt ihn vor dem Push aus. Schlägt ein Schritt fehl, geht der Konflikt wie bisher
+an Claude. Das gehört zu <code>autoResolve</code>; <code>deploys prs</code> zählt die von heute als „solved without Claude“
+(<code>summary.withoutClaudeToday</code> in <code>--json</code>).</p>
+<p>Regeln, die immer gelten:</p>
+<ul><li>Nie ein Rebase, nie ein Force-Push, nie <code>gh pr merge --admin</code>, nie ein Merge mit roten oder fehlenden Checks
+(<code>set mergeWithoutChecks on</code> erlaubt ein Repo ganz ohne Checks).</li><li>Ein Versuch je <code>repo#pr:headOid</code>. Ein neuer Push auf den Branch ist ein neuer Versuch.</li><li>Ein gestapelter Pull Request (seine Basis ist ein anderer Branch als der Standard-Branch und kein lange lebender wie
+<code>develop</code> oder <code>release/*</code>) wird nie in seine Basis gemergt, weder von einem Durchlauf, einer Speed-Runde noch von
+<code>prs merge</code>: Sein Code käme nur in den Standard-Branch, wenn die Basis danach dorthin ginge. Solange der Pull Request
+der Basis offen ist, wartet er („waits for #N“). Ist jener gemergt oder hat die Basis nichts, was dem Standard-Branch
+fehlt, stellt der Durchlauf die Basis selbst auf den Standard-Branch um, schreibt das in die Aktivität, und der Pull
+Request läuft weiter wie jeder andere, Konflikte inklusive. Wurde der Pull Request der Basis ohne Merge geschlossen
+oder gibt es keinen, steht er mit dem Grund als blockiert da.</li><li>Ein Pull Request, auf den ein Durchlauf gerade gepusht hat, wird im selben Durchlauf nicht gemergt; erst müssen
+seine Checks laufen. Höchstens ein Merge je Repo und Basis pro Durchlauf, weil sich die Basis bewegt hat und was
+GitHub über die anderen sagte, alt ist.</li><li>Einen Branch, den eine beschäftigte Claude-Code-Sitzung auf diesem Mac ausgecheckt hat, überspringt er, damit er
+nie mit deren Pushes um die Wette läuft. Die Sitzungen kommen aus <code>~/.claude/sessions/*.json</code> und
+<code>claude agents --json</code> (Ordner, Branch, beschäftigt).</li><li>Pull Requests aus Forks werden übersprungen: nicht gelöst, nicht gemergt, ein Entwurf davon nicht bereit gesetzt.</li><li>Immer nur ein Durchlauf: die Sperre <code>locks/prs</code> im Konfigurationsordner hält die PID ihres Durchlaufs
+(lib/x-joblock.sh). Eine Sperre eines hart beendeten Durchlaufs ist frei, sobald diese PID weg ist; ein Absturz
+blockiert also keine späteren Durchläufe.</li><li>Sagt <code>deploys perf</code>, dass Speicher oder Swap knapp sind, fällt der Durchlauf aus und der nächste versucht es wieder.</li><li>Claude läuft mit dem eigenen Login der CLI (<code>claude login</code>), nicht mit einem API-Schlüssel, und mit <code>--restricted</code>:
+die Claude-Einstellungen und MCP-Server des Repos werden ignoriert, und nicht benötigte Umgebungsvariablen dieses
+Macs werden entfernt.</li><li>Es merged nur. Auto-Deploy bleibt, wie es ist; eine Plattform, die bei jedem Merge auf main deployt, tut das weiter.</li></ul>
+<h2 id="gemergt-aber-nie-im-standard-branch-deploys-prs-lost">Gemergt, aber nie im Standard-Branch: <code>deploys prs lost</code><a class="anchor" href="#gemergt-aber-nie-im-standard-branch-deploys-prs-lost" aria-label="Link zum Abschnitt: Gemergt, aber nie im Standard-Branch: deploys prs lost">#</a></h2>
+<p>Ein Pull Request, der in den Branch eines anderen gemergt wird, nachdem dieser Branch schon im Standard-Branch ist, gilt
+als gemergt, und seine Änderung ist nirgends.</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Gemergt, aber nie im Standard-Branch: deploys prs lost"><code class="language-bash">deploys prs lost                     # die letzten 7 Tage (--days N), --json für Skripte
+deploys prs lost --fix               # je verlorenem ein neuer Pull Request, einmal</code></pre></div>
+<p>Angesehen werden deine in dieser Zeit gemergten Pull Requests, deren Basis weder der Standard-Branch noch ein lange
+lebender war. Nicht gemeldet: Der Merge-Commit ist im Standard-Branch; ihn dorthin zu mergen würde nichts ändern
+(<code>git merge-tree</code>, im zwischengespeicherten Klon; git 2.38 oder neuer); ein in den Standard-Branch gemergter Pull Request
+sagt <code>replaces #&lt;n&gt;</code>, <code>supersedes #&lt;n&gt;</code> oder <code>ersetzt #&lt;n&gt;</code>. Solange der Pull Request der Basis offen ist, steht er als
+unterwegs da. Eine Änderung, die der Standard-Branch nur in bearbeiteter Form enthält, wird gemeldet: Schreib
+„ersetzt #&lt;n&gt;“ in den Pull Request, der sie gebracht hat.</p>
+<p><code>--fix</code> öffnet einen Pull Request vom selben Head-Branch in den Standard-Branch mit dem Titel „&lt;alter Titel&gt; (never
+reached main)“ und einem Link auf den alten und merkt sich das (<code>prs-lost.json</code>). Ein gelöschter Head-Branch wird am
+gemergten Commit wiederhergestellt; ist er seitdem weitergelaufen, wird <code>lost/pr-&lt;n&gt;</code> an diesem Commit angelegt, damit
+Neueres draußen bleibt. Eine Speed-Runde führt das höchstens einmal je Stunde aus.</p>
+<h2 id="mehrere-auf-einmal-mergen-deploys-merge">Mehrere auf einmal mergen: <code>deploys merge</code><a class="anchor" href="#mehrere-auf-einmal-mergen-deploys-merge" aria-label="Link zum Abschnitt: Mehrere auf einmal mergen: deploys merge">#</a></h2>
+<p><code>deploys merge acme/shop 12 13 14</code> merged mehrere Pull Requests eines Repositorys:</p>
+<ol><li>Vor dem ersten Merge nennt er die Pull Requests mit Datenbankschritten (Migrationen von Prisma, Supabase, Rails,
+Drizzle oder reinem SQL) und sagt je, ob sie <strong>nur ergänzen</strong> oder <strong>ändern oder löschen</strong>. Ein geänderter oder
+entfernter Schritt, oder einer, dessen Text GitHub nicht liefert, gilt als ändernd. Die zweite Sorte wird nur mit
+<code>--migrations-seen</code> gemerged.</li><li>Er markiert Entwürfe als bereit und merged in der angegebenen Reihenfolge; dazwischen wartet er, bis GitHub den
+nächsten berechnet hat. Einer, den inzwischen jemand anders gemergt hat, steht als schon gemergt da. Ein gestapelter Pull Request wird nie in seine Basis gemergt.</li><li>Am Ende nennt er, was gemerged ist, was einen Konflikt hat und welche Datenbankschritte nun auf ihren Lauf warten.</li></ol>
+<p>Er führt keine Migration aus. <code>--dry-run</code> schaut nur.</p>
+<h2 id="mehrere-claude-konten">Mehrere Claude-Konten<a class="anchor" href="#mehrere-claude-konten" aria-label="Link zum Abschnitt: Mehrere Claude-Konten">#</a></h2>
+<p>Die eigenen Claude-Aufrufe von Deploy Center (Konflikte, Fixes eines roten Pull Requests, die Grenzabfrage) laufen mit
+dem Login der CLI. Erreicht ein Konto seine Wochengrenze, speichere weitere und wähle, welches benutzt wird:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Mehrere Claude-Konten"><code class="language-bash">deploys prs claude accounts [--json]   # die gespeicherten Konten: Name, E-Mail, Tarif, Wochenverbrauch, wenn bekannt, welches benutzt wird
+deploys prs claude add arbeit          # ein neuer Konto-Ordner; öffnet das Terminal, um sich einmal anzumelden (claude auth login)
+deploys prs claude use arbeit          # Deploy Center benutzt es ab jetzt; `use default` geht zurück zum Login der CLI
+deploys prs claude login arbeit        # in diesem Ordner neu anmelden
+deploys prs claude remove arbeit       # diesen Ordner abmelden und löschen</code></pre></div>
+<p>Jedes Konto ist ein eigener CLI-Ordner unter <code>claude-profiles/</code> im Konfigurationsordner, einmal angemeldet und
+behalten; <code>deploys</code> setzt <code>CLAUDE_CONFIG_DIR</code> auf das benutzte (<code>claude.json</code>, <code>active</code>). Nichts wechselt von selbst:
+du wählst. Die Claude-App behält ihr eigenes Konto. <code>DEPLOYS_KEEP_CLAUDE_CONFIG=1</code> lässt ein <code>CLAUDE_CONFIG_DIR</code>, das du
+selbst setzt, unangetastet.</p>
+<h2 id="konflikte-die-dieser-mac-nicht-lösen-kann-eine-claude-routine">Konflikte, die dieser Mac nicht lösen kann: eine Claude-Routine<a class="anchor" href="#konflikte-die-dieser-mac-nicht-lösen-kann-eine-claude-routine" aria-label="Link zum Abschnitt: Konflikte, die dieser Mac nicht lösen kann: eine Claude-Routine">#</a></h2>
+<p>Manche Konflikte scheitern hier: git hält ohne Konflikte an („git merge failed without conflicts“), Claude lässt
+Konfliktmarker stehen, antwortet nicht, ist an seiner Grenze, oder die Checks scheitern. <code>deploys prs set cloudResolve on</code> (Standard: aus; in der App: Einstellungen → Pull Requests, „Konflikte, die dieser Mac nicht löst, an eine
+Claude-Routine geben“) gibt so einen Pull Request an eine Claude-Code-Routine in der Cloud, dieselbe Art, die Autofix
+nutzt, aber mit eigenem Prompt:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Konflikte, die dieser Mac nicht lösen kann: eine Claude-Routine"><code class="language-bash">deploys prs cloud prompt               # der Prompt der Routine: in eine neue Routine auf claude.ai einfügen
+pbpaste | deploys prs cloud set-token  # ihr API-Trigger-Token in den Schlüsselbund (DEPLOYS_PRS_ROUTINE_TOKEN hat Vorrang)
+deploys prs cloud routine trig_XXXX    # ihre ID
+deploys prs set cloudResolve on
+deploys prs cloud status [--json]      # was eingerichtet ist, die neuesten Übergaben</code></pre></div>
+<p>Die Routine braucht die Repos angehängt und darf auf jeden Branch pushen (nicht nur <code>claude/</code>). Sie bekommt Repo,
+Nummer, Basis, Head-Branch und Head-Commit und den Grund, warum es hier scheiterte, merged die Basis in den Branch
+(ein Merge, nie ein Rebase), löst die Konflikte, führt die schnellen Checks aus und pusht normal. Sie öffnet, schließt
+oder merged nie einen Pull Request; der nächste Durchlauf sieht den neuen Head und merged ihn wie gewohnt. Pull
+Requests, die scheiterten, bevor der Schalter an war, werden auch übergeben. Eine Übergabe je <code>repo#pr:headOid</code>; hat
+sich der Head nach 90 Minuten nicht bewegt, geht er wieder hinaus, so oft es nötig ist (keine Grenze). Mit
+<code>cloudResolve</code> an und <code>autoResolve</code> aus gehen Konflikte direkt an die Routine, und auf diesem Mac läuft nichts.</p>
+<h2 id="immer-wieder-gescheitert-einmal-an-eine-cloud-sitzung">Immer wieder gescheitert: einmal an eine Cloud-Sitzung<a class="anchor" href="#immer-wieder-gescheitert-einmal-an-eine-cloud-sitzung" aria-label="Link zum Abschnitt: Immer wieder gescheitert: einmal an eine Cloud-Sitzung">#</a></h2>
+<p>Eine Lösung, die aus einem Grund scheitert, der sich nicht von selbst ändert (Claude über der Zeitgrenze, Marker übrig,
+eine Datei nicht mehr lesbar, die Ergänzung einer Seite verloren), wird pro Pull Request gezählt, wie oft sich die Basis
+auch bewegt. Nach dem zweiten Mal gibt der nächste Durchlauf diesen einen Pull Request als eigene Aufgabe an den
+Verteiler (<code>dispatch start</code>, siehe <code>deploys dispatch</code>): die Basis in den Branch mergen, ohne eine Funktion zu verlieren,
+generierte Dateien mit dem eigenen Befehl des Projekts neu schreiben, in denselben Branch pushen, keinen neuen Pull
+Request öffnen. Solange die Aufgabe draußen ist, lässt dieser Mac den Pull Request in Ruhe. Hat der Branch einen neuen
+Merge-Commit oder 6 Stunden keinen neuen Commit, versucht es der Mac wie bisher. <code>deploys prs</code> und das Journal sagen
+„handed to a cloud session“ mit der Adresse. Binärkonflikte werden nie abgegeben; es gibt keine Obergrenze.
+<code>deploys prs set handStuck on|off</code> (standardmäßig an) braucht einen eingerichteten Verteiler: eine Routine
+(<code>deploys tasks routine</code>) oder ein freigegebenes Konto, und Platz darin; sonst macht der Mac wie bisher weiter. Einen
+Stand, den die Claude-Routine (<code>cloudResolve</code>) in den letzten 90 Minuten bekommen hat, bekommt keine zweite Sitzung.</p>
+<h2 id="gelöste-konflikte-erst-ein-preview-build">Gelöste Konflikte: erst ein Preview-Build<a class="anchor" href="#gelöste-konflikte-erst-ein-preview-build" aria-label="Link zum Abschnitt: Gelöste Konflikte: erst ein Preview-Build">#</a></h2>
+<p><code>deploys prs set cloudTypecheck on|off</code> (Standard: an). Ein Pull Request, dessen Konflikt gelöst wurde (von Claude auf
+diesem Mac oder von der Routine), wird nicht sofort gemergt: erst ein Vercel-Preview-Build seines Heads, für jedes
+Vercel-Projekt aus dem Repo. Er wird nur per Befehl gestartet (keine Claude-Session, kein lokaler Typecheck, keine GitHub
+Actions) und kostet Build-Minuten. Grün: gemergt wie gewohnt. Rot: der Build-Fehler geht an die Claude-Routine
+(<code>cloudResolve</code>; alle 90 Minuten erneut, solange sich der Head nicht bewegt), sonst behebt ihn Claude auf diesem Mac auf
+dem Branch (<code>autoResolve</code>), und der neue Head wird wieder gebaut (höchstens 3 solche Fixes am Tag je Pull Request, <code>DEPLOYS_PRSCHECK_FIXES</code>). Gemergt wie bisher, wenn es kein Vercel-Projekt gibt,
+der Build nicht startet oder abgebrochen wird, nach 2 Stunden kein Ergebnis da ist (vorher werden die Builds noch einmal gefragt: ein dann roter zählt als rot), main des Projekts schon rot ist oder
+keiner der beiden Wege an ist. Saubere Merges und Repos mit lokalem Check werden nicht gebaut. Eine früher eingerichtete
+Routine behält ihren alten Prompt: <code>deploys prs cloud prompt</code> neu einfügen.</p>
+<h2 id="speed-modus-ein-rückstau">Speed-Modus (ein Rückstau)<a class="anchor" href="#speed-modus-ein-rückstau" aria-label="Link zum Abschnitt: Speed-Modus (ein Rückstau)">#</a></h2>
+<p>Kürzer erklärt: <a href="https://deploycenter.app/de/anleitungen/rueckstau-von-hunderten-pull-requests-abarbeiten/">Rückstau von Hunderten Pull Requests abarbeiten</a>.</p>
+<p><code>deploys speed on</code> (oder <strong>Fenster → Speed-Modus</strong> im Hauptfenster) ist für einen Rückstau von Hunderten Pull Requests.
+Standardmäßig ist er aus. Solange er an ist, lässt launchd Runden ohne Pause laufen statt eines Durchlaufs alle
+5 Minuten: GitHub wird einmal gelesen, und jedes Repo mit Arbeit bekommt einen eigenen Worker (<code>prs run</code> für dieses
+Repo, mit eigener Sperre <code>locks/prs.&lt;owner&gt;__&lt;name&gt;</code>), so viele gleichzeitig, wie der Mac CPU-Kerne hat
+(<code>speed set workers &lt;n&gt;</code>). Ein Repo mit vielen Konflikten bekommt mehrere Worker, die sich seine Pull Requests teilen
+(<code>DEPLOYS_PRS_SHARD</code>). Die Runde hält die globale Sperre, der normale Durchlauf wartet also. Worker haben keine Grenzen
+und dürfen mehrere Pull Requests in dieselbe Basis mergen; ein gescheiterter Merge wird in der nächsten Runde wieder
+versucht. Was <code>prs set autoMerge|autoResolve</code> erlaubt, entscheidet weiterhin, was ein Worker überhaupt darf.</p>
+<p>Nach einer Runde, die etwas gemergt hat, übergibt Autofix gescheiterte Builds ohne Grenzen (<code>speed set autofix off</code>).
+Live stellen bleibt bei dir: nur mit <code>speed set deploy on</code> (standardmäßig aus) bringt
+<code>deploy-changed --yes --skip-failed</code> alles Geänderte live. Eine Runde wartet nur, solange Speicher oder Swap knapp sind,
+damit der Mac nicht hängt; eine hohe CPU-Last hält das Mergen nie auf.</p>
+<p><code>deploys speed auto on --threshold 50</code> schaltet ihn von selbst ein, wenn mindestens 50 Pull Requests gemergt oder
+aktualisiert werden können, und unter der Hälfte davon wieder aus; <code>deploys speed status</code> sagt, warum er an ist, und
+zeigt Merges pro Minute, Deploys und die Last. <code>deploys speed off</code> entfernt den launchd-Job <code>app.deploycenter.speed</code>
+(einen von Hand geschriebenen Job dieses Namens ersetzt <code>speed on</code> und entfernt <code>speed off</code>).</p>
+<p>Ein Job (der Worker eines Repos) wird nach 600 s beendet (<code>jobSeconds</code> in <code>speed.json</code>). Eine Lösung durch Claude
+bekommt davon höchstens zwei Drittel (400 s, mit <code>DEPLOYS_PRS_TIMEOUT</code> weniger), endet also vorher und zählt als
+gescheiterter Versuch. Wird ein Job trotzdem an einem Konflikt beendet, wird auch das als gescheitert vermerkt. In beiden
+Fällen folgt der nächste Versuch nach 30 Minuten, nicht in der nächsten Runde.</p>
+<p>Ein langsamer Pull Request hält nichts anderes auf. Während eine Runde läuft, wird GitHub alle 2 Minuten neu gelesen
+(einmal für alle Repos; <code>DEPLOYS_SPEED_LOOK</code> Sekunden). Jedes Repo mit etwas Fertigem bekommt einen reinen
+Merge-Durchlauf (<code>DEPLOYS_PRS_MERGE_ONLY</code>: Entwürfe als bereit markieren und konfliktfreie Pull Requests mergen), auch
+während seine Konflikte gelöst werden. Ein Konflikt, den noch kein Durchlauf hat und der keine Datei mit einem gerade
+bearbeiteten teilt, bekommt einen eigenen Job, sobald ein Worker frei ist, mit der Restzeit der Runde als Grenze, wenn
+die mindestens 5 Minuten beträgt (<code>DEPLOYS_SPEED_MIN_SECONDS</code>). Kein Pull Request wird von zwei Durchläufen zugleich
+bearbeitet. Die Zahlen der Runde schließen die zusätzlichen Durchläufe ein. (Über <code>DEPLOYS_SPEED_ROOT</code> sagt die Runde
+ihnen, wo ihr Ordner liegt.)</p>
+<p>Konflikte eines Repos, die dieselben Dateien ändern, gehen an einen Worker und werden nacheinander gelöst. Wo nichts
+abzuwarten ist (<code>ignoreChecks</code>, oder ein Repo ohne Checks und <code>mergeWithoutChecks</code>), wird jeder gleich nach dem Lösen
+gemergt, damit der nächste auf der neuen Basis beginnt. Eine Lösung, der die Zeit ausging, geht sofort an eine
+Cloud-Sitzung (<code>handStuck</code>, oben).</p>
+<p>Die launchd-Jobs des Speed-Modus und von <code>dispatch schedule</code> laufen mit normaler Priorität. Eine Job-Datei einer älteren
+Version (<code>ProcessType</code> Background: nur Effizienzkerne, um ein Vielfaches langsamer) schreibt der nächste Lauf des Jobs um.</p>
+<h3 id="der-lastwächter-zurücktreten-bevor-dem-mac-der-speicher-ausgeht">Der Lastwächter: zurücktreten, bevor dem Mac der Speicher ausgeht<a class="anchor" href="#der-lastwächter-zurücktreten-bevor-dem-mac-der-speicher-ausgeht" aria-label="Link zum Abschnitt: Der Lastwächter: zurücktreten, bevor dem Mac der Speicher ausgeht">#</a></h3>
+<p><code>deploys speed set loadguard on</code> (Standard: aus; in der App: „Bei Überlast zurückschalten“ unter
+Speed-Modus; <code>deploys jobs loadguard on|off</code>) fragt vor jeder Speed-Runde und jedem normalen Durchlauf
+<code>deploys perf</code>. Solange perf ROT sagt (etwa eine Last von 138 auf 14 Kernen) oder der Speicher knapp wird (Druck auf
+warn, Auslagern, wenig Swap übrig), tritt Deploy Center zurück, bevor RAM und Swap ausgehen:</p>
+<ul><li>der Speed-Modus lässt ein Viertel seiner Worker laufen (mindestens einen) und wartet nicht mehr nur wegen der Last:
+was für diesen Mac bleibt, ist leicht (Merges und GitHubs Branch-Updates); knapper Speicher oder Swap hält eine
+Runde weiterhin an</li><li>Konflikte verlassen diesen Mac: an die Claude-Routine, wenn <code>deploys prs set cloudResolve on</code> eingerichtet ist
+(siehe oben), sonst warten sie, ohne als Versuch zu zählen; lokale Checks von Repos ohne CI warten</li></ul>
+<p>Volle Leistung kommt zurück, sobald perf GRÜN sagt und der Speicher nicht knapp ist, frühestens 5 Minuten nach dem
+Zurücktreten. Keine Mitteilung, weder hin noch zurück, denn es ist nichts zu tun; <code>deploys speed status</code> zeigt <code>load guard: STEPPED BACK (…)</code>, und <code>--json</code>
+hat <code>loadGuard</code> {on, throttled, since, level, reasons}. Der Zustand steht in <code>loadguard-state.json</code>.</p>
+<p>Wartet der Speed-Modus nur, weil die Last hoch ist (viele Claude-Code-Sitzungen gleichzeitig), schafft
+<code>deploys speed focus on --yes</code> Platz (in der App: „Mac freiräumen für Speed-Modus“ in den Einstellungen oder im
+Menü). Es bittet den Speed-Job, nicht den Befehl selbst, die Claude-App zu beenden (beschäftigte Sitzungen bekommen
+bis zu 3 Minuten, um ihren Zug zu beenden; Transkripte und Dateien bleiben) und Claude-Code-Sitzungen in einem
+Terminal zu beenden (<code>claude --resume &lt;id&gt;</code> setzt sie fort; <code>focus status</code> listet die Befehle). Ist der Rückstau 0,
+oder brachten zwei Runden hintereinander, die die Bremse nicht anhielt, nichts, öffnet es die Apps wieder und schaltet
+Speed aus, wenn focus ihn eingeschaltet hat. Dasselbe passiert, mit dem Fehler in der Meldung, wenn GitHub 30 Minuten
+lang nicht gelesen werden konnte (zum Beispiel <code>gh</code> abgemeldet). Schaltest du Speed oder focus selbst aus, kommt keine Mitteilung, außer es ist eine Terminal-Sitzung fortzusetzen. <code>focus off</code> tut das sofort; <code>focus apps Claude,OtherApp</code> nennt weitere
+Apps zum Beenden.</p>
+<h2 id="repos-ohne-ci">Repos ohne CI<a class="anchor" href="#repos-ohne-ci" aria-label="Link zum Abschnitt: Repos ohne CI">#</a></h2>
+<p>Für ein Repo ohne CI (GitHub Actions ausgeschaltet, um Geld zu sparen) übernimmt dieser Mac den Check:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Repos ohne CI"><code class="language-bash">deploys prs check acme/web "npm run typecheck &amp;&amp; npm run build" --install "npm ci"   # --batch &lt;1-200&gt;, Standard 50
+deploys prs check acme/web off</code></pre></div>
+<p>Seine Pull Requests sind dann <code>queued</code>, was auch immer ihre (fehlenden oder gescheiterten) Checks sagen. Ein
+Durchlauf nimmt bis zu <code>--batch</code> davon (Standard 50, höchstens 200), die ältesten zuerst, je Basis-Branch: jede Basis
+ist eine eigene Gruppe, so hält ein scheiternder Feature-Branch nur die auf ihm gestapelten Pull Requests auf, nicht
+die gegen <code>main</code>. Er merged sie nacheinander auf die neueste Basis in einem Klon in <code>~/.config/deploys/prscheck/</code>
+(<code>node_modules</code> und Build-Caches bleiben, <code>--install</code> läuft nur, wenn sich eine Lockfile geändert hat) und führt den
+Befehl einmal aus: ein Build für die ganze Gruppe. Besteht er, bekommt jeder den Commit-Status
+<code>deploy-center/verify</code> = success und wird in dieser Reihenfolge gemergt, solange sich die Basis nicht bewegt hat.
+Scheitert er, wird die Gruppe bis zum ersten Pull Request halbiert, der sie rot macht, in etwa log2(n) weiteren Builds
+(sechs für 50), nicht einem Build je Pull Request. Ein rotes Ergebnis läuft noch einmal (ein wackeliger Test
+beschuldigt niemanden). Die davor werden gemergt; dieser bekommt <code>failure</code> und bleibt offen, und ein neuer Push ist ein
+neuer Versuch. Allein zu bestehen reicht nicht: ein Pull Request, der ohne Konflikt merged, kann zusammen mit den
+anderen den Build trotzdem brechen, und sie gemeinsam auf der neuesten Basis zu prüfen, fängt genau das.</p>
+<p>Scheitert schon die Basis allein, wird kein Pull Request beschuldigt. Dann wird jeder wartende Pull Request gegen sie
+allein als Fix versucht, drei je Durchlauf und einmal je Basis-Commit: zuerst der eigene Fix von Deploy Center, dann
+der neueste, wo auch immer er in der Warteschlange steht, so dass einer, der nach dem Bruch geöffnet wurde, im nächsten
+Durchlauf drankommt. Solange die Basis am selben Commit rot bleibt, wird keine Gruppe neu gebaut. Repariert keiner den
+Default-Branch, macht Claude einen Fix-Pull-Request dafür (nicht für einen Feature-Branch, den repariert sein Autor).</p>
+<p><code>deploys prs check auto</code> listet, was es einrichten würde; <code>deploys prs check auto --yes</code> tut es, für jedes Repo, in das
+in den letzten 30 Tagen gepusht wurde (deine und die deiner Organisationen, egal wer pushte) oder das offene Pull
+Requests von dir hat (keine Entwürfe), und liest den Befehl aus dem Repo: Skripte in <code>package.json</code> (typecheck, lint,
+test, build), <code>Package.swift</code>, ein <code>Makefile</code> mit <code>test</code> oder Python-Tests. Ein Repo ohne etwas zum Ausführen wird
+gemergt, sobald es sauber merged. Es legt auch das Ruleset unten an, wo GitHub es erlaubt; <code>deploys prs check &lt;owner/name&gt; off</code> entfernt dieses Ruleset wieder.</p>
+<p>Ein Pull Request, an dem der Check scheitert, wird nie geschlossen und nie force-gepusht. Claude auf diesem Mac merged
+die Basis in seinen Branch, behebt, was der Check fand, und pusht einen normalen Commit; der nächste Durchlauf prüft
+ihn wieder. Klappt das nicht, wird es wieder versucht, sobald sich Basis oder Branch bewegen, höchstens dreimal am Tag
+je Pull Request.</p>
+<p>Der Befehl führt den Code des Pull Requests aus und bekommt deshalb die Umgebung, die Claude bekommt: keine Tokens oder
+API-Schlüssel deiner Shell (ein Test, der einen braucht, liest ihn aus einer eigenen Datei). Was der Schlüsselbund des
+Macs jedem Programm gibt, bleibt erreichbar. Git im behaltenen Klon führt keine Hooks des Repos aus.</p>
+<p>Die Status-API ist kostenlos. Damit Sitzungen und Menschen nicht am Check vorbei mergen, verlange den Status
+<code>deploy-center/verify</code> auf dem Basis-Branch (Settings &gt; Rules &gt; Rulesets, „Require status checks to pass“, ohne „up to
+date“). Es braucht <code>set autoMerge on</code> und den Zeitplan, und es pausiert mit der Lastbremse wie der Rest.</p>
+<h2 id="doppelarbeit-deploys-overlap">Doppelarbeit: <code>deploys overlap</code><a class="anchor" href="#doppelarbeit-deploys-overlap" aria-label="Link zum Abschnitt: Doppelarbeit: deploys overlap">#</a></h2>
+<p>Viele Claude-Code-Sitzungen in einem Repo erledigen manchmal dieselbe Aufgabe zweimal. <code>deploys overlap</code> vergleicht, was
+offen ist, und nennt jedes Paar, das dieselbe Arbeit sein könnte:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Doppelarbeit: deploys overlap"><code class="language-bash">deploys overlap                      # Paare je Repo: gemeinsame Dateien, ähnliche Titel oder Aufgaben
+deploys overlap --json               # {items, byKind, pairs: [{repo, a, b, files, sharedFiles, similarity, why, grade}], errors}
+deploys overlap --similar 0.7        # Titel müssen sich mehr ähneln (0 bis 1, Standard 0,5)
+deploys overlap --hours 24           # Sitzungs-Branches mit einem Commit in den letzten 24 Stunden (Standard 72)
+deploys overlap --notify             # jedes neue Paar einmal melden: Mac-Mitteilung, DEPLOYS_NOTIFY_CMD, der Push-Webhook
+deploys overlap --connect            # den beiden Sitzungen jedes Paares voneinander erzählen
+deploys overlap --connect --dry-run  # diese Nachrichten zeigen, nichts senden
+deploys overlap --auto off           # nicht automatisch verbinden (wieder an: --auto on)</code></pre></div>
+<p>Verglichen wird je Repo: deine offenen Pull Requests (die ersten 100 Dateien von jedem), Branches unter dem Präfix von
+<code>deploys sessions</code> (<code>claude/</code>) in dessen beobachteten Repos, die keinen offenen Pull Request haben (ihre Dateien gegen den
+Standard-Branch, höchstens 30 je Repo), und die Claude-Code-Sitzungen, die auf diesem Mac laufen (<code>deploys local-sessions</code>: die geänderten Dateien in ihrem Ordner und ihr Titel) und die laufenden Cloud-Sitzungen von
+<code>deploys dispatch</code> (Repo, Sitzungs-Id, Konto, Titel und Texte ihrer Aufgaben, ihre Branches und deren Dateien), auch
+bevor sie einen Branch oder Pull Request haben. Zwei überschneiden sich, wenn sie eine Datei
+teilen oder ihre Titel sich ähneln: die Wörter ab drei Buchstaben ohne allgemeine wie „fix“ oder „update“, als
+Jaccard-Index von mindestens <code>--similar</code> und mit zwei gemeinsamen Wörtern; bei einer Cloud-Sitzung zählt jeder Titel und
+jeder Aufgabentext.</p>
+<p>Eine Arbeit wird nie mit sich selbst verglichen: Was eine Auftragsmarke (<code>dc-task</code>), einen Sitzungs-Link oder einen Branch
+teilt, ist eine Arbeit, also ein Auftrag, sein Branch und sein Pull Request sowie mehrere Aufgaben einer Sitzung. Zwei
+Arbeiten ergeben ein Paar. Jedes Paar hat eine Einstufung <code>grade</code>: <code>same</code> (sehr ähnlicher Titel oder Aufgabe:
+wahrscheinlich dasselbe Feature doppelt) oder <code>touching</code> (nur gemeinsame Dateien oder dieselbe Migrationsnummer). Eine
+Cloud-Sitzung ohne Branch hat noch keine Dateien; verglichen werden Titel und Aufgabentext. <code>deploys conflicts</code> ist die engere Sicht: nur Pull
+Requests, nur Dateien, mit einer Merge-Reihenfolge.</p>
+<p><code>--notify</code> merkt sich das Gemeldete in <code>overlap-state.json</code> im Konfigurationsordner; ein Paar, das verschwindet, fällt
+heraus und wird wieder gemeldet, wenn es zurückkommt. Der Push-Webhook von <code>deploys notify</code> ist der Weg aufs Telefon. Für
+einen Blick alle 30 Minuten schalte die Vorlage in <a href="/docs/">examples/scheduled/</a> ein
+(<code>overlap-watch.sh</code>, ab Werk aus). Die Mac-App zeigt die Paare unter Einstellungen → Claude → Sitzungen, „Doppelarbeit“, nach einem
+Klick auf „Prüfen“: die Einstufung in Worten, wer Bescheid weiß und wer weiterbaut, je Paar ein Knopf „Verbinden“ und der
+Schalter für das automatische Verbinden. Der MCP-Server hat dazu das nur lesende Werkzeug <code>deploys_overlap</code>, mit dem eine
+Sitzung vor dem Bauen nachsieht.</p>
+<h3 id="die-beiden-sitzungen-verbinden">Die beiden Sitzungen verbinden<a class="anchor" href="#die-beiden-sitzungen-verbinden" aria-label="Link zum Abschnitt: Die beiden Sitzungen verbinden">#</a></h3>
+<p><code>--connect</code> schickt jeder erreichbaren Seite eines Paares eine Nachricht: Titel, Branch, Pull Request und Art der anderen
+Sitzung, die gemeinsamen Dateien, die Einstufung und eine Absprache. <strong>Dasselbe Feature:</strong> Die Seite, die weiter ist (ein
+Pull Request vor einem Branch vor nichts, sonst die ältere), baut weiter; die andere sieht sich deren Branch an, baut das
+Feature nicht ein zweites Mal, übernimmt nur, was fehlt, und nennt den anderen Pull Request in ihrem. <strong>Nur
+Berührungspunkte:</strong> Beide bauen weiter, halten sich aus den Teilen der anderen heraus und mergen vor dem Push
+<code>origin/main</code>. Beide Seiten bekommen dieselben Rollen. Titel der anderen Sitzung sind als Daten gekennzeichnet, nicht als
+Anweisung.</p>
+<p>Eine lokale Sitzung wird über den Posteingang von <code>deploys control</code> erreicht (dafür braucht sie das Claude-Code-Plugin mit
+Sitzungssteuerung; sie liest die Nachricht bei ihrem nächsten Schritt, innerhalb einer Stunde), eine Cloud-Sitzung von
+<code>deploys dispatch</code> über ihr Konto. Ein Pull Request oder Branch gehört über seinen <code>dc-task</code>-Marker, Sitzungs-Link oder
+Branch zu einer Sitzung. Eine Seite ohne erreichbare Sitzung wird so genannt und die andere benachrichtigt.
+<code>overlap-connect.json</code> im Config-Ordner merkt sich, wer Bescheid weiß; eine fehlgeschlagene Seite wird erneut versucht,
+höchstens dreimal. Solange der Job von <code>deploys dispatch</code> läuft, verbindet er im Hintergrund höchstens alle 15 Minuten
+(ab Werk an).</p>
+<p>Nichts wird zurückgehalten, geschlossen, gemergt, kommentiert oder gestoppt. Der Test
+(<code>tests/x/overlap.sh</code>) läuft mit einem erfundenen <code>gh</code> und liest die lokalen Sitzungen aus einer JSON-Datei, die
+<code>DEPLOYS_OVERLAP_LOCAL</code> nennt (nur mit <code>DEPLOYS_TESTING=1</code>).</p>
+<h2 id="warum-merged-mein-pull-request-nicht">Warum merged mein Pull Request nicht?<a class="anchor" href="#warum-merged-mein-pull-request-nicht" aria-label="Link zum Abschnitt: Warum merged mein Pull Request nicht?">#</a></h2>
+<p><code>deploys prs</code> zeigt den Zustand jedes einzelnen, und <code>deploys prs run --yes</code> endet mit einer Zeile „skipped“ und dem
+Grund für jeden, den es in Ruhe gelassen hat. Die Meldungen sind englisch; hier stehen sie so, wie du sie siehst. Bis zum nächsten Durchlauf zeigen <code>deploys prs</code> und die App diese Gründe unter „skipped“ bzw. „übersprungen“.</p>
+<div class="tablewrap" role="region" aria-label="Tabelle: Warum merged mein Pull Request nicht?" tabindex="0"><table><thead><tr><th scope="col">Es steht da</th><th scope="col">Warum</th><th scope="col">Was tun</th></tr></thead><tbody><tr><td>autoResolve is off, autoMerge is off</td><td>dieser Teil ist nicht eingeschaltet</td><td><code>deploys prs set autoResolve on</code>, <code>set autoMerge on</code></td></tr><tr><td>the branch is in a fork</td><td>Pull Requests aus Forks werden nie angefasst</td><td>auf GitHub mergen</td></tr><tr><td>a Claude Code session on this Mac is working on this branch</td><td>ein Push liefe mit der Sitzung um die Wette</td><td>warten, bis sie untätig ist</td></tr><tr><td>tried once at this commit</td><td>ein Konfliktversuch je Commit; ein Merge oder Update wird nach 6 Stunden wieder versucht</td><td>einen neuen Commit pushen oder selbst lösen</td></tr><tr><td>cap of … per pass, per day, merges per pass reached</td><td>die Grenzen</td><td>der nächste Durchlauf, oder <code>set perRun</code>, <code>perDay</code>, <code>mergesPerRun</code></td></tr><tr><td>the Mac is busy</td><td>Speicher oder Swap sind knapp</td><td>nichts: der nächste Durchlauf versucht es wieder</td></tr><tr><td>Claude is not available</td><td>abgemeldet oder an der Nutzungsgrenze</td><td><code>deploys prs claude use &lt;name&gt;</code> mit einem anderen gespeicherten Konto, oder <code>claude auth login</code></td></tr><tr><td>another pull request was merged into … in this pass</td><td>ein Merge je Basis und Durchlauf (mit <code>set train off</code> oder ohne Antwort von <code>claude agents</code>)</td><td>der nächste Durchlauf, oder <code>set train on</code></td></tr><tr><td>a review is required</td><td>eine Regel auf GitHub</td><td>freigeben</td></tr><tr><td>the repo allows neither merge commits nor squash</td><td>Repo-Einstellungen</td><td>eines der beiden erlauben</td></tr><tr><td>red: checks failed</td><td>CI scheiterte, auch ein <code>deploy-center/verify</code>-Fehlschlag von vor <code>check off</code></td><td>einen neuen Commit pushen</td></tr><tr><td>not merged: gh pr merge: …</td><td>GitHub lehnte den Merge ab</td><td>beheben, was es nennt (Regel, Merge-Queue); neuer Versuch nach einem neuen Push oder der genannten Zeit</td></tr><tr><td>does not merge onto … here</td><td>ein Konflikt, den GitHub noch nicht gemeldet hat</td><td>der nächste Durchlauf löst ihn</td></tr><tr><td>… moved during the check</td><td>die Basis änderte sich, während der Check lief</td><td>der nächste Durchlauf</td></tr><tr><td>failed the check</td><td>der Check ist mit diesem Pull Request rot</td><td><code>~/.config/deploys/prscheck/&lt;repo&gt;.log</code> lesen; Claude versucht einen Fix</td></tr><tr><td>fixed … times today without success</td><td>die Fix-Grenze</td><td>selbst beheben oder bis morgen warten</td></tr><tr><td>already tried at this commit on this base</td><td>für genau diesen Stand wurde ein Fix versucht</td><td>pushen oder warten, bis sich die Basis bewegt</td></tr><tr><td>… itself fails the check</td><td>die Basis ist rot, kein Pull Request wird beschuldigt</td><td>einen Fix mergen; Claude macht einen für den Default-Branch</td></tr><tr><td>… the fix is kept in …</td><td>Claudes Fix ließ sich nicht committen</td><td>selbst in diesem Ordner committen, dann den Ordner entfernen</td></tr><tr><td>GitHub rejects a direct push to the base</td><td>das Ruleset „Deploy Center check“ hat keine Ausnahme</td><td>einen Pull Request öffnen, oder <code>deploys prs check &lt;owner/name&gt; off</code></td></tr></tbody></table></div>
+<h2 id="wie-lange-was-wartet">Wie lange was wartet<a class="anchor" href="#wie-lange-was-wartet" aria-label="Link zum Abschnitt: Wie lange was wartet">#</a></h2>
+<div class="tablewrap" role="region" aria-label="Tabelle: Wie lange was wartet" tabindex="0"><table><thead><tr><th scope="col">Was</th><th scope="col">Wie lange</th></tr></thead><tbody><tr><td>Ein geplanter Durchlauf</td><td>alle 5 Minuten</td></tr><tr><td>Ein Konfliktversuch</td><td>einmal je Commit des Branches; ein gescheiterter Klon oder Fetch zählt nicht</td></tr><tr><td>Ein gescheiterter Merge oder Branch-Update (kein lokaler Check)</td><td>6 Stunden</td></tr><tr><td>Ein abgelehnter Merge nach dem lokalen Check</td><td>6 Stunden (<code>DEPLOYS_PRSCHECK_MERGE_RETRY</code>); 15 Minuten, solange ein anderer Pflicht-Check läuft</td></tr><tr><td>Claudes Fixes eines roten Pull Requests oder einer roten Basis</td><td>3 am Tag (<code>DEPLOYS_PRSCHECK_FIXES</code>), einer je Commit und Basis</td></tr><tr><td>Grenzen</td><td><code>perRun</code> 2 und <code>perDay</code> 8 Konfliktversuche und Updates, <code>mergesPerRun</code> 10</td></tr></tbody></table></div>
+<h2 id="in-der-app">In der App<a class="anchor" href="#in-der-app" aria-label="Link zum Abschnitt: In der App">#</a></h2>
+<p>Das Menü zeigt eine Zeile wie „PRs: 2 Konflikte, 1 wird gelöst, 3 heute gemergt“ und einen Eintrag „Jetzt lösen und
+mergen“. Eine Mitteilung geht einmal je <code>repo#pr:headOid</code> für einen Konflikt hinaus und einmal für jeden Merge oder
+Fehlschlag. Einstellungen &gt; Pull Requests hat die Schalter für Lösen, Mergen und den 5-Minuten-Zeitplan.</p>
+<p>Der <strong>Review-Eingang</strong> listet die offenen Pull Requests, die dich brauchen: dein Review ist gefragt, Änderungen wurden
+verlangt, jemand hat seit deinem letzten Blick geschrieben, oder es gibt einen Konflikt. Öffnen: „Review-Eingang …“ im
+Pull-Request-Menü oder in der Befehlspalette (⌘K) „Review-Eingang“ suchen. GitHub wird nur beim Öffnen des Fensters und
+bei „Neu laden“ gefragt. „Öffnen“ zeigt den Pull Request, „Als gelesen markieren“ räumt ihn ab, „An eine Sitzung …“
+gibt ihn an eine Claude-Sitzung deiner Wahl. Gemergt wird dort nichts.</p>
+<p><strong>Speed-Modus live</strong> zeigt den laufenden Speed-Modus (siehe oben): was gerade eingesammelt und gemergt wird. Öffnen: ⌘K
+oder die Kachel „Einsammeln“ im Leitstand. Die Schalter wirken echt: Eingeschaltet mergt der Speed-Modus in parallelen
+Runden, und mit „Nach jeder Runde deployen“ deployt er. „Mac freiräumen für Speed-Modus“ fragt erst nach und beendet dann
+die Claude-App und alle Claude-Code-Sitzungen auf diesem Mac.</p>
+</div>
+</main>
+</div>
+<footer><div class="bar">
+  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> </span>
+  <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
+</div></footer>
+<script src="/docs/assets/docs.js?v=0c0f115a09" defer></script>
+</body>
+</html>

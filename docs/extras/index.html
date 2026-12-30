@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YJrc1vPmfvT9VNg2a2pwLmfM4jtl/dF7Vg+tgK970bs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extra commands · Deploy Center docs</title>
+<meta name="description" content="deploys more lists the extra commands that live in lib/x-*.sh, one line each, and how to add one.">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/docs/extras/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/docs/extras/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/docs/extras/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/docs/extras/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:title" content="Extra commands">
+<meta property="og:description" content="deploys more lists the extra commands that live in lib/x-*.sh, one line each, and how to add one.">
+<meta property="og:url" content="https://deploycenter.app/docs/extras/">
+<meta property="og:image" content="https://deploycenter.app/img/og-docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center docs: the app, the CLI and every host.">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-11-26">
+<meta property="article:modified_time" content="2026-12-29">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Extra commands">
+<meta name="twitter:description" content="deploys more lists the extra commands that live in lib/x-*.sh, one line each, and how to add one.">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-docs.png">
+<meta name="twitter:image:alt" content="Deploy Center docs: the app, the CLI and every host.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.xml">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Extra commands", "name": "Extra commands", "description": "deploys more lists the extra commands that live in lib/x-*.sh, one line each, and how to add one.", "url": "https://deploycenter.app/docs/extras/", "mainEntityOfPage": "https://deploycenter.app/docs/extras/", "inLanguage": "en", "datePublished": "2026-11-26", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://deploycenter.app/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://deploycenter.app/docs/"}, {"@type": "ListItem", "position": 3, "name": "Extra commands", "item": "https://deploycenter.app/docs/extras/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="/"><img src="/img/icon-64.png" alt="" width="26" height="26">Deploy Center</a>
+  <a class="section" href="/docs/">Docs</a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Search the docs</label>
+    <input id="q" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-controls="results">
+    <div class="sr" id="rstatus" role="status" aria-live="polite"></div>
+    <kbd>/</kbd>
+    <ul id="results" hidden></ul>
+  </div>
+  <a class="nav" href="/guides/">Guides</a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <button class="theme" type="button" aria-label="Switch to light mode" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Download</a>
+</div></header>
+<div class="layout">
+<aside class="side"><details id="sidenav" open><summary>Docs menu</summary>
+<nav aria-label="Docs">
+<p class="group"><a href="/docs/">Docs home</a></p>
+<p class="group">Start</p><ul>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/howto/">How to, by task</a></li>
+<li><a href="/docs/safe-start/">Try it safely</a></li>
+<li><a href="/docs/first-start/">First start</a></li>
+<li><a href="/docs/install-cli/">Install the CLI</a></li>
+<li><a href="/docs/cli/">CLI reference</a></li>
+<li><a href="/docs/cheat-sheet/">Cheat sheet</a></li>
+<li><a href="/docs/migrating/">Moving from auto-deploy</a></li>
+</ul>
+<p class="group">Using it</p><ul>
+<li><a href="/docs/deploy-from-app/">Deploying from the app</a></li>
+<li><a href="/docs/journal/">The deploy journal</a></li>
+<li><a href="/docs/search/">Search and saved searches</a></li>
+<li><a href="/docs/auto-deploy/">Auto-deploy off and on</a></li>
+<li><a href="/docs/autofix/">Autofix</a></li>
+<li><a href="/docs/state/">Project memory</a></li>
+<li><a href="/docs/worklog/">Worklog of a pull request</a></li>
+<li><a href="/docs/tasks/">Tasks</a></li>
+<li><a href="/docs/daily-ideas/">Daily ideas</a></li>
+<li><a href="/docs/scan/">Bug scan and security check</a></li>
+<li><a href="/docs/ads/">Ads</a></li>
+<li><a href="/docs/live-errors/">Live errors</a></li>
+<li><a href="/docs/iphone/">The iPhone app</a></li>
+<li><a href="/docs/remote/">Control the Mac from the iPhone</a></li>
+<li><a href="/docs/widgets-ios/">Widgets and iPhone app</a></li>
+<li><a href="/docs/safe-deploy/">Safe deploys</a></li>
+<li><a href="/docs/guard/">Auto-deploy guard</a></li>
+<li><a href="/docs/test-logins/">Test logins</a></li>
+<li><a href="/docs/perf/">Performance guard</a></li>
+<li><a href="/docs/video-editor/">Video editor</a></li>
+<li><a href="/docs/local-sessions/">Local session counter</a></li>
+<li><a href="/docs/claude-watch/">Watching Claude Code sessions</a></li>
+<li><a href="/docs/watchdog/">Watchdog</a></li>
+<li><a href="/docs/prs/">Pull request upkeep</a></li>
+<li><a href="/docs/extras/" aria-current="page">Extra commands</a></li>
+<li><a href="/docs/repos/">Repo upkeep</a></li>
+<li><a href="/docs/savings/">Savings: simulate and ledger</a></li>
+<li><a href="/docs/team/">Team mode</a></li>
+<li><a href="/docs/change-management/">Change management</a></li>
+<li><a href="/docs/keys/">Keys and tokens</a></li>
+<li><a href="/docs/enterprise/">Deploy Center in a company</a></li>
+<li><a href="/docs/policy/">Policy: why a deploy goes ahead</a></li>
+<li><a href="/docs/claude/">Claude in the app</a></li>
+<li><a href="/docs/chat/">Chat in the app</a></li>
+<li><a href="/docs/claude-code/">Claude Code</a></li>
+<li><a href="/docs/agent-rules/">Rules for coding agents</a></li>
+<li><a href="/docs/gitlab/">GitLab as a source</a></li>
+<li><a href="/docs/ci/">Deploy from CI</a></li>
+<li><a href="/docs/new-mac/">Set up a new Mac</a></li>
+<li><a href="/docs/uninstall/">Uninstall</a></li>
+<li><a href="/docs/upgrading/">Upgrading</a></li>
+<li><a href="/docs/recipes/">Recipes</a></li>
+<li><a href="/docs/answers/">Answers for forums</a></li>
+<li><a href="/docs/missing-guides/">Guides that are missing</a></li>
+</ul>
+<p class="group">Hosts</p><ul>
+<li><a href="/docs/deploy-hooks/">Deploy hooks (any host)</a></li>
+<li><a href="/docs/vercel/">Vercel</a></li>
+<li><a href="/docs/render/">Render</a></li>
+<li><a href="/docs/netlify/">Netlify</a></li>
+<li><a href="/docs/cloudflare-pages/">Cloudflare Pages</a></li>
+<li><a href="/docs/argo-cd/">Argo CD</a></li>
+<li><a href="/docs/cloudflare-workers/">Cloudflare Workers</a></li>
+<li><a href="/docs/aws-amplify/">AWS Amplify</a></li>
+<li><a href="/docs/digitalocean/">DigitalOcean App Platform</a></li>
+<li><a href="/docs/coolify/">Coolify</a></li>
+<li><a href="/docs/hosts/">Hosts and what they can do</a></li>
+<li><a href="/docs/fly-io/">Fly.io</a></li>
+<li><a href="/docs/railway/">Railway</a></li>
+<li><a href="/docs/heroku/">Heroku</a></li>
+<li><a href="/docs/firebase-hosting/">Firebase Hosting</a></li>
+<li><a href="/docs/github-pages/">GitHub Pages</a></li>
+<li><a href="/docs/koyeb/">Koyeb</a></li>
+<li><a href="/docs/azureswa/">Azure Static Web Apps</a></li>
+<li><a href="/docs/cloudrun/">Cloud Run</a></li>
+<li><a href="/docs/northflank/">Northflank</a></li>
+<li><a href="/docs/google-cloud-build/">Google Cloud Build</a></li>
+<li><a href="/docs/sevalla/">Sevalla</a></li>
+<li><a href="/docs/dokploy/">Dokploy</a></li>
+<li><a href="/docs/scalingo/">Scalingo</a></li>
+<li><a href="/docs/clevercloud/">Clever Cloud</a></li>
+<li><a href="/docs/platformsh/">Platform.sh</a></li>
+<li><a href="/docs/deno-deploy/">Deno Deploy</a></li>
+</ul>
+<p class="group">Reference</p><ul>
+<li><a href="/docs/command-versions/">Since which version</a></li>
+<li><a href="/docs/architecture/">Architecture in ten minutes</a></li>
+<li><a href="/docs/security-model/">Security model</a></li>
+<li><a href="/docs/iphone-data/">iPhone app: data and network</a></li>
+<li><a href="/docs/privacy-enterprise/">Data protection in a company</a></li>
+<li><a href="/docs/compliance/">Compliance (SOC 2, ISO 27001)</a></li>
+<li><a href="/docs/audit/">iPhone audit log</a></li>
+<li><a href="/docs/security-questionnaire/">Security questionnaire</a></li>
+<li><a href="/docs/mdm/">Managed iPhones (MDM)</a></li>
+<li><a href="/docs/settings/">Settings with examples</a></li>
+<li><a href="/docs/numbers/">Numbers explained</a></li>
+<li><a href="/docs/glossary/">Glossary</a></li>
+<li><a href="/docs/changelog/">Changelog</a></li>
+<li><a href="/docs/faq/">FAQ</a></li>
+<li><a href="/docs/troubleshooting/">Troubleshooting</a></li>
+<li><a href="/docs/providers/">Adding a host</a></li>
+<li><a href="/docs/git-hosts/">Adding a git host</a></li>
+<li><a href="/docs/verify/">Verify a release</a></li>
+</ul>
+<p class="group">Integrations</p><ul>
+<li><a href="/docs/integrations/">Overview</a></li>
+<li><a href="/docs/integrations/action/">GitHub Action</a></li>
+<li><a href="/docs/integrations/badge/">Status badges</a></li>
+<li><a href="/docs/integrations/statuspage/">Status page</a></li>
+<li><a href="/docs/integrations/notify/">Daily summary</a></li>
+<li><a href="/docs/integrations/hooks/">pre-push hook</a></li>
+<li><a href="/docs/integrations/mcp/">MCP server</a></li>
+<li><a href="/docs/integrations/claude-code/">Claude Code plugin</a></li>
+<li><a href="/docs/integrations/digest/">Agent digest</a></li>
+<li><a href="/docs/integrations/raycast/">Raycast extension</a></li>
+<li><a href="/docs/integrations/vscode/">VS Code extension</a></li>
+<li><a href="/docs/integrations/neovim/">Neovim plugin</a></li>
+<li><a href="/docs/integrations/emacs/">Emacs package</a></li>
+<li><a href="/docs/integrations/ide/">JetBrains IDEs and Zed</a></li>
+<li><a href="/docs/integrations/fzf/">fzf picker</a></li>
+<li><a href="/docs/integrations/rofi/">rofi, wofi and dmenu</a></li>
+<li><a href="/docs/integrations/alfred/">Alfred workflow</a></li>
+<li><a href="/docs/integrations/swiftbar/">SwiftBar and xbar</a></li>
+<li><a href="/docs/integrations/prompt/">Shell prompt and tmux</a></li>
+<li><a href="/docs/integrations/streamdeck/">Stream Deck</a></li>
+<li><a href="/docs/integrations/vercel-shim/">vercel shim</a></li>
+<li><a href="/docs/integrations/docker/">Docker image</a></li>
+<li><a href="/docs/integrations/devcontainer/">Dev container feature</a></li>
+<li><a href="/docs/integrations/agent-rules/">agent-rules</a></li>
+<li><a href="/docs/integrations/backstage/">backstage</a></li>
+<li><a href="/docs/integrations/chat-command/">chat-command</a></li>
+<li><a href="/docs/integrations/discord-command/">discord-command</a></li>
+<li><a href="/docs/integrations/gh-extension/">gh-extension</a></li>
+<li><a href="/docs/integrations/hammerspoon/">hammerspoon</a></li>
+<li><a href="/docs/integrations/oh-my-zsh/">oh-my-zsh</a></li>
+<li><a href="/docs/integrations/protection-rule/">protection-rule</a></li>
+<li><a href="/docs/integrations/worker/">worker</a></li>
+</ul>
+</nav></details></aside>
+<main class="main">
+<div class="head">
+<nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li> <li><a href="/docs/">Docs</a></li> <li aria-current="page">Extra commands</li></ol></nav>
+<h1 id="content" tabindex="-1">Extra commands</h1>
+<p class="meta">Last updated <time datetime="2026-12-29">December 29, 2026</time></p>
+</div>
+<details class="toc" id="toc" open><summary>On this page</summary><nav aria-label="On this page"><p class="group">On this page</p><ul><li class="l2"><a href="#heatmap-the-journal-as-a-calendar">heatmap: the journal as a calendar</a></li><li class="l2"><a href="#trend-a-sparkline-per-project">trend: a sparkline per project</a></li><li class="l2"><a href="#merges-pull-requests-merged-a-day-and-how-many-went-live">merges: pull requests merged a day, and how many went live</a></li><li class="l2"><a href="#shipped-which-pull-requests-each-deploy-took-live">shipped: which pull requests each deploy took live</a></li><li class="l2"><a href="#handover-for-the-next-person-on-duty">handover: for the next person on duty</a></li><li class="l2"><a href="#flaky-a-retry-helped">flaky: a retry helped</a></li><li class="l2"><a href="#besttime-when-deploys-went-best">besttime: when deploys went best</a></li><li class="l2"><a href="#slo-a-goal-for-how-many-deploys-work">slo: a goal for how many deploys work</a></li><li class="l2"><a href="#overdue-off-its-own-pace">overdue: off its own pace</a></li><li class="l2"><a href="#buildtimes-how-long-builds-take">buildtimes: how long builds take</a></li><li class="l2"><a href="#sim-the-fixed-iphone-simulator">sim: the fixed iPhone simulator</a></li><li class="l2"><a href="#after-hours-deploys-outside-working-hours">after-hours: deploys outside working hours</a></li><li class="l2"><a href="#by-platform-which-host-fails-more">by-platform: which host fails more</a></li><li class="l2"><a href="#bursts-deploy-storms">bursts: deploy storms</a></li><li class="l2"><a href="#pairs-what-goes-out-together">pairs: what goes out together</a></li><li class="l2"><a href="#failing-what-fails-right-now">failing: what fails right now</a></li><li class="l2"><a href="#ack-someone-looks-at-it">ack: someone looks at it</a></li><li class="l2"><a href="#journal-check-is-the-journal-sound">journal-check: is the journal sound?</a></li><li class="l2"><a href="#checklist-and-lint-your-own-points-your-own-files">checklist and lint: your own points, your own files</a></li><li class="l3"><a href="#checklists-by-kind-of-task">Checklists by kind of task</a></li><li class="l3"><a href="#dispatch-plan-a-list-of-tasks-as-session-briefs">dispatch plan: a list of tasks as session briefs</a></li><li class="l3"><a href="#ideas-in-the-queue-order-hold-and-nothing-lost">Ideas in the queue: order, hold, and nothing lost</a></li><li class="l2"><a href="#whatsnew-what-an-update-brought">whatsnew: what an update brought</a></li><li class="l2"><a href="#changelog-release-notes-by-kind">changelog: release notes by kind</a></li><li class="l2"><a href="#calendar-the-freezes-and-the-planned-runs-in-your-calendar">calendar: the freezes and the planned runs in your calendar</a></li><li class="l2"><a href="#sentry-finished-deploys">sentry: finished deploys</a></li><li class="l2"><a href="#otel-deploys-as-opentelemetry-spans">otel: deploys as OpenTelemetry spans</a></li><li class="l2"><a href="#vitals-before-and-after-a-deploy">vitals: before and after a deploy</a></li><li class="l2"><a href="#ticket-status-linear-and-jira">ticket-status: Linear and Jira</a></li><li class="l2"><a href="#own-checks-your-own-checks">own-checks: your own checks</a></li><li class="l2"><a href="#adding-one">Adding one</a></li></ul></nav></details>
+<div class="prose">
+
+<p>Small commands that sit next to the big ones. Each lives in its own file, <code>lib/x-&lt;name&gt;.sh</code>, so <code>deploys</code> itself stays
+small. <code>deploys more</code> lists them with one line each, <code>deploys more &lt;command&gt;</code> shows the usage of one. None of them starts a
+build, a deploy or a rollback; the ones that write something (a backup file, a calendar file) say so and only write where
+you point them.</p>
+<p>German: <a href="/de/docs/extras/">Extra commands</a></p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Extra commands"><code class="language-bash">deploys more                # every extra command, one line each
+deploys more heatmap        # the usage of one
+deploys more domain         # not a name: search name, summary and usage
+deploys more --json         # for scripts</code></pre></div>
+<h2 id="heatmap-the-journal-as-a-calendar">heatmap: the journal as a calendar<a class="anchor" href="#heatmap-the-journal-as-a-calendar" aria-label="Link to section: heatmap: the journal as a calendar">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: heatmap: the journal as a calendar"><code class="language-bash">deploys heatmap                      # 12 weeks, Monday on top: · none, ░ few, ▒ some, ▓ many, █ most, ! a failure that day
+deploys heatmap --weeks 26 --project web --json</code></pre></div>
+<p>Counted as <a href="/docs/cli/"><code>deploys digest</code></a> counts, in UTC. Only the journal is read.</p>
+<h2 id="trend-a-sparkline-per-project">trend: a sparkline per project<a class="anchor" href="#trend-a-sparkline-per-project" aria-label="Link to section: trend: a sparkline per project">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: trend: a sparkline per project"><code class="language-bash">deploys trend                        # one sparkline per project: deploys a day for 30 days, failures marked below
+deploys trend web --days 14 --json
+deploys trend --month --csv          # one line per project and day; --md and --html one line per project</code></pre></div>
+<p>Counted as <a href="/docs/cli/"><code>deploys digest</code></a> counts, in local days. Only the journal is read; at most 20 projects, the busiest first (the exports have all).</p>
+<h2 id="merges-pull-requests-merged-a-day-and-how-many-went-live">merges: pull requests merged a day, and how many went live<a class="anchor" href="#merges-pull-requests-merged-a-day-and-how-many-went-live" aria-label="Link to section: merges: pull requests merged a day, and how many went live">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: merges: pull requests merged a day, and how many went live"><code class="language-bash">deploys merges                       # the last 14 days: merged per owner, and live (in a deploy that started)
+deploys merges --days 1 --json       # today only, for the app's header
+deploys merges --owner my-org        # count an owner that no project names</code></pre></div>
+<p>GitHub's search counts (<code>is:pr is:merged user:&lt;owner&gt; merged:&lt;YYYY-MM-DD&gt;</code>, asked as one GraphQL call a day with its <code>issueCount</code>: exact even past the 1000 items the search lists). Days are UTC. The owners and repos come from <code>vercel-repos.json</code>, <code>merges-repos.txt</code> (every repo a deploy came from), the local checkouts of <code>deploys repos</code>, <code>merges.json</code> (<code>{&quot;owners&quot;:[…], &quot;repos&quot;:[&quot;owner/repo&quot;]}</code>) and <code>--owner</code>. A day is cached in <code>merges-cache.json</code>; a past day is final, today is asked again after 15 minutes. The search allows 30 calls a minute: calls are spaced two seconds apart, and on its limit the run stops and keeps what it counted.</p>
+<h2 id="shipped-which-pull-requests-each-deploy-took-live">shipped: which pull requests each deploy took live<a class="anchor" href="#shipped-which-pull-requests-each-deploy-took-live" aria-label="Link to section: shipped: which pull requests each deploy took live">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: shipped: which pull requests each deploy took live"><code class="language-bash">deploys shipped                      # the deploys of the last 7 days with their pull requests
+deploys shipped web --days 30 --json</code></pre></div>
+<p>A start by <code>deploy</code> or <code>deploy-changed</code> writes the pull requests between the live commit and the commit it builds into its journal line (<code>repo</code>, <code>fromSha</code>, <code>sha</code>, <code>prs: [{n, title}]</code>). They come from GitHub's compare of the two commits: a squash merge names its PR as "Title (#12)", a merge commit as "Merge pull request #12" with the title below; a rebase merge names none. <code>changed --json</code> lists the waiting ones as <code>pendingList</code> (at most 100). The app shows both in a project's details, folded, and "today N PRs merged · M live" in the header. <code>DEPLOYS_NO_SHIP=1</code> leaves the list out.</p>
+<h2 id="handover-for-the-next-person-on-duty">handover: for the next person on duty<a class="anchor" href="#handover-for-the-next-person-on-duty" aria-label="Link to section: handover: for the next person on duty">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: handover: for the next person on duty"><code class="language-bash">deploys handover                     # failing now, notes, counts, the deploy window and its next change
+deploys handover --hours 48 --json</code></pre></div>
+<p><code>handover</code> asks no platform and no GitHub: it reads the journal and <code>window.json</code>. "Failing now" means the project's newest
+start or failure is a failure. Write a note with <code>deploys note &lt;project&gt; &quot;text&quot;</code> and it shows up in the handover. The next
+change of the window is looked for in the next 8 days, in the window's own clock (a change of summer time is not counted);
+the shared window of <code>deploy-center.json</code> and <code>deploys lock</code> are not part of it. With a rota (<code>deploys oncall</code>) it names who is
+on call now and who is next from which day (a swap counted), and it lists the open claims (<code>deploys claim</code>) with their notes.</p>
+<h2 id="flaky-a-retry-helped">flaky: a retry helped<a class="anchor" href="#flaky-a-retry-helped" aria-label="Link to section: flaky: a retry helped">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: flaky: a retry helped"><code class="language-bash">deploys flaky                        # projects with 2 or more failures that passed again within 30 minutes (last 30 days)
+deploys flaky --within 2h --min 1 --json</code></pre></div>
+<p>A failure followed by a start of the same project within <code>--within</code> counts as a quick retry. When both journal lines name
+their commit and the commits differ, a fix went out, and that is no retry; a retry at the same commit is counted apart. A hint
+that a retry helped, not a verdict.</p>
+<h2 id="besttime-when-deploys-went-best">besttime: when deploys went best<a class="anchor" href="#besttime-when-deploys-went-best" aria-label="Link to section: besttime: when deploys went best">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: besttime: when deploys went best"><code class="language-bash">deploys besttime                     # the slots (weekday and hour, UTC) that went best, the ones that failed most, the next good one
+deploys besttime --next              # only that: "Wed 11:00 (2026-12-16T11:00:00Z)"</code></pre></div>
+<p>A slot needs <code>--min</code> (5) starts and failures to count. The next good slot is looked for in the next 15 days and skips the ones
+the deploy window (<code>window.json</code>, read in its own clock) closes; <code>deploys lock</code> and the shared window of <code>deploy-center.json</code>
+are not read. A hint from your own history, not a rule.</p>
+<h2 id="slo-a-goal-for-how-many-deploys-work">slo: a goal for how many deploys work<a class="anchor" href="#slo-a-goal-for-how-many-deploys-work" aria-label="Link to section: slo: a goal for how many deploys work">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: slo: a goal for how many deploys work"><code class="language-bash">deploys slo set 95                   # a goal: 95 % of the deploys of each project work (slo.json in the config folder)
+deploys slo --days 30                # each project against it; exit 1 when one is below (a cron or CI gate)
+deploys slo --goal 99.5 --project web   # a goal of its own for this run, nothing written
+deploys slo --by-month --months 12  # per calendar month, side by side; * = below the goal
+deploys slo off</code></pre></div>
+<p><code>slo</code> counts like <code>deploys digest</code>: starts against starts plus failures. A project with neither in the period is not rated.
+<code>set</code> and <code>off</code> are refused in observer mode. <code>--by-month</code> exits 1 when a project is below the goal in the running month.</p>
+<h2 id="overdue-off-its-own-pace">overdue: off its own pace<a class="anchor" href="#overdue-off-its-own-pace" aria-label="Link to section: overdue: off its own pace">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: overdue: off its own pace"><code class="language-bash">deploys overdue                      # each project against its own pace: overdue after 3x its usual gap
+deploys overdue --factor 5 --min 6 --json</code></pre></div>
+<p>The usual gap is the median time between a project's deploys in the last <code>--days</code> (180). A project needs <code>--min</code> (4) deploys
+to have a pace. <code>deploys idle</code> asks the other way round: no deploy for a fixed number of days. Exit 1 when one is overdue.</p>
+<h2 id="buildtimes-how-long-builds-take">buildtimes: how long builds take<a class="anchor" href="#buildtimes-how-long-builds-take" aria-label="Link to section: buildtimes: how long builds take">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: buildtimes: how long builds take"><code class="language-bash">deploys buildtimes                   # per project: builds, p50, p90, longest (last 30 days)
+deploys buildtimes --days 90 --project web --json</code></pre></div>
+<p>From the <code>seconds</code> of the journal's "live" lines, which the app writes. Percentiles are nearest-rank. <code>deploys slowbuilds</code> warns
+when the newest builds got slower; this is the plain table.</p>
+<h2 id="sim-the-fixed-iphone-simulator">sim: the fixed iPhone simulator<a class="anchor" href="#sim-the-fixed-iphone-simulator" aria-label="Link to section: sim: the fixed iPhone simulator">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: sim: the fixed iPhone simulator"><code class="language-bash">deploys sim status            # Xcode and SDK version, the iOS runtimes that fit, the device "Deploy Center iPhone"
+deploys sim ensure --yes      # download a runtime if none fits (several GB), create the device on the newest one
+deploys sim test              # ios/test.sh, ios/build.sh, ios/smoke.sh on that device; only when `deploys perf status` is GREEN</code></pre></div>
+<p>A new Xcode with an older iOS runtime has no simulator that fits, and the iOS app cannot be looked at. <code>status</code> says so; <code>ensure</code>
+fixes it. Without <code>--yes</code> nothing is downloaded and no device is replaced. Screenshots of <code>test</code> go to the cache folder of
+this Mac (<code>DEPLOYS_SIM_OUT</code>), never into a repository. Nothing here starts a build or deploy of a project.</p>
+<h2 id="after-hours-deploys-outside-working-hours">after-hours: deploys outside working hours<a class="anchor" href="#after-hours-deploys-outside-working-hours" aria-label="Link to section: after-hours: deploys outside working hours">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: after-hours: deploys outside working hours"><code class="language-bash">deploys after-hours                  # weekdays 08:00-18:00 count as working hours, the rest and weekends do not
+deploys after-hours --hours 09-17 --tz Europe/Berlin --json</code></pre></div>
+<p>The clock is this machine's, or <code>--tz</code>. When deploys after hours fail more often than the others, the hint says so: a closed
+time in the deploy window (<code>deploys freeze add</code>) can keep those hours free.</p>
+<h2 id="by-platform-which-host-fails-more">by-platform: which host fails more<a class="anchor" href="#by-platform-which-host-fails-more" aria-label="Link to section: by-platform: which host fails more">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: by-platform: which host fails more"><code class="language-bash">deploys by-platform                  # per platform: projects, deploys, failures, failure rate, median build time
+deploys by-platform --days 90 --json</code></pre></div>
+<p>Counted as <a href="/docs/cli/"><code>deploys digest</code></a> counts. The CLI's own lines (notes, refusals) are left out.</p>
+<h2 id="bursts-deploy-storms">bursts: deploy storms<a class="anchor" href="#bursts-deploy-storms" aria-label="Link to section: bursts: deploy storms">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: bursts: deploy storms"><code class="language-bash">deploys bursts                       # days with 3x the usual number of deploys or more (and at least 5)
+deploys bursts --days 30 --factor 4 --json</code></pre></div>
+<p>The usual day is the median of the days that had a deploy. <a href="/docs/cli/"><code>deploys heatmap</code></a> shows every day; this names the outliers.</p>
+<h2 id="pairs-what-goes-out-together">pairs: what goes out together<a class="anchor" href="#pairs-what-goes-out-together" aria-label="Link to section: pairs: what goes out together">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: pairs: what goes out together"><code class="language-bash">deploys pairs                        # pairs deployed in the same round 3 times or more (gaps of 10 minutes at most)
+deploys pairs --within 1h --min 2 --json</code></pre></div>
+<p>"Together" is the share of the rounds of the rarer project that had the other one too. A pair that always goes out together
+is a candidate for <a href="/docs/team/"><code>deploys group</code></a>, which deploys in a fixed order and stops at the first failure.</p>
+<h2 id="failing-what-fails-right-now">failing: what fails right now<a class="anchor" href="#failing-what-fails-right-now" aria-label="Link to section: failing: what fails right now">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: failing: what fails right now"><code class="language-bash">deploys failing                      # the projects whose newest start or failure is a failure, and since when
+deploys failing --json || echo "something fails"</code></pre></div>
+<p>Without failing pull requests no network and no key: only the journal is read, so it answers in milliseconds (a cron job, a
+shell prompt). <code>deploys status</code>
+asks the platforms instead. Each failing project names its owner (<a href="/docs/cli/"><code>deploys owners</code></a>) and the list ends with who is
+on call today (<code>deploys oncall</code>), where those are set. A project someone has claimed (<code>deploys claim</code>) shows the note and
+until when, so nobody starts on the same work twice.</p>
+<p>A pull request that was merged or closed leaves the list by itself. This is the one part that asks GitHub (<code>gh</code>): one query
+per repository, the answer kept for a few minutes. A merged one stays, marked <code>left after the merge</code>, while the newest
+<a href="/docs/cli/"><code>deploys main-check</code></a> of its repository found main red and names it among the suspects. When GitHub cannot be
+read, the entry stays.</p>
+<h2 id="ack-someone-looks-at-it">ack: someone looks at it<a class="anchor" href="#ack-someone-looks-at-it" aria-label="Link to section: ack: someone looks at it">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: ack: someone looks at it"><code class="language-bash">deploys ack web "looking at the lockfile"   # only for a project that fails now
+deploys failing --unacked                   # what fails and nobody has taken yet (exit 1)</code></pre></div>
+<p>One line in the journal (result <code>ack</code>), like <code>deploys note</code>; a text that looks like a secret is refused. The next start or
+failure of the project ends the ack: a new failure needs a new one. Nothing is started.</p>
+<h2 id="journal-check-is-the-journal-sound">journal-check: is the journal sound?<a class="anchor" href="#journal-check-is-the-journal-sound" aria-label="Link to section: journal-check: is the journal sound?">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: journal-check: is the journal sound?"><code class="language-bash">deploys journal-check                # every problem with its line number; exit 1 when there is one
+deploys journal-check --limit 200 --json</code></pre></div>
+<p><code>deploys journal verify</code> checks the hash chain; this checks what the other commands read. Out of order means more than
+5 minutes older than the line before (the app and the CLI write at the same time). Nothing is changed.</p>
+<h2 id="checklist-and-lint-your-own-points-your-own-files">checklist and lint: your own points, your own files<a class="anchor" href="#checklist-and-lint-your-own-points-your-own-files" aria-label="Link to section: checklist and lint: your own points, your own files">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: checklist and lint: your own points, your own files"><code class="language-bash">deploys checklist add web "run the migration dry run"
+deploys checklist add '*' "tell support before a Friday deploy"    # * = every project
+deploys checklist web                                              # the points for web, then the ones for all
+deploys checklist remove web 1
+deploys lint                                                       # window, budget, slo, checklists, limits and the rest: valid, and the right fields?</code></pre></div>
+<p>A checklist is a reminder: nothing waits for a tick and no deploy command reads it, so it cannot hold a deploy back or let one
+through (use <a href="/docs/safe-deploy/">rules and the deploy window</a> for that). <code>add</code> and <code>remove</code> change <code>checklists.json</code> and are refused
+in observer mode; a point that looks like a secret is refused. <code>deploys lint</code> names the file, the rule and the problem
+(<code>rule 2: &quot;from&quot; must be HH:MM</code>) and exits 1; <code>deploys doctor</code> checks tools and access, <code>lint</code> checks your files. The fields
+are checked in window, budget, slo, checklists, limits (<code>max</code>, <code>per</code>), oncall (dates, names, swaps), snoozed, deploy-at and
+owners; the other files only for valid JSON.</p>
+<h3 id="checklists-by-kind-of-task">Checklists by kind of task<a class="anchor" href="#checklists-by-kind-of-task" aria-label="Link to section: Checklists by kind of task">#</a></h3>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Checklists by kind of task"><code class="language-bash">deploys checklist kind "Add a column for the invoice number and backfill old orders" --file db/migrations/0042_invoice.sql
+deploys checklist kind --git                  # the files this branch changes against origin's default branch
+echo "Login: lock the account after five wrong passwords" | deploys checklist kind --stdin --json
+deploys checklist kinds                       # every kind, its title, how many points, built in or your own</code></pre></div>
+<p>From the text of a task and the files it changes, <code>checklist kind</code> names its kind: <code>migration</code> (database), <code>auth</code> (login and
+permissions), <code>build-fix</code>, <code>api</code>, <code>ui</code>, <code>docs</code>, or <code>small</code>. Words in the text count twice, each file once; a tie goes to the
+kind named first. A small change ("typo", "rename", "bump") or a task with no sign of any kind is <code>small</code> and gets no list.
+Each other kind has a short checklist of 5 to 8 points, a Markdown file in <code>lib/checklists/&lt;kind&gt;.md</code>. Your own
+<code>~/.config/deploys/checklists/&lt;kind&gt;.md</code> replaces it (the first <code>#</code> line is the title, every <code>-</code> line a point); an empty file
+switches that list off.</p>
+<p>The list goes at the end of the briefs Deploy Center writes: the autofix prompt (<code>deploys autofix prompt</code>, always the
+build-fix list) and the briefs of <code>deploys dispatch</code> (below). It is help for the session, never a gate: nothing checks
+that a point was ticked, and nothing waits for it.</p>
+<h3 id="dispatch-plan-a-list-of-tasks-as-session-briefs">dispatch plan: a list of tasks as session briefs<a class="anchor" href="#dispatch-plan-a-list-of-tasks-as-session-briefs" aria-label="Link to section: dispatch plan: a list of tasks as session briefs">#</a></h3>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: dispatch plan: a list of tasks as session briefs"><code class="language-bash">deploys dispatch plan tasks.md --repo acme/shop               # the bundles and their briefs
+deploys dispatch plan tasks.md --out briefs                   # briefs/brief-1.md … one file per bundle
+deploys dispatch plan --task "Add a column for the invoice number" --task "Fix a typo in the footer" --json
+cat tasks.md | deploys dispatch plan - --bundles 2</code></pre></div>
+<p>A task is a <code>##</code> section of the file, else a list item (<code>-</code>, <code>1.</code>, <code>- [ ]</code>; indented lines belong to it), else a
+paragraph, else a line; done items (<code>- [x]</code>, ~~struck~~) are left out, 30 at most. Each task gets its kind (as
+<code>checklist kind</code> names it) and an id, <code>[dc-task:&lt;id&gt;]</code>. Related kinds go into one bundle (migration, api and auth;
+ui and docs; build fixes; small tasks), 1 to 3 bundles (<code>--bundles</code>, default 3): with more groups, the small tasks join the
+smallest bundle, then the two smallest bundles merge. The model is a suggestion: <code>opus</code> when a task names architecture or a hard
+bug (a race, a deadlock, a leak, data loss, an unclear cause), <code>haiku</code> when every task is small, else <code>sonnet</code>.</p>
+<p>Each bundle also says where it would run: <code>local</code> when a task names something only the Mac has (as in <code>dispatch list</code>),
+else <code>cloud</code>, with the <code>dispatch start</code> line that starts it. With <code>--repo</code>, the open pull requests of that repo are
+compared: one that carries the task's marker, changes a file the task names or has a matching title is listed at the
+bundle and in its brief, so the work is not done twice. When GitHub does not answer, <code>plan</code> says so.</p>
+<p>Each brief has the tasks with their markers; the rules "start from the newest origin/main", "merge it again and run the full type
+check before each push, push only when green", "push the branch and open a pull request with the markers", "never merge, deploy
+or force-push"; and the checklist of each kind in the bundle. <code>dispatch plan</code> only writes text: nothing is started, sent or
+saved. Give a brief to a session yourself (or a Claude session does it with the MCP tool <code>deploys_dispatch</code>). The pull requests
+that come of it carry the markers: <code>deploys prs</code> and <code>deploys sessions</code> show them. Backlog files of your repos go out by
+themselves with <code>dispatch tick --yes</code> instead.</p>
+<h3 id="ideas-in-the-queue-order-hold-and-nothing-lost">Ideas in the queue: order, hold, and nothing lost<a class="anchor" href="#ideas-in-the-queue-order-hold-and-nothing-lost" aria-label="Link to section: Ideas in the queue: order, hold, and nothing lost">#</a></h3>
+<p>Tasks queued by <code>deploys ideas</code> carry a mark and always go out after your own (<code>dispatch start</code>, <code>dispatch add</code>), so
+there is no need to set them aside.</p>
+<p>A tick (<code>dispatch tick</code>, stopped after 900 s when it hangs) reads the repos of your handed-out tasks six at once and saves
+each as soon as it is read, so a stopped run keeps what it read. It starts no send after 780 s, and looks at what is
+live last.</p>
+<p>A hand-out that is over is moved after 14 days to <code>dispatch-archive.jsonl</code> (one record a line, nothing deleted) and leaves a
+stub with its ids, so <code>dispatch status</code> stays quick and the same task is not taken for a new one. Over means: merged or
+live, or 30 days old (nothing reads or restarts it then anyway); never with an open pull request, running or waiting.</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Ideas in the queue: order, hold, and nothing lost"><code class="language-bash">deploys dispatch hold &lt;task-id&gt;                  # keep one task back; it stays in the list with reason and time
+deploys dispatch hold --ideas --until 18:00      # all ideas, also those queued later; also 3h, 2d, 2027-01-31
+deploys dispatch held                            # what is held, why and since when (--json)
+deploys dispatch resume &lt;task-id&gt;                # or: resume --ideas
+deploys dispatch drop &lt;task-id&gt;                  # take it back; its idea is "dropped", and drop prints how to get it back
+deploys ideas check                              # where each idea stands
+deploys ideas check --fix                        # queue the lost ones again, and those without a result once more</code></pre></div>
+<p><code>ideas check</code> follows each idea to its session, pull request and merge: <code>waiting</code>, <code>held</code>, <code>building</code>, <code>pr</code>, <code>merged</code>,
+<code>notneeded</code> (the session said why nothing was changed), <code>dropped</code>, <code>lost</code> (queued, but in no queue and no session) and
+<code>noresult</code> (session over, no pull request). <code>--fix</code> never touches a dropped, rejected or held idea, nor one whose session
+may still run or that has an open or merged pull request. The second time without a result it is reported, not sent
+again. Nor is a task sent again by itself when the send got no clear answer: it is reported. <code>ideas list --json</code> carries <code>state</code> and <code>pr</code> of each idea, and the daily <code>ideas scan --scheduled</code> runs
+<code>check --fix</code> first, also when the scan is put off because the Mac is busy.</p>
+<p>The tick notifies you, once per cause, when tasks wait and no session could be started for over an hour, or when it
+ended with an error.</p>
+<h2 id="whatsnew-what-an-update-brought">whatsnew: what an update brought<a class="anchor" href="#whatsnew-what-an-update-brought" aria-label="Link to section: whatsnew: what an update brought">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: whatsnew: what an update brought"><code class="language-bash">deploys whatsnew                       # the changelog section of the installed version
+deploys whatsnew --since 0.15.0        # every section after 0.15.0 up to this version, newest first
+deploys whatsnew 0.14.0 --json</code></pre></div>
+<p>Reads the CHANGELOG.md next to <code>deploys</code> (a checkout, or a release package, which holds it), and otherwise the one of this
+version's tag on GitHub. <code>self-update --check</code> says whether a newer version is out; this says what is in one. Nothing is changed.</p>
+<h2 id="changelog-release-notes-by-kind">changelog: release notes by kind<a class="anchor" href="#changelog-release-notes-by-kind" aria-label="Link to section: changelog: release notes by kind">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: changelog: release notes by kind"><code class="language-bash">deploys changelog web                  # Markdown: Breaking changes, Features, Fixes, Performance, Documentation, ...
+deploys changelog web --authors --format text
+deploys changelog web --json</code></pre></div>
+<p>Reads the same commits as <code>deploys notes web --json</code> (what is merged but not live) and sorts them by the conventional-commit
+prefix of the title (<code>feat:</code>, <code>fix(scope):</code>, <code>docs:</code> …). A <code>!</code> after the type, or "BREAKING CHANGE" in the title, puts a commit
+under "Breaking changes". A title without a prefix goes under "Other"; dependency-bot commits are listed apart. Authors are left out
+unless you ask. Nothing is written or deployed.</p>
+<h2 id="calendar-the-freezes-and-the-planned-runs-in-your-calendar">calendar: the freezes and the planned runs in your calendar<a class="anchor" href="#calendar-the-freezes-and-the-planned-runs-in-your-calendar" aria-label="Link to section: calendar: the freezes and the planned runs in your calendar">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: calendar: the freezes and the planned runs in your calendar"><code class="language-bash">deploys calendar                       # the closed times and planned runs of the next 30 days as an .ics file on the terminal
+deploys calendar --days 90 --out freezes.ics
+deploys calendar --freezes-only        # only the closed times
+deploys calendar --past --days 90      # what went live when: one event per live deploy of the journal</code></pre></div>
+<p>One event "Deploys closed" per closed period of the "deny" rules of <code>window.json</code> (the reason, or "closed by the deploy window",
+is its text). Times are the window's own local times, with its <code>tz</code> as the calendar's time zone when it has one.
+The runs of <a href="/docs/cli/"><code>deploys agenda</code></a> (the daily deploy, prepare, deploy-at, the nightly check; the next 31 days at most) are
+events of 15 minutes, "Deploy Center: daily" and so on, in UTC; a day left out with <code>schedule skip-next</code> is not in it, and a run
+the deploy window would refuse says so. <a href="/docs/safe-deploy/"><code>deploys freeze import</code></a> reads a calendar file the other way.</p>
+<h2 id="sentry-finished-deploys">sentry: finished deploys<a class="anchor" href="#sentry-finished-deploys" aria-label="Link to section: sentry: finished deploys">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: sentry: finished deploys"><code class="language-bash">pbpaste | deploys sentry set-token                              # or SENTRY_AUTH_TOKEN; scope project:releases or org:ci
+deploys sentry set my-project --org my-org --project web        # --environment staging, --url https://de.sentry.io
+deploys sentry report my-project [--yes]                        # what is live now; without --yes only what would be sent
+deploys sentry list | off my-project | forget-token</code></pre></div>
+<p>Off until a project is set up. For such a project, <code>deploys watch</code> (and <code>deploy --wait</code>, <code>follow</code>) reports a production
+build it sees become ready: a <a href="https://docs.sentry.io/api/releases/" rel="noopener">release</a> named after the live commit, then a deploy of
+it. Each commit is reported once. A report that fails is printed and changes nothing about the deploy. A deploy nobody
+watches is not reported by itself: run <code>deploys sentry report</code> afterwards. Observer mode sends nothing.</p>
+<p><code>deploys verify</code> also says how many issues Sentry first saw since the live deploy went live, in the set environment
+(<code>sentry</code> in <code>--json</code>). That needs a token with the scope event:read; if the issues cannot be read it says so, never
+"0". It only informs: the check, its exit code and a rollback are decided by the site alone.</p>
+<h2 id="otel-deploys-as-opentelemetry-spans">otel: deploys as OpenTelemetry spans<a class="anchor" href="#otel-deploys-as-opentelemetry-spans" aria-label="Link to section: otel: deploys as OpenTelemetry spans">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: otel: deploys as OpenTelemetry spans"><code class="language-bash">deploys otel                                                    # the last day as OTLP JSON; sends nothing
+export OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318        # your collector (OTLP over HTTP)
+deploys otel --send                                             # how many would go
+deploys otel --send --yes                                       # send them; from cron, say every 10 minutes</code></pre></div>
+<p>One span per deploy that ended: start, end, project, platform, result and commit. A failed one has the status "error".
+The journal's detail texts are not sent. Each deploy goes once per collector and project; <code>--again</code> sends the days asked
+for once more, with the same ids. <code>OTEL_EXPORTER_OTLP_HEADERS</code> may hold one header (<code>Authorization=Bearer%20...</code>).
+Plain http works for this machine only, unless <code>DEPLOYS_ALLOW_HTTP=1</code> is set. Observer mode sends nothing.</p>
+<h2 id="vitals-before-and-after-a-deploy">vitals: before and after a deploy<a class="anchor" href="#vitals-before-and-after-a-deploy" aria-label="Link to section: vitals: before and after a deploy">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: vitals: before and after a deploy"><code class="language-bash">deploys vitals my-project --save          # before the deploy (--runs 1..9, default 3: the median counts)
+deploys vitals my-project [--json]        # after it: compare with what was kept
+deploys vitals --before &lt;url&gt; --after &lt;url&gt;   # two addresses against each other</code></pre></div>
+<p>Needs the <a href="https://github.com/GoogleChrome/lighthouse" rel="noopener">lighthouse</a> CLI (<code>npm i -g lighthouse</code>) and Chrome. It compares the
+performance score, LCP, FCP, total blocking time and layout shift. These are lab figures, not what visitors measured, and
+INP needs a user, so blocking time stands for it. A figure counts as worse beyond: score -5, LCP or FCP +10 % and
+200 ms, blocking time +10 % and 100 ms, layout shift +0.02. Exit 0 nothing worse, 1 worse, 3 not measured. It only loads
+the page; nothing is deployed or changed at the host.</p>
+<h2 id="ticket-status-linear-and-jira">ticket-status: Linear and Jira<a class="anchor" href="#ticket-status-linear-and-jira" aria-label="Link to section: ticket-status: Linear and Jira">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: ticket-status: Linear and Jira"><code class="language-bash">pbpaste | deploys ticket-status set-token linear            # or LINEAR_API_KEY; jira: JIRA_API_TOKEN
+deploys ticket-status set my-project --linear --status Done [--auto]
+deploys ticket-status set my-project --jira https://acme.atlassian.net --email dev@acme.example --status Done
+deploys ticket-status my-project                            # dry run: which tickets would change
+deploys ticket-status my-project --yes                      # change them
+deploys ticket-status list | off my-project | forget-token linear</code></pre></div>
+<p>Off until a project is set up. The tickets are the keys (<code>OPS-123</code>) in the titles and commit messages of the pull
+requests the newest deploy took live (from the journal, confirmed with the host; commit messages need <code>gh</code>). With
+<code>--auto</code>, <code>deploys watch</code> (and <code>deploy --wait</code>, <code>follow</code>) sets them once it sees a production build become ready;
+without it only <code>--yes</code> does. A ticket set for a commit is not set for it again. Jira with <code>--email</code> is Jira Cloud
+(account email and API token), without it a Data Center personal access token. A ticket that cannot be changed is named
+and changes nothing about the deploy. Observer mode changes nothing.</p>
+<h2 id="own-checks-your-own-checks">own-checks: your own checks<a class="anchor" href="#own-checks-your-own-checks" aria-label="Link to section: own-checks: your own checks">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: own-checks: your own checks"><code class="language-bash">deploys own-checks --project shop      # every script in ~/.config/deploys/checks.d, one line each</code></pre></div>
+<p>Put executable scripts into <code>checks.d</code> in the config folder (never in a repo). Each gets the project in
+<code>DEPLOYS_CHECK_PROJECT</code> and prints a first line <code>green|yellow|red &lt;text&gt;</code>. A script that fails, takes over 10 seconds or may
+be written by others is shown as yellow and not trusted. The app shows the yellow and red ones in the confirm window of a
+deploy. It only informs: no deploy is stopped or started. <code>deploys report --project &lt;name&gt;</code> limits a report to one project.</p>
+<h2 id="adding-one">Adding one<a class="anchor" href="#adding-one" aria-label="Link to section: Adding one">#</a></h2>
+<p>Put <code>lib/x-&lt;name&gt;.sh</code> next to <code>deploys</code>. It defines <code>x_&lt;name&gt;_main</code> (dashes in the name become underscores) and says what it
+is in one header line: <code># x-command: &lt;name&gt; | &lt;what it does&gt; | &lt;usage&gt;</code>. Its tests go to <code>tests/x/&lt;name&gt;.sh</code>; <code>tests/x-tests.sh</code>
+runs them all. It needs no line in the help at the top of <code>deploys</code> (which is near its size limit): <code>deploys help &lt;name&gt;</code>
+and <code>deploys more</code> read the header line, and <code>scripts/check-cli-docs.py</code> counts it as a command.</p>
+</div>
+</main>
+</div>
+<footer><div class="bar">
+  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/privacy.html">Privacy</a> </span>
+  <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
+</div></footer>
+<script src="/docs/assets/docs.js?v=0c0f115a09" defer></script>
+</body>
+</html>

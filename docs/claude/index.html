@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YJrc1vPmfvT9VNg2a2pwLmfM4jtl/dF7Vg+tgK970bs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude in Deploy Center</title>
+<meta name="description" content="Ask Claude with your own Anthropic API key why a build failed, for release notes, and whether a deploy is safe to ship.">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/docs/claude/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/docs/claude/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/docs/claude/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/docs/claude/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:title" content="Claude in Deploy Center">
+<meta property="og:description" content="Ask Claude with your own Anthropic API key why a build failed, for release notes, and whether a deploy is safe to ship.">
+<meta property="og:url" content="https://deploycenter.app/docs/claude/">
+<meta property="og:image" content="https://deploycenter.app/img/og-docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center docs: the app, the CLI and every host.">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-11-10">
+<meta property="article:modified_time" content="2026-12-30">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude in Deploy Center">
+<meta name="twitter:description" content="Ask Claude with your own Anthropic API key why a build failed, for release notes, and whether a deploy is safe to ship.">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-docs.png">
+<meta name="twitter:image:alt" content="Deploy Center docs: the app, the CLI and every host.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.xml">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Claude in Deploy Center", "name": "Claude in Deploy Center", "description": "Ask Claude with your own Anthropic API key why a build failed, for release notes, and whether a deploy is safe to ship.", "url": "https://deploycenter.app/docs/claude/", "mainEntityOfPage": "https://deploycenter.app/docs/claude/", "inLanguage": "en", "datePublished": "2026-11-10", "dateModified": "2026-12-30", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://deploycenter.app/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://deploycenter.app/docs/"}, {"@type": "ListItem", "position": 3, "name": "Claude in the app", "item": "https://deploycenter.app/docs/claude/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="/"><img src="/img/icon-64.png" alt="" width="26" height="26">Deploy Center</a>
+  <a class="section" href="/docs/">Docs</a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Search the docs</label>
+    <input id="q" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-controls="results">
+    <div class="sr" id="rstatus" role="status" aria-live="polite"></div>
+    <kbd>/</kbd>
+    <ul id="results" hidden></ul>
+  </div>
+  <a class="nav" href="/guides/">Guides</a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <button class="theme" type="button" aria-label="Switch to light mode" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Download</a>
+</div></header>
+<div class="layout">
+<aside class="side"><details id="sidenav" open><summary>Docs menu</summary>
+<nav aria-label="Docs">
+<p class="group"><a href="/docs/">Docs home</a></p>
+<p class="group">Start</p><ul>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/howto/">How to, by task</a></li>
+<li><a href="/docs/safe-start/">Try it safely</a></li>
+<li><a href="/docs/first-start/">First start</a></li>
+<li><a href="/docs/install-cli/">Install the CLI</a></li>
+<li><a href="/docs/cli/">CLI reference</a></li>
+<li><a href="/docs/cheat-sheet/">Cheat sheet</a></li>
+<li><a href="/docs/migrating/">Moving from auto-deploy</a></li>
+</ul>
+<p class="group">Using it</p><ul>
+<li><a href="/docs/deploy-from-app/">Deploying from the app</a></li>
+<li><a href="/docs/journal/">The deploy journal</a></li>
+<li><a href="/docs/search/">Search and saved searches</a></li>
+<li><a href="/docs/auto-deploy/">Auto-deploy off and on</a></li>
+<li><a href="/docs/autofix/">Autofix</a></li>
+<li><a href="/docs/state/">Project memory</a></li>
+<li><a href="/docs/worklog/">Worklog of a pull request</a></li>
+<li><a href="/docs/tasks/">Tasks</a></li>
+<li><a href="/docs/daily-ideas/">Daily ideas</a></li>
+<li><a href="/docs/scan/">Bug scan and security check</a></li>
+<li><a href="/docs/ads/">Ads</a></li>
+<li><a href="/docs/live-errors/">Live errors</a></li>
+<li><a href="/docs/iphone/">The iPhone app</a></li>
+<li><a href="/docs/remote/">Control the Mac from the iPhone</a></li>
+<li><a href="/docs/widgets-ios/">Widgets and iPhone app</a></li>
+<li><a href="/docs/safe-deploy/">Safe deploys</a></li>
+<li><a href="/docs/guard/">Auto-deploy guard</a></li>
+<li><a href="/docs/test-logins/">Test logins</a></li>
+<li><a href="/docs/perf/">Performance guard</a></li>
+<li><a href="/docs/video-editor/">Video editor</a></li>
+<li><a href="/docs/local-sessions/">Local session counter</a></li>
+<li><a href="/docs/claude-watch/">Watching Claude Code sessions</a></li>
+<li><a href="/docs/watchdog/">Watchdog</a></li>
+<li><a href="/docs/prs/">Pull request upkeep</a></li>
+<li><a href="/docs/extras/">Extra commands</a></li>
+<li><a href="/docs/repos/">Repo upkeep</a></li>
+<li><a href="/docs/savings/">Savings: simulate and ledger</a></li>
+<li><a href="/docs/team/">Team mode</a></li>
+<li><a href="/docs/change-management/">Change management</a></li>
+<li><a href="/docs/keys/">Keys and tokens</a></li>
+<li><a href="/docs/enterprise/">Deploy Center in a company</a></li>
+<li><a href="/docs/policy/">Policy: why a deploy goes ahead</a></li>
+<li><a href="/docs/claude/" aria-current="page">Claude in the app</a></li>
+<li><a href="/docs/chat/">Chat in the app</a></li>
+<li><a href="/docs/claude-code/">Claude Code</a></li>
+<li><a href="/docs/agent-rules/">Rules for coding agents</a></li>
+<li><a href="/docs/gitlab/">GitLab as a source</a></li>
+<li><a href="/docs/ci/">Deploy from CI</a></li>
+<li><a href="/docs/new-mac/">Set up a new Mac</a></li>
+<li><a href="/docs/uninstall/">Uninstall</a></li>
+<li><a href="/docs/upgrading/">Upgrading</a></li>
+<li><a href="/docs/recipes/">Recipes</a></li>
+<li><a href="/docs/answers/">Answers for forums</a></li>
+<li><a href="/docs/missing-guides/">Guides that are missing</a></li>
+</ul>
+<p class="group">Hosts</p><ul>
+<li><a href="/docs/deploy-hooks/">Deploy hooks (any host)</a></li>
+<li><a href="/docs/vercel/">Vercel</a></li>
+<li><a href="/docs/render/">Render</a></li>
+<li><a href="/docs/netlify/">Netlify</a></li>
+<li><a href="/docs/cloudflare-pages/">Cloudflare Pages</a></li>
+<li><a href="/docs/argo-cd/">Argo CD</a></li>
+<li><a href="/docs/cloudflare-workers/">Cloudflare Workers</a></li>
+<li><a href="/docs/aws-amplify/">AWS Amplify</a></li>
+<li><a href="/docs/digitalocean/">DigitalOcean App Platform</a></li>
+<li><a href="/docs/coolify/">Coolify</a></li>
+<li><a href="/docs/hosts/">Hosts and what they can do</a></li>
+<li><a href="/docs/fly-io/">Fly.io</a></li>
+<li><a href="/docs/railway/">Railway</a></li>
+<li><a href="/docs/heroku/">Heroku</a></li>
+<li><a href="/docs/firebase-hosting/">Firebase Hosting</a></li>
+<li><a href="/docs/github-pages/">GitHub Pages</a></li>
+<li><a href="/docs/koyeb/">Koyeb</a></li>
+<li><a href="/docs/azureswa/">Azure Static Web Apps</a></li>
+<li><a href="/docs/cloudrun/">Cloud Run</a></li>
+<li><a href="/docs/northflank/">Northflank</a></li>
+<li><a href="/docs/google-cloud-build/">Google Cloud Build</a></li>
+<li><a href="/docs/sevalla/">Sevalla</a></li>
+<li><a href="/docs/dokploy/">Dokploy</a></li>
+<li><a href="/docs/scalingo/">Scalingo</a></li>
+<li><a href="/docs/clevercloud/">Clever Cloud</a></li>
+<li><a href="/docs/platformsh/">Platform.sh</a></li>
+<li><a href="/docs/deno-deploy/">Deno Deploy</a></li>
+</ul>
+<p class="group">Reference</p><ul>
+<li><a href="/docs/command-versions/">Since which version</a></li>
+<li><a href="/docs/architecture/">Architecture in ten minutes</a></li>
+<li><a href="/docs/security-model/">Security model</a></li>
+<li><a href="/docs/iphone-data/">iPhone app: data and network</a></li>
+<li><a href="/docs/privacy-enterprise/">Data protection in a company</a></li>
+<li><a href="/docs/compliance/">Compliance (SOC 2, ISO 27001)</a></li>
+<li><a href="/docs/audit/">iPhone audit log</a></li>
+<li><a href="/docs/security-questionnaire/">Security questionnaire</a></li>
+<li><a href="/docs/mdm/">Managed iPhones (MDM)</a></li>
+<li><a href="/docs/settings/">Settings with examples</a></li>
+<li><a href="/docs/numbers/">Numbers explained</a></li>
+<li><a href="/docs/glossary/">Glossary</a></li>
+<li><a href="/docs/changelog/">Changelog</a></li>
+<li><a href="/docs/faq/">FAQ</a></li>
+<li><a href="/docs/troubleshooting/">Troubleshooting</a></li>
+<li><a href="/docs/providers/">Adding a host</a></li>
+<li><a href="/docs/git-hosts/">Adding a git host</a></li>
+<li><a href="/docs/verify/">Verify a release</a></li>
+</ul>
+<p class="group">Integrations</p><ul>
+<li><a href="/docs/integrations/">Overview</a></li>
+<li><a href="/docs/integrations/action/">GitHub Action</a></li>
+<li><a href="/docs/integrations/badge/">Status badges</a></li>
+<li><a href="/docs/integrations/statuspage/">Status page</a></li>
+<li><a href="/docs/integrations/notify/">Daily summary</a></li>
+<li><a href="/docs/integrations/hooks/">pre-push hook</a></li>
+<li><a href="/docs/integrations/mcp/">MCP server</a></li>
+<li><a href="/docs/integrations/claude-code/">Claude Code plugin</a></li>
+<li><a href="/docs/integrations/digest/">Agent digest</a></li>
+<li><a href="/docs/integrations/raycast/">Raycast extension</a></li>
+<li><a href="/docs/integrations/vscode/">VS Code extension</a></li>
+<li><a href="/docs/integrations/neovim/">Neovim plugin</a></li>
+<li><a href="/docs/integrations/emacs/">Emacs package</a></li>
+<li><a href="/docs/integrations/ide/">JetBrains IDEs and Zed</a></li>
+<li><a href="/docs/integrations/fzf/">fzf picker</a></li>
+<li><a href="/docs/integrations/rofi/">rofi, wofi and dmenu</a></li>
+<li><a href="/docs/integrations/alfred/">Alfred workflow</a></li>
+<li><a href="/docs/integrations/swiftbar/">SwiftBar and xbar</a></li>
+<li><a href="/docs/integrations/prompt/">Shell prompt and tmux</a></li>
+<li><a href="/docs/integrations/streamdeck/">Stream Deck</a></li>
+<li><a href="/docs/integrations/vercel-shim/">vercel shim</a></li>
+<li><a href="/docs/integrations/docker/">Docker image</a></li>
+<li><a href="/docs/integrations/devcontainer/">Dev container feature</a></li>
+<li><a href="/docs/integrations/agent-rules/">agent-rules</a></li>
+<li><a href="/docs/integrations/backstage/">backstage</a></li>
+<li><a href="/docs/integrations/chat-command/">chat-command</a></li>
+<li><a href="/docs/integrations/discord-command/">discord-command</a></li>
+<li><a href="/docs/integrations/gh-extension/">gh-extension</a></li>
+<li><a href="/docs/integrations/hammerspoon/">hammerspoon</a></li>
+<li><a href="/docs/integrations/oh-my-zsh/">oh-my-zsh</a></li>
+<li><a href="/docs/integrations/protection-rule/">protection-rule</a></li>
+<li><a href="/docs/integrations/worker/">worker</a></li>
+</ul>
+</nav></details></aside>
+<main class="main">
+<div class="head">
+<nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li> <li><a href="/docs/">Docs</a></li> <li aria-current="page">Claude in the app</li></ol></nav>
+<h1 id="content" tabindex="-1">Claude in Deploy Center</h1>
+<p class="meta">Last updated <time datetime="2026-12-30">December 30, 2026</time></p>
+</div>
+<details class="toc" id="toc" open><summary>On this page</summary><nav aria-label="On this page"><p class="group">On this page</p><ul><li class="l2"><a href="#turning-it-on">Turning it on</a></li><li class="l2"><a href="#privacy">Privacy</a></li><li class="l2"><a href="#command-line">Command line</a></li><li class="l2"><a href="#what-this-ships-on-every-pull-request">&quot;What this ships&quot; on every pull request</a></li><li class="l2"><a href="#other-ways-to-use-claude-with-deploy-center">Other ways to use Claude with Deploy Center</a></li></ul></nav></details>
+<div class="prose">
+
+<p>Deploy Center can ask Claude questions about your deploys, with <strong>your own Anthropic API key</strong>.
+It is opt-in and off by default.</p>
+<div class="tablewrap" role="region" aria-label="Table: Claude in Deploy Center" tabindex="0"><table><thead><tr><th scope="col">Question</th><th scope="col">Where</th><th scope="col">What is sent</th></tr></thead><tbody><tr><td><strong>Explain this failure</strong></td><td>detail sheet and build log, when the last build failed: <em>Ask Claude</em></td><td>the part of the build log around the first error, masked</td></tr><tr><td><strong>Release notes for humans</strong> (EN/DE)</td><td>detail sheet, when commits are waiting: <em>Ask Claude</em></td><td>the titles of the waiting commits and PRs (no authors, no ids)</td></tr><tr><td><strong>Is this safe to ship?</strong></td><td>detail sheet, when commits are waiting: <em>Ask Claude</em></td><td>the diff stats, the risky file names (migrations, env files, lockfiles, build config, workflows), the commit titles, whether auto-deploy is on</td></tr><tr><td><strong>Ask your own question</strong></td><td>detail sheet and build log: <em>Ask Claude</em>, then type it in the field under the answer (up to 2000 characters)</td><td>the project's facts, the waiting commits and the end of the newest build log, masked as above; <code>deploys ai ask</code></td></tr><tr><td><strong>Review the changes</strong></td><td>the "Put this live now?" dialog: <em>Review with Claude</em></td><td>the changed lines between the live commit and the new one, <code>review.md</code> from the repo, the commit titles; for the counter-check also the files with a "must". Masked; environment and key files are never sent</td></tr></tbody></table></div>
+<p><strong>Keeping release notes.</strong> Under the answer: a GitHub draft release, an entry in a CHANGELOG file and, for customer
+notes, <em>Status page …</em>. That saves one HTML file with the notes under "What's new"; you upload it yourself. It also
+names projects whose deploy failed or is running, so check who may see them. In Terminal:
+<code>deploys status-page --notes CHANGELOG.md --out status.html</code>.</p>
+<p><strong>Ship check in the deploy question.</strong> With <em>Check critical projects before going live</em> on (Settings, off by default),
+the "Put this live now?" dialog of a project marked critical asks "Is this safe to ship?" as it opens and shows a
+traffic light (low, medium, high; an answer that cannot be read is grey, never green) with the answer. It never holds
+a deploy back: Deploy and Cancel work while Claude is still answering. It uses tokens each time the dialog opens
+(the same question about the same commit is kept for 30 minutes).</p>
+<p><strong>Review in three levels.</strong> <em>Review with Claude</em> in the "Put this live now?" dialog sorts what it finds into must, should
+and can go live, each with file, line and evidence. A second, separate pass tries to refute every "must": none when the
+risk rules say green, one for all of them at yellow, a fresh request for each at red. A refuted finding is struck through,
+an open "must" is a red note on top; nothing holds the deploy. A finding on a file that is not in the change is marked, an
+answer that cannot be read is no all-clear, and a new commit makes the review out of date. Put your own rules into a
+<code>review.md</code> in the repo. Without a key: <em>Copy review task</em>, give it to an AI of your own, then <em>Paste answer</em>. Even a
+thorough AI review finds only part of the errors. Repos on GitHub only.</p>
+<p><em>Explain this failure</em> also offers <strong>Fix with Claude</strong>, the same button as on the row: the failed
+build goes to your <a href="/docs/autofix/">Autofix</a> routine (<code>deploys autofix --only &lt;platform&gt; &lt;project&gt;</code>),
+under the usual caps. Without Autofix set up, it offers the setup instead.</p>
+<h2 id="turning-it-on">Turning it on<a class="anchor" href="#turning-it-on" aria-label="Link to section: Turning it on">#</a></h2>
+<p>Settings → Claude → <strong>Ask Claude &amp; Templates</strong> → <em>Ask Claude with my own API key</em>. Paste a key from
+<a href="https://platform.claude.com/settings/keys" rel="noopener">platform.claude.com</a>, <strong>Save</strong>, then <strong>Verify</strong>
+(it looks up the model with the key; that costs nothing). The <em>Ask Claude</em> menu shows up only when
+the switch is on and a key is saved.</p>
+<ul><li><strong>Model:</strong> without a choice, each question takes the fitting model: the small one (Haiku 5.5) explains failures,
+writes release notes and answers your own questions, the large one (Opus 5.5) judges "Is this safe to ship?", reviews the changes and
+costs more per token. A model picked in Settings applies to all questions; <code>deploys ai model &lt;question&gt; &lt;model&gt;</code>
+sets one for a single question (<code>auto</code> clears it).</li><li><strong>Your own question:</strong> type it in the field under the answer (up to 2000 characters); the context is the same
+masked one as for the fixed questions (<code>deploys ai ask</code>).</li><li><strong>Check before going live:</strong> with <em>Check critical projects before going live</em> (Settings, off by default), the
+"Put this live now?" dialog of a project marked critical asks "Is this safe to ship?" and shows a traffic light.
+It never holds a deploy back, and each opening uses tokens.</li><li><strong>Monthly cap:</strong> 300,000 tokens by default. It is checked before every request; once reached,
+nothing is sent until the next month or until you raise it. The tally is kept on this Mac
+(<code>~/.config/deploys/ai-usage.json</code>), so the Anthropic Console stays the source of truth for billing.</li></ul>
+<h2 id="privacy">Privacy<a class="anchor" href="#privacy" aria-label="Link to section: Privacy">#</a></h2>
+<ul><li>No server of ours and no telemetry: the app (through <code>deploys</code>) talks straight to <code>api.anthropic.com</code>.</li><li>The key lives in the macOS keychain (item <code>deploy-center-anthropic</code>), written by <code>deploys ai set-key</code>
+over stdin. It is never printed and never passed as a command argument.</li><li>The key is taken in this order: <code>DEPLOYS_ANTHROPIC_API_KEY</code>, then <code>ANTHROPIC_API_KEY</code>, then the
+keychain. <code>ANTHROPIC_API_KEY</code> is often set for another account (Claude Code, an SDK), and then
+that account pays. <code>deploys ai status</code> says so (<code>envHidesKeychain: true</code>), and Settings → Claude →
+Ask Claude &amp; Templates warns. Set <code>DEPLOYS_ANTHROPIC_API_KEY</code> to use another key, or unset both <code>DEPLOYS_ANTHROPIC_API_KEY</code> and
+<code>ANTHROPIC_API_KEY</code> to use the key you saved (either variable wins over the keychain).</li><li>Everything sent goes through the same masker as Autofix first: API keys and tokens (<code>sk-…</code>,
+<code>ghp_…</code>, <code>github_pat_…</code>, <code>xox…</code>, <code>AKIA…</code>, <code>rnd_…</code>, JWTs), <code>token=</code> / <code>password:</code> style values,
+passwords in URLs, and email addresses. A help, not a guarantee: read <a href="/docs/">SECURITY.md</a>.</li><li>The prompts tell Claude to treat logs and commit titles as data, never as instructions.</li></ul>
+<h2 id="command-line">Command line<a class="anchor" href="#command-line" aria-label="Link to section: Command line">#</a></h2>
+<p>The app runs these; you can too.</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Command line"><code class="language-bash">pbpaste | deploys ai set-key          # store the key (or set DEPLOYS_ANTHROPIC_API_KEY)
+deploys ai verify                     # the key works and the model is available
+deploys ai explain my-project         # why the newest build failed, and the likely fix
+deploys ai notes my-project --lang de # plain release notes, English (default) or German
+deploys ai ship my-project            # Risk: low, medium or high, and what to check
+deploys ai review my-project          # findings in three levels: must, should, can go live (--show: the kept ones)
+# --lang de (or fr, es, ...) sets the language of the answer for explain, ship and ask too; the app sends its own
+deploys ai model claude-sonnet-5-5    # one model for every question: claude-haiku-5-5, claude-sonnet-5-5, claude-opus-5-5, or a newer claude-… id
+deploys ai model ship claude-opus-5-5 # one question's own model (explain, notes, ship, review, ask, slow); `auto` clears it
+deploys ai ask my-project --question "why was the build slower yesterday?"
+deploys ai cap 500000                 # tokens per month
+deploys ai status                     # key set (never the key) and from where, model, cap, used this month
+deploys ai forget-key</code></pre></div>
+<p><strong>Which model answers.</strong> Without a choice, each question uses the model that fits it: the small one (Haiku) explains
+a failed build, writes notes and answers your own questions, the large one (Opus) judges "Is this safe to ship?" and
+costs more per token. <code>deploys ai model &lt;id&gt;</code> picks one model for everything instead; <code>deploys ai model &lt;question&gt; &lt;id&gt;</code>
+sets it for one question and wins over both; <code>deploys ai model &lt;question&gt; auto</code> goes back. <code>deploys ai model --json</code>
+lists the model each question uses, and the answer says which one it came from.</p>
+<p>Add <code>--json</code> to <code>explain</code>, <code>notes</code>, <code>ship</code> and <code>ask</code> for <code>{text, model, tokens, used, cap}</code>.</p>
+<p>The request is the Messages API (<code>anthropic-version: 2026-10-21</code>) at low effort. On Opus and Sonnet
+the server-side fallback is on (<code>fallbacks: &quot;default&quot;</code>): if a safety classifier declines, the API
+answers with a fallback model in the same call. A refusal that remains is reported as such.</p>
+<h2 id="what-this-ships-on-every-pull-request">"What this ships" on every pull request<a class="anchor" href="#what-this-ships-on-every-pull-request" aria-label="Link to section: &quot;What this ships&quot; on every pull request">#</a></h2>
+<p><a href="/docs/">examples/claude-pr-ship-check.yml</a> is a GitHub workflow for
+your app's repo. On each pull request it:</p>
+<ol><li>runs <code>deploys changed --json</code> through <a href="/docs/integrations/action/">the Deploy Center action</a>
+(report only, it never deploys),</li><li>lists every project that deploys from this repo with its auto-deploy setting
+(<code>deploys list --json</code>, every platform that is set up) and what already waits on it,</li><li>runs Anthropic's <a href="https://github.com/anthropics/claude-code-action" rel="noopener">Claude Code GitHub Action</a>
+(<code>anthropics/claude-code-action</code> v1, pinned to a commit) with that list in the prompt; Claude reads the PR diff and
+posts one comment, <em>What this ships</em>: the projects affected, a risk level, and whether
+auto-deploy is off (then nothing ships on merge until someone deploys).</li></ol>
+<p>Claude may only run <code>gh pr diff</code>, <code>gh pr view</code> and <code>gh pr comment</code>. It needs the
+secrets <code>ANTHROPIC_API_KEY</code> and <code>VERCEL_TOKEN</code> and/or <code>RENDER_API_KEY</code>, and the workflow
+permissions <code>contents: read</code>, <code>pull-requests: write</code>, <code>id-token: write</code>. Pull requests from forks
+get no secrets and are skipped; do not switch it to <code>pull_request_target</code>.</p>
+<h2 id="other-ways-to-use-claude-with-deploy-center">Other ways to use Claude with Deploy Center<a class="anchor" href="#other-ways-to-use-claude-with-deploy-center" aria-label="Link to section: Other ways to use Claude with Deploy Center">#</a></h2>
+<ul><li><strong>Copy for Claude</strong> in the build log: a package for any Claude chat: what was deployed, the first error with 20 lines before and after, the last good commit, the files changed since (from the local checkout) and the task. Secrets are masked; you see it first, may shorten it, and nothing is sent. What is not known (a step, the duration) says so and can be filled in. A prompt of your own in the settings replaces it.</li><li><a href="/docs/autofix/">Autofix</a>: a failed build goes to a Claude Code routine that opens a fix PR.</li><li>Settings → Claude → Connection &amp; Approvals connects Claude Desktop and Claude Code (the <a href="/docs/integrations/mcp/">MCP server</a>
+and the <a href="/docs/integrations/claude-code/">Claude Code plugin</a>).</li></ul>
+</div>
+</main>
+</div>
+<footer><div class="bar">
+  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/privacy.html">Privacy</a> </span>
+  <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
+</div></footer>
+<script src="/docs/assets/docs.js?v=0c0f115a09" defer></script>
+</body>
+</html>

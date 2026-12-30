@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wBdtWdXsHnAU2DdByySW4LlXFAScrBvmBgkXtydwJdg='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to move a project from one host to another</title>
+<meta name="description" content="Move a project from Vercel to Netlify or another host: compare the cost, copy environment variables, deploy, switch DNS, and keep the old one as the way back.">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/guides/move-a-project-to-another-host/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/guides/move-a-project-to-another-host/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/anleitungen/projekt-zu-einem-anderen-host-umziehen/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/guides/move-a-project-to-another-host/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:locale" content="en_US">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta property="article:modified_time" content="2026-12-30">
+<meta property="article:published_time" content="2026-12-29">
+<meta property="og:title" content="How to move a project from one host to another">
+<meta property="og:description" content="Move a project from Vercel to Netlify or another host: compare the cost, copy environment variables, deploy, switch DNS, and keep the old one as the way back.">
+<meta property="og:url" content="https://deploycenter.app/guides/move-a-project-to-another-host/">
+<meta property="og:image" content="https://deploycenter.app/img/og-guides.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center guides: stop builds nobody asked for. Vercel, Render, Netlify, Cloudflare and more.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to move a project from one host to another">
+<meta name="twitter:description" content="Move a project from Vercel to Netlify or another host: compare the cost, copy environment variables, deploy, switch DNS, and keep the old one as the way back.">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-guides.png">
+<meta name="twitter:image:alt" content="Deploy Center guides: stop builds nobody asked for. Vercel, Render, Netlify, Cloudflare and more.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/img/icon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="alternate" type="text/markdown" href="/guides/render-auto-deploy-off/index.md">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.xml">
+<link rel="alternate" type="text/markdown" href="/guides/move-a-project-to-another-host/index.md">
+<link rel="manifest" href="/site.webmanifest">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/site.css">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to move a project from one host to another",
+  "description": "Move a project from Vercel to Netlify or another host: compare the cost, copy environment variables, deploy, switch DNS, and keep the old one as the way back.",
+  "url": "https://deploycenter.app/guides/move-a-project-to-another-host/",
+  "mainEntityOfPage": "https://deploycenter.app/guides/move-a-project-to-another-host/",
+  "datePublished": "2026-12-29",
+  "dateModified": "2026-12-30",
+  "inLanguage": "en",
+  "image": "https://deploycenter.app/img/og-guides.png",
+  "author": {
+   "@type": "Person",
+   "name": "Patrick Schmetzer",
+   "url": "https://github.com/Pschmetzer/deploy-center-app"
+  },
+  "publisher": {
+   "@type": "Organization",
+   "name": "Deploy Center",
+   "url": "https://deploycenter.app/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://deploycenter.app/img/icon-512.png"
+   }
+  },
+  "about": {
+   "@type": "SoftwareApplication",
+   "name": "Deploy Center",
+   "url": "https://deploycenter.app/"
+  },
+  "isPartOf": {
+   "@type": "CollectionPage",
+   "name": "Deploy Center: Guides",
+   "url": "https://deploycenter.app/guides/"
+  },
+  "speakable": {
+   "@type": "SpeakableSpecification",
+   "cssSelector": [
+    "h1",
+    ".answer"
+   ]
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Does Deploy Center move the project by itself?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No. Creating the project, connecting the repository and changing DNS stay with you. Nothing is built or changed without your command."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Which hosts can I copy variables from?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "env pull reads Vercel and Render. env set and env diff also work with Netlify and Coolify."
+    }
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "https://deploycenter.app/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Guides",
+    "item": "https://deploycenter.app/guides/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Move a project to another host",
+    "item": "https://deploycenter.app/guides/move-a-project-to-another-host/"
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to move a project from one host to another",
+  "description": "Move a project from Vercel to Netlify or another host: compare the cost, copy environment variables, deploy, switch DNS, and keep the old one as the way back.",
+  "step": [
+   {
+    "@type": "HowToStep",
+    "position": 1,
+    "name": "Compare the price first",
+    "url": "https://deploycenter.app/guides/move-a-project-to-another-host/#1-compare-the-price-first"
+   },
+   {
+    "@type": "HowToStep",
+    "position": 2,
+    "name": "Set up the new host",
+    "url": "https://deploycenter.app/guides/move-a-project-to-another-host/#2-set-up-the-new-host"
+   },
+   {
+    "@type": "HowToStep",
+    "position": 3,
+    "name": "Copy the environment variables",
+    "url": "https://deploycenter.app/guides/move-a-project-to-another-host/#3-copy-the-environment-variables"
+   },
+   {
+    "@type": "HowToStep",
+    "position": 4,
+    "name": "Deploy and check, before the domain moves",
+    "url": "https://deploycenter.app/guides/move-a-project-to-another-host/#4-deploy-and-check-before-the-domain-moves"
+   },
+   {
+    "@type": "HowToStep",
+    "position": 5,
+    "name": "Switch the domain",
+    "url": "https://deploycenter.app/guides/move-a-project-to-another-host/#5-switch-the-domain"
+   },
+   {
+    "@type": "HowToStep",
+    "position": 6,
+    "name": "Retire the old project",
+    "url": "https://deploycenter.app/guides/move-a-project-to-another-host/#6-retire-the-old-project"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top" aria-label="Main"><div class="wrap">
+  <a class="brand" href="/"><img src="/img/icon-64.png" width="24" height="24" alt=""><span>Deploy Center</span></a>
+  <div class="links"><a href="/docs/getting-started/">Docs</a><a href="/guides/">Guides</a><a href="/vercel-build-cost-calculator/">Calculator</a><a class="opt" href="https://github.com/Pschmetzer/deploy-center-app">GitHub</a><a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Download</a></div>
+</div></nav>
+
+<main id="main" class="wrap narrow"><article>
+<p class="crumbs"><a href="/">Home</a> › <a href="/guides/">Guides</a></p>
+<h1>How to move a project from one host to another</h1>
+<p class="answer">Set up the project on the new host next to the old one, copy the environment variables, deploy and check it on the new host's own address, and only then change DNS. The old project stays as it is until you are sure, so the way back is changing DNS again. The example moves shop from Vercel to Netlify.</p>
+<p class="meta">Last updated <time datetime="2026-12-30">30 December 2026</time> · by Patrick Schmetzer, author of Deploy Center</p>
+<p class="langnote"><a href="/de/anleitungen/projekt-zu-einem-anderen-host-umziehen/" hreflang="de" lang="de">Deutsche Fassung</a></p>
+
+<p>Deploy Center does not create projects, connect repositories or edit DNS: you do those in the dashboards. It helps with the rest. When both hosts have a project called <code>shop</code>, write <code>vercel:shop</code> and <code>netlify:shop</code>.</p>
+
+<h2 id="1-compare-the-price-first">1. Compare the price first</h2>
+<pre tabindex="0" role="region" aria-label="Code example: Compare the price first"><code class="language-bash">deploys move-cost --minutes 300 --gb 40 --current-min 0.01 --current-gb 0.15 --target-min 0.007 --target-gb 0.2</code></pre>
+<p>It only calculates. Put in your own minutes, traffic and prices; the numbers above are made up. It exits with 1 when the new host costs more.</p>
+
+<h2 id="2-set-up-the-new-host">2. Set up the new host</h2>
+<p>Create the project at the new host and connect the repository there. Then:</p>
+<pre tabindex="0" role="region" aria-label="Code example: Set up the new host"><code class="language-bash">deploys providers enable netlify
+pbpaste | deploys netlify set-key
+deploys netlify list
+deploys netlify autodeploy-off shop</code></pre>
+<p>The last line stops pushes from building once you have added the <code>ignore</code> line it prints to <code>netlify.toml</code> and run it again. See <a href="/docs/netlify/">Netlify</a>.</p>
+
+<h2 id="3-copy-the-environment-variables">3. Copy the environment variables</h2>
+<pre tabindex="0" role="region" aria-label="Code example: Copy the environment variables"><code class="language-bash">deploys env pull vercel:shop --target production
+deploys env netlify:shop diff .env.shop.production
+deploys env netlify:shop set DATABASE_URL
+deploys env netlify:shop list</code></pre>
+<p><code>pull</code> writes a file only you can read and works for Vercel and Render. <code>diff</code> names what the new host lacks. <code>set</code> asks for the value without showing it. Values a host keeps secret cannot be read back: take them from where you made them. Delete the file afterwards with <code>rm .env.shop.production</code>.</p>
+
+<h2 id="4-deploy-and-check-before-the-domain-moves">4. Deploy and check, before the domain moves</h2>
+<pre tabindex="0" role="region" aria-label="Code example: Deploy and check, before the domain moves"><code class="language-bash">deploys deploy netlify:shop --dry-run
+deploys deploy netlify:shop
+deploys watch netlify:shop
+deploys verify netlify:shop --url https://shop-example.netlify.app --no-rollback</code></pre>
+<p>The second line starts a real build and asks first. <code>verify</code> asks the address you give it.</p>
+
+<h2 id="5-switch-the-domain">5. Switch the domain</h2>
+<pre tabindex="0" role="region" aria-label="Code example: Switch the domain"><code class="language-bash">deploys dns-watch shop.example.com --save
+deploys domains netlify:shop
+deploys dns-check netlify:shop
+deploys dns-watch shop.example.com</code></pre>
+<p>Save the records first. Add the domain to the new project, then set the records <code>domains</code> shows at your DNS provider. <code>dns-check</code> says <code>elsewhere</code> while a name still points at another host. A low TTL a day ahead makes both directions quicker.</p>
+<div class="note"><p><b>Trade-offs.</b> For some minutes visitors can reach either host, so both must work with the same database. A schema change between the two deploys breaks that.</p></div>
+
+<h2 id="6-retire-the-old-project">6. Retire the old project</h2>
+<pre tabindex="0" role="region" aria-label="Code example: Retire the old project"><code class="language-bash">deploys vercel autodeploy-off shop
+deploys retire shop</code></pre>
+<p>The first stops pushes from building on the old host. The second is a checklist (domain, database, crons, keys, hosting, repository); it changes nothing.</p>
+
+<h2 id="undo">The way back</h2>
+<p>Set the DNS records back to what <code>dns-watch</code> saved. The old project and its last deploy are still there. Keep it until a few normal days have passed.</p>
+
+<h2 id="faq">Questions</h2>
+  <details><summary>Does Deploy Center move the project by itself?</summary><p>No. Creating the project, connecting the repository and changing DNS stay with you. Nothing is built or changed without your command.</p></details>
+  <details><summary>Which hosts can I copy variables from?</summary><p><code>env pull</code> reads Vercel and Render. <code>env set</code> and <code>env diff</code> also work with Netlify and Coolify.</p></details>
+
+<div class="ctabox">
+  <h2>Do it for every project in one click.</h2>
+  <p>Deploy Center is a free, open-source Mac app. It turns off auto-deploy on Vercel, Render, Netlify, Cloudflare Pages and more, shows the commits and PRs waiting to go live, and deploys what changed when you decide.</p>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Download Deploy Center for Mac</a>
+    <a class="btn" href="https://github.com/Pschmetzer/deploy-center-app">View source</a>
+  </div>
+  <p class="cli">Linux, WSL or CI? <a href="/docs/install-cli/">Install the CLI</a></p>
+</div>
+
+<p class="reference"><b>Reference:</b> <a href="/docs/hosts/">Hosts and what they can do</a></p>
+
+<div class="related"><h2>Related</h2><ul>
+  <li><a href="/guides/ignored-build-step-or-auto-deploy-off/">Ignored Build Step or auto-deploy off: which one fits?</a></li>
+  <li><a href="/guides/netlify-stop-builds/">How to stop Netlify building on every push</a></li>
+  <li><a href="/guides/roll-back-vercel-render-deployment/">How to roll back a bad deploy on Vercel or Render</a></li>
+</ul></div>
+</article></main>
+
+<footer class="site"><div class="wrap">
+  <div class="cols">
+    <div><h2>Guides</h2><ul>
+      <li><a href="/guides/disable-vercel-auto-deploy/">Disable Vercel auto-deploy</a></li>
+      <li><a href="/guides/stop-vercel-building-every-push/">Stop Vercel building every push</a></li>
+      <li><a href="/guides/vercel-ignored-build-step/">Vercel Ignored Build Step</a></li>
+      <li><a href="/guides/render-auto-deploy-off/">Turn off Render auto-deploy</a></li>
+      <li><a href="/guides/netlify-stop-builds/">Stop Netlify builds</a></li>
+      <li><a href="/guides/save-build-minutes/">Save build minutes</a></li>
+      <li><a href="/guides/deploy-to-vercel-from-github-actions/">Deploy to Vercel from GitHub Actions</a></li>
+      <li><a href="/guides/ignored-build-step-or-auto-deploy-off/">Ignored Build Step or auto-deploy off</a></li>
+      <li><a href="/guides/cloudflare-pages-stop-builds/">Stop Cloudflare Pages builds</a></li>
+      <li><a href="/guides/aws-amplify-disable-auto-build/">Disable AWS Amplify auto-build</a></li>
+      <li><a href="/guides/digitalocean-app-platform-deploy-on-push/">Stop DigitalOcean App Platform builds</a></li>
+      <li><a href="/guides/coolify-auto-deploy-off/">Coolify: Auto Deploy off</a></li>
+      <li><a href="/guides/roll-back-vercel-render-deployment/">Roll back a Vercel or Render deploy</a></li>
+      <li><a href="/guides/reduce-vercel-costs/">Reduce Vercel costs</a></li>
+      <li><a href="/guides/auto-fix-failed-vercel-builds-with-claude/">Auto-fix failed builds with Claude</a></li>
+      <li><a href="/guides/deploy-hooks/">Deploy hooks for any host</a></li>
+      <li><a href="/claude-code/">Deploy Center + Claude Code</a></li>
+      <li><a href="/vercel-build-cost-calculator/">Build cost calculator</a></li>
+      <li><a href="/blog/ai-coding-agents-build-bill/">AI coding agents and your build bill</a></li>
+      <li><a href="/guides/">All guides</a></li>
+    </ul></div>
+    <div><h2>Deploy Center</h2><ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/blog/">Blog</a></li>
+      <li><a href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Download for Mac</a></li>
+      <li><a href="https://github.com/Pschmetzer/deploy-center-app">GitHub</a></li>
+      <li><a href="/docs/changelog/">Changelog</a></li>
+      <li><a href="/llms.txt">llms.txt</a></li>
+    </ul></div>
+    <div><h2>Legal</h2><ul>
+      <li><a href="/impressum.html">Impressum</a></li>
+      <li><a href="/privacy.html">Privacy</a></li>
+    </ul></div>
+  </div>
+  <p class="fine">Deploy Center · free and open source (MIT) · not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Koyeb, Northflank, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</p>
+</div></footer>
+<script src="/js/site.js" defer></script>
+</body>
+</html>

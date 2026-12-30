@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YJrc1vPmfvT9VNg2a2pwLmfM4jtl/dF7Vg+tgK970bs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search and saved searches · Deploy Center docs</title>
+<meta name="description" content="Search operators such as is:failed and host:render, saved searches, repo groups, merged fixes and copying the list of waiting projects.">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/docs/search/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/docs/search/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/docs/search/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/docs/search/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:title" content="Search and saved searches">
+<meta property="og:description" content="Search operators such as is:failed and host:render, saved searches, repo groups, merged fixes and copying the list of waiting projects.">
+<meta property="og:url" content="https://deploycenter.app/docs/search/">
+<meta property="og:image" content="https://deploycenter.app/img/og-docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center docs: the app, the CLI and every host.">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-11-18">
+<meta property="article:modified_time" content="2026-12-26">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Search and saved searches">
+<meta name="twitter:description" content="Search operators such as is:failed and host:render, saved searches, repo groups, merged fixes and copying the list of waiting projects.">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-docs.png">
+<meta name="twitter:image:alt" content="Deploy Center docs: the app, the CLI and every host.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.xml">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Search and saved searches", "name": "Search and saved searches", "description": "Search operators such as is:failed and host:render, saved searches, repo groups, merged fixes and copying the list of waiting projects.", "url": "https://deploycenter.app/docs/search/", "mainEntityOfPage": "https://deploycenter.app/docs/search/", "inLanguage": "en", "datePublished": "2026-11-18", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://deploycenter.app/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://deploycenter.app/docs/"}, {"@type": "ListItem", "position": 3, "name": "Search and saved searches", "item": "https://deploycenter.app/docs/search/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="/"><img src="/img/icon-64.png" alt="" width="26" height="26">Deploy Center</a>
+  <a class="section" href="/docs/">Docs</a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Search the docs</label>
+    <input id="q" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-controls="results">
+    <div class="sr" id="rstatus" role="status" aria-live="polite"></div>
+    <kbd>/</kbd>
+    <ul id="results" hidden></ul>
+  </div>
+  <a class="nav" href="/guides/">Guides</a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <button class="theme" type="button" aria-label="Switch to light mode" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Download</a>
+</div></header>
+<div class="layout">
+<aside class="side"><details id="sidenav" open><summary>Docs menu</summary>
+<nav aria-label="Docs">
+<p class="group"><a href="/docs/">Docs home</a></p>
+<p class="group">Start</p><ul>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/howto/">How to, by task</a></li>
+<li><a href="/docs/safe-start/">Try it safely</a></li>
+<li><a href="/docs/first-start/">First start</a></li>
+<li><a href="/docs/install-cli/">Install the CLI</a></li>
+<li><a href="/docs/cli/">CLI reference</a></li>
+<li><a href="/docs/cheat-sheet/">Cheat sheet</a></li>
+<li><a href="/docs/migrating/">Moving from auto-deploy</a></li>
+</ul>
+<p class="group">Using it</p><ul>
+<li><a href="/docs/deploy-from-app/">Deploying from the app</a></li>
+<li><a href="/docs/journal/">The deploy journal</a></li>
+<li><a href="/docs/search/" aria-current="page">Search and saved searches</a></li>
+<li><a href="/docs/auto-deploy/">Auto-deploy off and on</a></li>
+<li><a href="/docs/autofix/">Autofix</a></li>
+<li><a href="/docs/state/">Project memory</a></li>
+<li><a href="/docs/worklog/">Worklog of a pull request</a></li>
+<li><a href="/docs/tasks/">Tasks</a></li>
+<li><a href="/docs/daily-ideas/">Daily ideas</a></li>
+<li><a href="/docs/scan/">Bug scan and security check</a></li>
+<li><a href="/docs/ads/">Ads</a></li>
+<li><a href="/docs/live-errors/">Live errors</a></li>
+<li><a href="/docs/iphone/">The iPhone app</a></li>
+<li><a href="/docs/remote/">Control the Mac from the iPhone</a></li>
+<li><a href="/docs/widgets-ios/">Widgets and iPhone app</a></li>
+<li><a href="/docs/safe-deploy/">Safe deploys</a></li>
+<li><a href="/docs/guard/">Auto-deploy guard</a></li>
+<li><a href="/docs/test-logins/">Test logins</a></li>
+<li><a href="/docs/perf/">Performance guard</a></li>
+<li><a href="/docs/video-editor/">Video editor</a></li>
+<li><a href="/docs/local-sessions/">Local session counter</a></li>
+<li><a href="/docs/claude-watch/">Watching Claude Code sessions</a></li>
+<li><a href="/docs/watchdog/">Watchdog</a></li>
+<li><a href="/docs/prs/">Pull request upkeep</a></li>
+<li><a href="/docs/extras/">Extra commands</a></li>
+<li><a href="/docs/repos/">Repo upkeep</a></li>
+<li><a href="/docs/savings/">Savings: simulate and ledger</a></li>
+<li><a href="/docs/team/">Team mode</a></li>
+<li><a href="/docs/change-management/">Change management</a></li>
+<li><a href="/docs/keys/">Keys and tokens</a></li>
+<li><a href="/docs/enterprise/">Deploy Center in a company</a></li>
+<li><a href="/docs/policy/">Policy: why a deploy goes ahead</a></li>
+<li><a href="/docs/claude/">Claude in the app</a></li>
+<li><a href="/docs/chat/">Chat in the app</a></li>
+<li><a href="/docs/claude-code/">Claude Code</a></li>
+<li><a href="/docs/agent-rules/">Rules for coding agents</a></li>
+<li><a href="/docs/gitlab/">GitLab as a source</a></li>
+<li><a href="/docs/ci/">Deploy from CI</a></li>
+<li><a href="/docs/new-mac/">Set up a new Mac</a></li>
+<li><a href="/docs/uninstall/">Uninstall</a></li>
+<li><a href="/docs/upgrading/">Upgrading</a></li>
+<li><a href="/docs/recipes/">Recipes</a></li>
+<li><a href="/docs/answers/">Answers for forums</a></li>
+<li><a href="/docs/missing-guides/">Guides that are missing</a></li>
+</ul>
+<p class="group">Hosts</p><ul>
+<li><a href="/docs/deploy-hooks/">Deploy hooks (any host)</a></li>
+<li><a href="/docs/vercel/">Vercel</a></li>
+<li><a href="/docs/render/">Render</a></li>
+<li><a href="/docs/netlify/">Netlify</a></li>
+<li><a href="/docs/cloudflare-pages/">Cloudflare Pages</a></li>
+<li><a href="/docs/argo-cd/">Argo CD</a></li>
+<li><a href="/docs/cloudflare-workers/">Cloudflare Workers</a></li>
+<li><a href="/docs/aws-amplify/">AWS Amplify</a></li>
+<li><a href="/docs/digitalocean/">DigitalOcean App Platform</a></li>
+<li><a href="/docs/coolify/">Coolify</a></li>
+<li><a href="/docs/hosts/">Hosts and what they can do</a></li>
+<li><a href="/docs/fly-io/">Fly.io</a></li>
+<li><a href="/docs/railway/">Railway</a></li>
+<li><a href="/docs/heroku/">Heroku</a></li>
+<li><a href="/docs/firebase-hosting/">Firebase Hosting</a></li>
+<li><a href="/docs/github-pages/">GitHub Pages</a></li>
+<li><a href="/docs/koyeb/">Koyeb</a></li>
+<li><a href="/docs/azureswa/">Azure Static Web Apps</a></li>
+<li><a href="/docs/cloudrun/">Cloud Run</a></li>
+<li><a href="/docs/northflank/">Northflank</a></li>
+<li><a href="/docs/google-cloud-build/">Google Cloud Build</a></li>
+<li><a href="/docs/sevalla/">Sevalla</a></li>
+<li><a href="/docs/dokploy/">Dokploy</a></li>
+<li><a href="/docs/scalingo/">Scalingo</a></li>
+<li><a href="/docs/clevercloud/">Clever Cloud</a></li>
+<li><a href="/docs/platformsh/">Platform.sh</a></li>
+<li><a href="/docs/deno-deploy/">Deno Deploy</a></li>
+</ul>
+<p class="group">Reference</p><ul>
+<li><a href="/docs/command-versions/">Since which version</a></li>
+<li><a href="/docs/architecture/">Architecture in ten minutes</a></li>
+<li><a href="/docs/security-model/">Security model</a></li>
+<li><a href="/docs/iphone-data/">iPhone app: data and network</a></li>
+<li><a href="/docs/privacy-enterprise/">Data protection in a company</a></li>
+<li><a href="/docs/compliance/">Compliance (SOC 2, ISO 27001)</a></li>
+<li><a href="/docs/audit/">iPhone audit log</a></li>
+<li><a href="/docs/security-questionnaire/">Security questionnaire</a></li>
+<li><a href="/docs/mdm/">Managed iPhones (MDM)</a></li>
+<li><a href="/docs/settings/">Settings with examples</a></li>
+<li><a href="/docs/numbers/">Numbers explained</a></li>
+<li><a href="/docs/glossary/">Glossary</a></li>
+<li><a href="/docs/changelog/">Changelog</a></li>
+<li><a href="/docs/faq/">FAQ</a></li>
+<li><a href="/docs/troubleshooting/">Troubleshooting</a></li>
+<li><a href="/docs/providers/">Adding a host</a></li>
+<li><a href="/docs/git-hosts/">Adding a git host</a></li>
+<li><a href="/docs/verify/">Verify a release</a></li>
+</ul>
+<p class="group">Integrations</p><ul>
+<li><a href="/docs/integrations/">Overview</a></li>
+<li><a href="/docs/integrations/action/">GitHub Action</a></li>
+<li><a href="/docs/integrations/badge/">Status badges</a></li>
+<li><a href="/docs/integrations/statuspage/">Status page</a></li>
+<li><a href="/docs/integrations/notify/">Daily summary</a></li>
+<li><a href="/docs/integrations/hooks/">pre-push hook</a></li>
+<li><a href="/docs/integrations/mcp/">MCP server</a></li>
+<li><a href="/docs/integrations/claude-code/">Claude Code plugin</a></li>
+<li><a href="/docs/integrations/digest/">Agent digest</a></li>
+<li><a href="/docs/integrations/raycast/">Raycast extension</a></li>
+<li><a href="/docs/integrations/vscode/">VS Code extension</a></li>
+<li><a href="/docs/integrations/neovim/">Neovim plugin</a></li>
+<li><a href="/docs/integrations/emacs/">Emacs package</a></li>
+<li><a href="/docs/integrations/ide/">JetBrains IDEs and Zed</a></li>
+<li><a href="/docs/integrations/fzf/">fzf picker</a></li>
+<li><a href="/docs/integrations/rofi/">rofi, wofi and dmenu</a></li>
+<li><a href="/docs/integrations/alfred/">Alfred workflow</a></li>
+<li><a href="/docs/integrations/swiftbar/">SwiftBar and xbar</a></li>
+<li><a href="/docs/integrations/prompt/">Shell prompt and tmux</a></li>
+<li><a href="/docs/integrations/streamdeck/">Stream Deck</a></li>
+<li><a href="/docs/integrations/vercel-shim/">vercel shim</a></li>
+<li><a href="/docs/integrations/docker/">Docker image</a></li>
+<li><a href="/docs/integrations/devcontainer/">Dev container feature</a></li>
+<li><a href="/docs/integrations/agent-rules/">agent-rules</a></li>
+<li><a href="/docs/integrations/backstage/">backstage</a></li>
+<li><a href="/docs/integrations/chat-command/">chat-command</a></li>
+<li><a href="/docs/integrations/discord-command/">discord-command</a></li>
+<li><a href="/docs/integrations/gh-extension/">gh-extension</a></li>
+<li><a href="/docs/integrations/hammerspoon/">hammerspoon</a></li>
+<li><a href="/docs/integrations/oh-my-zsh/">oh-my-zsh</a></li>
+<li><a href="/docs/integrations/protection-rule/">protection-rule</a></li>
+<li><a href="/docs/integrations/worker/">worker</a></li>
+</ul>
+</nav></details></aside>
+<main class="main">
+<div class="head">
+<nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li> <li><a href="/docs/">Docs</a></li> <li aria-current="page">Search and saved searches</li></ol></nav>
+<h1 id="content" tabindex="-1">Search and saved searches</h1>
+<p class="meta">Last updated <time datetime="2026-12-26">December 26, 2026</time></p>
+</div>
+<details class="toc" id="toc" open><summary>On this page</summary><nav aria-label="On this page"><p class="group">On this page</p><ul><li class="l2"><a href="#operators">Operators</a></li><li class="l2"><a href="#saved-searches">Saved searches</a></li><li class="l2"><a href="#repo-groups">Repo groups</a></li><li class="l2"><a href="#in-the-command-palette">In the command palette</a></li><li class="l2"><a href="#searching-the-logs">Searching the logs</a></li><li class="l2"><a href="#merged-fixes">Merged fixes</a></li><li class="l2"><a href="#copy-the-list">Copy the list</a></li></ul></nav></details>
+<div class="prose">
+
+<p>The search field above the list filters projects as you type. It looks at names, repos, notes, branch and commit text. While you search, the field shows how many rows match ("3/41").</p>
+<p>A shorter walk-through with examples: <a href="https://deploycenter.app/guides/search-many-projects-with-operators/">Search many projects with operators</a>.</p>
+<h2 id="operators">Operators<a class="anchor" href="#operators" aria-label="Link to section: Operators">#</a></h2>
+<p>Put operators next to ordinary words. Everything that is not an operator is searched as text.</p>
+<div class="tablewrap" role="region" aria-label="Table: Operators" tabindex="0"><table><thead><tr><th scope="col">Operator</th><th scope="col">Shows</th></tr></thead><tbody><tr><td><code>is:failed</code></td><td>projects whose last build failed</td></tr><tr><td><code>is:waiting</code></td><td>projects with commits waiting to go live</td></tr><tr><td><code>is:running</code></td><td>projects building or deploying right now</td></tr><tr><td><code>is:stale</code></td><td>projects whose oldest waiting commit is older than the reminder's days in Settings (7 without one)</td></tr><tr><td><code>age:&gt;3d</code></td><td>the same with your own number of days</td></tr><tr><td><code>is:migration</code></td><td>waiting projects whose changes touch database migrations</td></tr><tr><td><code>is:pinned</code></td><td>pinned projects</td></tr><tr><td><code>is:auto</code></td><td>projects the host deploys on every push (auto-deploy on)</td></tr><tr><td><code>has:note</code></td><td>projects with a note of yours</td></tr><tr><td><code>color:red</code></td><td>projects you marked with that color</td></tr><tr><td><code>branch:dev</code></td><td>projects whose production branch contains the text</td></tr><tr><td><code>pr:42</code> (or <code>pr:#42</code>)</td><td>projects where pull request 42 waits, or that one of their deploys took live</td></tr><tr><td><code>host:render</code> (or <code>platform:render</code>)</td><td>only one host; the name is the CLI name of the platform, such as <code>vercel</code> or <code>render</code></td></tr><tr><td><code>repo:my-repo</code></td><td>projects of one repo</td></tr></tbody></table></div>
+<p>Examples (made-up names):</p>
+<div class="code"><pre tabindex="0" role="region" aria-label="Code example: Operators"><code class="language-text">is:failed host:render        failed Render services
+is:waiting repo:my-shop      what waits in one repo
+is:failed checkout           failed projects that mention "checkout"</code></pre></div>
+<p>An operator with an unknown host name is searched as plain text. A word in double quotes is never an operator: <code>&quot;is:failed&quot;</code> looks for that text, and <code>&quot;my app&quot;</code> is one phrase. A word that looks like a mistyped operator (<code>is:faild</code>) gets a "Did you mean is:failed?" button under the field. In demo mode, repo and branch names cannot be searched.</p>
+<p>In the iPhone app, <code>is:vulnerable</code> (German <code>ist:verwundbar</code>) shows projects whose repository has open critical or high Dependabot alerts. The phone reads them from GitHub only while the search has this term, with a token that may read Dependabot alerts. Repositories it cannot read are left out, also by <code>-is:vulnerable</code>, and a line above the list says how many.</p>
+<h2 id="saved-searches">Saved searches<a class="anchor" href="#saved-searches" aria-label="Link to section: Saved searches">#</a></h2>
+<p>The bookmark button next to the field keeps the current search, such as <code>is:failed host:render</code>. Click a saved search to run it again, or remove it. A saved search is only text on this Mac; running it never deploys anything.</p>
+<h2 id="repo-groups">Repo groups<a class="anchor" href="#repo-groups" aria-label="Link to section: Repo groups">#</a></h2>
+<p>Projects that share a repo sit under one repo header. Click a header to fold it (the state is remembered). A header counts its failed projects and offers <strong>Tick N failed</strong> next to <strong>Tick N waiting</strong> when only some failed. <strong>More → Collapse all repo groups</strong> and <strong>Expand all repo groups</strong> do all headers at once.</p>
+<h2 id="in-the-command-palette">In the command palette<a class="anchor" href="#in-the-command-palette" aria-label="Link to section: In the command palette">#</a></h2>
+<p>The command palette has <strong>Failed only (on/off)</strong> and one line per saved search. A line fills the search box; nothing runs. Option-Command-F does the same as <strong>Failed only</strong>. Right-click a repo header for <strong>Show only this repo</strong>, which fills the search with <code>repo:name</code>.</p>
+<h2 id="searching-the-logs">Searching the logs<a class="anchor" href="#searching-the-logs" aria-label="Link to section: Searching the logs">#</a></h2>
+<p>The command palette has <strong>Search the logs of failed projects</strong>: one search over the logs of every failed project. Without a search text it groups the failures by the same error line, so ten projects that fail the same way show up as one group. It only reads. The last eight search terms you confirmed with Return (or whose hit you opened) are listed under the field, one click fills them in; right-click one to forget it. A term that looks like a key or token is not kept.</p>
+<h2 id="merged-fixes">Merged fixes<a class="anchor" href="#merged-fixes" aria-label="Link to section: Merged fixes">#</a></h2>
+<p>When an <a href="/docs/autofix/">Autofix</a> pull request is merged, its row stands out until the fix is live. <strong>More → Tick the N merged fixes</strong> ticks all of them. It only ticks; deploying still needs your click.</p>
+<h2 id="copy-the-list">Copy the list<a class="anchor" href="#copy-the-list" aria-label="Link to section: Copy the list">#</a></h2>
+<p><strong>More → Copy list of waiting projects</strong> puts a Markdown list of what waits to go live on the clipboard. In demo mode the names are masked.</p>
+</div>
+</main>
+</div>
+<footer><div class="bar">
+  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/privacy.html">Privacy</a> </span>
+  <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
+</div></footer>
+<script src="/docs/assets/docs.js?v=0c0f115a09" defer></script>
+</body>
+</html>

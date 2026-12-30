@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YJrc1vPmfvT9VNg2a2pwLmfM4jtl/dF7Vg+tgK970bs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The iPhone app · Deploy Center docs</title>
+<meta name="description" content="The iPhone and iPad app: connect it to the Mac, what it shows, deploy and roll back with Face ID, notifications, widgets and Siri.">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/docs/iphone/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/docs/iphone/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/docs/iphone/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/docs/iphone/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:title" content="The iPhone app">
+<meta property="og:description" content="The iPhone and iPad app: connect it to the Mac, what it shows, deploy and roll back with Face ID, notifications, widgets and Siri.">
+<meta property="og:url" content="https://deploycenter.app/docs/iphone/">
+<meta property="og:image" content="https://deploycenter.app/img/og-docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center docs: the app, the CLI and every host.">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-13">
+<meta property="article:modified_time" content="2026-12-30">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The iPhone app">
+<meta name="twitter:description" content="The iPhone and iPad app: connect it to the Mac, what it shows, deploy and roll back with Face ID, notifications, widgets and Siri.">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-docs.png">
+<meta name="twitter:image:alt" content="Deploy Center docs: the app, the CLI and every host.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.xml">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "The iPhone app", "name": "The iPhone app", "description": "The iPhone and iPad app: connect it to the Mac, what it shows, deploy and roll back with Face ID, notifications, widgets and Siri.", "url": "https://deploycenter.app/docs/iphone/", "mainEntityOfPage": "https://deploycenter.app/docs/iphone/", "inLanguage": "en", "datePublished": "2026-12-13", "dateModified": "2026-12-30", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://deploycenter.app/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://deploycenter.app/docs/"}, {"@type": "ListItem", "position": 3, "name": "The iPhone app", "item": "https://deploycenter.app/docs/iphone/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="/"><img src="/img/icon-64.png" alt="" width="26" height="26">Deploy Center</a>
+  <a class="section" href="/docs/">Docs</a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Search the docs</label>
+    <input id="q" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-controls="results">
+    <div class="sr" id="rstatus" role="status" aria-live="polite"></div>
+    <kbd>/</kbd>
+    <ul id="results" hidden></ul>
+  </div>
+  <a class="nav" href="/guides/">Guides</a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <button class="theme" type="button" aria-label="Switch to light mode" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Download</a>
+</div></header>
+<div class="layout">
+<aside class="side"><details id="sidenav" open><summary>Docs menu</summary>
+<nav aria-label="Docs">
+<p class="group"><a href="/docs/">Docs home</a></p>
+<p class="group">Start</p><ul>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/howto/">How to, by task</a></li>
+<li><a href="/docs/safe-start/">Try it safely</a></li>
+<li><a href="/docs/first-start/">First start</a></li>
+<li><a href="/docs/install-cli/">Install the CLI</a></li>
+<li><a href="/docs/cli/">CLI reference</a></li>
+<li><a href="/docs/cheat-sheet/">Cheat sheet</a></li>
+<li><a href="/docs/migrating/">Moving from auto-deploy</a></li>
+</ul>
+<p class="group">Using it</p><ul>
+<li><a href="/docs/deploy-from-app/">Deploying from the app</a></li>
+<li><a href="/docs/journal/">The deploy journal</a></li>
+<li><a href="/docs/search/">Search and saved searches</a></li>
+<li><a href="/docs/auto-deploy/">Auto-deploy off and on</a></li>
+<li><a href="/docs/autofix/">Autofix</a></li>
+<li><a href="/docs/state/">Project memory</a></li>
+<li><a href="/docs/worklog/">Worklog of a pull request</a></li>
+<li><a href="/docs/tasks/">Tasks</a></li>
+<li><a href="/docs/daily-ideas/">Daily ideas</a></li>
+<li><a href="/docs/scan/">Bug scan and security check</a></li>
+<li><a href="/docs/ads/">Ads</a></li>
+<li><a href="/docs/live-errors/">Live errors</a></li>
+<li><a href="/docs/iphone/" aria-current="page">The iPhone app</a></li>
+<li><a href="/docs/remote/">Control the Mac from the iPhone</a></li>
+<li><a href="/docs/widgets-ios/">Widgets and iPhone app</a></li>
+<li><a href="/docs/safe-deploy/">Safe deploys</a></li>
+<li><a href="/docs/guard/">Auto-deploy guard</a></li>
+<li><a href="/docs/test-logins/">Test logins</a></li>
+<li><a href="/docs/perf/">Performance guard</a></li>
+<li><a href="/docs/video-editor/">Video editor</a></li>
+<li><a href="/docs/local-sessions/">Local session counter</a></li>
+<li><a href="/docs/claude-watch/">Watching Claude Code sessions</a></li>
+<li><a href="/docs/watchdog/">Watchdog</a></li>
+<li><a href="/docs/prs/">Pull request upkeep</a></li>
+<li><a href="/docs/extras/">Extra commands</a></li>
+<li><a href="/docs/repos/">Repo upkeep</a></li>
+<li><a href="/docs/savings/">Savings: simulate and ledger</a></li>
+<li><a href="/docs/team/">Team mode</a></li>
+<li><a href="/docs/change-management/">Change management</a></li>
+<li><a href="/docs/keys/">Keys and tokens</a></li>
+<li><a href="/docs/enterprise/">Deploy Center in a company</a></li>
+<li><a href="/docs/policy/">Policy: why a deploy goes ahead</a></li>
+<li><a href="/docs/claude/">Claude in the app</a></li>
+<li><a href="/docs/chat/">Chat in the app</a></li>
+<li><a href="/docs/claude-code/">Claude Code</a></li>
+<li><a href="/docs/agent-rules/">Rules for coding agents</a></li>
+<li><a href="/docs/gitlab/">GitLab as a source</a></li>
+<li><a href="/docs/ci/">Deploy from CI</a></li>
+<li><a href="/docs/new-mac/">Set up a new Mac</a></li>
+<li><a href="/docs/uninstall/">Uninstall</a></li>
+<li><a href="/docs/upgrading/">Upgrading</a></li>
+<li><a href="/docs/recipes/">Recipes</a></li>
+<li><a href="/docs/answers/">Answers for forums</a></li>
+<li><a href="/docs/missing-guides/">Guides that are missing</a></li>
+</ul>
+<p class="group">Hosts</p><ul>
+<li><a href="/docs/deploy-hooks/">Deploy hooks (any host)</a></li>
+<li><a href="/docs/vercel/">Vercel</a></li>
+<li><a href="/docs/render/">Render</a></li>
+<li><a href="/docs/netlify/">Netlify</a></li>
+<li><a href="/docs/cloudflare-pages/">Cloudflare Pages</a></li>
+<li><a href="/docs/argo-cd/">Argo CD</a></li>
+<li><a href="/docs/cloudflare-workers/">Cloudflare Workers</a></li>
+<li><a href="/docs/aws-amplify/">AWS Amplify</a></li>
+<li><a href="/docs/digitalocean/">DigitalOcean App Platform</a></li>
+<li><a href="/docs/coolify/">Coolify</a></li>
+<li><a href="/docs/hosts/">Hosts and what they can do</a></li>
+<li><a href="/docs/fly-io/">Fly.io</a></li>
+<li><a href="/docs/railway/">Railway</a></li>
+<li><a href="/docs/heroku/">Heroku</a></li>
+<li><a href="/docs/firebase-hosting/">Firebase Hosting</a></li>
+<li><a href="/docs/github-pages/">GitHub Pages</a></li>
+<li><a href="/docs/koyeb/">Koyeb</a></li>
+<li><a href="/docs/azureswa/">Azure Static Web Apps</a></li>
+<li><a href="/docs/cloudrun/">Cloud Run</a></li>
+<li><a href="/docs/northflank/">Northflank</a></li>
+<li><a href="/docs/google-cloud-build/">Google Cloud Build</a></li>
+<li><a href="/docs/sevalla/">Sevalla</a></li>
+<li><a href="/docs/dokploy/">Dokploy</a></li>
+<li><a href="/docs/scalingo/">Scalingo</a></li>
+<li><a href="/docs/clevercloud/">Clever Cloud</a></li>
+<li><a href="/docs/platformsh/">Platform.sh</a></li>
+<li><a href="/docs/deno-deploy/">Deno Deploy</a></li>
+</ul>
+<p class="group">Reference</p><ul>
+<li><a href="/docs/command-versions/">Since which version</a></li>
+<li><a href="/docs/architecture/">Architecture in ten minutes</a></li>
+<li><a href="/docs/security-model/">Security model</a></li>
+<li><a href="/docs/iphone-data/">iPhone app: data and network</a></li>
+<li><a href="/docs/privacy-enterprise/">Data protection in a company</a></li>
+<li><a href="/docs/compliance/">Compliance (SOC 2, ISO 27001)</a></li>
+<li><a href="/docs/audit/">iPhone audit log</a></li>
+<li><a href="/docs/security-questionnaire/">Security questionnaire</a></li>
+<li><a href="/docs/mdm/">Managed iPhones (MDM)</a></li>
+<li><a href="/docs/settings/">Settings with examples</a></li>
+<li><a href="/docs/numbers/">Numbers explained</a></li>
+<li><a href="/docs/glossary/">Glossary</a></li>
+<li><a href="/docs/changelog/">Changelog</a></li>
+<li><a href="/docs/faq/">FAQ</a></li>
+<li><a href="/docs/troubleshooting/">Troubleshooting</a></li>
+<li><a href="/docs/providers/">Adding a host</a></li>
+<li><a href="/docs/git-hosts/">Adding a git host</a></li>
+<li><a href="/docs/verify/">Verify a release</a></li>
+</ul>
+<p class="group">Integrations</p><ul>
+<li><a href="/docs/integrations/">Overview</a></li>
+<li><a href="/docs/integrations/action/">GitHub Action</a></li>
+<li><a href="/docs/integrations/badge/">Status badges</a></li>
+<li><a href="/docs/integrations/statuspage/">Status page</a></li>
+<li><a href="/docs/integrations/notify/">Daily summary</a></li>
+<li><a href="/docs/integrations/hooks/">pre-push hook</a></li>
+<li><a href="/docs/integrations/mcp/">MCP server</a></li>
+<li><a href="/docs/integrations/claude-code/">Claude Code plugin</a></li>
+<li><a href="/docs/integrations/digest/">Agent digest</a></li>
+<li><a href="/docs/integrations/raycast/">Raycast extension</a></li>
+<li><a href="/docs/integrations/vscode/">VS Code extension</a></li>
+<li><a href="/docs/integrations/neovim/">Neovim plugin</a></li>
+<li><a href="/docs/integrations/emacs/">Emacs package</a></li>
+<li><a href="/docs/integrations/ide/">JetBrains IDEs and Zed</a></li>
+<li><a href="/docs/integrations/fzf/">fzf picker</a></li>
+<li><a href="/docs/integrations/rofi/">rofi, wofi and dmenu</a></li>
+<li><a href="/docs/integrations/alfred/">Alfred workflow</a></li>
+<li><a href="/docs/integrations/swiftbar/">SwiftBar and xbar</a></li>
+<li><a href="/docs/integrations/prompt/">Shell prompt and tmux</a></li>
+<li><a href="/docs/integrations/streamdeck/">Stream Deck</a></li>
+<li><a href="/docs/integrations/vercel-shim/">vercel shim</a></li>
+<li><a href="/docs/integrations/docker/">Docker image</a></li>
+<li><a href="/docs/integrations/devcontainer/">Dev container feature</a></li>
+<li><a href="/docs/integrations/agent-rules/">agent-rules</a></li>
+<li><a href="/docs/integrations/backstage/">backstage</a></li>
+<li><a href="/docs/integrations/chat-command/">chat-command</a></li>
+<li><a href="/docs/integrations/discord-command/">discord-command</a></li>
+<li><a href="/docs/integrations/gh-extension/">gh-extension</a></li>
+<li><a href="/docs/integrations/hammerspoon/">hammerspoon</a></li>
+<li><a href="/docs/integrations/oh-my-zsh/">oh-my-zsh</a></li>
+<li><a href="/docs/integrations/protection-rule/">protection-rule</a></li>
+<li><a href="/docs/integrations/worker/">worker</a></li>
+</ul>
+</nav></details></aside>
+<main class="main">
+<div class="head">
+<nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li> <li><a href="/docs/">Docs</a></li> <li aria-current="page">The iPhone app</li></ol></nav>
+<h1 id="content" tabindex="-1">The iPhone app</h1>
+<p class="meta">Last updated <time datetime="2026-12-30">December 30, 2026</time></p>
+</div>
+<details class="toc" id="toc" open><summary>On this page</summary><nav aria-label="On this page"><p class="group">On this page</p><ul><li class="l2"><a href="#connect-it-to-the-mac">Connect it to the Mac</a></li><li class="l2"><a href="#what-the-list-shows">What the list shows</a></li><li class="l2"><a href="#deploy-and-roll-back">Deploy and roll back</a></li><li class="l3"><a href="#incidents-and-on-call">Incidents and on call</a></li><li class="l2"><a href="#notifications-widgets-and-siri">Notifications, widgets and Siri</a></li><li class="l2"><a href="#keys-and-privacy">Keys and privacy</a></li><li class="l3"><a href="#what-each-key-is-used-for">What each key is used for</a></li><li class="l2"><a href="#company-phones-mdm-managed-apple-accounts-byod">Company phones (MDM, Managed Apple Accounts, BYOD)</a></li><li class="l2"><a href="#accounts-and-teams">Accounts and teams</a></li><li class="l3"><a href="#which-role-each-host-needs">Which role each host needs</a></li><li class="l3"><a href="#roles-on-the-phone">Roles on the phone</a></li><li class="l2"><a href="#policy-and-security">Policy and security</a></li><li class="l2"><a href="#what-the-iphone-app-does-not-do">What the iPhone app does not do</a></li><li class="l2"><a href="#when-something-does-not-work">When something does not work</a></li></ul></nav></details>
+<div class="prose">
+
+<p>Deploy Center for iPhone and iPad shows what waits, builds and failed on Vercel and Render, and deploys or rolls
+back one project after Face ID. It talks to the hosts and GitHub directly with your keys: no account and no server
+of ours. How it is built, and why, is in <a href="/docs/widgets-ios/">Widgets and iPhone app</a>.</p>
+<p>A shorter walk-through with examples: <a href="https://deploycenter.app/guides/deploy-and-roll-back-from-your-iphone/">Deploy and roll back from your iPhone with Face ID</a>.</p>
+<h2 id="connect-it-to-the-mac">Connect it to the Mac<a class="anchor" href="#connect-it-to-the-mac" aria-label="Link to section: Connect it to the Mac">#</a></h2>
+<p>The Mac app hands its keys to the phone. Two ways:</p>
+<ul><li><strong>iCloud Keychain.</strong> On the Mac: Settings → iPhone → "Connect the iPhone app (iCloud Keychain)". The keys reach
+your devices with the same Apple Account, end-to-end encrypted. The iPhone app then says "Connected to the Mac
+(iCloud Keychain)". Turning the switch off on the Mac removes them everywhere.</li><li><strong>QR code.</strong> On the Mac: Settings → iPhone → "Show a QR code for the iPhone …". The window asks for a password first, which locks the code and which you then type on the phone, so a photo of the screen holds no key. "Show without password" gives a code whose keys anyone with a photo of it can read. On the phone: "Connect to the
+Mac …" → "Scan the code …", check what it holds, then "Connect". The code is shown for 60 seconds, is refused by the app after
+90 seconds (without a password it holds the keys unencrypted). Show it to no one, and not in a shared screen.</li></ul>
+<p>Without a Mac, "Try the demo" shows made-up projects; nothing in demo mode reaches a host.</p>
+<h2 id="what-the-list-shows">What the list shows<a class="anchor" href="#what-the-list-shows" aria-label="Link to section: What the list shows">#</a></h2>
+<p>Every project of the connected accounts: what has commits merged but not live, what builds, what failed. A project
+opens its detail: the live commit, what waits, the last 15 production deploys, and for a failed build the build log
+from shortly before the first error, with keys masked. "Jump to the error" scrolls to the first error line; "Share the
+error" shares the project, the likely cause and the lines around the error (the masked log, never a key). "Open the
+troubleshooting guide" opens the matching section of <a href="/docs/troubleshooting/">Troubleshooting</a>. The links open the site,
+the host's dashboard, the repository and "New GitHub issue", which is GitHub's own form: the app sends
+nothing itself.</p>
+<p>To pin a project to the top, swipe it to the right (or long-press it, or use VoiceOver's actions) and choose "Pin to top"; pinned projects sit in a "Pinned" section above the groups.</p>
+<p>When the Render key reaches services in more than one workspace, each Render row names its workspace, and the list's
+filter menu shows one workspace at a time. While names are hidden they read "Workspace 1", "Workspace 2".</p>
+<p>To leave a host alone for a while, switch on "Pause Vercel" or "Pause Render" under <strong>Settings › Keys</strong>. Nothing is read
+from it and its projects leave the list and the widgets; the key stays, and the list's footer says which host is paused.</p>
+<p>On an iPad, "Open in new window" (on a project's page, or by long-pressing it in the list) puts that project in a
+window of its own, for Stage Manager or Split View.</p>
+<p>"Recent deploys" (the clock at the top) is the timeline of all projects. It starts with "Today": how many
+deploys went live and failed today, and which projects wait.</p>
+<p>Under the summary, a card shows the health score of the projects already read ("Health 86 of 100 (good)") and the
+open outages: projects whose newest deploy failed, and since when. A tap opens the project. For each host with an
+outage there is a link to its status page ("Is Vercel down? Status page"), to see at once whether it is the host. The card
+uses only the histories already loaded; open a project to read its history.</p>
+<p>With the Mac connected through iCloud Keychain, an "Autopilot" card on the list shows what the Mac last reported:
+open pull requests, merged today, live today, speed mode on or off, conflicts, when the Mac's disk will be full and
+whether Claude is at its limit (and until when), with the age of that state. It also says how busy the Mac is ("Mac is red, 4
+checks waiting"); a state older than 75 minutes reads "Mac not heard from". The "Mac" widget shows the same on the home
+and lock screen. The Mac hands a change over every ten minutes at most, the iPhone reads it when the app opens or iOS
+lets it refresh, so it is a recent state, not a live one; "How is the Mac" (Siri, see <a href="/docs/remote/">Control the Mac from the iPhone</a>) asks the Mac itself. It shows only, starts nothing, and is
+hidden once the state is a day old.</p>
+<p><strong>Deploy goal.</strong> With a goal set on the Mac (<code>deploys slo set 99.9</code>), the list says how much of the error budget is
+used, for the project that used the most: a goal of 99.9 % lets 0.1 % of the deploys fail, so 1 failure in 2,500 is
+40 %. <strong>Insights</strong> lists each project (the worst 20) over the last 30 days. It counts deploys that worked, not the
+uptime of the site.</p>
+<h2 id="deploy-and-roll-back">Deploy and roll back<a class="anchor" href="#deploy-and-roll-back" aria-label="Link to section: Deploy and roll back">#</a></h2>
+<p>Nothing starts without Face ID (or the device code). The deploy question shows the target, <strong>Production</strong>, large and
+in red: every deploy from the iPhone goes there.</p>
+<ul><li><strong>Deploy …</strong> on a waiting project deploys its newest commit; "Deploy all … waiting …" names every waiting project
+and deploys them all after one confirmation and one Face ID question.</li><li><strong>Live again …</strong> on a built deploy in the history is a rollback to it; <strong>Roll back …</strong> goes back to the
+deploy before.</li><li><strong>Rolling Release (Vercel):</strong> the project's details show the rollout. "Advance to … %" approves the next stage when
+Vercel waits for that; "Abort the rollout …" rolls back to the deploy before. Each asks for Face ID, and the team
+rules count as for a deploy or a rollback.</li><li><strong>Render:</strong> "Pause the service …", "Resume the service …" and "Restart the service …", each with Face ID.</li></ul>
+<p>A deploy or rollback started here shows on the lock screen and in the Dynamic Island while the app runs. "Cancel the
+build …" on a running deploy opens the app, which asks for Face ID exactly as its own Cancel button does.</p>
+<p>Face ID falls back to the device code. "Face ID or Touch ID only (no passcode) to deploy and unlock" in Settings drops that
+fallback, so someone who watched you type the code cannot deploy; allowing the code again asks for Face ID. Without
+Face ID or Touch ID set up, the code stays the way in.</p>
+<p>A command to the Mac (<a href="/docs/remote/">Control the Mac from the iPhone</a>) that needs Face ID is asked the same way, with the same pause after three
+failed tries and the same note after a new face or finger. With the setting on, such a command never takes the code: when
+Face ID or Touch ID cannot be used, nothing is sent.</p>
+<p>The app follows a deploy it started for up to an hour, also when it was closed in between: the next launch picks
+it up again, with its Live Activity. Once the app is in the background iOS gives it only a short time (on iOS 26 a
+task whose progress the system shows); neither is promised, so the end also comes as a notification.</p>
+<h3 id="incidents-and-on-call">Incidents and on call<a class="anchor" href="#incidents-and-on-call" aria-label="Link to section: Incidents and on call">#</a></h3>
+<p>A failed project offers <strong>Start an incident</strong> in its details: a timeline (rollbacks, deploys, notes, severity, host
+outage), texts to share (escalation, status page draft, summary, postmortem) and an end with impact and cause. The
+runbook, monitoring and incident tool links of the team file sit next to it. <strong>Roll back …</strong> on a failure note opens the
+rollback question. After a rollback without an open incident, the project's details offer <strong>Share a postmortem
+template</strong> for a week. <strong>I am on call</strong> in Settings lets production failures through mutes, the quiet hours and a Focus. See
+<a href="/docs/team/#incidents">Team mode, Incidents</a>.</p>
+<h2 id="notifications-widgets-and-siri">Notifications, widgets and Siri<a class="anchor" href="#notifications-widgets-and-siri" aria-label="Link to section: Notifications, widgets and Siri">#</a></h2>
+<ul><li><strong>Notifications.</strong> A background refresh says when something new waits or a build failed, per project ("Notifications"
+in the project). The note has "Mute for today" and, for a waiting project, "Deploy with Face ID", which opens the
+app and asks for Face ID there. "Notify about" in Settings is "Waiting and failures" or "Failures only". A failure arrives with
+sound; news that something waits or went live arrives quietly, without sound or lighting up the screen. Settings also
+shows when iOS last let the background check run, since iOS decides how often it does.
+The note of a failed project that has a domain is time-sensitive: it comes through a Focus that allows such notes
+(turn off "Failed production deploys break through a Focus" in the app's Settings, or "Time Sensitive
+Notifications" in iOS Settings, to stop that; a failure while you are on call still comes through).
+A failed build's note also has "Deploy again with Face ID". It is left out, and the note says why, when a rule would
+refuse that deploy (role, organization, <code>deploy-center.json</code>, approvals); the same is checked again before the
+question opens. "App icon badge" counts waiting pull requests, failed projects or open approvals (waiting projects
+that still miss approvals, read at most every 15 minutes), or nothing.
+With "Strict protection of the keys" there is no background check: no key is read while the app is in the
+background, a deploy is followed only while the app is open, and "Check now" answers from the last state.</li><li><strong>Widgets.</strong> "Deploy Center" (what waits), "Deploy Center, filtered" (one platform, or only failed deploys), "Failed deploys", "Open outages" and "Mac" (how busy the paired Mac is) on the home screen; on iOS 18 controls for Control Center, the
+lock screen and the Action button: what waits, "Failed deploys", "Project state" for one project you choose, and "Refresh now". "Failed deploys" opens the log of the newest
+failed one; "Project state" of a building project follows the build as a Live Activity. The "One project" widget shows
+one project you choose, and "Since the last deploy" sits on the lock screen. Widgets hold no keys. A waiting project in the widget has a deploy button that only opens the app's question for it; the
+deploy starts after a tap there and Face ID.</li><li><strong>Approvals.</strong> The seal button above the list shows the open pull requests of your projects that ask you, by name or
+through a GitHub team (the token needs <code>read:org</code> for teams), each with its change class (emergency, normal or
+standard, from its title and files), how many files it touches and what in them is risky (a database migration,
+configuration, dependencies). The Face ID question names the same. "Only my clients and teams" keeps team requests and the clients you pick. A tap
+opens the pull request on GitHub. Swipe or hold it to <strong>Approve</strong> it here: Face ID, for the commit shown, with a token
+that may write pull requests. The role that may deploy may approve. The small "Approvals" widget shows their number.
+When your own deploy waits for approvals, "Request approval" also puts "Waiting for approval" on the lock screen. There
+is no push: it turns into "Approved" when you open the app again and the approvals are there. With a paired Mac that is
+online, the project also says what the Mac found in the last hour: "Your Mac checked: 1 of 2 approvals · PR #12".</li><li><strong>Siri and Shortcuts.</strong> "What waits in Deploy Center", "Failed deploys in Deploy Center" and "Live today in Deploy
+Center" answer from the last saved state, with its age. "Is &lt;project&gt; live in Deploy Center" also says why a deploy
+is locked ("Freeze until Monday"): for that it asks the team rules on GitHub as the deploy button does (at most 5
+seconds, not with strict key protection). "What waits at Client North in Deploy Center" answers for one client
+(its label, or the Mac's cost center) or one account (a team or workspace, by the name in the list); what is behind
+Face ID is not offered. There is no deploy by voice.</li><li><strong>Shortcut ideas.</strong> In the Shortcuts app the actions of Deploy Center are "What waits to deploy", "Failed deploys",
+"Live today", "Check now and say what waits" and "Prepare a deploy". The first three and "Check now and say what waits" also return a number (waiting pull requests,
+failed projects, projects live today) that an "If" can test. They need the phone unlocked and answer from the last
+saved state; "Check now and say what waits" reads your projects first (10 seconds at most). "Why did a project fail?"
+reads the log of that project's failed deploy (10 seconds at most) and says its first error line and the likely cause;
+with hidden names it reads nothing from the log. Five to try:
+<ol><li><em>Read the failures when I get home:</em> Personal Automation "Arrive" at home, then "Failed deploys"; add "If the
+number is greater than 0" before it so the phone stays quiet when nothing failed.</li><li><em>Morning list:</em> Personal Automation "Time of day" 8:00, then "Check now and say what waits". For the office, use
+"Arrive" there instead of the time: you hear what waits as you walk in.</li><li><em>Deploy one project from the Action button:</em> "Prepare a deploy" with a project chosen. It only opens the question;
+nothing starts until you confirm with Face ID.</li><li><em>Only failures while I work:</em> Settings → Focus → a Focus (Work, Sleep …) → Focus filters → "Deploy Center
+notifications" → "Only failures". While that Focus is on, the background check reports failed builds only.
+"Only pinned projects" holds notes about your other projects back; they stay in the notification history.
+"Only this client" does the same for every other client's or account's projects: your company's at Work, your own
+in your free time.</li><li><em>An NFC tag at the desk:</em> Personal Automation "NFC" with the tag, then "Is a project live?" for one project; it
+returns yes or no, so "If … is false" can follow with "Open a project". It needs the phone unlocked.</li><li><em>The status in the company chat every morning:</em> Personal Automation "Time of day" 8:30, then "Deploy status as JSON"
+(the projects, failures and waiting changes as JSON text, <a href="/docs/">docs/status-export.schema.json</a>,
+version 1), then "Get dictionary value" <code>counts.failed</code> and a "Share" or a "Get contents of URL" to your Teams or Slack
+webhook. The JSON comes from the last saved state; with hidden names it holds "Project 1", "Project 2" instead of names.</li></ol></li><li><strong>Chats and tickets.</strong> An incident's summary can go to Slack (mrkdwn) or Teams (Markdown) through the share sheet:
+"Share the summary in a chat". Nothing is posted by the app itself. A ticket key in a commit (<code>OPS-123</code>), a ServiceNow
+change (<code>CHG0012345</code>) and an issue (<code>#42</code>) open from the commit's menu when your MDM sets <code>ticketBaseUrl</code> and
+<code>changeBaseUrl</code> (<a href="/docs/mdm/">Managed iPhones (MDM)</a>); issues link to the repo on GitHub. No tracker address is built into the app.</li><li><strong>Clients.</strong> <strong>Client …</strong> in a project's menu gives it a client (or the Mac's cost center is its client). From two
+clients on, a row above the list counts each one, with the clients that failed first; a tap or <code>client:north</code> shows
+one client only. A client can ask for Face ID first: until then its projects are not in the list or a search, and
+widgets, Siri, Spotlight, quick actions and change notifications show a stand-in or nothing, also after Face ID. See <a href="/docs/team/#agencies-and-clients">Agencies and clients</a>.</li><li><strong>Spotlight.</strong> Project names are in Spotlight and open the project. "Keep projects out of Spotlight" in Settings
+removes them; demo projects are never added. A project with a client label is found by it too, unless that client asks
+for Face ID first.</li></ul>
+<h2 id="keys-and-privacy">Keys and privacy<a class="anchor" href="#keys-and-privacy" aria-label="Link to section: Keys and privacy">#</a></h2>
+<p>The keys stay in the iPhone's keychain. A key typed on the phone wins over the Mac's: the settings suggest a
+fine-grained GitHub token with read-only access when the Mac's gh token can write. "Remove all keys from this device …"
+deletes them on the phone and the Mac remote pairing (remove it on the Mac too); the Mac keeps its own keys. Give each key the smallest scope and a short lifetime: a Vercel token
+for one team that expires, a read-only GitHub token. The app collects no data (<a href="https://deploycenter.app/privacy.html">privacy policy</a>).
+"Report a problem …" in Settings opens a GitHub issue with the version, the system and what is connected, never a key or
+a project name.
+"Test the keys" asks Vercel, Render and GitHub who each key belongs to (for Vercel also the team), so a typo or an
+expired token shows there and not as an empty list. The app follows the iPhone's language; "Language …" opens the
+iOS Settings, where Deploy Center → Language picks another one for this app only.</p>
+<p>"Lock the app" asks for Face ID when the app comes back to the front. "Lock after" sets how long it may be away
+before it asks again: immediately, 5 or 10 minutes. A longer wait protects less, so changing to it asks for Face ID too.</p>
+<p>"Hide project names", for showing the phone to others, puts stand-ins in place of the names everywhere: in the list,
+in widgets, notifications, the lock screen, Siri answers, quick actions and Spotlight (which then holds nothing). With
+"Lock the app" on, the names outside the app are hidden too. Showing the names again asks for Face ID.</p>
+<h3 id="what-each-key-is-used-for">What each key is used for<a class="anchor" href="#what-each-key-is-used-for" aria-label="Link to section: What each key is used for">#</a></h3>
+<p>The phone calls the hosts' own APIs with the keys in its keychain; there is no server in between. Changes go
+through <code>ios/App/Client*.swift</code> only (<code>ios/Tests/check-security.py</code> checks this), and each asks for Face ID or the
+code first.</p>
+<div class="tablewrap" role="region" aria-label="Table: What each key is used for" tabindex="0"><table><thead><tr><th scope="col">Action on the iPhone</th><th scope="col">Key</th><th scope="col">What it calls</th></tr></thead><tbody><tr><td>List, status, history, build log, previews, build minutes</td><td>Vercel</td><td>reads projects and deployments (<code>GET /v10/projects</code>, <code>/v6/deployments</code>, <code>/v3/deployments/…/events</code>)</td></tr><tr><td>Deploy, redeploy</td><td>Vercel</td><td><code>POST /v13/deployments</code></td></tr><tr><td>Cancel a build</td><td>Vercel</td><td><code>PATCH /v12/deployments/…/cancel</code></td></tr><tr><td>Roll back, abort a rollout</td><td>Vercel</td><td><code>POST /v1/projects/…/rollback/…</code></td></tr><tr><td>Advance a rollout</td><td>Vercel</td><td><code>POST /v1/projects/…/rolling-release/approve-stage</code></td></tr><tr><td>List, status, history, build log</td><td>Render</td><td>reads services, deploys and logs (<code>GET /services</code>, <code>/services/…/deploys</code>, <code>/logs</code>)</td></tr><tr><td>Deploy, cancel, roll back</td><td>Render</td><td><code>POST /services/…/deploys</code>, <code>…/deploys/…/cancel</code>, <code>…/rollback</code></td></tr><tr><td>Pause, resume, restart a service</td><td>Render</td><td><code>POST /services/…/suspend</code>, <code>resume</code>, <code>restart</code></td></tr><tr><td>Auto-deploy on or off</td><td>Render</td><td><code>PATCH /services/…</code> (turning it on is checked like a production deploy)</td></tr><tr><td>What waits, open pull requests, their checks</td><td>GitHub</td><td>reads only: commits, compare, pull requests, check runs, commit status</td></tr><tr><td>Approve a pull request</td><td>GitHub</td><td><code>POST /repos/…/pulls/…/reviews</code></td></tr><tr><td>Merge a pull request</td><td>GitHub</td><td><code>PUT /repos/…/pulls/…/merge</code></td></tr></tbody></table></div>
+<ul><li><strong>Vercel tokens cannot be limited to reading.</strong> A Vercel token is limited to the team you choose when you create
+it. Give the phone a token of its own with an end date, so it can be revoked without touching the Mac.</li><li><strong>Render keys: as much as the phone does.</strong> Render's own key settings (<a href="https://render.com/docs/api-keys" rel="noopener">API keys</a>)
+decide what a key may do and which workspace it reaches. Watching only needs reading services, deploys and logs;
+deploy, cancel, roll back, pause, resume, restart and auto-deploy need the rights to change them. The phone holds
+one Render key, so it lists the services that key reaches.</li><li><strong>Merging a pull request.</strong> Each open pull request has <strong>Merge</strong> when its checks are not red or running. It asks
+what a production deploy asks (role, team rules, approvals, the company's limits, Face ID) and then merges on
+GitHub. The app deploys nothing; a host that deploys the branch by itself puts the merge live. This needs a token
+with Contents: read and write on that repository; without it, merge on GitHub.</li><li><strong>Watching GitHub needs reading only.</strong> A fine-grained token with read access to Contents, Pull requests, Commit statuses
+and Checks, for the repositories of your projects, is enough. Without Checks only the commit statuses count, so a
+failing check run can be missed. The settings warn when a classic token has a scope that writes (<code>repo</code>,
+<code>public_repo</code>, <code>workflow</code> and the like).</li></ul>
+<h2 id="company-phones-mdm-managed-apple-accounts-byod">Company phones (MDM, Managed Apple Accounts, BYOD)<a class="anchor" href="#company-phones-mdm-managed-apple-accounts-byod" aria-label="Link to section: Company phones (MDM, Managed Apple Accounts, BYOD)">#</a></h2>
+<p>A company sets the app up with its device management (Intune, Jamf, Kandji …) through managed app configuration; the
+keys and what they do are in <a href="/docs/keys/">Keys and tokens</a> and <code>ios/Config/managed-app-config.xml</code>.</p>
+<ul><li><strong>Managed Apple Accounts</strong> often have no iCloud Keychain, so the Mac link over iCloud brings nothing. Use the QR code
+of the Mac instead (it works without iCloud), or a key of the phone's own, which is better anyway: one key per
+device.</li><li><strong>User Enrollment (BYOD)</strong>: a personal phone keeps company apps and their data in a separate volume that the company
+can erase without touching the person's data. The app's keys are in its keychain, "this device only", so they stay
+with the managed app and go when the company removes it. They are never in a backup.</li><li>On a personal phone, a link to a personal Mac mixes private and company keys. Turn it off for managed devices:
+<code>allowMacLink = false</code> (and <code>allowLinkedKeys = false</code> so a key from an earlier link is not used).</li><li><code>showCosts = false</code> hides build costs, budgets and savings on the device, for people who should not see what the
+hosts charge.</li><li><code>reportRecipients</code> (up to 20 e-mail addresses) fills in who a shared deploy report is addressed to.</li></ul>
+<h2 id="accounts-and-teams">Accounts and teams<a class="anchor" href="#accounts-and-teams" aria-label="Link to section: Accounts and teams">#</a></h2>
+<p>The app reads one key per host. A Vercel key reads the team set next to it (or the only team of the key); the Mac
+hands over its team, and a Mac that reads several teams can hand over the list. A project is told apart by the host's
+own id (<code>Vercel/prj_…</code>), so two projects called <code>shop</code> in two teams never share a pin, a mute or a note.</p>
+<p>With two teams or workspaces or more, <strong>Settings → Accounts</strong> gives each a label and a colour, and <strong>Ask for Face ID
+first</strong> locks one, for example the company's: its projects show in the app after Face ID, once per start, and widgets,
+Siri, Spotlight, quick actions and notifications don't name them. Taking the lock off asks Face ID too.</p>
+<p><strong>Settings › Who am I where</strong> shows for each host who the key belongs to, the team or workspaces and, for Vercel, the
+role in the team, with the role of this iPhone, to share with an admin. It only reads and never shows a key.</p>
+<p>Several accounts per host (a label such as "Client North", a colour, pause, remove) are prepared in the app's logic and
+come to the settings in a later version. What is already fixed for them:</p>
+<ul><li>at most 20 accounts, each with its own label; two accounts with one label are named;</li><li>each account's key has its own keychain entry, and the key of an older version moves there without being lost;</li><li>removing an account deletes its key and cache only; "Hand the device back" deletes every key, setting and file;</li><li>an exported settings file carries labels, never keys, and no label of an account marked as the company's; an import
+adds accounts paused, so nothing is read before you type a key;</li><li>an account unused for 60 days is offered for removal, and the diagnosis counts accounts per host, never names them.</li></ul>
+<p>Pins, mutes and notes stay on the device: a second iPhone with the same keys has its own.</p>
+<h3 id="which-role-each-host-needs">Which role each host needs<a class="anchor" href="#which-role-each-host-needs" aria-label="Link to section: Which role each host needs">#</a></h3>
+<div class="tablewrap" role="region" aria-label="Table: Which role each host needs" tabindex="0"><table><thead><tr><th scope="col">Host</th><th scope="col">To look</th><th scope="col">To deploy and roll back</th></tr></thead><tbody><tr><td>Vercel</td><td>any team role, Viewer included</td><td>Member, Developer (previews only) or Owner; Viewer and Billing cannot</td></tr><tr><td>Render</td><td>Viewer</td><td>Developer or Admin</td></tr><tr><td>GitHub</td><td>read access to Contents, Pull requests, Commit statuses and Checks</td><td>the same; <strong>Merge</strong> also needs write access to Contents</td></tr></tbody></table></div>
+<h3 id="roles-on-the-phone">Roles on the phone<a class="anchor" href="#roles-on-the-phone" aria-label="Link to section: Roles on the phone">#</a></h3>
+<p>The phone knows six roles: Observer (looks only), Emergency (rolls back and cancels), Developer (previews), Release
+manager (production, one project at a time), Deployer (everything but the policy) and Admin. Today the role comes from
+your organization's MDM (<code>role</code>: <code>viewer</code>, <code>deployer</code> or <code>admin</code>); without one the phone deploys as before. Every deploy,
+rollback, cancel and Render service action asks it before Face ID, and a refusal says which role and where it came from.
+In Settings you can also make this iPhone look only ("Look only (observer)"): on at once, off again only after Face ID.
+The buttons are gone, and a line above the list says so.
+While your Mac is in observer mode (<code>deploys readonly on</code>, <code>DEPLOYS_READONLY</code>, <code>deploys vacation</code> or the team's observer
+list) and the iPhone is linked to it, the phone refuses deploys, rollbacks and cancels too. The Mac's word counts for
+a day; turn the mode off on the Mac and pull to refresh.
+When the phone reads <code>deploy-center.json</code> and offers a role in its settings, the strictest of them will win: each can
+only take rights away.</p>
+<p>The role is no access control: the key can do what its role at the host allows. A phone that should only look gets a
+key of a Viewer role there. Vercel has no read-only token, so make the key with a team member who has the Viewer role;
+Render's Viewer and a GitHub token with read access are enough to look.</p>
+<p>The host's role is the real limit: the phone hides a deploy button that would only get a 403. A GitHub token that does
+not see an organization leaves its pull requests empty; the app names the organization.</p>
+<h2 id="policy-and-security">Policy and security<a class="anchor" href="#policy-and-security" aria-label="Link to section: Policy and security">#</a></h2>
+<p>The rules a deploy goes through, in one place: the device (passcode), your organization's device management, your role,
+the freeze set on the Mac (<code>deploys freeze</code>, as of the last feed from the Mac; rollbacks stay free),
+the team file (<code>deploy-center.json</code>: freeze, window, approvals, and the further rules of <a href="/docs/team/#more-rules">the team page</a>),
+then the ticket. A project of a private repository needs a GitHub token that can read it: without one the phone cannot
+tell whether a team file exists, and a deploy is locked. A refused button stays visible with a lock and the reason, in words, not codes; codes are in the
+diagnostics and the audit log. For companies: <a href="/docs/enterprise/">Deploy Center in a company</a> and <a href="/docs/security-model/">Security model</a>.</p>
+<ul><li>A notification action, a link or a handoff made for one commit only opens the project when another commit waits now.</li><li>If the connection breaks while a deploy is asked for, the audit log says "unclear" and adds the outcome later.</li><li><strong>Settings → Audit log</strong> lists what was done on this iPhone, a section per day. It opens on today; "All" shows the
+older days. Tap an entry to see all of it; a refused one folds out why. It only reads. With names hidden, project,
+login and details are left out.</li><li>Low battery is no reason to stop: once the host has the request, the deploy runs on the host, not on the phone.</li></ul>
+<h2 id="what-the-iphone-app-does-not-do">What the iPhone app does not do<a class="anchor" href="#what-the-iphone-app-does-not-do" aria-label="Link to section: What the iPhone app does not do">#</a></h2>
+<div class="tablewrap" role="region" aria-label="Table: What the iPhone app does not do" tabindex="0"><table><thead><tr><th scope="col">Not there</th><th scope="col">Why</th></tr></thead><tbody><tr><td>Hosts other than Vercel and Render</td><td>the Mac app and the CLI cover more hosts; the phone app and its widgets read only these two (and GitHub)</td></tr><tr><td>Push notifications</td><td>there is no server of ours to send them: the app checks in the background when iOS allows it, so a note can come late</td></tr><tr><td>A deploy by voice</td><td>Siri answers from the last saved state; a deploy always needs a tap and Face ID</td></tr><tr><td>An Apple Watch app</td><td>none exists</td></tr><tr><td>CarPlay</td><td>on purpose: nothing here is for the road</td></tr><tr><td>Apple Pencil features</td><td>on purpose: there is nothing to draw or write by hand</td></tr><tr><td>Running on a Mac with Apple silicon or on Apple Vision Pro</td><td>switched off in the app: the Mac has its own app, and Vision Pro is not tested</td></tr><tr><td>Keys inside widgets</td><td>widgets hold no keys; a deploy button in a widget only opens the app's question</td></tr></tbody></table></div>
+<h2 id="when-something-does-not-work">When something does not work<a class="anchor" href="#when-something-does-not-work" aria-label="Link to section: When something does not work">#</a></h2>
+<div class="tablewrap" role="region" aria-label="Table: When something does not work" tabindex="0"><table><thead><tr><th scope="col">What you see</th><th scope="col">Usual cause</th><th scope="col">Fix</th></tr></thead><tbody><tr><td>Nothing arrives from the Mac</td><td>iCloud Keychain (Passwords) is off, or the Mac and the iPhone use different Apple Accounts</td><td>turn on Passwords in iCloud on both, or use the QR code</td></tr><tr><td>"The key from the Mac was refused"</td><td>the Mac's Vercel token for the phone was deleted or expired</td><td>make a new one in the Mac app (Settings → iPhone)</td></tr><tr><td>The QR code is refused</td><td>it was made more than 90 seconds ago</td><td>show a new one on the Mac</td></tr><tr><td>No notifications</td><td>they are off for Deploy Center</td><td>the app says "Notifications are off for Deploy Center." with "Open iOS Settings …" below it</td></tr><tr><td>Notes come late or not at all</td><td>Background App Refresh is off for Deploy Center, or Low Power Mode is on; there is no server, so only iOS decides when the app may check</td><td>turn Background App Refresh on and Low Power Mode off; Settings in the app says which one it is</td></tr><tr><td>No Live Activity for a deploy</td><td>"Live Activities are off for Deploy Center in iOS" (Settings in the app shows this)</td><td>switch them on in the iOS Settings for Deploy Center; the end of the deploy still comes as a notification</td></tr><tr><td>A widget shows nothing or old figures</td><td>widgets show the last saved state, with its age, and iOS decides how often they reload</td><td>open the app, or tap "Refresh now" in the Control Center control</td></tr></tbody></table></div>
+<p>More in <a href="/docs/troubleshooting/">Troubleshooting</a> and the <a href="/docs/faq/">FAQ</a>.</p>
+</div>
+</main>
+</div>
+<footer><div class="bar">
+  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/privacy.html">Privacy</a> </span>
+  <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
+</div></footer>
+<script src="/docs/assets/docs.js?v=0c0f115a09" defer></script>
+</body>
+</html>

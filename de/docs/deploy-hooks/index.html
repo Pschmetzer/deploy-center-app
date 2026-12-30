@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YJrc1vPmfvT9VNg2a2pwLmfM4jtl/dF7Vg+tgK970bs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deploy-Hooks (jeder Host mit einer URL, die einen Build…</title>
+<meta name="description" content="Viele Hosts geben dir eine geheime URL. Eine Anfrage daran startet einen Build.">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/de/docs/deploy-hooks/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/docs/deploy-hooks/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/docs/deploy-hooks/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/docs/deploy-hooks/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:title" content="Deploy-Hooks (jeder Host mit einer URL, die einen Build startet)">
+<meta property="og:description" content="Viele Hosts geben dir eine geheime URL. Eine Anfrage daran startet einen Build.">
+<meta property="og:url" content="https://deploycenter.app/de/docs/deploy-hooks/">
+<meta property="og:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<meta property="og:locale" content="de_DE">
+<meta property="article:published_time" content="2026-12-12">
+<meta property="article:modified_time" content="2026-12-25">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Deploy-Hooks (jeder Host mit einer URL, die einen Build startet)">
+<meta name="twitter:description" content="Viele Hosts geben dir eine geheime URL. Eine Anfrage daran startet einen Build.">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta name="twitter:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.de.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.de.xml">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Deploy-Hooks (jeder Host mit einer URL, die einen Build startet)", "name": "Deploy-Hooks (jeder Host mit einer URL, die einen Build startet)", "description": "Viele Hosts geben dir eine geheime URL. Eine Anfrage daran startet einen Build.", "url": "https://deploycenter.app/de/docs/deploy-hooks/", "mainEntityOfPage": "https://deploycenter.app/de/docs/deploy-hooks/", "inLanguage": "de", "datePublished": "2026-12-12", "dateModified": "2026-12-25", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://deploycenter.app/de/"}, {"@type": "ListItem", "position": 2, "name": "Doku", "item": "https://deploycenter.app/de/docs/"}, {"@type": "ListItem", "position": 3, "name": "Deploy-Hooks", "item": "https://deploycenter.app/de/docs/deploy-hooks/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#content">Zum Inhalt springen</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="/de/"><img src="/img/icon-64.png" alt="" width="26" height="26">Deploy Center</a>
+  <a class="section" href="/de/docs/">Doku</a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Die Doku durchsuchen</label>
+    <input id="q" type="search" placeholder="Doku durchsuchen" autocomplete="off" spellcheck="false" aria-controls="results">
+    <div class="sr" id="rstatus" role="status" aria-live="polite"></div>
+    <kbd>/</kbd>
+    <ul id="results" hidden></ul>
+  </div>
+  <a class="nav" href="/de/anleitungen/">Anleitungen</a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <button class="theme" type="button" aria-label="Zum hellen Modus wechseln" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Herunterladen</a>
+</div></header>
+<div class="layout">
+<aside class="side"><details id="sidenav" open><summary>Doku-Menü</summary>
+<nav aria-label="Doku">
+<p class="group"><a href="/de/docs/">Doku-Start</a></p>
+<p class="group">Start</p><ul>
+<li><a href="/de/docs/getting-started/">Erste Schritte</a></li>
+<li><a href="/de/docs/howto/">Anleitungen nach Aufgabe</a></li>
+<li><a href="/de/docs/safe-start/">Sicher ausprobieren</a></li>
+<li><a href="/de/docs/first-start/">Erster Start</a></li>
+<li><a href="/de/docs/install-cli/">deploys</a></li>
+<li><a href="/de/docs/cli/">Kommandozeile</a></li>
+<li><a href="/de/docs/cheat-sheet/">Spickzettel</a></li>
+<li><a href="/de/docs/migrating/">Von Auto-Deploy auf Deploys per Hand umsteigen</a></li>
+</ul>
+<p class="group">Benutzen</p><ul>
+<li><a href="/de/docs/deploy-from-app/">Aus der App deployen</a></li>
+<li><a href="/de/docs/journal/">Das Deploy-Journal</a></li>
+<li><a href="/de/docs/search/">Suche und gespeicherte Suchen</a></li>
+<li><a href="/de/docs/auto-deploy/">Auto-Deploy ausschalten und wieder einschalten</a></li>
+<li><a href="/de/docs/autofix/">Autofix</a></li>
+<li><a href="/de/docs/state/">Projekt-Gedächtnis</a></li>
+<li><a href="/de/docs/worklog/">Arbeitsprotokoll eines Pull Requests</a></li>
+<li><a href="/de/docs/tasks/">Aufgaben</a></li>
+<li><a href="/de/docs/daily-ideas/">Tägliche Ideen</a></li>
+<li><a href="/de/docs/scan/">Bug-Scan</a></li>
+<li><a href="/de/docs/ads/">Anzeigen</a></li>
+<li><a href="/de/docs/live-errors/">Live-Fehler</a></li>
+<li><a href="/de/docs/iphone/">Die iPhone-App</a></li>
+<li><a href="/de/docs/remote/">Den Mac vom iPhone steuern</a></li>
+<li><a href="/de/docs/widgets-ios/">Widgets und die iOS-App</a></li>
+<li><a href="/de/docs/safe-deploy/">Sichere Deploys</a></li>
+<li><a href="/de/docs/guard/">Der Auto-Deploy-Wächter und Auto-Deploy für eine Weile erlauben</a></li>
+<li><a href="/de/docs/test-logins/">Test-Logins</a></li>
+<li><a href="/de/docs/perf/">Leistungswächter</a></li>
+<li><a href="/de/docs/video-editor/">Video-Editor</a></li>
+<li><a href="/de/docs/local-sessions/">Sitzungszähler</a></li>
+<li><a href="/de/docs/claude-watch/">Claude-Code-Sitzungen im Blick</a></li>
+<li><a href="/de/docs/watchdog/">Wächter</a></li>
+<li><a href="/de/docs/prs/">Pull Requests pflegen</a></li>
+<li><a href="/de/docs/extras/">Zusatzbefehle</a></li>
+<li><a href="/de/docs/repos/">Repo-Pflege</a></li>
+<li><a href="/de/docs/savings/">Ersparnis</a></li>
+<li><a href="/de/docs/team/">Team-Modus</a></li>
+<li><a href="/de/docs/change-management/">Change-Management mit Deploy Center</a></li>
+<li><a href="/de/docs/keys/">Schlüssel und Tokens</a></li>
+<li><a href="/de/docs/enterprise/">Deploy Center im Unternehmen</a></li>
+<li><a href="/de/docs/policy/">Regeln</a></li>
+<li><a href="/de/docs/claude/">Claude in Deploy Center</a></li>
+<li><a href="/de/docs/chat/">Der Chat in der Mac-App</a></li>
+<li><a href="/de/docs/claude-code/">Deploy Center mit Claude Code</a></li>
+<li><a href="/de/docs/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/gitlab/">GitLab als Quelle</a></li>
+<li><a href="/de/docs/ci/">Beispiele</a></li>
+<li><a href="/de/docs/new-mac/">Deploy Center auf einem neuen Mac einrichten</a></li>
+<li><a href="/de/docs/uninstall/">Deinstallieren</a></li>
+<li><a href="/de/docs/upgrading/">Aktualisieren</a></li>
+<li><a href="/de/docs/recipes/">Rezepte</a></li>
+</ul>
+<p class="group">Hosts</p><ul>
+<li><a href="/de/docs/deploy-hooks/" aria-current="page">Deploy-Hooks</a></li>
+<li><a href="/de/docs/vercel/">Vercel</a></li>
+<li><a href="/de/docs/render/">Render</a></li>
+<li><a href="/de/docs/netlify/">Netlify</a></li>
+<li><a href="/de/docs/cloudflare-pages/">Cloudflare Pages</a></li>
+<li><a href="/de/docs/argo-cd/">Argo CD in Deploy Center</a></li>
+<li><a href="/de/docs/cloudflare-workers/">Cloudflare Workers in Deploy Center</a></li>
+<li><a href="/de/docs/aws-amplify/">AWS Amplify Hosting</a></li>
+<li><a href="/de/docs/digitalocean/">DigitalOcean App Platform</a></li>
+<li><a href="/de/docs/coolify/">Coolify</a></li>
+<li><a href="/de/docs/hosts/">Hosts und was sie können</a></li>
+<li><a href="/de/docs/fly-io/">Fly.io in Deploy Center</a></li>
+<li><a href="/de/docs/railway/">Railway in Deploy Center</a></li>
+<li><a href="/de/docs/heroku/">Heroku in Deploy Center</a></li>
+<li><a href="/de/docs/firebase-hosting/">Firebase Hosting in Deploy Center</a></li>
+<li><a href="/de/docs/github-pages/">GitHub Pages in Deploy Center</a></li>
+<li><a href="/de/docs/koyeb/">Koyeb in Deploy Center</a></li>
+<li><a href="/de/docs/azureswa/">Azure Static Web Apps in Deploy Center</a></li>
+<li><a href="/de/docs/cloudrun/">Cloud Run in Deploy Center</a></li>
+<li><a href="/de/docs/northflank/">Northflank in Deploy Center</a></li>
+<li><a href="/de/docs/google-cloud-build/">Google Cloud Build in Deploy Center</a></li>
+<li><a href="/de/docs/sevalla/">Sevalla in Deploy Center</a></li>
+<li><a href="/de/docs/dokploy/">Dokploy in Deploy Center</a></li>
+<li><a href="/de/docs/scalingo/">Scalingo in Deploy Center</a></li>
+<li><a href="/de/docs/clevercloud/">Clever Cloud in Deploy Center</a></li>
+<li><a href="/de/docs/platformsh/">Platform.sh in Deploy Center</a></li>
+<li><a href="/de/docs/deno-deploy/">Deno Deploy in Deploy Center</a></li>
+</ul>
+<p class="group">Nachschlagen</p><ul>
+<li><a href="/de/docs/command-versions/">Seit welcher Version</a></li>
+<li><a href="/de/docs/architecture/">Architektur in zehn Minuten</a></li>
+<li><a href="/de/docs/security-model/">Sicherheitsmodell</a></li>
+<li><a href="/de/docs/iphone-data/">Die iPhone-App</a></li>
+<li><a href="/de/docs/privacy-enterprise/">Datenschutz im Unternehmen</a></li>
+<li><a href="/de/docs/compliance/">Compliance</a></li>
+<li><a href="/de/docs/audit/">Das Audit-Log der iPhone-App</a></li>
+<li><a href="/de/docs/security-questionnaire/">Sicherheitsfragebogen</a></li>
+<li><a href="/de/docs/mdm/">Verwaltete iPhones</a></li>
+<li><a href="/de/docs/settings/">Einstellungen, jeweils mit Beispiel</a></li>
+<li><a href="/de/docs/numbers/">Wie die App zählt</a></li>
+<li><a href="/de/docs/glossary/">Glossar</a></li>
+<li><a href="/de/docs/faq/">FAQ</a></li>
+<li><a href="/de/docs/troubleshooting/">Fehlerbehebung</a></li>
+<li><a href="/de/docs/providers/">Provider</a></li>
+<li><a href="/de/docs/git-hosts/">Einen Git-Host hinzufügen</a></li>
+<li><a href="/de/docs/verify/">Ein Release prüfen, bevor du es öffnest</a></li>
+</ul>
+<p class="group">Integrationen</p><ul>
+<li><a href="/de/docs/integrations/">Integrationen</a></li>
+<li><a href="/de/docs/integrations/action/">GitHub Action</a></li>
+<li><a href="/de/docs/integrations/badge/">Status-Badges</a></li>
+<li><a href="/de/docs/integrations/statuspage/">Statusseite</a></li>
+<li><a href="/de/docs/integrations/notify/">Tägliche Zusammenfassung</a></li>
+<li><a href="/de/docs/integrations/hooks/">pre-push-Hook</a></li>
+<li><a href="/de/docs/integrations/mcp/">MCP-Server für KI-Agenten</a></li>
+<li><a href="/de/docs/integrations/claude-code/">Claude-Code-Plugin</a></li>
+<li><a href="/de/docs/integrations/digest/">Agent-Digest und Freigabe</a></li>
+<li><a href="/de/docs/integrations/raycast/">Deploy Center für Raycast</a></li>
+<li><a href="/de/docs/integrations/vscode/">Deploy Center für VS Code, Cursor und Windsurf</a></li>
+<li><a href="/de/docs/integrations/neovim/">Deploy Center für Neovim</a></li>
+<li><a href="/de/docs/integrations/emacs/">Deploy Center für Emacs</a></li>
+<li><a href="/de/docs/integrations/ide/">Deploy Center in JetBrains-IDEs und Zed</a></li>
+<li><a href="/de/docs/integrations/fzf/">Ein Projekt mit fzf auswählen</a></li>
+<li><a href="/de/docs/integrations/rofi/">Deploys in rofi, wofi, fuzzel oder dmenu</a></li>
+<li><a href="/de/docs/integrations/alfred/">Alfred</a></li>
+<li><a href="/de/docs/integrations/swiftbar/">SwiftBar und xbar</a></li>
+<li><a href="/de/docs/integrations/prompt/">Shell-Prompt und tmux</a></li>
+<li><a href="/de/docs/integrations/streamdeck/">Stream Deck</a></li>
+<li><a href="/de/docs/integrations/vercel-shim/">vercel-Shim</a></li>
+<li><a href="/de/docs/integrations/docker/">Docker-Image</a></li>
+<li><a href="/de/docs/integrations/devcontainer/">deploys im Dev-Container oder Codespace</a></li>
+<li><a href="/de/docs/integrations/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/integrations/backstage/">Backstage-Karte</a></li>
+<li><a href="/de/docs/integrations/chat-command/">Slash-Befehl für Slack</a></li>
+<li><a href="/de/docs/integrations/discord-command/">Discord-Slash-Befehl</a></li>
+<li><a href="/de/docs/integrations/gh-extension/">gh deploys</a></li>
+<li><a href="/de/docs/integrations/hammerspoon/">Hammerspoon</a></li>
+<li><a href="/de/docs/integrations/oh-my-zsh/">Plugin für oh-my-zsh</a></li>
+<li><a href="/de/docs/integrations/protection-rule/">Deployment-Protection-Rule</a></li>
+<li><a href="/de/docs/integrations/worker/">Empfänger</a></li>
+</ul>
+</nav></details></aside>
+<main class="main">
+<div class="head">
+<nav aria-label="Brotkrumen"><ol class="crumbs"><li><a href="/de/">Start</a></li> <li><a href="/de/docs/">Doku</a></li> <li aria-current="page">Deploy-Hooks</li></ol></nav>
+<h1 id="content" tabindex="-1">Deploy-Hooks (jeder Host mit einer URL, die einen Build startet)</h1>
+<p class="meta">Zuletzt geändert <time datetime="2026-12-25">25. Dezember 2026</time></p>
+</div>
+<details class="toc" id="toc" open><summary>Auf dieser Seite</summary><nav aria-label="Auf dieser Seite"><p class="group">Auf dieser Seite</p><ul><li class="l2"><a href="#was-er-kann-und-was-nicht">Was er kann und was nicht</a></li><li class="l2"><a href="#befehle">Befehle</a></li><li class="l2"><a href="#geheimnisse">Geheimnisse</a></li><li class="l2"><a href="#rückgängig-machen">Rückgängig machen</a></li><li class="l2"><a href="#dateien">Dateien</a></li><li class="l2"><a href="#beispiele">Beispiele</a></li><li class="l3"><a href="#deploy-hook-von-cloudflare-pages">Deploy-Hook von Cloudflare Pages</a></li><li class="l3"><a href="#coolify">Coolify</a></li><li class="l3"><a href="#digitalocean-app-platform">DigitalOcean App Platform</a></li><li class="l3"><a href="#github-actions-workflow_dispatch">GitHub Actions workflow_dispatch</a></li><li class="l3"><a href="#github-pages-und-surge-statische-sites">GitHub Pages und Surge (statische Sites)</a></li><li class="l3"><a href="#netlify-dokploy-amplify-und-andere">Netlify, Dokploy, Amplify und andere</a></li></ul></nav></details>
+<div class="prose">
+
+<p>Viele Hosts geben dir eine geheime URL. Eine Anfrage daran startet einen Build. Beispiele sind Deploy-Hooks von Cloudflare Pages, Build-Hooks von Netlify, DigitalOcean App Platform, Coolify, Dokploy, eingehende Webhooks von Amplify und <code>workflow_dispatch</code> eines CI. Der Anbieter <code>hook</code> macht aus jeder solchen URL ein Projekt, das Deploy Center von Hand deployen kann.</p>
+<p>Er ist opt-in. Nichts erscheint, bis du einen Hook hinzufügst.</p>
+<h2 id="was-er-kann-und-was-nicht">Was er kann und was nicht<a class="anchor" href="#was-er-kann-und-was-nicht" aria-label="Link zum Abschnitt: Was er kann und was nicht">#</a></h2>
+<div class="tablewrap" role="region" aria-label="Tabelle: Was er kann und was nicht" tabindex="0"><table><tbody><tr><th scope="row">Deployen</th><td>ja: eine Anfrage an die URL. Sie wird nie wiederholt, weil eine Wiederholung einen zweiten Build starten könnte.</td></tr><tr><th scope="row">Status</th><td><strong>nur "triggered"</strong>. Hinter einem Hook steht keine Status-API. Eine 2xx-Antwort zählt als <code>ready</code> mit <code>lastState: &quot;triggered&quot;</code>. Der Build selbst kann beim Host trotzdem fehlschlagen; verfolge ihn dort.</td></tr><tr><th scope="row">Wartende Commits</th><td>ja, wenn du <code>--repo</code> angibst. Der Commit, der beim letzten erfolgreichen Auslösen der Kopf des Branches war, wird vermerkt. <code>deploys changed</code> zählt dann die Commits, die seitdem dazukamen. Dafür braucht es <code>gh</code>.</td></tr><tr><th scope="row">Auto-Deploy abschalten</th><td>nein. Das ist eine Einstellung beim Host (siehe unten). <code>deploys hook autodeploy-off</code> sagt das und hört auf.</td></tr><tr><th scope="row">Abbrechen, Zurückrollen, Logs, Vorschau, einen bestimmten sha deployen</th><td>nein</td></tr></tbody></table></div>
+<h2 id="befehle">Befehle<a class="anchor" href="#befehle" aria-label="Link zum Abschnitt: Befehle">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Befehle"><code class="language-bash">deploys providers enable hook
+deploys hook add &lt;name&gt; &lt;url|-&gt; [--repo owner/name] [--ref main] [--site https://…] \
+                 [--status-url https://…] [--method POST] [--header 'Name: value'] [--body '{…}']
+deploys hook remove &lt;name&gt;
+deploys hook list
+deploys hook deploy &lt;name&gt;
+deploys hook set-key &lt;name&gt;      # die gespeicherte URL ersetzen, gelesen von stdin
+deploys hook doctor              # JSON, URLs maskiert</code></pre></div>
+<p>Der Hook-Anbieter ist standardmäßig aus. Schalte ihn einmal mit <code>deploys providers enable hook</code> ein; <code>providers/hook.sh</code> läuft auch für sich allein, mit denselben Argumenten.</p>
+<p><code>add</code> für einen Namen, den es schon gibt, aktualisiert diesen Hook: Was du angibst, ändert sich, der
+Rest (Methode, Header, Body, Repo, Ref, Site) bleibt, und die Antwort nennt, was blieb. Angegebene
+Header kommen zu den vorhandenen dazu; um einen loszuwerden, entferne den Hook mit <code>remove</code> und füg ihn
+neu hinzu.</p>
+<p><strong>Wohin die Adresse zeigen darf.</strong> Kein <code>user@</code> vor dem Host (<code>https://evil.com@127.0.0.1/x</code> geht an 127.0.0.1). Ein
+Name wird beim Hinzufügen aufgelöst und noch einmal, wenn der Hook auslöst; zeigt er auf eine private oder lokale Adresse
+(auch über <code>nip.io</code> oder eine DNS-Antwort, die sich später ändert), wird er abgelehnt, und curl bekommt die Adresse, die
+geprüft wurde (<code>--allow-private</code>, wenn das gewollt ist). Nur <code>localhost</code> darf einfaches <code>http</code> nutzen.</p>
+<p><strong>Eine Status-Adresse.</strong> Ein Hook hat keine Status-API, eine gute Antwort heißt also nur "ausgelöst". Hat der Host eine
+Seite, die den letzten Build als JSON meldet (<code>{&quot;status&quot;: &quot;building&quot;}</code>, <code>phase</code> oder <code>state</code> gehen auch), nenn sie mit
+<code>--status-url</code>: <code>deploys hook status &lt;name&gt;</code> und <code>deploys watch</code> zeigen dann daraus building, ready oder failed. Die
+Wörter, die zählen: <code>ready</code> <code>success</code> <code>succeeded</code> <code>live</code> <code>deployed</code> (ready), <code>building</code> <code>in_progress</code> <code>running</code> <code>queued</code>
+<code>pending</code> (building), <code>failed</code> <code>error</code> <code>canceled</code> (failed); alles andere fällt auf die Antwort des Auslösens selbst
+zurück. Für diese Adresse gelten dieselben Regeln.
+Meldet die Adresse nach einem Auslösen <code>failed</code> oder <code>canceled</code>, wartet das Projekt in <code>deploys changed</code> weiter; <code>deploy-changed</code> und die Zeitpläne bauen denselben Commit nicht von selbst noch einmal (<code>--force &quot;warum&quot;</code> tut es). Ohne Status-Adresse sieht niemand einen gescheiterten Build, ein gutes Auslösen zählt dann als live.
+Eine Liste zählt mit ihrem ersten (neuesten) Eintrag: <code>[…]</code>, <code>deployments</code> (DigitalOcean) oder <code>workflow_runs</code> (GitHub, ein beendeter Lauf nach seiner <code>conclusion</code>).
+Eine Status-Adresse auf demselben Host wie die Hook-URL (gleiches Schema und gleicher Port) wird mit den Headern des Hooks gefragt, darf also ein Token verlangen; andere Adressen bekommen sie nicht.
+Die Liste fragt alle Status-Adressen gleichzeitig und wartet je 5 s (<code>hook status</code> und <code>watch</code> warten 20 s).</p>
+<p>Ein Auslösen, das der Host abgelehnt hat (eine 4xx-Antwort) oder das nie rausging (keine Verbindung, kein solcher Host),
+hält den nächsten Versuch nicht eine Minute auf; nach einem 5xx oder einer Zeitüberschreitung schon, weil ein Build
+gestartet sein kann.</p>
+<p>Gib <code>-</code> als URL an, um sie von stdin zu lesen. Die URL bleibt dann aus deinem Shell-Verlauf:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Befehle (2)"><code class="language-bash">pbpaste | deploys hook add blog - --repo me/blog --site https://blog.example.com</code></pre></div>
+<h2 id="geheimnisse">Geheimnisse<a class="anchor" href="#geheimnisse" aria-label="Link zum Abschnitt: Geheimnisse">#</a></h2>
+<ul><li><strong>Die URL ist ein Geheimnis.</strong> Wer sie hat, kann Builds starten. Auf einem Mac kommt sie in den Schlüsselbund als <code>deploy-center-hook-&lt;name&gt;</code>. Ohne Schlüsselbund (Linux) kommt sie nach <code>~/.config/deploys/hook-urls/&lt;name&gt;</code>, Modus 0600. <code>hooks.json</code> hält sie nie.</li><li><strong>Sie ist überall maskiert.</strong> <code>list</code>, <code>doctor</code>, <code>json</code> und Fehlermeldungen zeigen nur <code>https://host/•••</code>. Die URL erreicht curl über stdin, nie auf seiner Kommandozeile; sie taucht also nicht in <code>ps</code> auf.</li><li><strong>Header-Werte sind Verweise, keine Geheimnisse.</strong> Schreib <code>--header &#x27;Authorization: Bearer $GH_TOKEN&#x27;</code>. <code>$VAR</code> und <code>${VAR}</code> werden beim Auslösen aus der Umgebung gelesen. Sonst wird nichts ersetzt und nichts mit <code>eval</code> ausgeführt. Der Schlüssel einer Plattform (<code>RENDER_API_KEY</code>, <code>GITHUB_TOKEN</code>, <code>GITLAB_TOKEN</code>, <code>COOLIFY_TOKEN</code> …) geht nur per https an diese Plattform (Coolify: der Host aus <code>COOLIFY_URL</code>), eine geänderte <code>hooks.json</code> kann ihn also nicht woanders hinschicken; für einen anderen Host braucht es <code>export DEPLOYS_HOOK_ENV_ALLOW=&quot;NAME@host&quot;</code>. Ist die Variable nicht gesetzt, löst der Hook nicht aus. Ein Header, der wie ein Zugangsdatum aussieht (Authorization, Auth, Token, Key, Secret, Password, Cookie, Session, Signature, in jeder Schreibweise: auch <code>X-API-KEY</code>), oder dessen Wert wie ein bekannter Token aussieht (<code>ghp_…</code>, <code>sk-…</code>, <code>xoxb-…</code> …), wird abgelehnt, wenn er keine Variable nennt.</li><li><strong><code>--body</code> und <code>--status-url</code> enthalten keine Geheimnisse.</strong> Beide stehen so, wie sie geschrieben sind, in <code>hooks.json</code>. Ein Body mit einer bekannten Token-Form oder einem festen Wert unter einem Schlüssel, der nach Zugangsdatum aussieht (<code>&quot;token&quot;: &quot;…&quot;</code>), wird abgelehnt, ebenso eine Status-URL mit einer Token-Form oder einem Parameter wie <code>?access_token=…</code> oder <code>&amp;key=…</code>.</li><li><code>deploys hook remove</code> löscht die hier gespeicherte URL. Beim Host funktioniert sie weiter, bis du sie dort löschst oder erneuerst.</li></ul>
+<h2 id="rückgängig-machen">Rückgängig machen<a class="anchor" href="#rückgängig-machen" aria-label="Link zum Abschnitt: Rückgängig machen">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Rückgängig machen"><code class="language-bash">deploys hook remove &lt;name&gt;</code></pre></div>
+<p>entfernt den Hook hier: seinen Eintrag in <code>hooks.json</code>, seinen Zustand und die gespeicherte URL (der
+Schlüsselbund-Eintrag <code>deploy-center-hook-&lt;name&gt;</code> auf einem Mac, sonst <code>~/.config/deploys/hook-urls/&lt;name&gt;</code>). Lösch
+oder erneuere die URL danach beim Host, denn dort funktioniert sie weiter, bis du das tust.</p>
+<h2 id="dateien">Dateien<a class="anchor" href="#dateien" aria-label="Link zum Abschnitt: Dateien">#</a></h2>
+<p><code>~/.config/deploys/hooks.json</code>:</p>
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Codebeispiel: Dateien"><code class="language-json">[
+  {"name": "blog", "method": "POST", "repo": "me/blog", "ref": "main", "site": "https://blog.example.com"},
+  {"name": "ci", "method": "POST",
+   "headers": {"Authorization": "Bearer $GH_DISPATCH", "Accept": "application/vnd.github+json"},
+   "body": "{\"ref\":\"main\"}", "repo": "me/app", "ref": "main"}
+]</code></pre></div>
+<p><code>~/.config/deploys/hook-state.json</code> hält das letzte Auslösen jedes Hooks: <code>{ok, http, at, sha, msg}</code>. Nach einem fehlgeschlagenen Auslösen kommt <code>error</code> dazu, und der <code>sha</code> des letzten guten Auslösens bleibt.</p>
+<h2 id="beispiele">Beispiele<a class="anchor" href="#beispiele" aria-label="Link zum Abschnitt: Beispiele">#</a></h2>
+<h3 id="deploy-hook-von-cloudflare-pages">Deploy-Hook von Cloudflare Pages<a class="anchor" href="#deploy-hook-von-cloudflare-pages" aria-label="Link zum Abschnitt: Deploy-Hook von Cloudflare Pages">#</a></h3>
+<p>Geh zu Workers &amp; Pages, dann zu deinem Projekt, dann Settings, dann Builds, dann <strong>Deploy hooks</strong>. Leg einen für den Produktions-Branch an und kopier die URL. Sie sieht so aus: <code>https://api.cloudflare.com/client/v4/pages/webhooks/deploy_hooks/&lt;id&gt;</code>.</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Deploy-Hook von Cloudflare Pages"><code class="language-bash">pbpaste | deploys hook add site - --repo me/site --ref main --site https://site.pages.dev</code></pre></div>
+<p>Damit nicht jeder Push baut, geh zu Settings, dann Builds, dann <strong>Branch control</strong>. Schalte automatische Produktions-Deployments ab und setz Vorschau-Deployments auf "None", wenn du auch die nicht willst.</p>
+<h3 id="coolify">Coolify<a class="anchor" href="#coolify" aria-label="Link zum Abschnitt: Coolify">#</a></h3>
+<p>Geh in der Ressource zu <strong>Webhooks</strong>. Kopier den Deploy-Webhook (<code>https://coolify.example.com/api/v1/deploy?uuid=&lt;uuid&gt;&amp;force=false</code>). Er braucht ein API-Token, das du unter Keys &amp; Tokens, dann API tokens anlegst.</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Coolify"><code class="language-bash">export COOLIFY_TOKEN=…   # in deinem Shell-Profil, nicht in der Datei
+export COOLIFY_URL=https://coolify.example.com   # nur an diesen Host geht der Token
+pbpaste | deploys hook add api - --method GET --header 'Authorization: Bearer $COOLIFY_TOKEN' \
+  --repo me/api --site https://api.example.com</code></pre></div>
+<p>Schalte <strong>Auto Deploy</strong> in den Einstellungen General / Advanced der Ressource ab. Mit dem eigenen <a href="/de/docs/coolify/">Coolify-Anbieter</a> geht das auch von hier.</p>
+<h3 id="digitalocean-app-platform">DigitalOcean App Platform<a class="anchor" href="#digitalocean-app-platform" aria-label="Link zum Abschnitt: DigitalOcean App Platform">#</a></h3>
+<p>App Platform hat keinen anonymen Hook. Sein API-Endpunkt für ein neues Deployment taugt als einer:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: DigitalOcean App Platform"><code class="language-bash">export DO_TOKEN=…
+deploys hook add shop "https://api.digitalocean.com/v2/apps/&lt;app-id&gt;/deployments" \
+  --header 'Authorization: Bearer $DO_TOKEN' --body '{"force_build":true}' \
+  --repo me/shop --site https://shop.example.com</code></pre></div>
+<p>Die App-ID ist hier kein Geheimnis, der Anbieter speichert die URL aber trotzdem wie jede andere. Um das Bauen bei Push abzuschalten, geh in die Settings der App, dann zur Komponente, dann Source, und nimm das Häkchen bei <strong>Autodeploy</strong> weg.</p>
+<h3 id="github-actions-workflow_dispatch">GitHub Actions <code>workflow_dispatch</code><a class="anchor" href="#github-actions-workflow_dispatch" aria-label="Link zum Abschnitt: GitHub Actions workflow_dispatch">#</a></h3>
+<p>Das passt, wenn dein Deploy ein Workflow mit <code>on: workflow_dispatch</code> ist. Leg ein fein abgestuftes Token mit <em>Actions: read and write</em> auf dem Repo an.</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: GitHub Actions workflow_dispatch"><code class="language-bash">export GH_DISPATCH=github_pat_…
+deploys hook add app "https://api.github.com/repos/me/app/actions/workflows/deploy.yml/dispatches" \
+  --header 'Authorization: Bearer $GH_DISPATCH' --header 'Accept: application/vnd.github+json' \
+  --body '{"ref":"main"}' --repo me/app --ref main</code></pre></div>
+<p>GitHub antwortet mit <code>204 No Content</code>, das zählt als ausgelöst. Der Lauf erscheint im Tab Actions des Repos.</p>
+<h3 id="github-pages-und-surge-statische-sites">GitHub Pages und Surge (statische Sites)<a class="anchor" href="#github-pages-und-surge-statische-sites" aria-label="Link zum Abschnitt: GitHub Pages und Surge (statische Sites)">#</a></h3>
+<p>GitHub Pages und Surge haben keinen eigenen Deploy-Hook; ein Workflow baut die Site und lädt sie hoch,
+der Dispatch oben ist also der Hook. Gib dem Workflow nur <code>on: workflow_dispatch</code> (kein <code>push:</code>), damit
+ein Push nichts baut. Für GitHub Pages gilt das nur, wenn unter Settings → Pages → Source
+<strong>GitHub Actions</strong> steht; mit "Deploy from a branch" baut Pages trotzdem jeden Push:</p>
+<div class="code" data-lang="yaml"><pre tabindex="0" role="region" aria-label="Codebeispiel: GitHub Pages und Surge (statische Sites)"><code class="language-yaml">on: workflow_dispatch
+permissions: { contents: read, pages: write, id-token: write }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci &amp;&amp; npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist }
+      - uses: actions/deploy-pages@v4</code></pre></div>
+<p>Für Surge sind die letzten beiden Schritte <code>npx surge dist my-site.surge.sh</code> mit <code>SURGE_TOKEN</code> aus den
+Secrets des Repos. Füg ihn dann wie oben hinzu, mit <code>--site https://me.github.io/app</code> (oder der
+surge.sh-Adresse), damit <code>deploys open</code> und die Site-Prüfung wissen, wo er wohnt.</p>
+<h3 id="netlify-dokploy-amplify-und-andere">Netlify, Dokploy, Amplify und andere<a class="anchor" href="#netlify-dokploy-amplify-und-andere" aria-label="Link zum Abschnitt: Netlify, Dokploy, Amplify und andere">#</a></h3>
+<p>Das Muster ist dasselbe: Hook-URL kopieren, dann <code>pbpaste | deploys hook add &lt;name&gt; - --repo … --site …</code>. Die Build-Hooks von Netlify stehen unter Project configuration, dann Developer settings, dann Continuous deployment, dann <strong>Build hooks</strong>. Netlify hört mit <strong>Stop builds</strong> unter Build settings auf, bei Push zu bauen.</p>
+</div>
+</main>
+</div>
+<footer><div class="bar">
+  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> </span>
+  <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
+</div></footer>
+<script src="/docs/assets/docs.js?v=0c0f115a09" defer></script>
+</body>
+</html>

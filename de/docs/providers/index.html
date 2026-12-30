@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YJrc1vPmfvT9VNg2a2pwLmfM4jtl/dF7Vg+tgK970bs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Provider: eine Plattform hinzufügen · Deploy Center Doku</title>
+<meta name="description" content="Wie sich eine Plattform einhängt: eine Datei in providers/, ihre Funktionen, die Metadaten und die Vertragstests.">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/de/docs/providers/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/docs/providers/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/docs/providers/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/docs/providers/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:title" content="Provider: eine Plattform hinzufügen">
+<meta property="og:description" content="Wie sich eine Plattform einhängt: eine Datei in providers/, ihre Funktionen, die Metadaten und die Vertragstests.">
+<meta property="og:url" content="https://deploycenter.app/de/docs/providers/">
+<meta property="og:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<meta property="og:locale" content="de_DE">
+<meta property="article:published_time" content="2026-11-23">
+<meta property="article:modified_time" content="2026-12-30">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Provider: eine Plattform hinzufügen">
+<meta name="twitter:description" content="Wie sich eine Plattform einhängt: eine Datei in providers/, ihre Funktionen, die Metadaten und die Vertragstests.">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta name="twitter:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.de.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.de.xml">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Provider: eine Plattform hinzufügen", "name": "Provider: eine Plattform hinzufügen", "description": "Wie sich eine Plattform einhängt: eine Datei in providers/, ihre Funktionen, die Metadaten und die Vertragstests.", "url": "https://deploycenter.app/de/docs/providers/", "mainEntityOfPage": "https://deploycenter.app/de/docs/providers/", "inLanguage": "de", "datePublished": "2026-11-23", "dateModified": "2026-12-30", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://deploycenter.app/de/"}, {"@type": "ListItem", "position": 2, "name": "Doku", "item": "https://deploycenter.app/de/docs/"}, {"@type": "ListItem", "position": 3, "name": "Provider", "item": "https://deploycenter.app/de/docs/providers/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#content">Zum Inhalt springen</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="/de/"><img src="/img/icon-64.png" alt="" width="26" height="26">Deploy Center</a>
+  <a class="section" href="/de/docs/">Doku</a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Die Doku durchsuchen</label>
+    <input id="q" type="search" placeholder="Doku durchsuchen" autocomplete="off" spellcheck="false" aria-controls="results">
+    <div class="sr" id="rstatus" role="status" aria-live="polite"></div>
+    <kbd>/</kbd>
+    <ul id="results" hidden></ul>
+  </div>
+  <a class="nav" href="/de/anleitungen/">Anleitungen</a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <button class="theme" type="button" aria-label="Zum hellen Modus wechseln" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Herunterladen</a>
+</div></header>
+<div class="layout">
+<aside class="side"><details id="sidenav" open><summary>Doku-Menü</summary>
+<nav aria-label="Doku">
+<p class="group"><a href="/de/docs/">Doku-Start</a></p>
+<p class="group">Start</p><ul>
+<li><a href="/de/docs/getting-started/">Erste Schritte</a></li>
+<li><a href="/de/docs/howto/">Anleitungen nach Aufgabe</a></li>
+<li><a href="/de/docs/safe-start/">Sicher ausprobieren</a></li>
+<li><a href="/de/docs/first-start/">Erster Start</a></li>
+<li><a href="/de/docs/install-cli/">deploys</a></li>
+<li><a href="/de/docs/cli/">Kommandozeile</a></li>
+<li><a href="/de/docs/cheat-sheet/">Spickzettel</a></li>
+<li><a href="/de/docs/migrating/">Von Auto-Deploy auf Deploys per Hand umsteigen</a></li>
+</ul>
+<p class="group">Benutzen</p><ul>
+<li><a href="/de/docs/deploy-from-app/">Aus der App deployen</a></li>
+<li><a href="/de/docs/journal/">Das Deploy-Journal</a></li>
+<li><a href="/de/docs/search/">Suche und gespeicherte Suchen</a></li>
+<li><a href="/de/docs/auto-deploy/">Auto-Deploy ausschalten und wieder einschalten</a></li>
+<li><a href="/de/docs/autofix/">Autofix</a></li>
+<li><a href="/de/docs/state/">Projekt-Gedächtnis</a></li>
+<li><a href="/de/docs/worklog/">Arbeitsprotokoll eines Pull Requests</a></li>
+<li><a href="/de/docs/tasks/">Aufgaben</a></li>
+<li><a href="/de/docs/daily-ideas/">Tägliche Ideen</a></li>
+<li><a href="/de/docs/scan/">Bug-Scan</a></li>
+<li><a href="/de/docs/ads/">Anzeigen</a></li>
+<li><a href="/de/docs/live-errors/">Live-Fehler</a></li>
+<li><a href="/de/docs/iphone/">Die iPhone-App</a></li>
+<li><a href="/de/docs/remote/">Den Mac vom iPhone steuern</a></li>
+<li><a href="/de/docs/widgets-ios/">Widgets und die iOS-App</a></li>
+<li><a href="/de/docs/safe-deploy/">Sichere Deploys</a></li>
+<li><a href="/de/docs/guard/">Der Auto-Deploy-Wächter und Auto-Deploy für eine Weile erlauben</a></li>
+<li><a href="/de/docs/test-logins/">Test-Logins</a></li>
+<li><a href="/de/docs/perf/">Leistungswächter</a></li>
+<li><a href="/de/docs/video-editor/">Video-Editor</a></li>
+<li><a href="/de/docs/local-sessions/">Sitzungszähler</a></li>
+<li><a href="/de/docs/claude-watch/">Claude-Code-Sitzungen im Blick</a></li>
+<li><a href="/de/docs/watchdog/">Wächter</a></li>
+<li><a href="/de/docs/prs/">Pull Requests pflegen</a></li>
+<li><a href="/de/docs/extras/">Zusatzbefehle</a></li>
+<li><a href="/de/docs/repos/">Repo-Pflege</a></li>
+<li><a href="/de/docs/savings/">Ersparnis</a></li>
+<li><a href="/de/docs/team/">Team-Modus</a></li>
+<li><a href="/de/docs/change-management/">Change-Management mit Deploy Center</a></li>
+<li><a href="/de/docs/keys/">Schlüssel und Tokens</a></li>
+<li><a href="/de/docs/enterprise/">Deploy Center im Unternehmen</a></li>
+<li><a href="/de/docs/policy/">Regeln</a></li>
+<li><a href="/de/docs/claude/">Claude in Deploy Center</a></li>
+<li><a href="/de/docs/chat/">Der Chat in der Mac-App</a></li>
+<li><a href="/de/docs/claude-code/">Deploy Center mit Claude Code</a></li>
+<li><a href="/de/docs/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/gitlab/">GitLab als Quelle</a></li>
+<li><a href="/de/docs/ci/">Beispiele</a></li>
+<li><a href="/de/docs/new-mac/">Deploy Center auf einem neuen Mac einrichten</a></li>
+<li><a href="/de/docs/uninstall/">Deinstallieren</a></li>
+<li><a href="/de/docs/upgrading/">Aktualisieren</a></li>
+<li><a href="/de/docs/recipes/">Rezepte</a></li>
+</ul>
+<p class="group">Hosts</p><ul>
+<li><a href="/de/docs/deploy-hooks/">Deploy-Hooks</a></li>
+<li><a href="/de/docs/vercel/">Vercel</a></li>
+<li><a href="/de/docs/render/">Render</a></li>
+<li><a href="/de/docs/netlify/">Netlify</a></li>
+<li><a href="/de/docs/cloudflare-pages/">Cloudflare Pages</a></li>
+<li><a href="/de/docs/argo-cd/">Argo CD in Deploy Center</a></li>
+<li><a href="/de/docs/cloudflare-workers/">Cloudflare Workers in Deploy Center</a></li>
+<li><a href="/de/docs/aws-amplify/">AWS Amplify Hosting</a></li>
+<li><a href="/de/docs/digitalocean/">DigitalOcean App Platform</a></li>
+<li><a href="/de/docs/coolify/">Coolify</a></li>
+<li><a href="/de/docs/hosts/">Hosts und was sie können</a></li>
+<li><a href="/de/docs/fly-io/">Fly.io in Deploy Center</a></li>
+<li><a href="/de/docs/railway/">Railway in Deploy Center</a></li>
+<li><a href="/de/docs/heroku/">Heroku in Deploy Center</a></li>
+<li><a href="/de/docs/firebase-hosting/">Firebase Hosting in Deploy Center</a></li>
+<li><a href="/de/docs/github-pages/">GitHub Pages in Deploy Center</a></li>
+<li><a href="/de/docs/koyeb/">Koyeb in Deploy Center</a></li>
+<li><a href="/de/docs/azureswa/">Azure Static Web Apps in Deploy Center</a></li>
+<li><a href="/de/docs/cloudrun/">Cloud Run in Deploy Center</a></li>
+<li><a href="/de/docs/northflank/">Northflank in Deploy Center</a></li>
+<li><a href="/de/docs/google-cloud-build/">Google Cloud Build in Deploy Center</a></li>
+<li><a href="/de/docs/sevalla/">Sevalla in Deploy Center</a></li>
+<li><a href="/de/docs/dokploy/">Dokploy in Deploy Center</a></li>
+<li><a href="/de/docs/scalingo/">Scalingo in Deploy Center</a></li>
+<li><a href="/de/docs/clevercloud/">Clever Cloud in Deploy Center</a></li>
+<li><a href="/de/docs/platformsh/">Platform.sh in Deploy Center</a></li>
+<li><a href="/de/docs/deno-deploy/">Deno Deploy in Deploy Center</a></li>
+</ul>
+<p class="group">Nachschlagen</p><ul>
+<li><a href="/de/docs/command-versions/">Seit welcher Version</a></li>
+<li><a href="/de/docs/architecture/">Architektur in zehn Minuten</a></li>
+<li><a href="/de/docs/security-model/">Sicherheitsmodell</a></li>
+<li><a href="/de/docs/iphone-data/">Die iPhone-App</a></li>
+<li><a href="/de/docs/privacy-enterprise/">Datenschutz im Unternehmen</a></li>
+<li><a href="/de/docs/compliance/">Compliance</a></li>
+<li><a href="/de/docs/audit/">Das Audit-Log der iPhone-App</a></li>
+<li><a href="/de/docs/security-questionnaire/">Sicherheitsfragebogen</a></li>
+<li><a href="/de/docs/mdm/">Verwaltete iPhones</a></li>
+<li><a href="/de/docs/settings/">Einstellungen, jeweils mit Beispiel</a></li>
+<li><a href="/de/docs/numbers/">Wie die App zählt</a></li>
+<li><a href="/de/docs/glossary/">Glossar</a></li>
+<li><a href="/de/docs/faq/">FAQ</a></li>
+<li><a href="/de/docs/troubleshooting/">Fehlerbehebung</a></li>
+<li><a href="/de/docs/providers/" aria-current="page">Provider</a></li>
+<li><a href="/de/docs/git-hosts/">Einen Git-Host hinzufügen</a></li>
+<li><a href="/de/docs/verify/">Ein Release prüfen, bevor du es öffnest</a></li>
+</ul>
+<p class="group">Integrationen</p><ul>
+<li><a href="/de/docs/integrations/">Integrationen</a></li>
+<li><a href="/de/docs/integrations/action/">GitHub Action</a></li>
+<li><a href="/de/docs/integrations/badge/">Status-Badges</a></li>
+<li><a href="/de/docs/integrations/statuspage/">Statusseite</a></li>
+<li><a href="/de/docs/integrations/notify/">Tägliche Zusammenfassung</a></li>
+<li><a href="/de/docs/integrations/hooks/">pre-push-Hook</a></li>
+<li><a href="/de/docs/integrations/mcp/">MCP-Server für KI-Agenten</a></li>
+<li><a href="/de/docs/integrations/claude-code/">Claude-Code-Plugin</a></li>
+<li><a href="/de/docs/integrations/digest/">Agent-Digest und Freigabe</a></li>
+<li><a href="/de/docs/integrations/raycast/">Deploy Center für Raycast</a></li>
+<li><a href="/de/docs/integrations/vscode/">Deploy Center für VS Code, Cursor und Windsurf</a></li>
+<li><a href="/de/docs/integrations/neovim/">Deploy Center für Neovim</a></li>
+<li><a href="/de/docs/integrations/emacs/">Deploy Center für Emacs</a></li>
+<li><a href="/de/docs/integrations/ide/">Deploy Center in JetBrains-IDEs und Zed</a></li>
+<li><a href="/de/docs/integrations/fzf/">Ein Projekt mit fzf auswählen</a></li>
+<li><a href="/de/docs/integrations/rofi/">Deploys in rofi, wofi, fuzzel oder dmenu</a></li>
+<li><a href="/de/docs/integrations/alfred/">Alfred</a></li>
+<li><a href="/de/docs/integrations/swiftbar/">SwiftBar und xbar</a></li>
+<li><a href="/de/docs/integrations/prompt/">Shell-Prompt und tmux</a></li>
+<li><a href="/de/docs/integrations/streamdeck/">Stream Deck</a></li>
+<li><a href="/de/docs/integrations/vercel-shim/">vercel-Shim</a></li>
+<li><a href="/de/docs/integrations/docker/">Docker-Image</a></li>
+<li><a href="/de/docs/integrations/devcontainer/">deploys im Dev-Container oder Codespace</a></li>
+<li><a href="/de/docs/integrations/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/integrations/backstage/">Backstage-Karte</a></li>
+<li><a href="/de/docs/integrations/chat-command/">Slash-Befehl für Slack</a></li>
+<li><a href="/de/docs/integrations/discord-command/">Discord-Slash-Befehl</a></li>
+<li><a href="/de/docs/integrations/gh-extension/">gh deploys</a></li>
+<li><a href="/de/docs/integrations/hammerspoon/">Hammerspoon</a></li>
+<li><a href="/de/docs/integrations/oh-my-zsh/">Plugin für oh-my-zsh</a></li>
+<li><a href="/de/docs/integrations/protection-rule/">Deployment-Protection-Rule</a></li>
+<li><a href="/de/docs/integrations/worker/">Empfänger</a></li>
+</ul>
+</nav></details></aside>
+<main class="main">
+<div class="head">
+<nav aria-label="Brotkrumen"><ol class="crumbs"><li><a href="/de/">Start</a></li> <li><a href="/de/docs/">Doku</a></li> <li aria-current="page">Provider</li></ol></nav>
+<h1 id="content" tabindex="-1">Provider: eine Plattform hinzufügen</h1>
+<p class="meta">Zuletzt geändert <time datetime="2026-12-30">30. Dezember 2026</time></p>
+</div>
+<details class="toc" id="toc" open><summary>Auf dieser Seite</summary><nav aria-label="Auf dieser Seite"><p class="group">Auf dieser Seite</p><ul><li class="l2"><a href="#an-und-aus">An und aus</a></li><li class="l2"><a href="#die-funktionen">Die Funktionen</a></li><li class="l3"><a href="#schlüsselende-und-ratenlimit-im-doctor">Schlüsselende und Ratenlimit im Doctor</a></li><li class="l3"><a href="#gemeinsame-helfer">Gemeinsame Helfer</a></li><li class="l3"><a href="#http-aufrufe">HTTP-Aufrufe</a></li><li class="l3"><a href="#fähigkeiten-und-ratenlimits">Fähigkeiten und Ratenlimits</a></li><li class="l3"><a href="#dispatch">Dispatch</a></li><li class="l3"><a href="#felder-von-_json">Felder von _json</a></li><li class="l3"><a href="#phase">Phase</a></li><li class="l3"><a href="#bash-32">bash 3.2</a></li><li class="l2"><a href="#überschreibungen">Überschreibungen</a></li><li class="l2"><a href="#was-jeder-anbieter-kann">Was jeder Anbieter kann</a></li><li class="l2"><a href="#hosts-deren-api-nicht-bauen-kann">Hosts, deren API nicht bauen kann</a></li><li class="l2"><a href="#schlüssel">Schlüssel</a></li><li class="l2"><a href="#namen">Namen</a></li><li class="l2"><a href="#funktionen-unter-xargs">Funktionen unter xargs</a></li><li class="l2"><a href="#tests">Tests</a></li><li class="l2"><a href="#checkliste-für-einen-neuen-provider">Checkliste für einen neuen Provider</a></li></ul></nav></details>
+<div class="prose">
+
+<p>Die deutsche Fassung von <a href="/docs/providers/">Adding a host</a>. Verlinkte Seiten ohne eigene deutsche Fassung sind englisch.</p>
+<p>Jede Plattform, auf die <code>deploys</code> deployen kann, ist eine Datei: <code>providers/&lt;p&gt;.sh</code>. Heute sind das
+<code>vercel.sh</code> und <code>render.sh</code> (standardmäßig an) sowie <code>netlify.sh</code>, <code>cloudflare.sh</code>, <code>workers.sh</code> (Cloudflare Workers Builds, mit dem Token von Cloudflare), <code>argocd.sh</code>, <code>amplify.sh</code>,
+<code>digitalocean.sh</code>, <code>coolify.sh</code>, <code>fly.sh</code>, <code>railway.sh</code>, <code>heroku.sh</code>, <code>firebase.sh</code>, <code>ghpages.sh</code> (GitHub Pages, deployt per Workflow-Dispatch), <code>deno.sh</code> (Deno Deploy: Apps, Revisionen, Logs und Abbrechen; startet nichts), <code>koyeb.sh</code> (Koyeb, ein Redeploy des Dienstes), <code>northflank.sh</code> (Northflank, ein Build des Branches des Dienstes), <code>cloudbuild.sh</code> (Google Cloud Build, ein Lauf eines Build-Triggers), <code>sevalla.sh</code> (Sevalla, ein Deploy des Standard-Branches oder eines Commits), <code>dokploy.sh</code> (Dokploy, ein Deploy des Branches der Anwendung), <code>scalingo.sh</code> (Scalingo, ein Deployment des verknüpften Branches), <code>azureswa.sh</code> (Azure Static Web Apps, nur lesend), <code>cloudrun.sh</code> (Cloud Run, eine neue Revision), <code>clevercloud.sh</code> (Clever Cloud, ein Deployment der Anwendung), <code>platformsh.sh</code> (Platform.sh / Upsun, ein Redeploy der Produktionsumgebung) und <code>hook.sh</code> (ein allgemeiner Deploy-Hook), jeweils aus, bis sie eingeschaltet werden
+(<code>ls providers</code> zeigt die Liste). <code>deploys</code> lädt beim Start jede <code>providers/*.sh</code> per <code>source</code>. Es gibt keine
+Liste zu bearbeiten, um ihn zu laden: die Datei hinzuzufügen fügt den Provider hinzu, und seine ID ist der
+Dateiname ohne <code>.sh</code>. Die gemeinsamen Befehle (<code>changed</code>, <code>deploy-changed</code>, <code>status</code>, <code>watch</code>, <code>logs</code>, <code>open</code>,
+<code>explain</code>, <code>doctor</code>, <code>where</code>, <code>list</code>) rufen nur die Funktionen unten auf. Andere Teile des Repositorys führen
+trotzdem eigene Listen der Hosts: siehe die <a href="#checkliste-für-einen-neuen-provider">Checkliste</a>.</p>
+<p>Das Skript findet den Ordner neben sich und folgt dabei Symlinks (ein Link <code>~/bin/deploys</code> funktioniert
+weiter). <code>DEPLOYS_DIR</code> überschreibt das; das Docker-Image setzt es auf <code>/usr/local/lib/deploys</code>.
+<code>build.sh</code> kopiert <code>providers/</code> nach <code>Contents/Resources/</code> der App.</p>
+<h2 id="an-und-aus">An und aus<a class="anchor" href="#an-und-aus" aria-label="Link zum Abschnitt: An und aus">#</a></h2>
+<p>Vercel und Render sind standardmäßig an. Jeder andere Provider ist aus, bis ihn jemand einschaltet:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: An und aus"><code class="language-bash">deploys providers enable netlify</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: An und aus (2)"><code class="language-bash">deploys providers disable render</code></pre></div>
+<p>Die Wahl steht in <code>${DEPLOYS_CONFIG:-~/.config/deploys}/providers.json</code> als
+<code>{&quot;enabled&quot;:[&quot;netlify&quot;,&quot;render&quot;,&quot;vercel&quot;]}</code>. Ohne diese Datei (oder mit einer, die sich nicht lesen lässt)
+gelten die Standardwerte: die Provider, deren <code>_meta</code> <code>&quot;defaultOn&quot;:true</code> sagt. Nur Vercel und Render
+dürfen das sagen, darum landet ein neuer Provider in keinem Fenster, bis er eingeschaltet wird.</p>
+<p><code>list</code>, <code>changed</code>, <code>status</code>, <code>deploy-changed</code> und Namenssuchen berühren nur Provider, die
+<strong>an und bereit</strong> sind. Ein Provider, der aus ist, wird nie aufgerufen und nie nach einem Schlüssel gefragt. Selbst
+<code>deploys providers --json</code> fragt ihn nicht, ob er eingerichtet ist (<code>&quot;ready&quot;: null</code>). Ein Befehl direkt
+an ihn (<code>deploys netlify json</code>) wird mit der Zeile abgelehnt, die ihn einschaltet.
+Wer Vercel oder Render nutzt und nie <code>enable</code> ausführt, sieht genau das, was er vorher sah.</p>
+<p><code>deploys providers --json</code> listet jeden Provider: sein <code>_meta</code> plus <code>enabled</code> und <code>ready</code>. Die App
+zeigt Reiter nur für die eingeschalteten und einen Schalter in den Einstellungen für die anderen.</p>
+<p><code>deploys netlify credits</code> nennt deine Netlify-Teams mit ihrer Abrechnungsseite. Die API von Netlify hat keinen
+Guthabenstand, deshalb steht dort „not readable“ (nicht lesbar). Ein Stand, den du mit
+<code>deploys balances set netlify --service netlify --amount &lt;n&gt; --low &lt;n&gt;</code> einträgst, wird mit seinem Datum gezeigt, und
+<code>deploys balances watch</code> warnt, wenn er niedrig ist.</p>
+<h2 id="die-funktionen">Die Funktionen<a class="anchor" href="#die-funktionen" aria-label="Link zum Abschnitt: Die Funktionen">#</a></h2>
+<p><code>&lt;p&gt;</code> ist die Provider-ID. Jede Funktion ist Pflicht (<code>tests/providers/contract.sh</code> prüft, dass
+es sie gibt). Wo eine Fähigkeit in <code>_meta</code> <code>false</code> ist, existiert die Funktion trotzdem und ruft
+<code>die &quot;&lt;label&gt; cannot …&quot;</code> auf, ohne etwas zu senden.</p>
+<p>Ein Host, dessen API gar nichts starten kann (Azure Static Web Apps), sagt <code>&quot;deploy&quot;:false</code> in <code>caps</code>; <code>_deploy_json</code> lehnt dann wie die anderen ab.</p>
+<div class="tablewrap" role="region" aria-label="Tabelle: Die Funktionen" tabindex="0"><table><thead><tr><th scope="col">Funktion</th><th scope="col">Gibt aus / tut</th></tr></thead><tbody><tr><td><code>&lt;p&gt;_meta</code></td><td>Ein JSON-Objekt: <code>{id, label, noun, deployMeans, defaultOn, keyEnv:[…], keychain, caps:{off, sha, cancel, rollback, logs, preview}}</code>. <code>noun</code> ist, wie ein Eintrag heißt („project“, „service“), genutzt in Hilfezeilen und Fehlern. <code>deployMeans</code> (Pflicht, außer <code>caps.deploy</code> ist false) sagt, was <code>deploy</code> tut: <code>build</code> (neuer Code aus dem Repository wird gebaut oder synchronisiert), <code>rebuild</code> (was dort schon festgelegt oder deployt ist, wird noch einmal gebaut: Koyeb, Deno Deploy), <code>restart</code> (was schon da ist, läuft neu an, gebaut wird nichts: Fly.io, Heroku, Cloud Run, Platform.sh) oder <code>release</code> (eine vorhandene Version geht live: Firebase Hosting). <code>deploy --dry-run</code>, dessen <code>--json</code> und die Integrationen zeigen es; ein Provider, der nicht <code>build</code> ist, sagt es beim Start auch auf stderr. <strong>Eine Zeile, mit <code>printf</code> geschrieben, nicht mit jq</strong>: <code>deploys</code> greift es mit grep ab (<code>meta_flag</code>, <code>meta_str</code>, <code>key_of</code>), auch wo jq fehlt. <code>contract.sh</code> prüft, dass es eine gültige Zeile ist. Zusätzliche Schlüssel sind erlaubt: Cloudflare und Amplify fügen <code>name</code>, <code>default</code>, <code>billing</code>, <code>needs</code>, <code>profileEnv</code> hinzu; <code>auth</code> sagt, wie sich Vercel anmeldet; <code>runtimeLogs</code> und <code>onDryRun</code> sind Flags, die <code>deploys</code> liest.</td></tr><tr><td><code>&lt;p&gt;_ready</code></td><td>Exit 0, wenn dieser Mac dafür eingerichtet ist (ein Schlüssel, eine CLI-Anmeldung). Gibt nie einen Schlüssel aus.</td></tr><tr><td><code>&lt;p&gt;_json</code></td><td>Ein JSON-Array, ein Eintrag je Projekt (Felder unten), nach Namen sortiert. Keine GitHub-Aufrufe: der Kern ergänzt die Branch-Köpfe und <code>changed</code>.</td></tr><tr><td><code>&lt;p&gt;_has &lt;name&gt;</code></td><td>Exit 0 und <strong>die ID ausgeben</strong> (was die anderen Funktionen nehmen), wenn ein Projekt dieses Namens (oder dieser ID) existiert: <code>lookup</code> nutzt diese Ausgabe, ein <code>_has</code>, das nur den Exit-Code setzt, bricht <code>deploys deploy p:name</code>. Beispiel: <code>netlify_has shop</code> gibt <code>site-shop</code> aus. Exit 1, wenn es keins gibt; Vercel endet mit 2, wenn es nicht gefragt werden konnte.</td></tr><tr><td><code>&lt;p&gt;_off &lt;id&gt;|--all</code></td><td>Auto-Deploy bei Push ausschalten. Eine Zeile je Projekt ausgeben. <code>--all</code>: jedes Projekt, ein Fehler stoppt die übrigen nicht, der Exit-Code zählt sie. (Bei Amplify heißt <code>--all</code> „auch die anderen Branches“; <code>deploys amplify off --all</code> gilt je App.)</td></tr><tr><td><code>&lt;p&gt;_deploy_json &lt;id&gt; [--sha S] [--preview]</code></td><td>Einen Deploy starten; <code>{id, url, state, phase}</code> ausgeben (<code>url</code> kann null sein). Die Startsperre mit <code>start_lock &quot;&lt;p&gt;-&lt;id&gt;&quot;</code> nehmen.</td></tr><tr><td><code>&lt;p&gt;_status &lt;id&gt; &lt;deployId&gt;</code></td><td><strong>Eine TSV-Zeile</strong>, <code>deployId&lt;TAB&gt;phase&lt;TAB&gt;rawState</code>, eines Deploys (zum Beispiel <code>d-shop-3&lt;TAB&gt;ready&lt;TAB&gt;ready</code>), nie JSON: <code>watch</code> liest nur die erste Zeile, und ein <code>{</code> dort lief früher endlos. Eine JSON-Variante für Menschen ist <code>&lt;p&gt;_cli_status</code>.</td></tr><tr><td><code>&lt;p&gt;_latest &lt;id&gt; [--preview]</code></td><td>Dieselbe Zeile für den neuesten Deploy (Produktion, oder mit <code>--preview</code> jedes Ziel); <code>none&lt;TAB&gt;&lt;TAB&gt;none</code>, wenn es keinen gibt (kein Fehler: <code>watch</code> sagt „no deploy“).</td></tr><tr><td><code>&lt;p&gt;_cancel &lt;id&gt; &lt;deployId&gt;</code></td><td>Abbrechen; <code>{id, state, phase}</code> ausgeben (eine <code>message</code> für Menschen darf dazukommen). Eine <code>deployId</code>, die in einen API-Pfad wandert, wird zuerst geprüft (Buchstaben, Ziffern, <code>-</code>, <code>_</code>): <code>deploys cancel &lt;name&gt; &lt;id&gt;</code> prüft nur den Namen, und <code>../x</code> darf nie bei einem POST landen. <code>contract.sh</code> probiert <code>../x</code> und <code>a/b?c</code> bei <code>_cancel</code>, <code>_status</code> und <code>_cli_status</code>. Eine ID, die nicht zum genannten Projekt gehört, darf nichts schreiben: nennt die Adresse des Schreibens das Projekt nicht, wird der Deploy zuerst gelesen. <code>contract.sh</code> probiert unbekannte IDs bei <code>_cancel</code> und <code>_rollback</code>.</td></tr><tr><td><code>&lt;p&gt;_rollback_target &lt;id&gt;</code></td><td>Optional, nur lesend: der Deploy, auf den <code>_rollback</code> zurückginge, <code>{id, sha, createdAt (Epoch-Sekunden), wasLive, liveId}</code>; <code>deploys rollback &lt;p&gt; --dry-run</code> zeigt ihn. Lass <code>_rollback</code> sie aufrufen, damit beide nie verschiedene Deploys wählen. Ohne sie zeigt der Probelauf stattdessen die letzten Deploys. Vercel, Render, Netlify, Cloudflare Pages, Amplify, Coolify, Heroku, Railway und Firebase Hosting haben sie (Amplify und Coolify bauen den Commit dieses Deploys neu oder deployen ihn neu). Wo der Host keinen Rollback-Aufruf hat, aber einen Commit annimmt (Cloudflare Workers, Cloud Build, Clever Cloud), baut <code>rebuild_rollback</code> in <code>lib/standalone.sh</code> den früheren neu: Der Anbieter listet nur seine erfolgreichen Builds (<code>&lt;p&gt;_good_builds</code>).</td></tr><tr><td><code>&lt;p&gt;_rollback_live &lt;id&gt; &lt;deploy&gt;</code></td><td>Optional, nur lesend: liefert die Produktion diesen Deploy aus? Exit 0 ja, 1 noch nicht, 2 konnte nicht fragen. Für einen Hoster, dessen Rollback nur die Produktion auf einen alten Deploy umstellt, dessen Status schon vorher „bereit“ meldet (Vercel): <code>deploys rollback &lt;p&gt; --wait</code> wartet darauf, bevor es dem Deploy folgt.</td></tr><tr><td><code>&lt;p&gt;_rollback &lt;id&gt; [deploy]</code></td><td>Produktion zurück auf den Deploy, der vorher live war, oder auf den genannten: genau diesen nehmen oder ablehnen, nie einen anderen. <code>{id, state}</code> ausgeben (und <code>phase</code>, <code>message</code>). Die App liest es aus <code>deploys &lt;p&gt; rollback &lt;id&gt; --yes</code>, darum kein <code>_cli_rollback</code> mit Fließtext.</td></tr><tr><td><code>&lt;p&gt;_rollback_lookup &lt;id&gt; &lt;deploy&gt;</code></td><td>Nur lesend; mit <code>caps.rollback</code> nötig: der Deploy, den jemand genannt hat, als <code>{sha, createdAt}</code>, oder nichts (oder ein Fehler mit dem Grund), wenn es keinen solchen Deploy gibt oder <code>_rollback</code> nicht dorthin könnte. <code>deploys rollback &lt;p&gt; &lt;deploy&gt; --dry-run</code> zeigt ihn. Nimm, was <code>_rollback</code> nimmt (Coolify: einen Commit).</td></tr><tr><td><code>&lt;p&gt;_logs &lt;id&gt; &lt;lines&gt; [deployId]</code></td><td>Das Ende eines Build-Logs, als reiner Text. Alle drei positional: <code>deploys logs</code> übergibt für den neuesten eine leere <code>deployId</code>. Ein Provider, dessen <code>_meta</code> <code>&quot;runtimeLogs&quot;:true</code> sagt (Vercel, Render, Coolify, Sevalla, Koyeb, Railway, Heroku, DigitalOcean), nimmt an dritter Stelle <code>--runtime</code> für das eigene Log der laufenden App.</td></tr><tr><td><code>&lt;p&gt;_log_url &lt;id&gt;</code> (optional)</td><td>Für einen Host, dessen Log <code>deploys</code> nicht lesen kann: die Adresse seiner Log-Seite, in der Ablehnung genannt. Ohne sie wird <code>&lt;p&gt;_url &lt;id&gt; --dashboard</code> genommen; 1 zurückgeben, wenn es beides nicht gibt.</td></tr><tr><td><code>&lt;p&gt;_env_names &lt;id&gt;</code></td><td>Optional, nur lesend: <code>[{key, targets}]</code> der Namen der Umgebungsvariablen des Projekts, nie ein Wert (nur den Schlüssel in derselben jq-Pipe wie die Anfrage nehmen). <code>env-check</code> nutzt es (Vercel, Render, Netlify, Cloudflare Pages, Coolify, Heroku, DigitalOcean, Cloud Run, Scalingo, Railway, Amplify). Ein Host mit einer Umgebung ohne Preview definiert zusätzlich <code>&lt;p&gt;_env_single</code>, damit <code>env-diff</code> sie nicht mit einer Preview vergleicht, die es nicht gibt.</td></tr><tr><td><code>&lt;p&gt;_url &lt;id&gt; [--dashboard]</code></td><td>Die Adresse der Seite oder die Projektseite bei der Plattform.</td></tr><tr><td><code>&lt;p&gt;_set_key</code></td><td>Einen Schlüssel von stdin lesen, ausprobieren, im Schlüsselbund als <code>deploy-center-&lt;p&gt;</code> speichern.</td></tr><tr><td><code>&lt;p&gt;_doctor</code></td><td>Ein JSON-Objekt mit Prüfungen (<code>{&quot;&lt;p&gt;Key&quot;:true, …}</code>). Seine Felder kommen zu <code>deploys doctor</code>. <code>printf</code> bevorzugen; ein Provider, dessen Prüfungen freien Text tragen (eine Fehlerzeile), darf es für das Escaping mit <code>jq -n</code> bauen (Netlify, Cloudflare, Amplify, Coolify, DigitalOcean tun das), und dann verliert <code>doctor</code> ohne jq nur seine Felder. Provider mit <code>&quot;provider&quot;</code> darin liefern auch <code>expiresAt</code> (Unix-Sekunden, wann der Schlüssel endet) und <code>rateLimit</code> (<code>{remaining, resetAt}</code>, Unix-Sekunden) aus dem Aufruf, den der Doctor sowieso macht, <code>null</code>, wo die Plattform es nicht sagt (unten).</td></tr></tbody></table></div>
+<p>Optionales Flag <code>--no-cache</code> bei <code>&lt;p&gt;_deploy_json</code>: ohne den Cache des Hosts bauen (Render <code>clearCache</code>, Netlify <code>clear_cache=true</code> am Hook, DigitalOcean <code>force_build</code>, Coolify <code>force=true</code>). Ein Host, der das nicht kann, lehnt es mit <code>die</code> ab, bevor etwas gesendet wird; nie stillschweigend ignorieren.</p>
+<p>Optional: <code>&lt;p&gt;_pin &lt;id&gt;</code> für einen Anbieter, der ein Projekt erst mit Aufrufen findet (Amplify): die ID, mit der
+<code>_status</code> und <code>_latest</code> ohne neue Suche auskommen. <code>deploys watch</code> fragt einmal danach.</p>
+<p>Optional: <code>&lt;p&gt;_where</code> (Zeilen für <code>deploys where</code>), <code>&lt;p&gt;_history &lt;id&gt; &lt;n&gt;</code> (eine Tabelle für
+<code>deploys history</code>, Kopfzeile <code>WHEN (UTC)  STATE  COMMIT  TRIGGER  TOOK</code> und <code>-</code> für das, was der Host nicht sagt; jeder
+Provider außer Fly.io und dem Hook hat eine), <code>&lt;p&gt;_usage &lt;argc&gt; &lt;verb&gt;</code> (Hilfezeilen für Verben mit mehr Argumenten) und
+<code>&lt;p&gt;_cli_&lt;verb&gt;</code> für einen Befehl, den Leute tippen und dessen Ausgabe nicht die des Vertrags ist. Zum Beispiel
+behält <code>vercel_cli_status</code> das JSON, das <code>deploys vercel status &lt;id&gt;</code> immer ausgegeben hat, und
+<code>&lt;p&gt;_cli_status</code> / <code>&lt;p&gt;_cli_latest</code> tun dasselbe für Netlify, Cloudflare, Amplify, DigitalOcean
+und Coolify (ihre <code>_status_json</code> / <code>_latest_json</code>).
+<code>vercel_on</code> und <code>render_on</code> (<code>deploys vercel|render autodeploy-on &lt;p&gt;|--all</code>) nehmen <code>--dry-run</code>:
+sie lesen nur und geben aus, was sie wieder einschalten würden, je eine Zeile, oder mit <code>--json</code>
+<code>{provider, dryRun:true, items:[{name, id, action:&quot;on&quot;|&quot;skip&quot;|&quot;already&quot;, reason}], on, skipped}</code>
+(FEA-110, für „alles wieder einschalten“ in docs/UNINSTALL.md). Das Flag kommt nach dem Ziel
+(<code>autodeploy-on --all --dry-run</code>: <code>deploys</code> prüft das dritte Wort als Namen). Ihr <code>_meta</code> sagt
+<code>&quot;onDryRun&quot;:true</code>; ein Aufrufer prüft das zuerst, denn ein älterer Provider ignoriert <code>--dry-run</code> und
+schaltet wirklich alles ein.
+<code>&lt;p&gt;_previews &lt;id&gt;</code> und <code>&lt;p&gt;_preview_delete &lt;id&gt; &lt;deployId&gt;</code> (Vercel, Netlify, Cloudflare Pages; optional) braucht <code>deploys prune</code>: <code>[{id, createdAt, url, branch, protected}]</code> der fertigen Preview-Deployments, nie die Produktion; das Löschen endet mit 0, 3 (in Ruhe gelassen: in Benutzung) oder 1.</p>
+<p><code>&lt;p&gt;_env_values &lt;id&gt; &lt;production|preview&gt;</code> (Vercel, Render; optional) gibt <code>{vars:[{key, value}], unreadable:[key]}</code> für <code>deploys env pull</code> aus; Werte gehen von Pipe zu Pipe, nie in ein Argument. <code>&lt;p&gt;_env_targets &lt;id&gt;</code> und <code>&lt;p&gt;_env_set &lt;id&gt; &lt;file&gt;</code> (Vercel; optional) braucht <code>deploys env push</code>: <code>[{key, type, branch, targets}]</code>, und das Anlegen oder Ändern der <code>[{key, value, type, target}]</code> aus der Datei.</p>
+<p><code>&lt;p&gt;_env_ages &lt;id&gt;</code> (Vercel; optional) gibt <code>[{key, targets, type, updatedAt, createdAt}]</code> (Unix-Sekunden) der Umgebungsvariablen des Projekts für <code>deploys env-age</code> aus. Nur Namen und Daten: Die Funktion behält in derselben Pipe wie die Anfrage nur diese Felder, ein Wert verlässt sie also nie.</p>
+<p><code>&lt;p&gt;_live_now &lt;id&gt;</code> (Vercel, Render; optional) gibt <code>{deployId, sha}</code> dessen aus, was gerade in Produktion läuft, für <code>deploys is-live --confirm</code>; <code>null</code>, was der Host nicht sagt. Ohne sie zählt <code>lastSha</code> aus <code>&lt;p&gt;_json</code>.
+<code>&lt;p&gt;_cli_previews &lt;id&gt;</code> (Vercel, Netlify, Cloudflare, Firebase-Vorschaukanäle, Render-Vorschau-Instanzen; optional) gibt <code>[{id, pr, branch, url, phase, at, …}]</code> aus: das neueste Preview-Deployment je Pull Request, oder je Branch, wo der Host keinen PR nennt. Es liest nur, und der Host sagt nicht, ob ein PR noch offen ist.
+Plattform-Extras, die nicht zum Vertrag gehören, bleiben, wo sie sind: <code>vercel unpause</code> (ein pausiertes Projekt wieder aufnehmen; fragt vorher), <code>vercel promote</code> (einen fertigen Build, der noch nicht live ist, <code>readySubstate</code> STAGED, live stellen; fragt vorher und warnt, wenn ein Deployment Check nicht bestanden ist; <code>watch</code> wartet auf laufende Checks), <code>vercel map</code>,
+<code>vercel team</code>, <code>costs</code>, <code>triggers</code>.</p>
+<h3 id="schlüsselende-und-ratenlimit-im-doctor">Schlüsselende und Ratenlimit im Doctor<a class="anchor" href="#schlüsselende-und-ratenlimit-im-doctor" aria-label="Link zum Abschnitt: Schlüsselende und Ratenlimit im Doctor">#</a></h3>
+<div class="tablewrap" role="region" aria-label="Tabelle: Schlüsselende und Ratenlimit im Doctor" tabindex="0"><table><thead><tr><th scope="col">Provider</th><th scope="col"><code>expiresAt</code></th><th scope="col"><code>rateLimit</code></th></tr></thead><tbody><tr><td>Cloudflare</td><td><code>expires_on</code> von <code>GET /user/tokens/verify</code> (nur ein Token mit Ablaufdatum)</td><td><code>Ratelimit: &quot;default&quot;;r=…;t=…</code> (<code>resetAt</code> = jetzt + t)</td></tr><tr><td>Netlify</td><td>null (die API sagt es nicht)</td><td><code>X-RateLimit-Remaining</code>, <code>X-RateLimit-Reset</code> von <code>GET /user</code></td></tr><tr><td>DigitalOcean</td><td>null</td><td><code>ratelimit-remaining</code>, <code>ratelimit-reset</code> von <code>GET /v2/account</code> (je Stunde)</td></tr><tr><td>Coolify</td><td>null</td><td><code>X-RateLimit-Remaining</code>; <code>resetAt</code> null (Laravel sendet einen Reset nur bei einem 429)</td></tr><tr><td>Amplify</td><td>null (das Ende einer SSO-Sitzung bräuchte ausgelesene Zugangsdaten)</td><td>null</td></tr><tr><td>Fly.io, Railway, Firebase Hosting, Deno Deploy, Koyeb, Northflank, Scalingo, Azure Static Web Apps, Cloud Run, Clever Cloud, Platform.sh</td><td>null</td><td>null (die API sendet beides nicht in einer Form, die hier gelesen wird)</td></tr><tr><td>Scalingo</td><td>null</td><td>null</td></tr><tr><td>Heroku</td><td>null</td><td><code>RateLimit-Remaining</code> (<code>resetAt</code> null: Heroku sendet keinen Reset)</td></tr><tr><td>GitHub Pages</td><td>null</td><td><code>resources.core</code> von <code>GET /rate_limit</code> (<code>remaining</code>, <code>reset</code>)</td></tr><tr><td>Vercel, Render, Hook</td><td>weggelassen: ihre Felder kommen auch auf die oberste Ebene von <code>deploys doctor</code></td><td>weggelassen</td></tr></tbody></table></div>
+<p>Die Header stammen aus dem eigenen curl-Code des Providers (<code>&lt;P&gt;_HEADERS=&lt;file&gt;</code> lässt <code>&lt;p&gt;_call</code> sie
+behalten; <code>http_call</code> tut das nicht), und <code>tests/fixtures/ratelimit/</code> hält Header-Dateien für die Parser.</p>
+<h3 id="gemeinsame-helfer">Gemeinsame Helfer<a class="anchor" href="#gemeinsame-helfer" aria-label="Link zum Abschnitt: Gemeinsame Helfer">#</a></h3>
+<p><code>deploys</code> definiert <code>die</code>, <code>mtime</code>, <code>b64d</code>, <code>start_lock</code>, <code>key_of</code> und <code>CONFIG_DIR</code>, bevor es
+die Provider lädt, und sie nutzen diese. Ein Provider, den seine eigenen Tests allein laden, definiert
+einen Ersatz hinter <code>declare -F die &gt;/dev/null || die() { … }</code>, damit die Funktion aus <code>deploys</code> immer gewinnt
+(<code>tests/providers/contract.sh</code> schlägt bei einer Kopie <code>&lt;p&gt;_die</code>, <code>&lt;p&gt;_mtime</code> oder <code>&lt;p&gt;_lock</code> fehl).</p>
+<h3 id="http-aufrufe">HTTP-Aufrufe<a class="anchor" href="#http-aufrufe" aria-label="Link zum Abschnitt: HTTP-Aufrufe">#</a></h3>
+<p>Ein Provider, der mit einer HTTP-API per Bearer-Schlüssel spricht, nutzt <code>http_call</code> aus <code>lib/http.sh</code>, wenn
+<code>deploys</code> es geladen hat (<code>declare -F http_call</code>), mit <code>HTTP_AUTH</code> und <code>HTTP_FIX</code> als lokalen Variablen,
+sonst seinen eigenen curl-Code (die Datei allein ausgeführt). Der Schlüssel geht in beiden Fällen auf stdin an curl.
+Heute tun das Coolify, DigitalOcean (Aufrufe ohne Body), Cloudflare (JSON-Aufrufe), Fly.io, Deno Deploy, Koyeb,
+Northflank, Scalingo, Clever Cloud, Platform.sh (der Tokentausch hat eigenen curl-Code), Firebase Hosting und GitHub Pages. Heroku, Railway, Netlify und Render haben für jeden Aufruf eigenen
+curl-Code, DigitalOcean (Aufrufe mit Body) und Cloudflare (Formular-Uploads) für diese (unten). Alle verlangen nur
+<code>https</code> (<code>--proto =https --proto-redir =https</code>; außer Coolify, das absichtlich auch über http laufen darf), senden
+<code>deploy-center-cli</code> als Namen und entfernen ihre temporären Dateien, wenn Strg-C oder <code>kill</code> einen Aufruf beendet.
+Sie behalten ihren eigenen Code, wo <code>http_call</code> etwas verlieren würde:</p>
+<ul><li>ein Request-Body, der Env-Werte enthalten kann (DigitalOcean-Specs; beide Wege schreiben ihn in eine 0600-Datei, nie in ein Argument);</li><li>ein Formular-Upload (Cloudflare <code>--form-string</code>);</li><li><code>Retry-After</code> und andere Antwort-Header (Render, Netlify und die Ratenlimits der Doctors);</li><li>ein Aufruf ohne den Schlüssel (Netlify-Build-Hooks).</li></ul>
+<p>Das Versprechen von <code>&lt;p&gt;_call</code> bleibt gleich: Coolify und DigitalOcean geben 1 zurück, mit dem Grund auf
+stderr (ohne <code>Error:</code>), Cloudflare beendet den Befehl. <code>tests/fixtures/http/stub.sh</code> gibt den
+Provider-Tests ein <code>http_call</code> (das echte, wenn <code>lib/http.sh</code> da ist).</p>
+<p>Eine Liste in Seiten liest <code>http_paginate &lt;page|link|cursor&gt; &lt;Pfad&gt; &lt;Aufruf…&gt;</code> (<code>lib/http.sh</code>): Es führt für jede Seite
+<code>&lt;Aufruf…&gt; GET &lt;Pfad&gt;</code> aus und gibt ein Array aus. Es bricht ab, wenn sich der Zeiger nicht bewegt, bei mehr als
+100 Seiten und wenn eine Antwort keine Liste ist; im Modus <code>link</code> folgt es nie einer Adresse auf einem anderen Host.
+Die Einstellungen stehen im Kommentar über der Funktion; <code>deno_projects</code> ist ein Beispiel.</p>
+<h3 id="fähigkeiten-und-ratenlimits">Fähigkeiten und Ratenlimits<a class="anchor" href="#fähigkeiten-und-ratenlimits" aria-label="Link zum Abschnitt: Fähigkeiten und Ratenlimits">#</a></h3>
+<p>Eine Fähigkeit, die <code>_meta.caps</code> als <code>false</code> meldet, muss in <code>die &quot;&lt;host&gt; cannot &lt;thing&gt;&quot;</code> enden, <strong>ohne
+einen API-Aufruf</strong> (die Vertragstests dürfen ein Stand-in-<code>curl</code> davorsetzen, das nicht aufgerufen werden darf).
+<code>deploys providers --json</code> zeigt die Fähigkeiten neben jedem Provider.</p>
+<p>Welcher Header einen Lauf zum Warten auffordert, wo ein Provider einen liest:</p>
+<div class="tablewrap" role="region" aria-label="Tabelle: Fähigkeiten und Ratenlimits" tabindex="0"><table><thead><tr><th scope="col">Provider</th><th scope="col">Header</th></tr></thead><tbody><tr><td>alles auf <code>http_call</code> (Aufrufe von Coolify, DigitalOcean, Cloudflare)</td><td><code>Retry-After</code>, eine Zahl in Sekunden, höchstens 60, oder ein HTTP-Datum (<code>http_retry_after</code> in <code>lib/http.sh</code>)</td></tr><tr><td>Render</td><td><code>Retry-After</code>, eine Zahl in Sekunden: bis 60 wird gewartet, mehr wird sofort gemeldet (wie <code>http_call</code>)</td></tr><tr><td>Railway (Abfragen)</td><td><code>Retry-After</code>, dieselbe Regel</td></tr><tr><td>Netlify</td><td><code>Retry-After</code> und <code>X-RateLimit-Reset</code></td></tr><tr><td>Cloudflare (Doctor, verbleibende Aufrufe)</td><td><code>Ratelimit</code> (der strukturierte Header, <code>r=</code> und <code>t=</code>)</td></tr><tr><td>Coolify (Doctor, verbleibende Aufrufe)</td><td><code>X-RateLimit-Remaining</code>, <code>X-RateLimit-Reset</code> (auch ohne <code>X-</code>)</td></tr></tbody></table></div>
+<p>Sperren um die eigene Zustandsdatei eines Providers sind <code>file_lock</code> / <code>file_unlock</code> (eine mit
+<code>set -C</code> angelegte Sperrdatei), nie <code>mkdir</code>: die Rust-Coreutils von Ubuntu 26.04 beantworten ein zweites <code>mkdir</code> eines
+bestehenden Ordners mit Erfolg, wenn zwei gleichzeitig laufen.</p>
+<h3 id="dispatch">Dispatch<a class="anchor" href="#dispatch" aria-label="Link zum Abschnitt: Dispatch">#</a></h3>
+<p><code>deploys &lt;p&gt; &lt;verb&gt; [args]</code> führt <code>&lt;p&gt;_cli_&lt;verb&gt;</code> aus, wenn es existiert, sonst <code>&lt;p&gt;_&lt;verb&gt;</code> für ein Vertrags-
+Verb (<code>-</code> wird zu <code>_</code>, und <code>autodeploy-off</code> ist <code>off</code>). <code>on</code> und <code>autodeploy-on</code> führen <code>&lt;p&gt;_on</code>
+aus, wo der Provider eins hat, und <code>list</code> ist <code>json</code>, wo es kein <code>&lt;p&gt;_cli_list</code> gibt. Ein Verb, das er
+nicht hat, wird mit der Liste seiner Befehle abgelehnt; <code>deploys --help</code> listet sie für jeden
+Provider, der an ist, aus denselben Funktionen (ein eigener Befehl eines Providers, wie
+<code>cloudflare_cli_selftest</code>, erscheint dort, indem er definiert wird). <code>&lt;p&gt;_setup_hint</code> (optional) ist der
+nächste Schritt, den <code>deploys providers enable &lt;p&gt;</code> ausgibt, solange der Provider nicht eingerichtet ist; <code>&lt;p&gt;_notice</code> (optional) wird
+bei jedem Einschalten ausgegeben (ein Host, der eingestellt wird). <code>&lt;p&gt; json</code> ergänzt die Branch-Köpfe und die
+<code>changed</code>-Regel zu <code>&lt;p&gt;_json</code>. <code>--json</code> macht aus <code>&lt;p&gt; list</code> ein <code>&lt;p&gt; json</code> und aus <code>&lt;p&gt; deploy</code> ein
+<code>&lt;p&gt; deploy-json</code>. Jede ältere Schreibweise funktioniert weiter (<code>vercel json</code>, <code>render deploy-json</code> und
+<code>&quot;$0&quot; &quot;$1&quot; deploy-json</code> aus autofix).</p>
+<h3 id="felder-von-_json">Felder von <code>_json</code><a class="anchor" href="#felder-von-_json" aria-label="Link zum Abschnitt: Felder von _json">#</a></h3>
+<p><code>{name, id, auto, deployable, paused, repo, ref, domain, url, dashboardUrl, lastAt, lastState, lastSha, lastMsg, fetchError, phase}</code>. Jeder Schlüssel ist vorhanden; unbekannte Werte sind <code>null</code>.</p>
+<ul><li><code>id</code>: was die anderen Funktionen nehmen. Bei Vercel ist es der Projektname; bei Render die <code>srv-</code>-ID.</li><li><code>auto</code>: ein Push deployt es noch. <code>deployable</code>: dieses Werkzeug kann einen Deploy starten (das Repo ist bekannt).
+Vercel: nur ein aufgeschriebenes Repo zählt. Ein Projekt, das ohne eins mit Git verbunden ist, ist <code>deployable:false</code>
+mit <code>repoUnknown:true</code> und wird nie aus seiner Live-Verbindung gebaut (<code>deploys vercel map</code> schreibt es auf).</li><li><code>repo</code> ist <code>owner/name</code> auf GitHub, <code>ref</code> der Branch. Beide braucht „changed“.</li><li><code>rootDir</code> (optional): der Ordner eines Monorepos, aus dem das Projekt baut (Vercels Root Directory, Renders
+<code>rootDir</code>, Netlifys Base Directory). Wo die verglichenen Commits ihre Pfade nennen, zählt ein Projekt damit nur
+als geändert, wenn ein Pfad unter seinem Ordner liegt oder unter keinem Projektordner dieses Repos, egal bei welchem Host (gemeinsamer
+Code, die Lockdatei); sonst bekommt es <code>rootUntouched:true</code> und wartet auf nichts. <code>null</code> für ein Projekt oben im Repo.</li><li><code>lastSha</code>, <code>lastMsg</code>: was live ist. <code>lastAt</code> (Unix-Sekunden): wann der Live-Deploy auf Vercel erstellt wurde; bei den
+anderen Hosts, wann der neueste Versuch war, was die App neben seinem Status zeigt. <code>liveAt</code> (optional,
+Unix-Sekunden): wann das Live-Stehende erstellt wurde, wo der Host es sagt (Render, Netlify, Cloudflare, Amplify,
+Coolify, DigitalOcean); <code>changed</code> und <code>idle</code> lesen <code>liveAt</code> vor <code>lastAt</code>. <code>lastState</code>: das eigene
+Wort der Plattform für den neuesten Versuch, roh für die Anzeige behalten.</li><li><code>fetchError</code>: warum der Live-Deploy nicht gelesen werden konnte. Ein Projekt mit einem wird nie als
+geändert und nie als aktuell gezählt.</li><li><code>phase</code>: siehe unten. Zusätzliche Felder (<code>latestState</code>, <code>latestSha</code>, <code>type</code>) sind willkommen.</li><li><code>latestId</code>: die ID des neuesten Versuchs (was <code>_status</code> und <code>_logs</code> nehmen), <code>latestSha</code> sein Commit, wo der Host ihn
+nennt. Eine Zeile mit <code>phase</code> hat eine <code>latestId</code> (<code>contract.sh</code> prüft das; der Hook hat keine IDs): App und Autofix
+lesen sie.</li><li><code>lastBy</code>, <code>lastSource</code> (optional; Vercel): wer den Live-Deploy gestartet hat (der Vercel-Benutzer, sonst der
+Commit-Autor) und wie (<code>git</code>, <code>cli</code>, Hook). Die App zeigt das als „Last deployed by“.</li><li><code>nothingNewer</code> (optional; Firebase): <code>true</code>, wenn ein Deploy nichts zum Freigeben fände. Die App blendet dann ihre
+Deploy-Aktionen aus. <code>deployable</code> bleibt <code>true</code>, ein Rollback wird also weiter angeboten.</li><li><code>fetchWarn</code> (optional): etwas, das nicht gelesen werden konnte, die Zeile aber nicht so falsch macht,
+dass es ein <code>fetchError</code> wäre, zum Beispiel die eigenen Domains bei Amplify (die gezeigte Adresse kann die
+Standardadresse sein). Die App zeigt es dezent an der Zeile.</li><li><code>fetchWarnIds</code> (optional, zu <code>fetchWarn</code>): derselbe Hinweis als <code>[{&quot;id&quot;:&quot;…&quot;,&quot;args&quot;:[&quot;…&quot;]}]</code>. Die App
+übersetzt ihn nach der id (<code>app/CLIText.swift</code>); bei unbekannter id bleibt das englische <code>fetchWarn</code>.</li><li><code>triggeredSha</code> (optional, Hook): <code>lastSha</code> ist dann der Branch-Kopf, als der Hook feuerte, kein
+live gesehener Commit (der Host baut vielleicht einen anderen). Es zählt trotzdem die Commits seit dem
+Auslösen; die App muss es nicht live nennen. Die <code>phase</code> eines Hooks ist <code>queued</code> für <code>HOOK_QUEUED_SECS</code>
+(180) nach einem guten Auslösen, dann <code>ready</code>; seine <code>_status</code>-Zeile ist sofort <code>ready</code>, da
+<code>watch</code> durch Warten nichts mehr erfahren würde.</li></ul>
+<h3 id="phase">Phase<a class="anchor" href="#phase" aria-label="Link zum Abschnitt: Phase">#</a></h3>
+<p><code>phase</code> ist eines von <code>queued</code>, <code>building</code>, <code>ready</code>, <code>failed</code>, <code>canceled</code>. Sie ist nur <code>null</code>, wenn es
+gar keinen Deploy gibt oder die Plattform einen Zustand meldete, den der Provider nicht kennt. Jeder Provider
+bildet seine eigenen Zustände ab. <code>CHANGED_RULE</code>, <code>watch</code> und <code>status</code> lesen nur <code>phase</code>; <code>lastState</code> bleibt
+roh. Ein Deploy, der ersetzt wurde, bevor er live ging (Render <code>deactivated</code>), endet als <code>canceled</code>.</p>
+<h3 id="bash-32">bash 3.2<a class="anchor" href="#bash-32" aria-label="Link zum Abschnitt: bash 3.2">#</a></h3>
+<p><code>deploys</code> läuft unter <code>/bin/bash</code> 3.2 von macOS. Dort ist <code>&quot;${x:-{\}}&quot;</code> der Text <code>{\}</code>, nicht <code>{}</code>:
+eine leere Variable bricht dann <code>--argjson</code> und damit die ganze Liste. Setze den Standardwert in einer eigenen
+Zeile und prüfe ihn (<code>[ -n &quot;$x&quot; ] || x=&#x27;{}&#x27;</code>, dann <code>jq -e &#x27;type == &quot;object&quot;&#x27;</code>).
+<code>tests/providers/vercel.sh</code> schlägt fehl, wenn dieses Muster in <code>providers/</code> oder <code>lib/githost.sh</code> auftaucht.</p>
+<h2 id="überschreibungen">Überschreibungen<a class="anchor" href="#überschreibungen" aria-label="Link zum Abschnitt: Überschreibungen">#</a></h2>
+<p>Für Tests und ungewöhnliche Aufbauten; im normalen Gebrauch ist keine nötig.</p>
+<div class="tablewrap" role="region" aria-label="Tabelle: Überschreibungen" tabindex="0"><table><thead><tr><th scope="col">Variable</th><th scope="col">Was</th></tr></thead><tbody><tr><td><code>DEPLOYS_VERCEL_TEAM</code></td><td>Die Vercel-Team-ID, statt der gemerkten</td></tr><tr><td><code>DEPLOYS_VERCEL_TIMEOUT</code></td><td>Sekunden, die ein <code>vercel</code>-Aufruf dauern darf (60)</td></tr><tr><td><code>DEPLOYS_VERCEL_ANY_SHA</code></td><td><code>1</code>: ein Produktions-<code>--sha</code>, von dem GitHub sagt, er liege nicht auf dem gemerkten Branch (ein Fork, ein anderer Branch), wird trotzdem deployt; ohne das abgelehnt (FEA-042)</td></tr><tr><td><code>NETLIFY_API</code>, <code>CLOUDFLARE_API_BASE</code>, <code>DIGITALOCEAN_API</code></td><td>Eine andere API-Adresse (Testserver); nur <code>https://</code>: alles andere wird abgelehnt, und die Aufrufe schlagen fehl, ohne den Schlüssel zu senden</td></tr><tr><td><code>DEPLOYS_NETLIFY_POLLS</code></td><td>Wie oft ein Netlify-Start nach seinem neuen Deploy sucht</td></tr><tr><td><code>DEPLOYS_NETLIFY_ACCOUNT</code></td><td>Der Slug des Netlify-Kontos (Team): nur seine Sites listen, nicht die aller Teams, die das Token sieht</td></tr><tr><td><code>DEPLOYS_CLOUDFLARE_SELFTEST_TRIES</code></td><td>Runden des Cloudflare-Selbsttests (je 5 s)</td></tr><tr><td><code>DEPLOYS_CLOUDFLARE_TOGGLE</code></td><td>Cloudflare: Push-Builds nur für einen Start einschalten</td></tr><tr><td><code>DEPLOYS_CLOUDFLARE_SELFTEST_TTL</code></td><td>Sekunden, die ein Cloudflare-Selbsttest für sein Projekt zählt (30 Tage)</td></tr><tr><td><code>DEPLOYS_GITLAB_TIMEOUT</code></td><td>Sekunden, die ein <code>glab api</code>-Aufruf dauern darf (60)</td></tr><tr><td><code>DEPLOYS_GITLAB_CURL</code></td><td>GitLab auch dann mit curl fragen, wenn <code>glab</code> da ist</td></tr><tr><td><code>DEPLOYS_RENDER_NAME_TTL</code></td><td>Sekunden, die Render Dienstnamen für Suchen behält (60; 0 = nie)</td></tr><tr><td><code>DEPLOYS_RENDER_ANY_SHA</code></td><td><code>1</code>: <code>--sha</code> darf einen Commit nennen, der nicht auf dem Branch des Dienstes liegt (sonst abgelehnt)</td></tr><tr><td><code>DEPLOYS_AMPLIFY_ANY_SHA</code></td><td><code>1</code>: <code>--sha</code> darf einen Commit nennen, der nicht auf dem Produktions-Branch liegt (AWS Amplify; sonst abgelehnt)</td></tr><tr><td><code>DEPLOYS_ARGOCD_ANY_SHA</code></td><td><code>1</code>: <code>--sha</code> darf einen Commit nennen, der nicht auf dem Produktions-Branch liegt (Argo CD; sonst abgelehnt)</td></tr><tr><td><code>DEPLOYS_CLEVERCLOUD_ANY_SHA</code></td><td><code>1</code>: <code>--sha</code> darf einen Commit nennen, der nicht auf dem Produktions-Branch liegt (Clever Cloud; sonst abgelehnt)</td></tr><tr><td><code>DEPLOYS_COOLIFY_ANY_SHA</code></td><td><code>1</code>: <code>--sha</code> darf einen Commit nennen, der nicht auf dem Produktions-Branch liegt (Coolify; sonst abgelehnt)</td></tr><tr><td><code>DEPLOYS_KOYEB_ANY_SHA</code></td><td><code>1</code>: <code>--sha</code> darf einen Commit nennen, der nicht auf dem Branch des Koyeb-Dienstes liegt (Standard: abgelehnt)</td></tr><tr><td><code>DEPLOYS_NORTHFLANK_ANY_SHA</code></td><td><code>1</code>: <code>--sha</code> darf einen Commit nennen, der nicht auf dem Produktions-Branch liegt (Northflank; sonst abgelehnt)</td></tr><tr><td><code>DEPLOYS_RAILWAY_ANY_SHA</code></td><td><code>1</code>: <code>--sha</code> darf einen Commit nennen, der nicht auf dem Produktions-Branch liegt (Railway; sonst abgelehnt)</td></tr><tr><td><code>DEPLOYS_WORKERS_ANY_SHA</code></td><td><code>1</code>: <code>--sha</code> darf einen Commit nennen, der nicht auf dem Produktions-Branch liegt (Cloudflare Workers; sonst abgelehnt)</td></tr><tr><td><code>DEPLOYS_NETLIFY_RULE_TTL</code></td><td>Sekunden zwischen GitHub-Prüfungen einer unbestätigten Netlify-Regel (600)</td></tr><tr><td><code>DEPLOYS_AMPLIFY_PARALLEL</code></td><td>Amplify-Apps, die in einer Liste gleichzeitig gelesen werden (4)</td></tr><tr><td><code>DEPLOYS_AMPLIFY_LOG_BYTES</code></td><td>Bytes, die vom Ende jedes Amplify-Log-Schritts gelesen werden (262144)</td></tr><tr><td><code>DEPLOYS_HOOK_STORE</code></td><td><code>keychain</code> oder <code>file</code>: wo Hook-URLs gehalten werden (file: Tests, Linux)</td></tr><tr><td><code>FLY_API</code>, <code>RAILWAY_API</code>, <code>HEROKU_API</code>, <code>FIREBASE_API</code>, <code>GHPAGES_API</code>, <code>DENO_API</code>, <code>KOYEB_API</code>, <code>NORTHFLANK_API</code>, <code>SCALINGO_API</code>, <code>SCALINGO_AUTH</code>, <code>AZURESWA_API</code>, <code>CLOUDRUN_API</code>, <code>CLOUDRUN_LOGGING_API</code>, <code>CLEVERCLOUD_API</code>, <code>PLATFORMSH_API</code>, <code>PLATFORMSH_AUTH</code></td><td>Eine andere API-Adresse (Testserver); nur <code>https://</code>, wie die drei oben</td></tr><tr><td><code>DOKPLOY_URL</code>, <code>DEPLOYS_DOKPLOY_POLLS</code></td><td>Die Dokploy-Instanz, und wie oft ein Start nach seinem neuen Deployment sucht (5)</td></tr><tr><td><code>CLOUDBUILD_PROJECT</code>, <code>CLOUDBUILD_LOCATION</code></td><td>Das Google-Cloud-Projekt und die Region seiner Build-Trigger (<code>global</code>); <code>CLOUDBUILD_API</code>, <code>CLOUDBUILD_STORAGE_API</code>: andere API-Adressen für Testserver, nur <code>https://</code></td></tr><tr><td><code>SEVALLA_API_TOKEN</code>, <code>SEVALLA_API</code></td><td><a href="/de/docs/sevalla/">Sevalla</a>: API-Token; API-Basis-URL (nur https)</td></tr><tr><td><code>DENO_DEPLOY_ORG</code></td><td>Die Deno-Deploy-Organisations-ID (oder <code>{&quot;org&quot;:&quot;&lt;id&gt;&quot;}</code> in <code>deno.json</code> im Konfigurationsordner)</td></tr><tr><td><code>FLY_ORG</code>, <code>FIREBASE_PROJECT</code></td><td>Die Fly.io-Organisation (Standard <code>personal</code>) und das Firebase-Projekt, dessen Sites gelistet werden</td></tr><tr><td><code>AZURE_SUBSCRIPTION_ID</code></td><td>Die Azure-Subscription, deren Static Web Apps gelistet werden (oder <code>{&quot;subscription&quot;:&quot;&lt;id&gt;&quot;}</code> in <code>azureswa.json</code> im Konfigurationsordner)</td></tr><tr><td><code>CLOUDRUN_PROJECT</code>, <code>CLOUDRUN_REGIONS</code></td><td>Das Google-Cloud-Projekt und die Regionen (Leerzeichen oder Kommas), deren Cloud-Run-Services gelistet werden (oder <code>project</code> und <code>regions</code> in <code>cloudrun.json</code>)</td></tr><tr><td><code>DEPLOYS_GHPAGES_SITES</code></td><td>GitHub-Pages-Sites, <code>owner/repo[:workflow.yml[@branch]]</code> (oder <code>owner/repo:branch</code>), durch Leerzeichen getrennt (oder <code>deploys ghpages add</code>)</td></tr><tr><td><code>DEPLOYS_RAILWAY_POLLS</code>, <code>DEPLOYS_GHPAGES_POLLS</code></td><td>Wie oft ein Railway-Redeploy oder ein GitHub-Workflow-Dispatch nach seinem neuen Deployment oder Lauf sucht (5, 6)</td></tr></tbody></table></div>
+<h2 id="was-jeder-anbieter-kann">Was jeder Anbieter kann<a class="anchor" href="#was-jeder-anbieter-kann" aria-label="Link zum Abschnitt: Was jeder Anbieter kann">#</a></h2>
+<p>Aus den <code>_meta</code>-Fähigkeiten der Anbieter (<code>deploys provider-matrix</code>; neu mit <code>--markdown</code>, ein Test vergleicht).</p>
+<div class="tablewrap" role="region" aria-label="Tabelle: Was jeder Anbieter kann" tabindex="0"><table><thead><tr><th scope="col">Provider</th><th scope="col">deploy</th><th scope="col">off</th><th scope="col">sha</th><th scope="col">cancel</th><th scope="col">rollback</th><th scope="col">logs</th><th scope="col">preview</th></tr></thead><tbody><tr><td><code>amplify</code></td><td>build</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td><code>argocd</code></td><td>build</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>-</td><td>-</td></tr><tr><td><code>azureswa</code></td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>clevercloud</code></td><td>build</td><td>-</td><td>yes</td><td>yes</td><td>yes</td><td>-</td><td>-</td></tr><tr><td><code>cloudbuild</code></td><td>build</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>-</td></tr><tr><td><code>cloudflare</code></td><td>build</td><td>yes</td><td>-</td><td>-</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td><code>cloudrun</code></td><td>restart</td><td>-</td><td>-</td><td>-</td><td>yes</td><td>yes</td><td>-</td></tr><tr><td><code>coolify</code></td><td>build</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>-</td></tr><tr><td><code>deno</code></td><td>rebuild</td><td>-</td><td>-</td><td>yes</td><td>-</td><td>yes</td><td>-</td></tr><tr><td><code>digitalocean</code></td><td>build</td><td>yes</td><td>-</td><td>yes</td><td>yes</td><td>yes</td><td>-</td></tr><tr><td><code>dokploy</code></td><td>build</td><td>yes</td><td>-</td><td>yes</td><td>yes</td><td>yes</td><td>-</td></tr><tr><td><code>firebase</code></td><td>release</td><td>-</td><td>-</td><td>-</td><td>yes</td><td>-</td><td>-</td></tr><tr><td><code>fly</code></td><td>restart</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>ghpages</code></td><td>build</td><td>-</td><td>-</td><td>yes</td><td>yes</td><td>yes</td><td>-</td></tr><tr><td><code>heroku</code></td><td>restart</td><td>-</td><td>-</td><td>-</td><td>yes</td><td>yes</td><td>-</td></tr><tr><td><code>hook</code></td><td>build</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr><tr><td><code>koyeb</code></td><td>rebuild</td><td>-</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>-</td></tr><tr><td><code>netlify</code></td><td>build</td><td>yes</td><td>-</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td><code>northflank</code></td><td>build</td><td>-</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>-</td></tr><tr><td><code>platformsh</code></td><td>restart</td><td>-</td><td>-</td><td>yes</td><td>-</td><td>yes</td><td>-</td></tr><tr><td><code>railway</code></td><td>build</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>-</td></tr><tr><td><code>render</code></td><td>build</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>-</td></tr><tr><td><code>scalingo</code></td><td>build</td><td>yes</td><td>-</td><td>-</td><td>-</td><td>yes</td><td>-</td></tr><tr><td><code>sevalla</code></td><td>build</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>-</td></tr><tr><td><code>vercel</code></td><td>build</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td><code>workers</code></td><td>build</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>-</td></tr></tbody></table></div>
+<h2 id="hosts-deren-api-nicht-bauen-kann">Hosts, deren API nicht bauen kann<a class="anchor" href="#hosts-deren-api-nicht-bauen-kann" aria-label="Link zum Abschnitt: Hosts, deren API nicht bauen kann">#</a></h2>
+<p>Nicht jede Plattform lässt eine API einen Build aus einem Commit starten. Die Provider für solche Hosts sagen, was
+„deploy“ bedeutet, in ihren <code>_meta</code>-Caps und auf ihrer Seite, und lehnen den Rest ab, bevor etwas gesendet wird
+(<code>die &quot;&lt;label&gt; cannot …&quot;</code>, was <code>contract.sh</code> prüft):</p>
+<div class="tablewrap" role="region" aria-label="Tabelle: Hosts, deren API nicht bauen kann" tabindex="0"><table><thead><tr><th scope="col">Provider</th><th scope="col"><code>deploy</code> ist</th><th scope="col">Abgelehnt</th></tr></thead><tbody><tr><td><code>fly</code></td><td>ein Neustart der gestarteten Maschinen auf ihrem aktuellen Image (ein Start der gestoppten, wenn keine läuft); <code>--group &lt;process group&gt;</code> beschränkt ihn auf eine Gruppe, <code>FLY_WAIT_SECS</code> (1 bis 600, Standard 60) ist die Zeit, die jede Maschine zum Wiederanlaufen haben darf; eine gestartete Maschine mit kritischem Health-Check zählt als fehlgeschlagen</td><td><code>--sha</code>, <code>--preview</code>, <code>--no-cache</code>, <code>off</code>, <code>cancel</code>, <code>rollback</code>, <code>logs</code></td></tr><tr><td><code>railway</code></td><td><code>serviceInstanceDeployV2</code> mit dem neuesten Commit des Branches (oder <code>--sha</code>); ohne Repository ein Redeploy des neuesten Deployments</td><td><code>--preview</code>, <code>--no-cache</code>, <code>off</code></td></tr><tr><td><code>heroku</code></td><td>ein Neustart der Dynos (eine Deploy-ID ist eine Release-ID; <code>status</code> sieht auch auf die Dynos)</td><td><code>--sha</code>, <code>--preview</code>, <code>--no-cache</code>, <code>off</code>, <code>cancel</code></td></tr><tr><td><code>firebase</code></td><td>die neueste fertige Version freigeben, die neuer ist als die live</td><td><code>--sha</code>, <code>--preview</code>, <code>--no-cache</code>, <code>off</code>, <code>cancel</code>, <code>logs</code></td></tr><tr><td><code>koyeb</code></td><td>ein Redeploy des Dienstes (oder von <code>--sha</code>, wahlweise <code>--no-cache</code>)</td><td><code>--preview</code>, <code>off</code> (<code>rollback</code> deployt den Commit des letzten erfolgreichen Deployments vor dem laufenden neu; <code>cancel</code> bricht einen noch laufenden Deploy ab; <code>logs</code> liest das Build-Log, <code>--runtime</code> das Dienst-Log)</td></tr><tr><td><code>northflank</code></td><td>ein Build des Branches des Dienstes (oder <code>--sha</code>); ein Dienst nur aus einem Image hat keinen Build</td><td><code>--preview</code>, <code>--no-cache</code>, <code>off</code> (<code>rollback</code> baut den letzten guten Commit vor dem laufenden neu; <code>cancel</code> bricht einen noch laufenden Build ab; <code>logs</code> liest das Build-Log)</td></tr><tr><td><code>clevercloud</code></td><td>ein Deployment des Commits, den Clever Cloud hat (oder <code>--sha</code>, eine volle Commit-ID)</td><td><code>--preview</code>, <code>off</code>, <code>logs</code> (<code>rollback</code> deployt einen früheren Commit neu; <code>cancel</code> bricht ein noch laufendes Deployment ab)</td></tr><tr><td><code>platformsh</code></td><td>ein Redeploy der Produktionsumgebung mit dem Code, den sie hat</td><td><code>--sha</code>, <code>--preview</code>, <code>--no-cache</code>, <code>off</code>, <code>rollback</code> (<code>cancel</code> und <code>logs</code> arbeiten mit Aktivitäten)</td></tr><tr><td><code>cloudrun</code></td><td>eine neue Revision aus der Vorlage, die Images festgenagelt auf die Digests der neuesten Revision</td><td><code>--sha</code>, <code>--preview</code>, <code>--no-cache</code>, <code>off</code>, <code>cancel</code> (<code>logs</code> liest Cloud Logging; <code>rollback</code> legt den ganzen Traffic auf eine frühere bereite Revision)</td></tr><tr><td><code>azureswa</code></td><td>nicht möglich (<code>caps.deploy</code> ist false: der Provider liest nur)</td><td><code>deploy</code>, <code>--sha</code>, <code>--preview</code>, <code>--no-cache</code>, <code>off</code>, <code>cancel</code>, <code>rollback</code>, <code>logs</code></td></tr><tr><td><code>scalingo</code></td><td>ein manuelles Deployment des Branches des verknüpften Repositorys; eine App ohne eines deployt man mit <code>git push</code></td><td><code>--sha</code>, <code>--preview</code>, <code>--no-cache</code>, <code>cancel</code>, <code>rollback</code> (<code>off</code> schaltet das Auto-Deploy der Verknüpfung ab, <code>autodeploy-on</code> wieder ein, <code>--all</code> für das, was <code>off</code> abgeschaltet hat; <code>logs</code> liest die Ausgabe des Deployments)</td></tr><tr><td><code>deno</code></td><td>nichts (die API hat keinen Redeploy)</td><td><code>deploy</code>, <code>rollback</code>, <code>--sha</code>, <code>--preview</code>, <code>off</code> (<code>cancel</code> bricht einen Build ab; <code>logs</code> liest das Build-Log)</td></tr><tr><td><code>ghpages</code></td><td>ein <code>workflow_dispatch</code> des Workflows der Site auf ihrem Branch (ein Pages-Build bei Sites aus einem Branch)</td><td><code>--sha</code>, <code>--preview</code>, <code>--no-cache</code>, <code>off</code> (<code>rollback</code> startet einen früheren Lauf erneut; eine Site aus einem Branch hat weder Rollback noch Abbrechen noch Log)</td></tr></tbody></table></div>
+<p>Eine GraphQL-API (Railway) hat für jeden Aufruf eine URL, darum beantwortet <code>tests/fixtures/railway/POST_graphql_v2.json</code>
+jede Abfrage mit allen Feldern auf einmal, und der Provider liest die, nach denen er gefragt hat.
+Railway macht seine eigenen POSTs mit nur einem Versuch statt <code>http_call</code> (das nach einem 429 erneut fragt).</p>
+<h2 id="schlüssel">Schlüssel<a class="anchor" href="#schlüssel" aria-label="Link zum Abschnitt: Schlüssel">#</a></h2>
+<p><code>key_of &lt;p&gt;</code> (in <code>deploys</code>) liefert den Schlüssel des Providers: die erste gesetzte Variable in <code>keyEnv</code>,
+sonst den Schlüsselbund-Eintrag <code>deploy-center-&lt;p&gt;</code> (<code>security find-generic-password -a &quot;$USER&quot; -s deploy-center-&lt;p&gt; -w</code>). Es gibt nichts aus und scheitert, wenn es keinen gibt. Schick den Schlüssel an curl auf
+stdin (<code>-K -</code>), nie als Argument. Render liest auch seinen älteren Schlüsselbund-Namen <code>render-api-key</code>,
+innerhalb von <code>render.sh</code>.</p>
+<h2 id="namen">Namen<a class="anchor" href="#namen" aria-label="Link zum Abschnitt: Namen">#</a></h2>
+<p><code>deploys logs web</code> findet den Provider über, der Reihe nach:</p>
+<ol><li><code>p:name</code> ausgeschrieben (<code>render:web</code>);</li><li><code>names.json</code> im Konfigurationsordner, <code>[{name, platform, id}]</code> (dazu <code>repo</code> und <code>rootDir</code> mit der Zeit des
+Lesens, was die Listen anderer Hosts einen Tag lang nutzen), geschrieben bei jedem Lesen einer Liste. Ein
+Name, der bei zwei eingeschalteten Providern vorkommt, wird abgelehnt, mit dem <code>p:name</code>, das stattdessen zu nutzen ist;</li><li><code>&lt;p&gt;_has &lt;name&gt;</code> bei jedem Provider, der an und bereit ist.</li></ol>
+<p>Die einfache Datei <code>names</code> (ein Name pro Zeile) bleibt für die Tab-Vervollständigung und <code>deploys ignore</code>.</p>
+<h2 id="funktionen-unter-xargs">Funktionen unter xargs<a class="anchor" href="#funktionen-unter-xargs" aria-label="Link zum Abschnitt: Funktionen unter xargs">#</a></h2>
+<p><code>bash -c</code> unter <code>xargs -P</code> sieht nur exportierte Funktionen. Ein Provider, der parallel liest,
+exportiert seinen Worker: <code>export -f render_last_of</code>. Einfacher, und so machen es Amplify, Heroku, Fly.io, Deno Deploy, Firebase
+Hosting und GitHub Pages: eine Hintergrund-Subshell je Eintrag (sie sieht jede Funktion), <code>parallel_limit 4</code> davon
+gleichzeitig (<code>DEPLOYS_PARALLEL</code>), je eine Datei, am Ende einmal gelesen. <code>contract.sh</code> prüft, dass
+<code>DEPLOYS_PARALLEL=1</code> dieselbe Liste ergibt.</p>
+<h2 id="tests">Tests<a class="anchor" href="#tests" aria-label="Link zum Abschnitt: Tests">#</a></h2>
+<ol><li><code>tests/fixtures/&lt;p&gt;/</code> anlegen:
+<ul><li><code>HOST</code>: der Hostname der API, zum Beispiel <code>api.render.com</code>.</li><li><code>env</code>: vor den Tests geladen. Sie enthält Stand-in-Schlüssel und <code>CONTRACT_ID</code>, <code>CONTRACT_NAME</code>
+und <code>CONTRACT_DEPLOY</code>, mit denen <code>_has</code>, <code>_status</code>, <code>_latest</code>, <code>_deploy_json</code> und <code>_url</code>
+aufgerufen werden.</li><li><code>expect.json</code>: <code>{&quot;&lt;name&gt;&quot;: &quot;&lt;phase&gt;&quot;}</code> für jedes Projekt in der Listen-Fixture.</li><li><code>config/</code> (optional): Dateien, die zuerst in den Konfigurationsordner kopiert werden. Ein Provider, der standardmäßig aus ist,
+braucht dort <code>providers.json</code> (<code>{&quot;enabled&quot;:[&quot;&lt;p&gt;&quot;,&quot;render&quot;,&quot;vercel&quot;]}</code>).</li><li><code>CONTRACT_DONE</code> (optional, in <code>env</code>): ein sed-Skript, das die Dateien von
+<code>CONTRACT_DEPLOY</code> in einen fertigen Deploy verwandelt, für die Prüfung von <code>deploys watch</code> (der Standard passt auf
+Render und Vercel).</li><li><code>bin/</code> (optional): Stand-ins für die eigene CLI eines Providers, auf den PATH gelegt (Amplify: <code>aws</code>).</li><li>Eine Datei je API-Aufruf: <code>&lt;METHOD&gt;_&lt;path&gt;.json</code>, wobei <code>&lt;path&gt;</code> der URL-Pfad samt Query ist, mit
+jedem Zeichen außer Buchstaben, Ziffern, <code>.</code> und <code>-</code> als <code>_</code> (zum Beispiel
+<code>GET_v1_services_limit_100.json</code>). Die Datei enthält den Body, einen Zeilenumbruch und den HTTP-Status.</li></ul></li><li><code>tests/lib/fake-curl.sh</code> antwortet aus diesen Dateien und protokolliert <code>curl METHOD URL</code> in <code>$CALLS</code>.
+<code>CURLSTUB=401|503|down</code> simuliert Fehler. Ein Provider, der eine CLI nutzt (wie Vercel), bekommt ein
+Stand-in wie <code>tests/lib/fake-vercel.sh</code>. Die aws-CLI (Amplify) wird von
+<code>tests/lib/fake-aws.sh</code> aus Dateien <code>AWS_&lt;service&gt;_&lt;command&gt;[_&lt;app id&gt;[_&lt;job id&gt;]].json</code> beantwortet.
+Ein Provider ohne <code>env</code> fällt beim Vertrag durch; er wird nicht übersprungen.</li><li><code>tests/providers/contract.sh</code> läuft für jede <code>providers/*.sh</code>. Es prüft die Funktionen, <code>_meta</code>,
+die Felder und die Phasen von <code>_json</code>, die TSV-Zeilen, dass eine fehlende Fähigkeit ohne Aufruf
+abgelehnt wird, und die An/Aus-Regeln. <code>tests/script-tests.sh</code> führt jede <code>tests/providers/*.sh</code> aus;
+ein Provider darf dort seine eigene Datei ergänzen.</li><li><code>shellcheck --severity=warning providers/*.sh</code> muss sauber sein (CI führt es aus).</li></ol>
+<p>Die Fixtures sind öffentlich: nur Stand-in-Namen (<code>example</code>, <code>alpha</code>, <code>web</code>), nie ein echtes Projekt,
+eine echte Team-ID, Domain oder ein echter Schlüssel.</p>
+<h2 id="checkliste-für-einen-neuen-provider">Checkliste für einen neuen Provider<a class="anchor" href="#checkliste-für-einen-neuen-provider" aria-label="Link zum Abschnitt: Checkliste für einen neuen Provider">#</a></h2>
+<ul><li><code>providers/&lt;p&gt;.sh</code> mit jeder Funktion, <code>&quot;defaultOn&quot;:false</code> in <code>_meta</code>.</li><li><code>tests/fixtures/&lt;p&gt;/</code>, und <code>bash tests/script-tests.sh</code> läuft durch.</li><li>Eine <code>-</code>-Zeile in <code>changes/&lt;branch&gt;.md</code> (nicht in <code>CHANGELOG.md</code>).</li></ul>
+<p>Die App liest <code>deploys providers --json</code>, der neue Host bekommt also ohne Änderung seinen Reiter und
+seinen Schalter in den Einstellungen. Die Stellen unten nennen Hosts von Hand. Geh sie durch und trage
+deinen ein, wo es passt. Fehlende Einträge findest du mit der Suche nach einem vorhandenen Host:
+<code>git grep -niE &quot;koyeb|amplify&quot;</code>.</p>
+<p><strong>CLI (<code>deploys</code>, <code>lib/</code>)</strong></p>
+<div class="tablewrap" role="region" aria-label="Tabelle: Checkliste für einen neuen Provider" tabindex="0"><table><thead><tr><th scope="col">Wo</th><th scope="col">Was dort steht</th></tr></thead><tbody><tr><td><code>deploys</code>, <code>provider_doc_url</code></td><td>die Doku-Seite, wenn ihre Adresse nicht <code>/docs/&lt;p&gt;/</code> ist</td></tr><tr><td><code>deploys</code>, <code>safe_arg</code></td><td>Hosts, deren Namen ein <code>/</code> enthalten</td></tr><tr><td><code>deploys</code>, <code>af_mask</code></td><td>Token-Präfixe, die aus Logs geschnitten werden</td></tr><tr><td><code>lib/names.sh</code>, <code>resolve_service</code></td><td>Hosts, die IDs erwarten: die Form einer ID, damit ein Name nachgeschlagen wird</td></tr><tr><td><code>lib/words.sh</code></td><td>zusätzliche Flags von <code>off</code>, <code>on</code>, <code>add</code>, <code>remove</code></td></tr><tr><td><code>lib/x-pin.sh</code></td><td>worauf <code>pin restore</code> zurückgehen kann</td></tr><tr><td><code>lib/x-dns-check.sh</code></td><td>die DNS-Ziele des Hosts</td></tr><tr><td><code>lib/x-probe.sh</code>, <code>lib/x-redirect-check.sh</code>, <code>lib/domains.sh</code></td><td>die eigenen Domains des Hosts (<code>*.example.app</code>)</td></tr><tr><td><code>lib/x-provider-status.sh</code></td><td>die Statusseite</td></tr><tr><td><code>lib/risk.sh</code></td><td>die Token-Variable, die ein Hook nicht bekommen darf, Deploy-Befehle in Workflows, Konfigurationsdateien des Hosts</td></tr><tr><td><code>lib/x-env-reach.sh</code></td><td>Token-Variablen, die als Hosting-Token zählen</td></tr></tbody></table></div>
+<p><strong>Mac-App und iPhone-App</strong></p>
+<div class="tablewrap" role="region" aria-label="Tabelle: Checkliste für einen neuen Provider (2)" tabindex="0"><table><thead><tr><th scope="col">Wo</th><th scope="col">Was dort steht</th></tr></thead><tbody><tr><td><code>app/Tool.swift</code>, <code>envPrefixes</code></td><td>das Präfix der Variablen des Hosts. Ohne es erreicht ein Schlüssel aus der Umgebung das Skript aus der App nicht</td></tr><tr><td><code>app/Providers.swift</code></td><td>Statusseite, Name, „coming soon“</td></tr><tr><td><code>app/SessionLogins.swift</code>, <code>SessionAccess.closed</code></td><td>die Domain der Konsole, an die eine Sitzung nie kommt</td></tr><tr><td><code>ios/App/ApprovalInbox.swift</code></td><td>das Muster der Konfigurationsdateien, dasselbe wie in <code>lib/risk.sh</code></td></tr></tbody></table></div>
+<p><strong>Integrationen</strong></p>
+<div class="tablewrap" role="region" aria-label="Tabelle: Checkliste für einen neuen Provider (3)" tabindex="0"><table><thead><tr><th scope="col">Wo</th><th scope="col">Was dort steht</th></tr></thead><tbody><tr><td><code>integrations/mcp/server.mjs</code>, <code>integrations/raycast/src/lib/text.ts</code>, <code>integrations/vscode/src/cli.ts</code></td><td>Umgebungsvariablen, die an <code>deploys</code> weitergegeben werden</td></tr><tr><td><code>integrations/vscode/src/cli.ts</code>, <code>model.ts</code></td><td>Fähigkeiten und Namen</td></tr><tr><td><code>integrations/raycast/src/lib/text.ts</code>, <code>ui.tsx</code></td><td>Namen und Farben</td></tr><tr><td><code>integrations/vscode/package.json</code>, <code>integrations/raycast/package.json</code>, <code>integrations/claude-code/.claude-plugin/plugin.json</code></td><td>Stichwörter</td></tr><tr><td><code>integrations/alfred/deploys-error.sh</code></td><td>Namen</td></tr><tr><td><code>integrations/hooks/pre-push</code></td><td>Hosts, die jeden gepushten Branch bauen</td></tr></tbody></table></div>
+<p><strong>Doku, Website und Prüfungen</strong></p>
+<div class="tablewrap" role="region" aria-label="Tabelle: Checkliste für einen neuen Provider (4)" tabindex="0"><table><thead><tr><th scope="col">Wo</th><th scope="col">Was dort steht</th></tr></thead><tbody><tr><td><code>docs/providers/&lt;p&gt;.md</code> und <code>&lt;p&gt;.de.md</code>, <code>docs/providers/README.md</code> und <code>.de.md</code></td><td>die Seite des Hosts und die Übersicht</td></tr><tr><td><code>docs/PROVIDERS.md</code> und <code>PROVIDERS.de.md</code></td><td>die Liste oben, die Tabellen darüber</td></tr><tr><td><code>docs/UNINSTALL.md</code> und <code>.de.md</code></td><td>der Schlüsselbund-Eintrag <code>deploy-center-&lt;p&gt;</code></td></tr><tr><td><code>scripts/build-docs.py</code></td><td><code>PAGES</code>, die deutsche Beschreibung, die Markenzeile</td></tr><tr><td><code>scripts/check-docs.py</code></td><td><code>PROVIDER_NAMES</code>. Die Prüfung schlägt fehl, bis der Name in den Dateien von <code>HOST_LISTS</code> steht</td></tr><tr><td><code>scripts/check-site.py</code></td><td><code>KNOWN_HOSTS</code>, wenn eine Seite die Domain des Hosts nennt</td></tr><tr><td><code>.github/ISSUE_TEMPLATE/platform-request.yml</code></td><td>die Hosts, die es schon gibt</td></tr></tbody></table></div>
+<p>Führe danach <code>python3 scripts/build-man.py</code> und <code>python3 scripts/build-facts.py</code> aus, die <code>providers/</code>
+lesen, und <code>python3 scripts/check-docs.py</code>.</p>
+</div>
+</main>
+</div>
+<footer><div class="bar">
+  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> </span>
+  <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
+</div></footer>
+<script src="/docs/assets/docs.js?v=0c0f115a09" defer></script>
+</body>
+</html>

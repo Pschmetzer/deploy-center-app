@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YJrc1vPmfvT9VNg2a2pwLmfM4jtl/dF7Vg+tgK970bs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Von Auto-Deploy auf Deploys per Hand umsteigen</title>
+<meta name="description" content="Eine Checkliste für den Umstieg von „jeder Push deployt“ auf „ein Deploy am Tag, wenn du es willst“.">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/de/docs/migrating/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/docs/migrating/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/docs/migrating/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/docs/migrating/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:title" content="Von Auto-Deploy auf Deploys per Hand umsteigen">
+<meta property="og:description" content="Eine Checkliste für den Umstieg von „jeder Push deployt“ auf „ein Deploy am Tag, wenn du es willst“.">
+<meta property="og:url" content="https://deploycenter.app/de/docs/migrating/">
+<meta property="og:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<meta property="og:locale" content="de_DE">
+<meta property="article:published_time" content="2026-11-23">
+<meta property="article:modified_time" content="2026-12-21">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Von Auto-Deploy auf Deploys per Hand umsteigen">
+<meta name="twitter:description" content="Eine Checkliste für den Umstieg von „jeder Push deployt“ auf „ein Deploy am Tag, wenn du es willst“.">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta name="twitter:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.de.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.de.xml">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Von Auto-Deploy auf Deploys per Hand umsteigen", "name": "Von Auto-Deploy auf Deploys per Hand umsteigen", "description": "Eine Checkliste für den Umstieg von „jeder Push deployt“ auf „ein Deploy am Tag, wenn du es willst“.", "url": "https://deploycenter.app/de/docs/migrating/", "mainEntityOfPage": "https://deploycenter.app/de/docs/migrating/", "inLanguage": "de", "datePublished": "2026-11-23", "dateModified": "2026-12-21", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://deploycenter.app/de/"}, {"@type": "ListItem", "position": 2, "name": "Doku", "item": "https://deploycenter.app/de/docs/"}, {"@type": "ListItem", "position": 3, "name": "Von Auto-Deploy auf Deploys per Hand umsteigen", "item": "https://deploycenter.app/de/docs/migrating/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#content">Zum Inhalt springen</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="/de/"><img src="/img/icon-64.png" alt="" width="26" height="26">Deploy Center</a>
+  <a class="section" href="/de/docs/">Doku</a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Die Doku durchsuchen</label>
+    <input id="q" type="search" placeholder="Doku durchsuchen" autocomplete="off" spellcheck="false" aria-controls="results">
+    <div class="sr" id="rstatus" role="status" aria-live="polite"></div>
+    <kbd>/</kbd>
+    <ul id="results" hidden></ul>
+  </div>
+  <a class="nav" href="/de/anleitungen/">Anleitungen</a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <button class="theme" type="button" aria-label="Zum hellen Modus wechseln" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Herunterladen</a>
+</div></header>
+<div class="layout">
+<aside class="side"><details id="sidenav" open><summary>Doku-Menü</summary>
+<nav aria-label="Doku">
+<p class="group"><a href="/de/docs/">Doku-Start</a></p>
+<p class="group">Start</p><ul>
+<li><a href="/de/docs/getting-started/">Erste Schritte</a></li>
+<li><a href="/de/docs/howto/">Anleitungen nach Aufgabe</a></li>
+<li><a href="/de/docs/safe-start/">Sicher ausprobieren</a></li>
+<li><a href="/de/docs/first-start/">Erster Start</a></li>
+<li><a href="/de/docs/install-cli/">deploys</a></li>
+<li><a href="/de/docs/cli/">Kommandozeile</a></li>
+<li><a href="/de/docs/cheat-sheet/">Spickzettel</a></li>
+<li><a href="/de/docs/migrating/" aria-current="page">Von Auto-Deploy auf Deploys per Hand umsteigen</a></li>
+</ul>
+<p class="group">Benutzen</p><ul>
+<li><a href="/de/docs/deploy-from-app/">Aus der App deployen</a></li>
+<li><a href="/de/docs/journal/">Das Deploy-Journal</a></li>
+<li><a href="/de/docs/search/">Suche und gespeicherte Suchen</a></li>
+<li><a href="/de/docs/auto-deploy/">Auto-Deploy ausschalten und wieder einschalten</a></li>
+<li><a href="/de/docs/autofix/">Autofix</a></li>
+<li><a href="/de/docs/state/">Projekt-Gedächtnis</a></li>
+<li><a href="/de/docs/worklog/">Arbeitsprotokoll eines Pull Requests</a></li>
+<li><a href="/de/docs/tasks/">Aufgaben</a></li>
+<li><a href="/de/docs/daily-ideas/">Tägliche Ideen</a></li>
+<li><a href="/de/docs/scan/">Bug-Scan</a></li>
+<li><a href="/de/docs/ads/">Anzeigen</a></li>
+<li><a href="/de/docs/live-errors/">Live-Fehler</a></li>
+<li><a href="/de/docs/iphone/">Die iPhone-App</a></li>
+<li><a href="/de/docs/remote/">Den Mac vom iPhone steuern</a></li>
+<li><a href="/de/docs/widgets-ios/">Widgets und die iOS-App</a></li>
+<li><a href="/de/docs/safe-deploy/">Sichere Deploys</a></li>
+<li><a href="/de/docs/guard/">Der Auto-Deploy-Wächter und Auto-Deploy für eine Weile erlauben</a></li>
+<li><a href="/de/docs/test-logins/">Test-Logins</a></li>
+<li><a href="/de/docs/perf/">Leistungswächter</a></li>
+<li><a href="/de/docs/video-editor/">Video-Editor</a></li>
+<li><a href="/de/docs/local-sessions/">Sitzungszähler</a></li>
+<li><a href="/de/docs/claude-watch/">Claude-Code-Sitzungen im Blick</a></li>
+<li><a href="/de/docs/watchdog/">Wächter</a></li>
+<li><a href="/de/docs/prs/">Pull Requests pflegen</a></li>
+<li><a href="/de/docs/extras/">Zusatzbefehle</a></li>
+<li><a href="/de/docs/repos/">Repo-Pflege</a></li>
+<li><a href="/de/docs/savings/">Ersparnis</a></li>
+<li><a href="/de/docs/team/">Team-Modus</a></li>
+<li><a href="/de/docs/change-management/">Change-Management mit Deploy Center</a></li>
+<li><a href="/de/docs/keys/">Schlüssel und Tokens</a></li>
+<li><a href="/de/docs/enterprise/">Deploy Center im Unternehmen</a></li>
+<li><a href="/de/docs/policy/">Regeln</a></li>
+<li><a href="/de/docs/claude/">Claude in Deploy Center</a></li>
+<li><a href="/de/docs/chat/">Der Chat in der Mac-App</a></li>
+<li><a href="/de/docs/claude-code/">Deploy Center mit Claude Code</a></li>
+<li><a href="/de/docs/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/gitlab/">GitLab als Quelle</a></li>
+<li><a href="/de/docs/ci/">Beispiele</a></li>
+<li><a href="/de/docs/new-mac/">Deploy Center auf einem neuen Mac einrichten</a></li>
+<li><a href="/de/docs/uninstall/">Deinstallieren</a></li>
+<li><a href="/de/docs/upgrading/">Aktualisieren</a></li>
+<li><a href="/de/docs/recipes/">Rezepte</a></li>
+</ul>
+<p class="group">Hosts</p><ul>
+<li><a href="/de/docs/deploy-hooks/">Deploy-Hooks</a></li>
+<li><a href="/de/docs/vercel/">Vercel</a></li>
+<li><a href="/de/docs/render/">Render</a></li>
+<li><a href="/de/docs/netlify/">Netlify</a></li>
+<li><a href="/de/docs/cloudflare-pages/">Cloudflare Pages</a></li>
+<li><a href="/de/docs/argo-cd/">Argo CD in Deploy Center</a></li>
+<li><a href="/de/docs/cloudflare-workers/">Cloudflare Workers in Deploy Center</a></li>
+<li><a href="/de/docs/aws-amplify/">AWS Amplify Hosting</a></li>
+<li><a href="/de/docs/digitalocean/">DigitalOcean App Platform</a></li>
+<li><a href="/de/docs/coolify/">Coolify</a></li>
+<li><a href="/de/docs/hosts/">Hosts und was sie können</a></li>
+<li><a href="/de/docs/fly-io/">Fly.io in Deploy Center</a></li>
+<li><a href="/de/docs/railway/">Railway in Deploy Center</a></li>
+<li><a href="/de/docs/heroku/">Heroku in Deploy Center</a></li>
+<li><a href="/de/docs/firebase-hosting/">Firebase Hosting in Deploy Center</a></li>
+<li><a href="/de/docs/github-pages/">GitHub Pages in Deploy Center</a></li>
+<li><a href="/de/docs/koyeb/">Koyeb in Deploy Center</a></li>
+<li><a href="/de/docs/azureswa/">Azure Static Web Apps in Deploy Center</a></li>
+<li><a href="/de/docs/cloudrun/">Cloud Run in Deploy Center</a></li>
+<li><a href="/de/docs/northflank/">Northflank in Deploy Center</a></li>
+<li><a href="/de/docs/google-cloud-build/">Google Cloud Build in Deploy Center</a></li>
+<li><a href="/de/docs/sevalla/">Sevalla in Deploy Center</a></li>
+<li><a href="/de/docs/dokploy/">Dokploy in Deploy Center</a></li>
+<li><a href="/de/docs/scalingo/">Scalingo in Deploy Center</a></li>
+<li><a href="/de/docs/clevercloud/">Clever Cloud in Deploy Center</a></li>
+<li><a href="/de/docs/platformsh/">Platform.sh in Deploy Center</a></li>
+<li><a href="/de/docs/deno-deploy/">Deno Deploy in Deploy Center</a></li>
+</ul>
+<p class="group">Nachschlagen</p><ul>
+<li><a href="/de/docs/command-versions/">Seit welcher Version</a></li>
+<li><a href="/de/docs/architecture/">Architektur in zehn Minuten</a></li>
+<li><a href="/de/docs/security-model/">Sicherheitsmodell</a></li>
+<li><a href="/de/docs/iphone-data/">Die iPhone-App</a></li>
+<li><a href="/de/docs/privacy-enterprise/">Datenschutz im Unternehmen</a></li>
+<li><a href="/de/docs/compliance/">Compliance</a></li>
+<li><a href="/de/docs/audit/">Das Audit-Log der iPhone-App</a></li>
+<li><a href="/de/docs/security-questionnaire/">Sicherheitsfragebogen</a></li>
+<li><a href="/de/docs/mdm/">Verwaltete iPhones</a></li>
+<li><a href="/de/docs/settings/">Einstellungen, jeweils mit Beispiel</a></li>
+<li><a href="/de/docs/numbers/">Wie die App zählt</a></li>
+<li><a href="/de/docs/glossary/">Glossar</a></li>
+<li><a href="/de/docs/faq/">FAQ</a></li>
+<li><a href="/de/docs/troubleshooting/">Fehlerbehebung</a></li>
+<li><a href="/de/docs/providers/">Provider</a></li>
+<li><a href="/de/docs/git-hosts/">Einen Git-Host hinzufügen</a></li>
+<li><a href="/de/docs/verify/">Ein Release prüfen, bevor du es öffnest</a></li>
+</ul>
+<p class="group">Integrationen</p><ul>
+<li><a href="/de/docs/integrations/">Integrationen</a></li>
+<li><a href="/de/docs/integrations/action/">GitHub Action</a></li>
+<li><a href="/de/docs/integrations/badge/">Status-Badges</a></li>
+<li><a href="/de/docs/integrations/statuspage/">Statusseite</a></li>
+<li><a href="/de/docs/integrations/notify/">Tägliche Zusammenfassung</a></li>
+<li><a href="/de/docs/integrations/hooks/">pre-push-Hook</a></li>
+<li><a href="/de/docs/integrations/mcp/">MCP-Server für KI-Agenten</a></li>
+<li><a href="/de/docs/integrations/claude-code/">Claude-Code-Plugin</a></li>
+<li><a href="/de/docs/integrations/digest/">Agent-Digest und Freigabe</a></li>
+<li><a href="/de/docs/integrations/raycast/">Deploy Center für Raycast</a></li>
+<li><a href="/de/docs/integrations/vscode/">Deploy Center für VS Code, Cursor und Windsurf</a></li>
+<li><a href="/de/docs/integrations/neovim/">Deploy Center für Neovim</a></li>
+<li><a href="/de/docs/integrations/emacs/">Deploy Center für Emacs</a></li>
+<li><a href="/de/docs/integrations/ide/">Deploy Center in JetBrains-IDEs und Zed</a></li>
+<li><a href="/de/docs/integrations/fzf/">Ein Projekt mit fzf auswählen</a></li>
+<li><a href="/de/docs/integrations/rofi/">Deploys in rofi, wofi, fuzzel oder dmenu</a></li>
+<li><a href="/de/docs/integrations/alfred/">Alfred</a></li>
+<li><a href="/de/docs/integrations/swiftbar/">SwiftBar und xbar</a></li>
+<li><a href="/de/docs/integrations/prompt/">Shell-Prompt und tmux</a></li>
+<li><a href="/de/docs/integrations/streamdeck/">Stream Deck</a></li>
+<li><a href="/de/docs/integrations/vercel-shim/">vercel-Shim</a></li>
+<li><a href="/de/docs/integrations/docker/">Docker-Image</a></li>
+<li><a href="/de/docs/integrations/devcontainer/">deploys im Dev-Container oder Codespace</a></li>
+<li><a href="/de/docs/integrations/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/integrations/backstage/">Backstage-Karte</a></li>
+<li><a href="/de/docs/integrations/chat-command/">Slash-Befehl für Slack</a></li>
+<li><a href="/de/docs/integrations/discord-command/">Discord-Slash-Befehl</a></li>
+<li><a href="/de/docs/integrations/gh-extension/">gh deploys</a></li>
+<li><a href="/de/docs/integrations/hammerspoon/">Hammerspoon</a></li>
+<li><a href="/de/docs/integrations/oh-my-zsh/">Plugin für oh-my-zsh</a></li>
+<li><a href="/de/docs/integrations/protection-rule/">Deployment-Protection-Rule</a></li>
+<li><a href="/de/docs/integrations/worker/">Empfänger</a></li>
+</ul>
+</nav></details></aside>
+<main class="main">
+<div class="head">
+<nav aria-label="Brotkrumen"><ol class="crumbs"><li><a href="/de/">Start</a></li> <li><a href="/de/docs/">Doku</a></li> <li aria-current="page">Von Auto-Deploy auf Deploys per Hand umsteigen</li></ol></nav>
+<h1 id="content" tabindex="-1">Von Auto-Deploy auf Deploys per Hand umsteigen</h1>
+<p class="meta">Zuletzt geändert <time datetime="2026-12-21">21. Dezember 2026</time></p>
+</div>
+<details class="toc" id="toc" open><summary>Auf dieser Seite</summary><nav aria-label="Auf dieser Seite"><p class="group">Auf dieser Seite</p><ul><li class="l2"><a href="#1-herausfinden-was-heute-baut">1. Herausfinden, was heute baut</a></li><li class="l2"><a href="#2-die-regel-festlegen">2. Die Regel festlegen</a></li><li class="l2"><a href="#3-ausschalten-zuerst-ein-projekt">3. Ausschalten, zuerst ein Projekt</a></li><li class="l2"><a href="#4-das-tägliche-deploy-einrichten">4. Das tägliche Deploy einrichten</a></li><li class="l2"><a href="#5-sicherheitsnetze-einschalten">5. Sicherheitsnetze einschalten</a></li><li class="l2"><a href="#6-nach-einer-woche">6. Nach einer Woche</a></li><li class="l2"><a href="#zurück">Zurück</a></li><li class="l2"><a href="#ein-projekt-zu-einem-anderen-host-umziehen">Ein Projekt zu einem anderen Host umziehen</a></li></ul></nav></details>
+<div class="prose">
+
+<p>Die deutsche Fassung von <a href="/docs/migrating/">Moving from auto-deploy</a>. Verlinkte Seiten ohne eigene deutsche Fassung sind englisch.</p>
+<p>Eine Checkliste für alle, bei denen heute „jeder Push deployt“ gilt und die künftig „ein Deploy am Tag, mit Absicht“ wollen. Für ein paar Projekte reicht ein Nachmittag. <a href="/de/docs/safe-start/">Try it safely</a> ist die kurze Tour, diese Seite der Plan drumherum. Nichts startet von selbst einen Build: <code>deploys deploy-changed</code> listet ohne <code>--yes</code> nur auf, <code>deploys deploy &lt;project&gt;</code> startet seinen Build, sobald du es ausführst (mit <code>--dry-run</code> siehst du vorher, was starten würde), ebenso ein Klick in der App.</p>
+<h2 id="1-herausfinden-was-heute-baut">1. Herausfinden, was heute baut<a class="anchor" href="#1-herausfinden-was-heute-baut" aria-label="Link zum Abschnitt: 1. Herausfinden, was heute baut">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: 1. Herausfinden, was heute baut"><code class="language-bash">deploys doctor --text            # Werkzeuge und Logins, mit der Lösung zu jedem Problem
+deploys list                     # jedes Projekt, und ob ein Push es noch deployt
+deploys triggers                 # Builds, die niemand von hier gestartet hat, Workflows, Blueprints
+deploys simulate --days 30       # eine Schätzung: ein Monat Auto-Deploy gegen ein Deploy am Tag</code></pre></div>
+<p><code>deploys triggers</code> überrascht am meisten. Das baut weiter, auch wenn Auto-Deploy aus ist, weil es die Git-Verbindung nicht braucht:</p>
+<ul><li>ein GitHub-Actions-Workflow, der deployt (<code>vercel deploy</code>, ein Deploy-Hook per <code>curl</code>, <code>render deploy</code>),</li><li>ein Deploy-Hook, den jemand in einen Webhook eingetragen hat (ein CMS, ein Cron-Dienst),</li><li>ein Render-Blueprint mit Auto-Sync (<code>autoDeployTrigger: off</code> bei jedem Service in <code>render.yaml</code>),</li><li>Vorschau-Builds für Pull Requests: bei Vercel enden sie mit der Git-Verbindung; prüfe, ob deine Render-Services eigene Vorschauen haben.</li></ul>
+<p>Entscheide für jeden: behalten, hinter einen Klick legen oder löschen.</p>
+<h2 id="2-die-regel-festlegen">2. Die Regel festlegen<a class="anchor" href="#2-die-regel-festlegen" aria-label="Link zum Abschnitt: 2. Die Regel festlegen">#</a></h2>
+<p>Schreibt auf, was „ein Deploy" heißt, bevor jemand etwas ausschaltet:</p>
+<ul><li><strong>Wann</strong>: eine feste Uhrzeit am Tag (<code>deploys schedule daily 17:30 --weekdays</code>), oder per Hand, wenn ein Fix live muss. <a href="/de/docs/safe-deploy/">Safe deploys</a> behandelt Deploy-Fenster und Freezes.</li><li><strong>Was</strong>: nur Commits mit grüner CI (<code>--when-green</code>), und welche Projekte nie gebündelt werden (<code>hold</code>-Regeln, <a href="/docs/cli/#rules">CLI reference</a>).</li><li><strong>Wer</strong>: Im Team-Modus bringt eine gemeinsame <code>deploy-center.json</code> dieselben Regeln auf jeden Mac; Beobachter dürfen nur ansehen (<a href="/de/docs/team/">Team mode</a>).</li></ul>
+<h2 id="3-ausschalten-zuerst-ein-projekt">3. Ausschalten, zuerst ein Projekt<a class="anchor" href="#3-ausschalten-zuerst-ein-projekt" aria-label="Link zum Abschnitt: 3. Ausschalten, zuerst ein Projekt">#</a></h2>
+<p>Folge <a href="/de/docs/safe-start/">Try it safely</a>: ein Projekt, das ein paar Minuten veraltet sein darf, eine Vorschau, dann Produktion, dann einen Commit pushen und prüfen, dass kein Build startet. Erst dann <code>--all</code>. Alles wird festgehalten, damit es sich rückgängig machen lässt: Bei Vercel landen Repo und Branch zuerst in <code>~/.config/deploys/vercel-repos.json</code> (<a href="/de/docs/auto-deploy/">Auto-deploy off and on</a>).</p>
+<h2 id="4-das-tägliche-deploy-einrichten">4. Das tägliche Deploy einrichten<a class="anchor" href="#4-das-tägliche-deploy-einrichten" aria-label="Link zum Abschnitt: 4. Das tägliche Deploy einrichten">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: 4. Das tägliche Deploy einrichten"><code class="language-bash">deploys deploy-changed                       # zeigt, was es deployen würde
+deploys deploy-changed --when-green --yes    # Commits mit bestandener CI und Commits ohne Checks nach der Schonfrist (DEPLOYS_CI_GRACE, 90 s); wartet auf laufende Checks
+deploys schedule daily 17:30 --weekdays --when-green</code></pre></div>
+<p><code>deploys plan</code> zeigt dieselbe Liste mit einer Kostenschätzung. <code>--when-green</code> ist eine CLI-Option; brauchst du eine harte CI-Sperre, verlange zusätzlich Status-Checks im Branch-Schutz. In der App: die geänderten Projekte auswählen, die Commit-Nachrichten in der Bestätigung prüfen, <strong>Deploy</strong> drücken.</p>
+<h2 id="5-sicherheitsnetze-einschalten">5. Sicherheitsnetze einschalten<a class="anchor" href="#5-sicherheitsnetze-einschalten" aria-label="Link zum Abschnitt: 5. Sicherheitsnetze einschalten">#</a></h2>
+<ul><li><code>deploys deploy my-project &amp;&amp; deploys verify my-project --path /health</code> fragt die Seite nach einem Deploy und rollt zurück, wenn sie mit 5xx oder gar nicht antwortet. Nimm deinen echten Health-Pfad: mit <code>--path</code> zählt auch ein 4xx (ein fehlendes <code>/health</code>) als Fehler (<a href="/de/docs/safe-deploy/">Safe deploys</a>).</li><li><code>deploys guard schedule on</code> schaltet Auto-Deploy binnen 30 Minuten wieder aus, wenn jemand es einschaltet (<a href="/de/docs/guard/">Auto-deploy guard</a>). Für ein paar Stunden Auto-Deploy mit Absicht: <code>deploys autodeploy allow vercel my-project 4</code>.</li><li><code>deploys journal verify</code> prüft das Journal darüber, was gestartet wurde (<a href="/de/docs/journal/">The deploy journal</a>).</li></ul>
+<h2 id="6-nach-einer-woche">6. Nach einer Woche<a class="anchor" href="#6-nach-einer-woche" aria-label="Link zum Abschnitt: 6. Nach einer Woche">#</a></h2>
+<p><code>deploys ledger</code> zeigt eine Schätzung der übersprungenen Builds und des gesparten Geldes seit dem Ausschalten (<a href="/de/docs/savings/">Savings: simulate and ledger</a>). Muss ein Projekt schneller als einmal am Tag live, deploye es per Hand (<code>deploys deploy my-project</code>) oder erlaube ihm Auto-Deploy; du musst nicht ganz zurück.</p>
+<h2 id="zurück">Zurück<a class="anchor" href="#zurück" aria-label="Link zum Abschnitt: Zurück">#</a></h2>
+<p>Zuerst <code>deploys guard schedule off</code>, sonst schaltet der Wächter Auto-Deploy wieder aus.</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Zurück"><code class="language-bash">deploys vercel autodeploy-on my-project   # verbindet Git wieder aus dem gemerkten Repo
+deploys render autodeploy-on my-service   # Auto-Deploy „On Commit“</code></pre></div>
+<p>Nenne jedes Projekt einzeln. <code>--all</code> schaltet jeden Service ein, der aus ist, auch solche, die vorher manuell waren, und setzt Render-Services auf „On Commit“, auch wenn einer „After CI Checks Pass“ hatte. Bei Render-Blueprints entferne außerdem <code>autoDeployTrigger: off</code> aus <code>render.yaml</code> und synchronisiere, sonst schaltet der nächste Sync es wieder aus.</p>
+<p>Behalte <code>~/.config/deploys/vercel-repos.json</code>, bis jedes Vercel-Projekt wieder verbunden ist. Was die anderen Hosts können: <a href="/de/docs/hosts/">Hosts and what they can do</a>.</p>
+<h2 id="ein-projekt-zu-einem-anderen-host-umziehen">Ein Projekt zu einem anderen Host umziehen<a class="anchor" href="#ein-projekt-zu-einem-anderen-host-umziehen" aria-label="Link zum Abschnitt: Ein Projekt zu einem anderen Host umziehen">#</a></h2>
+<p>Eine Checkliste für den Umzug eines Projekts, etwa von Render zu Vercel. Deploy Center liest beide Hosts, du kannst also den alten live lassen, bis der neue sich bewährt hat. Nichts hier zieht etwas von selbst um.</p>
+<ol><li><strong>Erst vergleichen.</strong> <code>deploys host-compare</code> stellt die Hosts für deine Projekte nebeneinander; <code>deploys cloud-fit</code> sagt, welcher Host zu dem passt, was ein Projekt ausführt.</li><li><strong>Aufschreiben, was der alte Host für dich tut:</strong> <code>deploys env-age &lt;projekt&gt; --all</code> (die Namen der Variablen und wann sie sich geändert haben, nie ihre Werte), <code>deploys crons</code> (Cron-Jobs und geplante Funktionen), <code>deploys domains</code> (eigene Domains), <code>deploys triggers</code> (Deploy-Hooks und Workflows, die den alten Host aufrufen) und die Build-Einstellungen in <code>vercel.json</code>, <code>render.yaml</code> oder <code>netlify.toml</code>.</li><li><strong>Das Projekt beim neuen Host anlegen</strong> mit demselben Branch und Wurzelordner, dort Auto-Deploy ausschalten (<code>deploys &lt;host&gt; off &lt;projekt&gt;</code>), die Variablen von Hand aus dem Dashboard des alten Hosts übertragen und den ersten Build dort mit <code>deploys deploy &lt;host&gt;:&lt;projekt&gt;</code> starten.</li><li><strong>Die neue Adresse prüfen, bevor die Domain umzieht:</strong> <code>deploys site-check</code>, <code>deploys headers-check</code>, <code>deploys health-paths</code> und <code>deploys redirect-check</code> auf der neuen URL; <code>deploys compare</code> stellt die beiden Builds nebeneinander.</li><li><strong>Die Domain umziehen:</strong> die DNS-TTL einen Tag vorher senken, dann den Eintrag auf den neuen Host zeigen lassen. <code>deploys dns-check</code> und <code>deploys tls-check</code> zeigen, wann die neue Antwort und das Zertifikat da sind.</li><li><strong>Umziehen, was den Host aufruft:</strong> Deploy-Hooks in Workflows und CMS-Webhooks (wieder <code>deploys triggers</code>), Uptime-Checks, Adressen für <code>deploys verify</code>.</li><li><strong>Den alten eine Woche behalten</strong>, für Pushes ausgeschaltet, als Weg zurück. Dann im Dashboard des alten Hosts löschen; <code>deploys idle</code> listet, was niemand mehr deployt.</li></ol>
+</div>
+</main>
+</div>
+<footer><div class="bar">
+  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> </span>
+  <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
+</div></footer>
+<script src="/docs/assets/docs.js?v=0c0f115a09" defer></script>
+</body>
+</html>

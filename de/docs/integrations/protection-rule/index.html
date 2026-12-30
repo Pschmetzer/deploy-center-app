@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YJrc1vPmfvT9VNg2a2pwLmfM4jtl/dF7Vg+tgK970bs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deployment-Protection-Rule · Deploy Center Doku</title>
+<meta name="description" content="Eine eigene GitHub-Deployment protection rule, die Deploy Center fragt.">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/de/docs/integrations/protection-rule/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/docs/integrations/protection-rule/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/docs/integrations/protection-rule/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/docs/integrations/protection-rule/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:title" content="Deployment-Protection-Rule">
+<meta property="og:description" content="Eine eigene GitHub-Deployment protection rule, die Deploy Center fragt.">
+<meta property="og:url" content="https://deploycenter.app/de/docs/integrations/protection-rule/">
+<meta property="og:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<meta property="og:locale" content="de_DE">
+<meta property="article:published_time" content="2026-12-25">
+<meta property="article:modified_time" content="2026-12-26">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Deployment-Protection-Rule">
+<meta name="twitter:description" content="Eine eigene GitHub-Deployment protection rule, die Deploy Center fragt.">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta name="twitter:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.de.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.de.xml">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Deployment-Protection-Rule", "name": "Deployment-Protection-Rule", "description": "Eine eigene GitHub-Deployment protection rule, die Deploy Center fragt.", "url": "https://deploycenter.app/de/docs/integrations/protection-rule/", "mainEntityOfPage": "https://deploycenter.app/de/docs/integrations/protection-rule/", "inLanguage": "de", "datePublished": "2026-12-25", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://deploycenter.app/de/"}, {"@type": "ListItem", "position": 2, "name": "Doku", "item": "https://deploycenter.app/de/docs/"}, {"@type": "ListItem", "position": 3, "name": "Integrationen", "item": "https://deploycenter.app/de/docs/integrations/"}, {"@type": "ListItem", "position": 4, "name": "Deployment-Protection-Rule", "item": "https://deploycenter.app/de/docs/integrations/protection-rule/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#content">Zum Inhalt springen</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="/de/"><img src="/img/icon-64.png" alt="" width="26" height="26">Deploy Center</a>
+  <a class="section" href="/de/docs/">Doku</a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Die Doku durchsuchen</label>
+    <input id="q" type="search" placeholder="Doku durchsuchen" autocomplete="off" spellcheck="false" aria-controls="results">
+    <div class="sr" id="rstatus" role="status" aria-live="polite"></div>
+    <kbd>/</kbd>
+    <ul id="results" hidden></ul>
+  </div>
+  <a class="nav" href="/de/anleitungen/">Anleitungen</a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <button class="theme" type="button" aria-label="Zum hellen Modus wechseln" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Herunterladen</a>
+</div></header>
+<div class="layout">
+<aside class="side"><details id="sidenav" open><summary>Doku-Menü</summary>
+<nav aria-label="Doku">
+<p class="group"><a href="/de/docs/">Doku-Start</a></p>
+<p class="group">Start</p><ul>
+<li><a href="/de/docs/getting-started/">Erste Schritte</a></li>
+<li><a href="/de/docs/howto/">Anleitungen nach Aufgabe</a></li>
+<li><a href="/de/docs/safe-start/">Sicher ausprobieren</a></li>
+<li><a href="/de/docs/first-start/">Erster Start</a></li>
+<li><a href="/de/docs/install-cli/">deploys</a></li>
+<li><a href="/de/docs/cli/">Kommandozeile</a></li>
+<li><a href="/de/docs/cheat-sheet/">Spickzettel</a></li>
+<li><a href="/de/docs/migrating/">Von Auto-Deploy auf Deploys per Hand umsteigen</a></li>
+</ul>
+<p class="group">Benutzen</p><ul>
+<li><a href="/de/docs/deploy-from-app/">Aus der App deployen</a></li>
+<li><a href="/de/docs/journal/">Das Deploy-Journal</a></li>
+<li><a href="/de/docs/search/">Suche und gespeicherte Suchen</a></li>
+<li><a href="/de/docs/auto-deploy/">Auto-Deploy ausschalten und wieder einschalten</a></li>
+<li><a href="/de/docs/autofix/">Autofix</a></li>
+<li><a href="/de/docs/state/">Projekt-Gedächtnis</a></li>
+<li><a href="/de/docs/worklog/">Arbeitsprotokoll eines Pull Requests</a></li>
+<li><a href="/de/docs/tasks/">Aufgaben</a></li>
+<li><a href="/de/docs/daily-ideas/">Tägliche Ideen</a></li>
+<li><a href="/de/docs/scan/">Bug-Scan</a></li>
+<li><a href="/de/docs/ads/">Anzeigen</a></li>
+<li><a href="/de/docs/live-errors/">Live-Fehler</a></li>
+<li><a href="/de/docs/iphone/">Die iPhone-App</a></li>
+<li><a href="/de/docs/remote/">Den Mac vom iPhone steuern</a></li>
+<li><a href="/de/docs/widgets-ios/">Widgets und die iOS-App</a></li>
+<li><a href="/de/docs/safe-deploy/">Sichere Deploys</a></li>
+<li><a href="/de/docs/guard/">Der Auto-Deploy-Wächter und Auto-Deploy für eine Weile erlauben</a></li>
+<li><a href="/de/docs/test-logins/">Test-Logins</a></li>
+<li><a href="/de/docs/perf/">Leistungswächter</a></li>
+<li><a href="/de/docs/video-editor/">Video-Editor</a></li>
+<li><a href="/de/docs/local-sessions/">Sitzungszähler</a></li>
+<li><a href="/de/docs/claude-watch/">Claude-Code-Sitzungen im Blick</a></li>
+<li><a href="/de/docs/watchdog/">Wächter</a></li>
+<li><a href="/de/docs/prs/">Pull Requests pflegen</a></li>
+<li><a href="/de/docs/extras/">Zusatzbefehle</a></li>
+<li><a href="/de/docs/repos/">Repo-Pflege</a></li>
+<li><a href="/de/docs/savings/">Ersparnis</a></li>
+<li><a href="/de/docs/team/">Team-Modus</a></li>
+<li><a href="/de/docs/change-management/">Change-Management mit Deploy Center</a></li>
+<li><a href="/de/docs/keys/">Schlüssel und Tokens</a></li>
+<li><a href="/de/docs/enterprise/">Deploy Center im Unternehmen</a></li>
+<li><a href="/de/docs/policy/">Regeln</a></li>
+<li><a href="/de/docs/claude/">Claude in Deploy Center</a></li>
+<li><a href="/de/docs/chat/">Der Chat in der Mac-App</a></li>
+<li><a href="/de/docs/claude-code/">Deploy Center mit Claude Code</a></li>
+<li><a href="/de/docs/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/gitlab/">GitLab als Quelle</a></li>
+<li><a href="/de/docs/ci/">Beispiele</a></li>
+<li><a href="/de/docs/new-mac/">Deploy Center auf einem neuen Mac einrichten</a></li>
+<li><a href="/de/docs/uninstall/">Deinstallieren</a></li>
+<li><a href="/de/docs/upgrading/">Aktualisieren</a></li>
+<li><a href="/de/docs/recipes/">Rezepte</a></li>
+</ul>
+<p class="group">Hosts</p><ul>
+<li><a href="/de/docs/deploy-hooks/">Deploy-Hooks</a></li>
+<li><a href="/de/docs/vercel/">Vercel</a></li>
+<li><a href="/de/docs/render/">Render</a></li>
+<li><a href="/de/docs/netlify/">Netlify</a></li>
+<li><a href="/de/docs/cloudflare-pages/">Cloudflare Pages</a></li>
+<li><a href="/de/docs/argo-cd/">Argo CD in Deploy Center</a></li>
+<li><a href="/de/docs/cloudflare-workers/">Cloudflare Workers in Deploy Center</a></li>
+<li><a href="/de/docs/aws-amplify/">AWS Amplify Hosting</a></li>
+<li><a href="/de/docs/digitalocean/">DigitalOcean App Platform</a></li>
+<li><a href="/de/docs/coolify/">Coolify</a></li>
+<li><a href="/de/docs/hosts/">Hosts und was sie können</a></li>
+<li><a href="/de/docs/fly-io/">Fly.io in Deploy Center</a></li>
+<li><a href="/de/docs/railway/">Railway in Deploy Center</a></li>
+<li><a href="/de/docs/heroku/">Heroku in Deploy Center</a></li>
+<li><a href="/de/docs/firebase-hosting/">Firebase Hosting in Deploy Center</a></li>
+<li><a href="/de/docs/github-pages/">GitHub Pages in Deploy Center</a></li>
+<li><a href="/de/docs/koyeb/">Koyeb in Deploy Center</a></li>
+<li><a href="/de/docs/azureswa/">Azure Static Web Apps in Deploy Center</a></li>
+<li><a href="/de/docs/cloudrun/">Cloud Run in Deploy Center</a></li>
+<li><a href="/de/docs/northflank/">Northflank in Deploy Center</a></li>
+<li><a href="/de/docs/google-cloud-build/">Google Cloud Build in Deploy Center</a></li>
+<li><a href="/de/docs/sevalla/">Sevalla in Deploy Center</a></li>
+<li><a href="/de/docs/dokploy/">Dokploy in Deploy Center</a></li>
+<li><a href="/de/docs/scalingo/">Scalingo in Deploy Center</a></li>
+<li><a href="/de/docs/clevercloud/">Clever Cloud in Deploy Center</a></li>
+<li><a href="/de/docs/platformsh/">Platform.sh in Deploy Center</a></li>
+<li><a href="/de/docs/deno-deploy/">Deno Deploy in Deploy Center</a></li>
+</ul>
+<p class="group">Nachschlagen</p><ul>
+<li><a href="/de/docs/command-versions/">Seit welcher Version</a></li>
+<li><a href="/de/docs/architecture/">Architektur in zehn Minuten</a></li>
+<li><a href="/de/docs/security-model/">Sicherheitsmodell</a></li>
+<li><a href="/de/docs/iphone-data/">Die iPhone-App</a></li>
+<li><a href="/de/docs/privacy-enterprise/">Datenschutz im Unternehmen</a></li>
+<li><a href="/de/docs/compliance/">Compliance</a></li>
+<li><a href="/de/docs/audit/">Das Audit-Log der iPhone-App</a></li>
+<li><a href="/de/docs/security-questionnaire/">Sicherheitsfragebogen</a></li>
+<li><a href="/de/docs/mdm/">Verwaltete iPhones</a></li>
+<li><a href="/de/docs/settings/">Einstellungen, jeweils mit Beispiel</a></li>
+<li><a href="/de/docs/numbers/">Wie die App zählt</a></li>
+<li><a href="/de/docs/glossary/">Glossar</a></li>
+<li><a href="/de/docs/faq/">FAQ</a></li>
+<li><a href="/de/docs/troubleshooting/">Fehlerbehebung</a></li>
+<li><a href="/de/docs/providers/">Provider</a></li>
+<li><a href="/de/docs/git-hosts/">Einen Git-Host hinzufügen</a></li>
+<li><a href="/de/docs/verify/">Ein Release prüfen, bevor du es öffnest</a></li>
+</ul>
+<p class="group">Integrationen</p><ul>
+<li><a href="/de/docs/integrations/">Integrationen</a></li>
+<li><a href="/de/docs/integrations/action/">GitHub Action</a></li>
+<li><a href="/de/docs/integrations/badge/">Status-Badges</a></li>
+<li><a href="/de/docs/integrations/statuspage/">Statusseite</a></li>
+<li><a href="/de/docs/integrations/notify/">Tägliche Zusammenfassung</a></li>
+<li><a href="/de/docs/integrations/hooks/">pre-push-Hook</a></li>
+<li><a href="/de/docs/integrations/mcp/">MCP-Server für KI-Agenten</a></li>
+<li><a href="/de/docs/integrations/claude-code/">Claude-Code-Plugin</a></li>
+<li><a href="/de/docs/integrations/digest/">Agent-Digest und Freigabe</a></li>
+<li><a href="/de/docs/integrations/raycast/">Deploy Center für Raycast</a></li>
+<li><a href="/de/docs/integrations/vscode/">Deploy Center für VS Code, Cursor und Windsurf</a></li>
+<li><a href="/de/docs/integrations/neovim/">Deploy Center für Neovim</a></li>
+<li><a href="/de/docs/integrations/emacs/">Deploy Center für Emacs</a></li>
+<li><a href="/de/docs/integrations/ide/">Deploy Center in JetBrains-IDEs und Zed</a></li>
+<li><a href="/de/docs/integrations/fzf/">Ein Projekt mit fzf auswählen</a></li>
+<li><a href="/de/docs/integrations/rofi/">Deploys in rofi, wofi, fuzzel oder dmenu</a></li>
+<li><a href="/de/docs/integrations/alfred/">Alfred</a></li>
+<li><a href="/de/docs/integrations/swiftbar/">SwiftBar und xbar</a></li>
+<li><a href="/de/docs/integrations/prompt/">Shell-Prompt und tmux</a></li>
+<li><a href="/de/docs/integrations/streamdeck/">Stream Deck</a></li>
+<li><a href="/de/docs/integrations/vercel-shim/">vercel-Shim</a></li>
+<li><a href="/de/docs/integrations/docker/">Docker-Image</a></li>
+<li><a href="/de/docs/integrations/devcontainer/">deploys im Dev-Container oder Codespace</a></li>
+<li><a href="/de/docs/integrations/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/integrations/backstage/">Backstage-Karte</a></li>
+<li><a href="/de/docs/integrations/chat-command/">Slash-Befehl für Slack</a></li>
+<li><a href="/de/docs/integrations/discord-command/">Discord-Slash-Befehl</a></li>
+<li><a href="/de/docs/integrations/gh-extension/">gh deploys</a></li>
+<li><a href="/de/docs/integrations/hammerspoon/">Hammerspoon</a></li>
+<li><a href="/de/docs/integrations/oh-my-zsh/">Plugin für oh-my-zsh</a></li>
+<li><a href="/de/docs/integrations/protection-rule/" aria-current="page">Deployment-Protection-Rule</a></li>
+<li><a href="/de/docs/integrations/worker/">Empfänger</a></li>
+</ul>
+</nav></details></aside>
+<main class="main">
+<div class="head">
+<nav aria-label="Brotkrumen"><ol class="crumbs"><li><a href="/de/">Start</a></li> <li><a href="/de/docs/">Doku</a></li> <li><a href="/de/docs/integrations/">Integrationen</a></li> <li aria-current="page">Deployment-Protection-Rule</li></ol></nav>
+<h1 id="content" tabindex="-1">Deployment-Protection-Rule</h1>
+<p class="meta">Zuletzt geändert <time datetime="2026-12-26">26. Dezember 2026</time></p>
+</div>
+
+<div class="prose">
+
+<p><a href="/docs/integrations/protection-rule/">English</a></p>
+<p>Eine eigene GitHub-<a href="https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/create-custom-protection-rules" rel="noopener">Deployment protection rule</a>,
+die Deploy Center fragt. Erreicht ein Workflow eine Umgebung mit dieser Regel, ruft GitHub diesen kleinen Server auf. Er
+liest <code>deploys preview &lt;project&gt; --json</code> (Deploy-Fenster, Risiko, Budget, deine Regeln) und die Checks des Commits und
+antwortet dann.</p>
+<div class="tablewrap" role="region" aria-label="Tabelle: Deployment-Protection-Rule" tabindex="0"><table><thead><tr><th scope="col">Was er findet</th><th scope="col">Antwort</th></tr></thead><tbody><tr><td>Fenster zu, Budget überschritten, eine <code>hold</code>-Regel oder ein fehlgeschlagener Check am Commit</td><td>abgelehnt</td></tr><tr><td>Urteil <code>ok</code> oder <code>nothing-waits</code>, der Commit des Laufs ist der neueste des Projekt-Branchs, und alle Checks bestanden</td><td>freigegeben</td></tr><tr><td>Checks laufen noch, rotes Risiko, keine Checks oder etwas war nicht lesbar</td><td>bleibt wartend, mit einem Kommentar zum Grund</td></tr></tbody></table></div>
+<p><strong>Ohne <code>--yes</code> kommentiert er nur</strong>, was er tun würde. Eine Freigabe lässt einen Deploy los, deshalb gibt es sie nie
+ungefragt.</p>
+<p>Das Risiko ist das, was auf dem Produktions-Branch des Projekts gegenüber dem Live-Stand wartet. Deshalb wird nur ein
+Lauf für den neuesten Commit dieses Branchs freigegeben: jeder andere Commit (ein neu gestarteter alter Workflow, ein
+anderer Branch oder ein Tag) bleibt mit einem Kommentar wartend, für einen Menschen. Die Checks sind die des Commits des Laufs; der fragende Lauf selbst zählt nicht mit.</p>
+<h2 id="einrichten">Einrichten<a class="anchor" href="#einrichten" aria-label="Link zum Abschnitt: Einrichten">#</a></h2>
+<p>Du brauchst eine Maschine, die an bleibt, mit <code>deploys</code> samt Anmeldungen und Node 22 oder neuer, und eine HTTPS-Adresse,
+die GitHub erreicht (ein Reverse-Proxy oder Tunnel vor diesem Server, der auf <code>127.0.0.1</code> lauscht). Eigene
+Protection-Rules gibt es für öffentliche Repositories, für private mit GitHub Enterprise.</p>
+<ol><li>Lege eine <a href="https://github.com/settings/apps/new" rel="noopener">GitHub App</a> an: Webhook-URL <code>https://&lt;deine Adresse&gt;/webhook</code>, ein
+Webhook-Secret; Repository-Rechte <strong>Deployments</strong> lesen und schreiben, <strong>Checks</strong> lesen, <strong>Commit statuses</strong> lesen,
+<strong>Actions</strong> lesen; das Ereignis <strong>Deployment protection rule</strong> abonnieren. Erzeuge einen privaten Schlüssel und
+installiere die App im Repository.</li><li>Im Repository: Settings, Environments, deine Umgebung, <strong>Deployment protection rules</strong>, die App einschalten.</li><li>Sag in <code>rules.json</code>, welche Umgebung welches Projekt ist:
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Codebeispiel: Einrichten"><code class="language-json">{ "me/shop": { "production": "shop-web" } }</code></pre></div></li><li>Starte ihn. Schlüssel und Secret kommen aus Dateien (oder <code>GITHUB_APP_PRIVATE_KEY</code> und <code>GITHUB_WEBHOOK_SECRET</code>), nie
+von der Kommandozeile:
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Einrichten (2)"><code class="language-bash">export GITHUB_APP_ID=123456
+export GITHUB_APP_PRIVATE_KEY_FILE=~/keys/app.pem
+export GITHUB_WEBHOOK_SECRET_FILE=~/keys/webhook.txt
+node integrations/protection-rule/server.mjs --config rules.json         # nur Kommentare
+node integrations/protection-rule/server.mjs --config rules.json --yes   # gibt frei und lehnt ab</code></pre></div></li></ol>
+<div class="tablewrap" role="region" aria-label="Tabelle: Einrichten" tabindex="0"><table><thead><tr><th scope="col">Option oder Variable</th><th scope="col">Bedeutung</th></tr></thead><tbody><tr><td><code>--allow-red-risk</code></td><td>auch ein rotes Risiko freigeben</td></tr><tr><td><code>--allow-no-ci</code></td><td>einen Commit ohne Checks freigeben</td></tr><tr><td><code>--port</code>, <code>--host</code></td><td>Standard <code>8787</code> auf <code>127.0.0.1</code></td></tr><tr><td><code>DEPLOYS_BIN</code></td><td>welches <code>deploys</code> läuft (Standard: aus dem <code>PATH</code>)</td></tr><tr><td><code>DEPLOYS_GATE_RECHECK_SECONDS</code>, <code>DEPLOYS_GATE_WAIT_MINUTES</code></td><td>wie oft und wie lange er bei laufenden Checks nachsieht (60 und 30)</td></tr></tbody></table></div>
+<p>Hört er auf zu schauen (die Wartezeit ist um, oder ein Fehler), sagt er das in einem Kommentar und nennt <strong>Redeliver</strong>.
+Noch offene Anfragen stehen in <code>rules.json.pending.json</code> neben der Konfiguration (oder <code>DEPLOYS_GATE_STATE</code>; ohne
+Geheimnisse) und werden beim nächsten Start wieder aufgenommen. Ist GitHub gar nicht erreichbar (falscher Schlüssel,
+kein Netz), gibt es keinen Kommentar, und die Anfrage bleibt bis zu einem späteren Start in der Datei.</p>
+<p>Beantwortet wird nur eine Anfrage mit richtiger Signatur (sonst 401); ein Repository oder eine Umgebung, die nicht in
+<code>rules.json</code> steht, bekommt 404. Nochmal fragen geht mit <strong>Redeliver</strong> bei der Zustellung in den App-Einstellungen.</p>
+<p>Hier getestet gegen eine nachgestellte GitHub-API (<code>integrations/tests/protection-rule.test.mjs</code>). Nicht getestet: mit
+einer echten App.</p>
+</div>
+</main>
+</div>
+<footer><div class="bar">
+  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> </span>
+  <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
+</div></footer>
+<script src="/docs/assets/docs.js?v=0c0f115a09" defer></script>
+</body>
+</html>

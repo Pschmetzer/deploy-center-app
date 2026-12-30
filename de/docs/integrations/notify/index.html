@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YJrc1vPmfvT9VNg2a2pwLmfM4jtl/dF7Vg+tgK970bs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tägliche Zusammenfassung · Deploy Center Doku</title>
+<meta name="description" content="Eine tägliche Zusammenfassung (heute live, wartet) an Slack, Discord, Teams, ntfy, Telegram oder per E-Mail, und jeder Deploy, sobald er endet.">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/de/docs/integrations/notify/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/docs/integrations/notify/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/docs/integrations/notify/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/docs/integrations/notify/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:title" content="Tägliche Zusammenfassung">
+<meta property="og:description" content="Eine tägliche Zusammenfassung (heute live, wartet) an Slack, Discord, Teams, ntfy, Telegram oder per E-Mail, und jeder Deploy, sobald er endet.">
+<meta property="og:url" content="https://deploycenter.app/de/docs/integrations/notify/">
+<meta property="og:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<meta property="og:locale" content="de_DE">
+<meta property="article:published_time" content="2026-12-13">
+<meta property="article:modified_time" content="2026-12-29">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tägliche Zusammenfassung">
+<meta name="twitter:description" content="Eine tägliche Zusammenfassung (heute live, wartet) an Slack, Discord, Teams, ntfy, Telegram oder per E-Mail, und jeder Deploy, sobald er endet.">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta name="twitter:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.de.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.de.xml">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Tägliche Zusammenfassung", "name": "Tägliche Zusammenfassung", "description": "Eine tägliche Zusammenfassung (heute live, wartet) an Slack, Discord, Teams, ntfy, Telegram oder per E-Mail, und jeder Deploy, sobald er endet.", "url": "https://deploycenter.app/de/docs/integrations/notify/", "mainEntityOfPage": "https://deploycenter.app/de/docs/integrations/notify/", "inLanguage": "de", "datePublished": "2026-12-13", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://deploycenter.app/de/"}, {"@type": "ListItem", "position": 2, "name": "Doku", "item": "https://deploycenter.app/de/docs/"}, {"@type": "ListItem", "position": 3, "name": "Integrationen", "item": "https://deploycenter.app/de/docs/integrations/"}, {"@type": "ListItem", "position": 4, "name": "Tägliche Zusammenfassung", "item": "https://deploycenter.app/de/docs/integrations/notify/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#content">Zum Inhalt springen</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="/de/"><img src="/img/icon-64.png" alt="" width="26" height="26">Deploy Center</a>
+  <a class="section" href="/de/docs/">Doku</a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Die Doku durchsuchen</label>
+    <input id="q" type="search" placeholder="Doku durchsuchen" autocomplete="off" spellcheck="false" aria-controls="results">
+    <div class="sr" id="rstatus" role="status" aria-live="polite"></div>
+    <kbd>/</kbd>
+    <ul id="results" hidden></ul>
+  </div>
+  <a class="nav" href="/de/anleitungen/">Anleitungen</a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <button class="theme" type="button" aria-label="Zum hellen Modus wechseln" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Herunterladen</a>
+</div></header>
+<div class="layout">
+<aside class="side"><details id="sidenav" open><summary>Doku-Menü</summary>
+<nav aria-label="Doku">
+<p class="group"><a href="/de/docs/">Doku-Start</a></p>
+<p class="group">Start</p><ul>
+<li><a href="/de/docs/getting-started/">Erste Schritte</a></li>
+<li><a href="/de/docs/howto/">Anleitungen nach Aufgabe</a></li>
+<li><a href="/de/docs/safe-start/">Sicher ausprobieren</a></li>
+<li><a href="/de/docs/first-start/">Erster Start</a></li>
+<li><a href="/de/docs/install-cli/">deploys</a></li>
+<li><a href="/de/docs/cli/">Kommandozeile</a></li>
+<li><a href="/de/docs/cheat-sheet/">Spickzettel</a></li>
+<li><a href="/de/docs/migrating/">Von Auto-Deploy auf Deploys per Hand umsteigen</a></li>
+</ul>
+<p class="group">Benutzen</p><ul>
+<li><a href="/de/docs/deploy-from-app/">Aus der App deployen</a></li>
+<li><a href="/de/docs/journal/">Das Deploy-Journal</a></li>
+<li><a href="/de/docs/search/">Suche und gespeicherte Suchen</a></li>
+<li><a href="/de/docs/auto-deploy/">Auto-Deploy ausschalten und wieder einschalten</a></li>
+<li><a href="/de/docs/autofix/">Autofix</a></li>
+<li><a href="/de/docs/state/">Projekt-Gedächtnis</a></li>
+<li><a href="/de/docs/worklog/">Arbeitsprotokoll eines Pull Requests</a></li>
+<li><a href="/de/docs/tasks/">Aufgaben</a></li>
+<li><a href="/de/docs/daily-ideas/">Tägliche Ideen</a></li>
+<li><a href="/de/docs/scan/">Bug-Scan</a></li>
+<li><a href="/de/docs/ads/">Anzeigen</a></li>
+<li><a href="/de/docs/live-errors/">Live-Fehler</a></li>
+<li><a href="/de/docs/iphone/">Die iPhone-App</a></li>
+<li><a href="/de/docs/remote/">Den Mac vom iPhone steuern</a></li>
+<li><a href="/de/docs/widgets-ios/">Widgets und die iOS-App</a></li>
+<li><a href="/de/docs/safe-deploy/">Sichere Deploys</a></li>
+<li><a href="/de/docs/guard/">Der Auto-Deploy-Wächter und Auto-Deploy für eine Weile erlauben</a></li>
+<li><a href="/de/docs/test-logins/">Test-Logins</a></li>
+<li><a href="/de/docs/perf/">Leistungswächter</a></li>
+<li><a href="/de/docs/video-editor/">Video-Editor</a></li>
+<li><a href="/de/docs/local-sessions/">Sitzungszähler</a></li>
+<li><a href="/de/docs/claude-watch/">Claude-Code-Sitzungen im Blick</a></li>
+<li><a href="/de/docs/watchdog/">Wächter</a></li>
+<li><a href="/de/docs/prs/">Pull Requests pflegen</a></li>
+<li><a href="/de/docs/extras/">Zusatzbefehle</a></li>
+<li><a href="/de/docs/repos/">Repo-Pflege</a></li>
+<li><a href="/de/docs/savings/">Ersparnis</a></li>
+<li><a href="/de/docs/team/">Team-Modus</a></li>
+<li><a href="/de/docs/change-management/">Change-Management mit Deploy Center</a></li>
+<li><a href="/de/docs/keys/">Schlüssel und Tokens</a></li>
+<li><a href="/de/docs/enterprise/">Deploy Center im Unternehmen</a></li>
+<li><a href="/de/docs/policy/">Regeln</a></li>
+<li><a href="/de/docs/claude/">Claude in Deploy Center</a></li>
+<li><a href="/de/docs/chat/">Der Chat in der Mac-App</a></li>
+<li><a href="/de/docs/claude-code/">Deploy Center mit Claude Code</a></li>
+<li><a href="/de/docs/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/gitlab/">GitLab als Quelle</a></li>
+<li><a href="/de/docs/ci/">Beispiele</a></li>
+<li><a href="/de/docs/new-mac/">Deploy Center auf einem neuen Mac einrichten</a></li>
+<li><a href="/de/docs/uninstall/">Deinstallieren</a></li>
+<li><a href="/de/docs/upgrading/">Aktualisieren</a></li>
+<li><a href="/de/docs/recipes/">Rezepte</a></li>
+</ul>
+<p class="group">Hosts</p><ul>
+<li><a href="/de/docs/deploy-hooks/">Deploy-Hooks</a></li>
+<li><a href="/de/docs/vercel/">Vercel</a></li>
+<li><a href="/de/docs/render/">Render</a></li>
+<li><a href="/de/docs/netlify/">Netlify</a></li>
+<li><a href="/de/docs/cloudflare-pages/">Cloudflare Pages</a></li>
+<li><a href="/de/docs/argo-cd/">Argo CD in Deploy Center</a></li>
+<li><a href="/de/docs/cloudflare-workers/">Cloudflare Workers in Deploy Center</a></li>
+<li><a href="/de/docs/aws-amplify/">AWS Amplify Hosting</a></li>
+<li><a href="/de/docs/digitalocean/">DigitalOcean App Platform</a></li>
+<li><a href="/de/docs/coolify/">Coolify</a></li>
+<li><a href="/de/docs/hosts/">Hosts und was sie können</a></li>
+<li><a href="/de/docs/fly-io/">Fly.io in Deploy Center</a></li>
+<li><a href="/de/docs/railway/">Railway in Deploy Center</a></li>
+<li><a href="/de/docs/heroku/">Heroku in Deploy Center</a></li>
+<li><a href="/de/docs/firebase-hosting/">Firebase Hosting in Deploy Center</a></li>
+<li><a href="/de/docs/github-pages/">GitHub Pages in Deploy Center</a></li>
+<li><a href="/de/docs/koyeb/">Koyeb in Deploy Center</a></li>
+<li><a href="/de/docs/azureswa/">Azure Static Web Apps in Deploy Center</a></li>
+<li><a href="/de/docs/cloudrun/">Cloud Run in Deploy Center</a></li>
+<li><a href="/de/docs/northflank/">Northflank in Deploy Center</a></li>
+<li><a href="/de/docs/google-cloud-build/">Google Cloud Build in Deploy Center</a></li>
+<li><a href="/de/docs/sevalla/">Sevalla in Deploy Center</a></li>
+<li><a href="/de/docs/dokploy/">Dokploy in Deploy Center</a></li>
+<li><a href="/de/docs/scalingo/">Scalingo in Deploy Center</a></li>
+<li><a href="/de/docs/clevercloud/">Clever Cloud in Deploy Center</a></li>
+<li><a href="/de/docs/platformsh/">Platform.sh in Deploy Center</a></li>
+<li><a href="/de/docs/deno-deploy/">Deno Deploy in Deploy Center</a></li>
+</ul>
+<p class="group">Nachschlagen</p><ul>
+<li><a href="/de/docs/command-versions/">Seit welcher Version</a></li>
+<li><a href="/de/docs/architecture/">Architektur in zehn Minuten</a></li>
+<li><a href="/de/docs/security-model/">Sicherheitsmodell</a></li>
+<li><a href="/de/docs/iphone-data/">Die iPhone-App</a></li>
+<li><a href="/de/docs/privacy-enterprise/">Datenschutz im Unternehmen</a></li>
+<li><a href="/de/docs/compliance/">Compliance</a></li>
+<li><a href="/de/docs/audit/">Das Audit-Log der iPhone-App</a></li>
+<li><a href="/de/docs/security-questionnaire/">Sicherheitsfragebogen</a></li>
+<li><a href="/de/docs/mdm/">Verwaltete iPhones</a></li>
+<li><a href="/de/docs/settings/">Einstellungen, jeweils mit Beispiel</a></li>
+<li><a href="/de/docs/numbers/">Wie die App zählt</a></li>
+<li><a href="/de/docs/glossary/">Glossar</a></li>
+<li><a href="/de/docs/faq/">FAQ</a></li>
+<li><a href="/de/docs/troubleshooting/">Fehlerbehebung</a></li>
+<li><a href="/de/docs/providers/">Provider</a></li>
+<li><a href="/de/docs/git-hosts/">Einen Git-Host hinzufügen</a></li>
+<li><a href="/de/docs/verify/">Ein Release prüfen, bevor du es öffnest</a></li>
+</ul>
+<p class="group">Integrationen</p><ul>
+<li><a href="/de/docs/integrations/">Integrationen</a></li>
+<li><a href="/de/docs/integrations/action/">GitHub Action</a></li>
+<li><a href="/de/docs/integrations/badge/">Status-Badges</a></li>
+<li><a href="/de/docs/integrations/statuspage/">Statusseite</a></li>
+<li><a href="/de/docs/integrations/notify/" aria-current="page">Tägliche Zusammenfassung</a></li>
+<li><a href="/de/docs/integrations/hooks/">pre-push-Hook</a></li>
+<li><a href="/de/docs/integrations/mcp/">MCP-Server für KI-Agenten</a></li>
+<li><a href="/de/docs/integrations/claude-code/">Claude-Code-Plugin</a></li>
+<li><a href="/de/docs/integrations/digest/">Agent-Digest und Freigabe</a></li>
+<li><a href="/de/docs/integrations/raycast/">Deploy Center für Raycast</a></li>
+<li><a href="/de/docs/integrations/vscode/">Deploy Center für VS Code, Cursor und Windsurf</a></li>
+<li><a href="/de/docs/integrations/neovim/">Deploy Center für Neovim</a></li>
+<li><a href="/de/docs/integrations/emacs/">Deploy Center für Emacs</a></li>
+<li><a href="/de/docs/integrations/ide/">Deploy Center in JetBrains-IDEs und Zed</a></li>
+<li><a href="/de/docs/integrations/fzf/">Ein Projekt mit fzf auswählen</a></li>
+<li><a href="/de/docs/integrations/rofi/">Deploys in rofi, wofi, fuzzel oder dmenu</a></li>
+<li><a href="/de/docs/integrations/alfred/">Alfred</a></li>
+<li><a href="/de/docs/integrations/swiftbar/">SwiftBar und xbar</a></li>
+<li><a href="/de/docs/integrations/prompt/">Shell-Prompt und tmux</a></li>
+<li><a href="/de/docs/integrations/streamdeck/">Stream Deck</a></li>
+<li><a href="/de/docs/integrations/vercel-shim/">vercel-Shim</a></li>
+<li><a href="/de/docs/integrations/docker/">Docker-Image</a></li>
+<li><a href="/de/docs/integrations/devcontainer/">deploys im Dev-Container oder Codespace</a></li>
+<li><a href="/de/docs/integrations/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/integrations/backstage/">Backstage-Karte</a></li>
+<li><a href="/de/docs/integrations/chat-command/">Slash-Befehl für Slack</a></li>
+<li><a href="/de/docs/integrations/discord-command/">Discord-Slash-Befehl</a></li>
+<li><a href="/de/docs/integrations/gh-extension/">gh deploys</a></li>
+<li><a href="/de/docs/integrations/hammerspoon/">Hammerspoon</a></li>
+<li><a href="/de/docs/integrations/oh-my-zsh/">Plugin für oh-my-zsh</a></li>
+<li><a href="/de/docs/integrations/protection-rule/">Deployment-Protection-Rule</a></li>
+<li><a href="/de/docs/integrations/worker/">Empfänger</a></li>
+</ul>
+</nav></details></aside>
+<main class="main">
+<div class="head">
+<nav aria-label="Brotkrumen"><ol class="crumbs"><li><a href="/de/">Start</a></li> <li><a href="/de/docs/">Doku</a></li> <li><a href="/de/docs/integrations/">Integrationen</a></li> <li aria-current="page">Tägliche Zusammenfassung</li></ol></nav>
+<h1 id="content" tabindex="-1">Tägliche Zusammenfassung</h1>
+<p class="meta">Zuletzt geändert <time datetime="2026-12-29">29. Dezember 2026</time></p>
+</div>
+<details class="toc" id="toc" open><summary>Auf dieser Seite</summary><nav aria-label="Auf dieser Seite"><p class="group">Auf dieser Seite</p><ul><li class="l2"><a href="#jeden-deploy-sobald-er-endet-watchsh">Jeden Deploy, sobald er endet: watch.sh</a></li><li class="l3"><a href="#ohne-terminal-der-team-chat-der-app">Ohne Terminal: der Team-Chat der App</a></li><li class="l2"><a href="#weitere-einstellungen">Weitere Einstellungen</a></li></ul></nav></details>
+<div class="prose">
+
+<p>Die deutsche Fassung von <a href="/docs/integrations/notify/">Daily summary</a>.</p>
+<p>Das Skript schickt eine Nachricht an einen Webhook. Es deployt nichts.
+Eine Anleitung mit Beispielen: <a href="https://deploycenter.app/de/anleitungen/jeden-deploy-an-slack-discord-teams-oder-ntfy-senden/">Jeden Deploy an Slack, Discord, Teams oder ntfy senden</a>.</p>
+<div class="code"><pre tabindex="0" role="region" aria-label="Codebeispiel: Tägliche Zusammenfassung"><code>Deploy Center, 2026-11-10 (UTC)
+Live today (1): site
+Waiting (2): app-web (4 commits), api
+Failed (1): api</code></pre></div>
+<p>„Failed“ erscheint nur, wenn ein neuester Build fehlgeschlagen ist. Projekte, die mit <code>deploys ignore</code> ausgelassen sind, zählen nicht
+als wartend. Lässt sich <code>deploys</code> gar nicht lesen, wird nichts geschickt, und das Skript endet mit 1, damit eine kaputte
+Einrichtung nie wie „nichts wartet“ aussieht. Mit <code>DEPLOYS_LANG=de</code> kommen die Nachrichten auf Deutsch.</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Tägliche Zusammenfassung (2)"><code class="language-bash">export DEPLOYS_NOTIFY_URL='https://hooks.slack.com/services/…'   # geheim halten
+integrations/notify/notify.sh
+integrations/notify/notify.sh --dry-run                          # ausgeben statt schicken
+integrations/notify/notify.sh --test                             # eine Testnachricht je Ziel: ok oder failed
+integrations/notify/notify.sh list.json --dry-run                # Optionen dürfen vor oder nach der Liste stehen
+integrations/notify/notify.sh --link https://status.example.com  # ein Knopf (oder eine Link-Zeile) zu deiner Statusseite</code></pre></div>
+<p>Ließ sich eine Plattform nicht lesen, endet die Zusammenfassung mit „Unvollständig: nicht jedes Projekt ließ sich
+lesen; es können welche fehlen.“ Mit <code>--quiet-when-empty</code> und nichts zu melden bei den anderen wird nichts geschickt,
+und der Lauf endet mit Exit 1.</p>
+<p><strong>Ein Deploy als reichhaltige Nachricht.</strong> <code>--event &lt;event.json|-&gt;</code> schickt statt der täglichen Zusammenfassung einen fertigen
+Deploy: Slack-Blöcke (Überschrift, Fakten, eine Kontextzeile, ein Knopf), ein Discord-Embed (nach Status gefärbt, pingt nie) oder
+eine Adaptive Card für Microsoft Teams (Fakten und ein Knopf <code>Action.OpenUrl</code>); jedes andere Format bekommt dieselben Fakten als
+Text. Das Ereignis ist JSON, <code>project</code> und <code>status</code> sind Pflicht:</p>
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Codebeispiel: Tägliche Zusammenfassung (3)"><code class="language-json">{"project": "web", "status": "failed", "platform": "vercel", "duration": 125, "commit": "abc1234", "by": "dev-one", "url": "https://status.example.com/web"}</code></pre></div>
+<p><code>by</code> (optional) ist, wer den Deploy gestartet hat, ein Login oder ein Name; es erscheint in jedem Format als „Started by“.
+Ein <code>live</code>-Ereignis kann <code>prs</code> tragen (<code>[{&quot;n&quot;: 12, &quot;title&quot;: &quot;New cart&quot;}]</code>): Jedes Format listet sie unter „Jetzt live“,
+höchstens 10, dann „+N weitere“; mit <code>&quot;prsPartial&quot;: true</code> steht dabei, dass die Liste unvollständig ist. <code>watch.sh</code>
+nimmt sie aus dem Journal.</p>
+<p><code>status</code> ist <code>live</code>, <code>failed</code>, <code>building</code>, <code>rolledback</code> oder <code>forced</code>; <code>duration</code> ist in Sekunden („2 min 05 s“); <code>url</code> (nur https) oder
+<code>--link</code> wird zum Knopf. Eine Nachricht zu <code>live</code> oder <code>failed</code> trägt einen Hinweis zum Rollback: die Befehle, die man zuerst
+ansieht (<code>deploys history web</code>, dann <code>deploys rollback web --yes</code>), und die Zeile „This message rolls nothing back.“ Das Schicken
+rollt nichts zurück und deployt nichts. Ein fehlgeschlagenes Ereignis setzt die Priorität bei ntfy auf hoch. Ein ungültiges
+Ereignis (ein Name, der kein Projektname ist, ein unbekannter Status, ein Link, der nicht https ist) wird mit einer Meldung
+abgelehnt. <code>DEPLOYS_LANG=de</code> für Deutsch. <code>--dry-run</code> gibt den Inhalt aus, statt ihn zu schicken. <code>--test</code> schickt jedem Ziel
+eine kurze Testnachricht (ohne Aufruf von <code>deploys</code>) und sagt für jedes <code>ok</code> oder <code>failed</code>, benannt nur nach Format und Host, nie
+mit der Adresse.</p>
+<h2 id="jeden-deploy-sobald-er-endet-watchsh">Jeden Deploy, sobald er endet: <code>watch.sh</code><a class="anchor" href="#jeden-deploy-sobald-er-endet-watchsh" aria-label="Link zum Abschnitt: Jeden Deploy, sobald er endet: watch.sh">#</a></h2>
+<p><code>notify.sh --event</code> schickt einen Deploy, den du beschreibst. <code>watch.sh</code> findet sie selbst: Lass es alle paar Minuten laufen, und
+es schickt jeden Deploy, der seit seinem letzten Lauf endete, aus dem Journal, das die Mac-App und <code>deploys</code> schreiben (<code>live</code>,
+<code>failed</code>, <code>rollback</code>; <code>DEPLOYS_JOURNAL</code> nennt eine andere Datei). Der erste Lauf merkt sich nur, wo das Journal endet, also
+schickt das Einschalten nie die Vergangenheit; eine Zeile, die älter als ein Tag ist, wird nie geschickt. Es deployt nichts.</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Jeden Deploy, sobald er endet: watch.sh"><code class="language-bash">integrations/notify/watch.sh             # schickt, was neu ist (launchd oder cron, alle 5 Minuten)
+integrations/notify/watch.sh --dry-run   # was es schicken würde; merkt sich nichts
+integrations/notify/watch.sh --journal &lt;file&gt; --routes &lt;file&gt; --state &lt;file&gt;   # anderes Journal, andere Routen- oder Zustandsdatei</code></pre></div>
+<p><code>--journal</code> liest ein anderes Journal (wie <code>DEPLOYS_JOURNAL</code>), <code>--routes</code> eine andere Routendatei (wie <code>DEPLOYS_NOTIFY_ROUTES</code>),
+und <code>--state</code> merkt sich in einer anderen Datei, wo es aufgehört hat, für zwei Beobachter nebeneinander.</p>
+<h3 id="ohne-terminal-der-team-chat-der-app">Ohne Terminal: der Team-Chat der App<a class="anchor" href="#ohne-terminal-der-team-chat-der-app" aria-label="Link zum Abschnitt: Ohne Terminal: der Team-Chat der App">#</a></h3>
+<p>In der Mac-App erledigt das <strong>Einstellungen → Mitteilungen → Team-Chat</strong> für einen Slack-, Teams- oder Discord-Kanal:
+Webhook-Adresse des Kanals einfügen, Test senden, einschalten. Bis dahin ist er aus. Die Adresse liegt in
+<code>~/.config/deploys/team-chat-url</code> (<code>chmod 600</code>) und wird nie wieder angezeigt. Dasselbe im Terminal:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Ohne Terminal: der Team-Chat der App"><code class="language-bash">deploys team-chat on|off|status   # der Job, der alle 5 Minuten läuft; status nennt die Adresse nie
+deploys team-chat test            # eine Testnachricht
+deploys team-chat run             # jetzt schicken, was neu ist</code></pre></div>
+<p><code>notify-routes.json</code> gilt dafür nicht. Plane <code>watch.sh</code> nicht zusätzlich selbst für denselben Kanal ein: Jeder Deploy
+käme doppelt.</p>
+<p>Drei oder mehr Deploys in einem Lauf (eine Serie) kommen als eine Liste statt als drei Nachrichten (<code>DEPLOYS_NOTIFY_BURST</code>, 2 oder
+mehr). PagerDuty bekommt nie eine Liste: Jeder Deploy geht einzeln raus und öffnet oder schließt so seinen Vorfall.
+Ohne Routendatei geht jede Nachricht an die Ziele oben (<code>DEPLOYS_NOTIFY_URL</code>, <code>_URLS</code>, <code>_URL_FILE</code>).</p>
+<p><strong>Routen und Ruhezeiten.</strong> <code>~/.config/deploys/notify-routes.json</code> (oder <code>DEPLOYS_NOTIFY_ROUTES</code>) sagt, welche Projekte und
+Ereignisse wohin gehen. Sie nennt Umgebungs*variablen*, die die Adressen enthalten, nie eine Adresse, also enthält die Datei kein
+Geheimnis:</p>
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Codebeispiel: Ohne Terminal: der Team-Chat der App (2)"><code class="language-json">{"routes": [
+   {"to": "OPS_CHAT_URL", "projects": ["api", "web-*"], "events": ["failed", "rolledback"]},
+   {"to": "TEAM_MAIL_URL", "format": "email"},
+   {"to": "DEPLOYS_NOTIFY_URL"}],
+ "quiet": {"from": "22:00", "to": "07:00", "except": ["failed"]}}</code></pre></div>
+<p>Jede passende Route bekommt die Nachricht. <code>projects</code> sind Namen, <code>*</code> passt auf jeden Text (weggelassen: alle); <code>events</code> sind
+<code>live</code>, <code>failed</code>, <code>rolledback</code> (weggelassen: alle); <code>format</code> wählt für diese Route eines der Formate unten. In den Ruhezeiten (die
+Uhr von <code>DEPLOYS_NOTIFY_TZ</code>, sonst <code>DEPLOYS_TZ</code>, sonst UTC) wartet eine Nachricht, deren Ereignis nicht in <code>except</code> steht, und kommt
+nach deren Ende, gebündelt wie eine Serie. Eine Route kann eigene <code>&quot;quiet&quot;</code> haben, oder <code>&quot;quiet&quot;: null</code> für keine. Eine ungültige
+Datei wird mit Grund abgelehnt, bevor etwas geschickt wird. Eine Nachricht, die keines der Ziele ihrer Route erreicht hat (ein
+Hook ist ausgefallen, die Variable einer Route ist nicht gesetzt), wird behalten und bei jedem Lauf wieder versucht, bis zu einem
+Tag; eine, die einige Ziele erreicht hat, wird an diese nicht noch einmal geschickt. Nachrichten, die für eine geänderte oder
+entfernte Route warten, werden verworfen, und der Lauf sagt, wie viele, statt sie an eine andere Route zu schicken.</p>
+<p><strong>Nur Wechsel und ruhige Wochenenden.</strong> Eine Route mit <code>&quot;changesOnly&quot;: true</code> schickt einen Fehlschlag nur, wenn das Projekt
+vorher in Ordnung war (ein Fehlschlag nach einem Fehlschlag ist nichts Neues). <code>&quot;weekend&quot;: [&quot;failed&quot;, &quot;rolledback&quot;]</code> schickt am
+Samstag und Sonntag nur diese Ereignisse; die anderen kommen auch später nicht.</p>
+<p><strong>Zweimal fehlgeschlagen, und viel langsamer.</strong> Zwei weitere Ereignisse, die eine Route wählen kann, neben <code>live</code>, <code>failed</code> und
+<code>rolledback</code>:</p>
+<ul><li><code>failed-twice</code>: Ein Projekt ist nach einem Fehlschlag wieder fehlgeschlagen. Die Nachricht hat den Fakt „In a row: 3 failures“.</li><li><code>slower</code>: Ein Build dauerte mehr als <code>DEPLOYS_NOTIFY_SLOWER</code> Prozent (Standard 40; <code>0</code> ist aus) länger als üblich, derselbe Test
+wie <code>deploys slowbuilds</code> (der Median der älteren gemessenen Builds der letzten 30 Tage, mindestens 4 davon). Die Nachricht hat
+den Fakt „Usually: 1 min 40 s (+100 %, slower)“.</li></ul>
+<p>Eine Route mit <code>&quot;events&quot;: [&quot;failed-twice&quot;, &quot;slower&quot;]</code> schickt nur diese, zum Beispiel an die Person in Bereitschaft; in <code>except</code>
+kommen sie durch die Ruhezeiten.</p>
+<p><strong>Eine Erinnerung an das, was wartet.</strong> <code>DEPLOYS_NOTIFY_REMIND_HOURS=24</code> schickt eine Nachricht (Ereignis <code>waiting</code>) für jedes
+Projekt, dessen Commits länger als 24 Stunden warten, mit den Stunden und der Zahl der Commits. Es fragt <code>deploys changed</code>
+höchstens einmal in der Stunde und erinnert an ein Projekt einmal: wieder erst, nachdem es live ging und dann erneut wartet.
+Standardmäßig aus. Lässt sich <code>deploys changed</code> nicht lesen, sagt es das und erinnert dieses Mal an nichts.</p>
+<p><strong>Eskalation.</strong> <code>DEPLOYS_NOTIFY_ESCALATE_AFTER=30</code> meldet einen Fehlschlag noch einmal, wenn das neueste Ergebnis des
+Projekts 30 Minuten später immer noch dieser Fehlschlag ist, mit „Nicht behoben seit 31 min“ und dem Hinweis <code>escalated</code>:
+eine Route mit <code>&quot;events&quot;: [&quot;escalated&quot;]</code> schickt nur diese, etwa an die Person in Bereitschaft. Einmal je Fehlschlag;
+standardmäßig aus.</p>
+<p><strong>Erzwungene Deploys.</strong> Ein Deploy, der mit <code>--force &quot;warum&quot;</code> (in der App: der Dialog für den Grund) an einem
+geschlossenen Fenster oder einem Budget vorbeigegangen ist, wird geschickt mit dem, der ihn gestartet hat, und dem Fakt
+„Erzwungen: …“, also Regel und Grund, wie sie im Journal stehen, Schlüssel maskiert. Standardmäßig an. Ein erzwungener
+Deploy, den die App bis live oder fehlgeschlagen verfolgt hat, ist diese Nachricht (<code>live</code> oder <code>failed</code>) mit dem Hinweis
+<code>forced</code>; von einem im Terminal gestarteten ist nur der Start bekannt (Status <code>forced</code>). Eine Route mit
+<code>&quot;events&quot;: [&quot;forced&quot;]</code> schickt nur diese.</p>
+<p><strong>Zuständige.</strong> Ein Projekt mit einem Eintrag in <code>owners.json</code> (<code>deploys owners set shop team-web</code>) trägt in jeder Nachricht die Angabe „Zuständig“, damit die richtige Person sieht, dass es ihres ist.</p>
+<p><strong>Ein Deploy, der auf Freigabe wartet.</strong> Lehnt <code>deploys</code> einen Produktions-Deploy wegen fehlender Freigaben ab (die
+Vier-Augen-Regel aus <a href="/de/docs/team/">Team-Modus</a>), sagt das Journal es, und <code>watch.sh</code> schickt es als Ereignis <code>approval</code>:
+„shop-web waits for approval“, mit „Approvals: 0 of 2“, dem Commit, wer es versucht hat, und dem freizugebenden Pull Request als
+Knopf. Jeder Commit wird einmal am Tag erfragt, egal wie oft es versucht wird. Eine Route mit <code>&quot;events&quot;: [&quot;approval&quot;]</code> schickt diese
+an die Personen, die freigeben. Dadurch wird nichts deployt; nach der Freigabe startet ein Mensch den Deploy.</p>
+<p><strong>Nur wenn sich etwas geändert hat.</strong> <code>--only-changes</code> schickt die Zusammenfassung nur, wenn sie sich von der zuletzt
+geschickten unterscheidet (ohne die Datumszeile; ein Hash je Ziel in <code>notify-last.json</code> im Konfigurationsordner, ein toter
+Webhook wird also erneut versucht, die anderen bleiben ruhig), für einen Cron alle
+30 Minuten. Ein fehlgeschlagener neuester Build steht <code>DEPLOYS_NOTIFY_FAILED_DAYS</code> Tage (Standard 7) unter „Failed“, nicht für immer.</p>
+<p><strong>Der Wochen-Digest.</strong> <code>--digest</code> schickt stattdessen <code>deploys digest</code>: Deploys und Fehlschläge der letzten Tage, die Projekte, die
+letzten Fehlschläge, wer Bereitschaft hat, und die Ersparnis, an dieselben Ziele und Formate.</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Ohne Terminal: der Team-Chat der App (3)"><code class="language-bash">integrations/notify/notify.sh --digest                       # die letzten 7 Tage, jeden Montag per cron oder launchd
+integrations/notify/notify.sh --digest --days 1 --no-savings # ein täglicher, ohne GitHub und die Hosts zu fragen
+integrations/notify/notify.sh --digest --quiet-when-empty    # nichts nach einer Woche ohne Zeile im Journal</code></pre></div>
+<p>Kann <code>deploys digest</code> nicht antworten, wird nichts geschickt, und der Exit-Code ist 1.</p>
+<p><strong>Um eine Freigabe bitten.</strong> <code>--ask &lt;project&gt;</code> schickt, was ein Produktions-Deploy noch braucht (<code>deploys team ask</code>, siehe
+<a href="/de/docs/team/">Team-Modus</a>): den Commit, wie viele Freigaben er hat und braucht, wer fragt, und den freizugebenden Pull
+Request als Knopf. Sind die Freigaben da, wird nichts geschickt; dadurch wird nie etwas deployt.</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Ohne Terminal: der Team-Chat der App (4)"><code class="language-bash">integrations/notify/notify.sh --ask shop-web</code></pre></div>
+<p><strong>Mehr als ein Ziel.</strong> <code>DEPLOYS_NOTIFY_URLS</code> nimmt mehrere Adressen, durch Kommas getrennt (Slack und ntfy zugleich); scheitert
+eine, hält das die anderen nicht auf, und der Exit-Code ist 1, wenn eine scheiterte.
+<strong>Die Adresse aus einer plist oder crontab heraushalten.</strong> <code>DEPLOYS_NOTIFY_URL_FILE</code> nennt eine Datei (<code>chmod 600</code>), deren erste
+Zeile die Adresse ist; eine Datei, die Gruppe oder andere lesen können, wird abgelehnt. Ist keine Adress-Variable gesetzt, gilt
+die Datei von <code>deploys notify</code> (<code>notify-webhook</code> im Konfigurationsordner, <code>plain</code> in der zweiten Zeile für ntfy). <strong>Ein Signatur-Geheimnis ohne Ausfall
+wechseln:</strong> Setze neben <code>DEPLOYS_NOTIFY_SECRET</code> auch <code>DEPLOYS_NOTIFY_SECRET_PREV</code> (das alte) und <code>DEPLOYS_NOTIFY_KEY_ID</code>: Die
+Nachricht trägt dann <code>X-Deploy-Center-Signature</code> (neu), <code>X-Deploy-Center-Signature-Previous</code> (alt) und <code>X-Deploy-Center-Key-Id</code>,
+und der Empfänger nimmt beide an, bis das alte Geheimnis wegfällt.
+Eine signierte Nachricht trägt auch <code>X-Deploy-Center-Delivery</code> (eine ID je Nachricht, gleich bei Wiederholungen) und
+<code>X-Deploy-Center-Event</code> (<code>summary</code> oder <code>deploy</code>), damit ein Empfänger eine schon erhaltene Nachricht verwerfen kann.</p>
+<p>Das Format wird aus dem Host geraten. Um es selbst zu wählen, setze <code>DEPLOYS_NOTIFY_FORMAT</code>.</p>
+<div class="tablewrap" role="region" aria-label="Tabelle: Ohne Terminal: der Team-Chat der App" tabindex="0"><table><thead><tr><th scope="col">Format</th><th scope="col">Host</th><th scope="col">Geschickt als</th></tr></thead><tbody><tr><td><code>discord</code></td><td>discord.com</td><td><code>{&quot;content&quot;: …}</code>, mit abgeschalteten Erwähnungen (<code>allowed_mentions</code>)</td></tr><tr><td><code>telegram</code></td><td>api.telegram.org</td><td><code>{&quot;text&quot;: …}</code>. Der Chat gehört in die Adresse: <code>…/bot&lt;token&gt;/sendMessage?chat_id=&lt;id&gt;</code></td></tr><tr><td><code>ntfy</code></td><td>ntfy.sh, <code>ntfy.*</code></td><td>reiner Text</td></tr><tr><td><code>teams</code></td><td><code>*.webhook.office.com</code>, <code>*.logic.azure.com</code>, Power Automate</td><td>Eine Adaptive Card. Leg die Adresse in Teams mit dem Workflow „Post to a channel when a webhook request is received“ an.</td></tr><tr><td><code>googlechat</code></td><td>chat.googleapis.com</td><td><code>{&quot;text&quot;: …}</code>, der Link als <code>&lt;url|label&gt;</code></td></tr><tr><td><code>matrix</code></td><td>(setze <code>DEPLOYS_NOTIFY_FORMAT=matrix</code>)</td><td><code>{&quot;text&quot;: …, &quot;username&quot;: …}</code> für einen allgemeinen Webhook von <a href="https://github.com/matrix-org/matrix-hookshot" rel="noopener">matrix-hookshot</a></td></tr><tr><td><code>custom</code></td><td>nie geraten: setze <code>DEPLOYS_NOTIFY_FORMAT=custom</code></td><td>Dein eigener Inhalt für Opsgenie oder eine Lambda: <code>DEPLOYS_NOTIFY_TEMPLATE</code> ist ein jq-Programm, dessen Eingabe <code>{text, url, label}</code> ist und dessen Ausgabe der JSON-Inhalt, z. B. <code>{summary: .text}</code>.</td></tr><tr><td><code>pushover</code></td><td>api.pushover.net</td><td>JSON mit deinen Schlüsseln aus <code>DEPLOYS_PUSHOVER_TOKEN</code> (die App) und <code>DEPLOYS_PUSHOVER_USER</code>. Adresse: <code>https://api.pushover.net/1/messages.json</code></td></tr><tr><td><code>email</code></td><td>eine Adresse mit <code>smtps://</code> oder <code>smtp://</code></td><td>Eine E-Mail als reiner Text, siehe unten.</td></tr><tr><td><code>gotify</code></td><td>eine Adresse, die auf <code>/message?token=…</code> endet</td><td><code>{&quot;title&quot;, &quot;message&quot;, &quot;extras&quot;}</code>; ein Tippen öffnet den Link. Selbst betriebenes <a href="https://gotify.net" rel="noopener">Gotify</a>: <code>https://gotify.example.com/message?token=&lt;app token&gt;</code>, oder die Adresse ohne Token und das Token in <code>DEPLOYS_NOTIFY_TOKEN</code> (geschickt als <code>X-Gotify-Key</code>, über stdin). <code>DEPLOYS_NOTIFY_PRIORITY</code> nimmt die Namen von ntfy (<code>high</code> ist 8) oder <code>0</code>–<code>10</code>.</td></tr><tr><td><code>webex</code></td><td>webexapis.com</td><td><code>{&quot;text&quot;: …}</code> für einen eingehenden Webhook von Webex (<code>https://webexapis.com/v1/webhooks/incoming/&lt;id&gt;</code>). Reiner Text, also kann ein Name keine Erwähnung und keinen Link einfügen.</td></tr><tr><td><code>feishu</code></td><td>open.feishu.cn, open.larksuite.com</td><td>Eine Textnachricht für einen eigenen Bot bei Feishu oder Lark (<code>…/open-apis/bot/v2/hook/&lt;id&gt;</code>). Sie antworten auch mit HTTP 200, wenn sie ablehnen (ein fehlendes Schlüsselwort, eine verlangte Signatur): Ein <code>code</code> ungleich 0 zählt als fehlgeschlagen und wird gezeigt. Signaturprüfung („sign“) wird nicht unterstützt: nimm ein Schlüsselwort oder eine IP-Liste.</td></tr><tr><td><code>dingtalk</code></td><td>oapi.dingtalk.com</td><td>Eine Textnachricht für einen eigenen Roboter bei DingTalk (<code>…/robot/send?access_token=&lt;token&gt;</code>), niemand wird @-erwähnt. Ein <code>errcode</code> ungleich 0 zählt als fehlgeschlagen. Signieren („加签“) wird nicht unterstützt: nimm ein Schlüsselwort oder eine IP-Liste.</td></tr><tr><td><code>wecom</code></td><td>qyapi.weixin.qq.com</td><td>Eine Textnachricht für einen Gruppen-Roboter bei WeCom (<code>…/cgi-bin/webhook/send?key=&lt;key&gt;</code>), auf 2000 Byte gekürzt. Ein <code>errcode</code> ungleich 0 zählt als fehlgeschlagen.</td></tr><tr><td><code>mattermost</code></td><td>nie geraten: setze <code>DEPLOYS_NOTIFY_FORMAT=mattermost</code></td><td>Ein Nachrichtenanhang mit dem Link als Titel. <code>@</code>-Erwähnungen benachrichtigen niemanden. Ohne diese Einstellung bekommt ein Mattermost-Hook das Slack-Format, das er auch liest.</td></tr><tr><td><code>zulip</code></td><td>eine URL mit <code>/api/v1/external/slack_incoming</code></td><td>Reiner Text für den Slack-kompatiblen Hook von Zulip (<code>…?api_key=&lt;key&gt;&amp;stream=&lt;name&gt;</code>), niemand wird @-erwähnt.</td></tr><tr><td><code>line</code></td><td>api.line.me</td><td>LINE Messaging API: <code>…/v2/bot/message/broadcast</code> (alle Follower) oder <code>…/push</code> mit <code>DEPLOYS_LINE_TO</code>. Das Channel-Access-Token steht in <code>DEPLOYS_NOTIFY_TOKEN</code>.</td></tr><tr><td><code>signal</code></td><td>eine Adresse, die auf <code>/v2/send</code> endet</td><td>Eine Nachricht über deinen eigenen Server mit <a href="https://github.com/bbernhard/signal-cli-rest-api" rel="noopener">signal-cli-rest-api</a> (<code>https://signal.example.com/v2/send</code>). <code>DEPLOYS_SIGNAL_NUMBER</code> ist das Konto (<code>+491701234567</code>), <code>DEPLOYS_SIGNAL_RECIPIENTS</code> die Nummern oder <code>group.&lt;id&gt;</code>, an die geschickt wird, durch Kommas getrennt. Die Nummern kommen erst beim Schicken dazu, also gibt <code>--dry-run</code> sie nicht aus. Im eigenen Netz über <code>http://</code> den Host in <code>DEPLOYS_NOTIFY_ALLOW_HTTP_HOSTS</code> eintragen.</td></tr><tr><td><code>bark</code></td><td>api.day.app</td><td>Ein Push an die iOS-App <a href="https://github.com/Finb/Bark" rel="noopener">Bark</a>: <code>https://api.day.app/&lt;device key&gt;</code> (der Schlüssel ist geheim: Er geht über stdin an curl). Ein Tippen öffnet den Link. <code>DEPLOYS_NOTIFY_PRIORITY</code> <code>high</code>/<code>urgent</code> ist ein zeitkritischer Push, <code>min</code>/<code>low</code> ein passiver. Eigener bark-server: setze <code>DEPLOYS_NOTIFY_FORMAT=bark</code>.</td></tr><tr><td><code>wecom</code></td><td>qyapi.weixin.qq.com</td><td>Eine Textnachricht für einen WeCom-Gruppenroboter (<code>…/cgi-bin/webhook/send?key=&lt;key&gt;</code>). Ein <code>errcode</code> ungleich 0 zählt als fehlgeschlagen. WeCom nimmt 2048 Bytes: ein längerer Text wird gekürzt.</td></tr><tr><td><code>line</code></td><td>api.line.me</td><td>Eine Push-Nachricht über die LINE Messaging API: <code>https://api.line.me/v2/bot/message/push</code>, das Channel Access Token in <code>DEPLOYS_NOTIFY_TOKEN</code> (über stdin) und die Id des Empfängers in <code>DEPLOYS_LINE_TO</code> (Person, Gruppe oder Raum: <code>U</code>, <code>C</code> oder <code>R</code> und 32 Zeichen). LINE zählt Pushes auf den Tarif des Kontos an.</td></tr><tr><td><code>mattermost</code></td><td>nie geraten: setze <code>DEPLOYS_NOTIFY_FORMAT=mattermost</code></td><td>Ein Attachment für einen eingehenden Webhook von Mattermost, der Titel verlinkt die Seite. <code>@all</code>, <code>@channel</code> und <code>@here</code> in einem Text rufen niemanden.</td></tr><tr><td><code>zulip</code></td><td>ein Pfad <code>/api/v1/external/slack_incoming</code></td><td>Ein Text für den Slack-kompatiblen Webhook von Zulip (<code>https://chat.example.com/api/v1/external/slack_incoming?api_key=&lt;key&gt;&amp;stream=deploys</code>). <code>@**all**</code> in einem Text ruft niemanden.</td></tr><tr><td><code>pagerduty</code></td><td>events.pagerduty.com</td><td><a href="https://developer.pagerduty.com/docs/events-api-v2/overview/" rel="noopener">PagerDuty Events API v2</a>: <code>https://events.pagerduty.com/v2/enqueue</code> (oder <code>events.eu.pagerduty.com</code>) mit dem Integrationsschlüssel in <code>DEPLOYS_PAGERDUTY_KEY</code> (kommt beim Schicken dazu, <code>--dry-run</code> gibt ihn nie aus). Mit <code>--event</code> und <code>watch.sh</code> öffnet ein fehlgeschlagener Deploy einen Vorfall je Projekt (Schwere error), und der nächste Deploy, der live geht oder zurückgerollt wird, löst ihn auf; Builds, Wartendes und Texte sind getrennte Info-Ereignisse: Leg in PagerDuty eine Ereignisregel an, die Schwere info unterdrückt, wenn sie niemanden alarmieren sollen.</td></tr><tr><td><code>slack</code></td><td>alles andere</td><td><code>{&quot;text&quot;: …}</code>, mit Block-Kit-Blöcken, wenn es einen Link gibt. Slack und die meisten kompatiblen Hooks.</td></tr><tr><td><code>plain</code></td><td>nie geraten: setze <code>DEPLOYS_NOTIFY_FORMAT=plain</code></td><td><code>{&quot;text&quot;: …}</code> und sonst nichts, keine Blöcke: für einen selbst betriebenen Hook bei Mattermost, Rocket.Chat oder im Stil von Zulip, der die Blöcke von Slack nicht mag.</td></tr><tr><td><code>json</code></td><td>nie geraten: setze <code>DEPLOYS_NOTIFY_FORMAT=json</code></td><td>Eine feste Form für Zapier (Webhooks by Zapier, Catch Hook), Make (Custom webhook), n8n (Webhook-Node), IFTTT oder einen eigenen Empfänger: <code>{&quot;schema&quot;: 1, &quot;event&quot;: &quot;deploy&quot;, &quot;at&quot;: …, &quot;text&quot;: …, &quot;url&quot;: …, &quot;project&quot;: …, &quot;status&quot;: &quot;failed&quot;, …}</code>, oder <code>&quot;event&quot;: &quot;summary&quot;</code> nur mit dem Text. Die Schlüssel sind immer englisch und stehen in <a href="/docs/">event.schema.json</a>. Für n8n importierst du <a href="/docs/">examples/n8n-deploy-events.json</a>: Das trennt gescheiterte Deploys vom Rest.</td></tr></tbody></table></div>
+<p>ntfy nimmt auch <code>DEPLOYS_NOTIFY_PRIORITY</code> (<code>1</code>–<code>5</code>, oder <code>min</code>, <code>low</code>, <code>default</code>, <code>high</code>, <code>urgent</code>), <code>DEPLOYS_NOTIFY_TAGS</code>
+(<code>rocket,warning</code>) und <code>DEPLOYS_NOTIFY_TOKEN</code>, ein Zugriffstoken für ein geschütztes Topic; das Token geht wie die Adresse über
+stdin an curl.</p>
+<p><strong>E-Mail.</strong> Gib eine SMTP-Adresse mit der Anmeldung darin an, und die Adressen:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Ohne Terminal: der Team-Chat der App (5)"><code class="language-bash">export DEPLOYS_NOTIFY_URL='smtps://user:password@smtp.example.com:465'   # ein Geheimnis, wie eine Webhook-Adresse
+export DEPLOYS_NOTIFY_MAIL_FROM='deploys@example.com'
+export DEPLOYS_NOTIFY_MAIL_TO='dev-one@example.com, dev-two@example.com'</code></pre></div>
+<p><code>smtps://</code> ist TLS von Anfang an; <code>smtp://</code> (Port 587) muss mit STARTTLS auf TLS wechseln, sonst wird nichts geschickt, außer an
+ein Relay auf diesem Rechner (<code>smtp://localhost</code>). Die Adresse, der Absender und die Empfänger gehen über stdin an curl, nie über
+seine Befehlszeile. Der Betreff ist die erste Zeile der Nachricht. Adressen sind schlicht (<code>name@example.com</code>, keine Anzeigenamen),
+höchstens 20 Empfänger. Kodiere ein <code>@</code> oder <code>:</code> im Passwort mit Prozentzeichen.</p>
+<p>Die Adresse geht über stdin an curl, also erscheint sie nie in der Prozessliste. Sie muss <code>https://</code> sein (<code>http://</code> nur für
+localhost). curl gibt nach 20 Sekunden auf und versucht ein 408, 429 oder 5xx und eine gescheiterte Verbindung noch dreimal (nie nach einem Timeout, wenn die
+Nachricht schon gesendet war, damit nichts doppelt ankommt); ein Text über der Grenze von Discord oder
+Telegram wird mit einem Hinweis gekürzt. „Heute“ ist der UTC-Tag, oder der Tag in <code>DEPLOYS_NOTIFY_TZ</code> (zum Beispiel
+<code>Europe/Berlin</code>), sonst in <code>DEPLOYS_TZ</code>, das auch der Digest nutzt. Ein Zonenname, der keiner ist, wird abgelehnt.</p>
+<p>Um sie jeden Tag zu schicken, plane das Skript mit launchd oder cron, oder in CI mit dem Docker-Image.</p>
+<p>Noch nicht getestet: ein echtes Schicken an jeden Dienst. Die Inhalte werden mit <code>--dry-run</code> und einem Stellvertreter-curl geprüft.
+Alle Zusätze auf einen Blick: <a href="/de/docs/integrations/#was-getestet-wird-und-was-nicht">was getestet ist</a>.</p>
+<h2 id="weitere-einstellungen">Weitere Einstellungen<a class="anchor" href="#weitere-einstellungen" aria-label="Link zum Abschnitt: Weitere Einstellungen">#</a></h2>
+<div class="tablewrap" role="region" aria-label="Tabelle: Weitere Einstellungen" tabindex="0"><table><thead><tr><th scope="col">Variable</th><th scope="col">Bedeutung</th></tr></thead><tbody><tr><td><code>DEPLOYS_NOTIFY_FAILED_DAYS</code></td><td>wie viele Tage ein fehlgeschlagener neuester Build unter „Failed“ steht (Standard 7)</td></tr><tr><td><code>DEPLOYS_NOTIFY_LINK</code></td><td>der Link des Knopfs und der Zeile „Open“ (wie <code>--link</code>): nur <code>https://</code>, keine Anführungszeichen oder Leerzeichen</td></tr><tr><td><code>DEPLOYS_NOTIFY_LOCK_MINUTES</code></td><td><code>watch.sh</code>: Eine Sperre, die älter ist als das (Standard 60), wird übernommen, auch wenn ihre PID lebt (nach einem Absturz oder Neustart kann die PID einem anderen Prozess gehören)</td></tr><tr><td><code>DEPLOYS_NOTIFY_ALLOW_HTTP_HOSTS</code></td><td>Hostnamen, durch Kommas getrennt, die über <code>http://</code> erreicht werden dürfen (ein ntfy- oder Matrix-Server im eigenen Netz); <code>localhost</code> darf immer</td></tr></tbody></table></div>
+<p>Ein abgelehntes Schicken gibt die erste Zeile der Antwort aus (<code>invalid_blocks</code> von Slack, ein JSON-Fehler von Discord), gekürzt und
+ohne alles, was wie ein Token aussieht. Ein Zonenname in <code>DEPLOYS_NOTIFY_TZ</code>, den dieser Rechner nicht kennt, wird abgelehnt, statt
+die Uhr als UTC zu lesen. ntfy-Nachrichten tragen auch einen Header <code>Click</code>: Ein Tippen öffnet den Link.</p>
+</div>
+</main>
+</div>
+<footer><div class="bar">
+  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> </span>
+  <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
+</div></footer>
+<script src="/docs/assets/docs.js?v=0c0f115a09" defer></script>
+</body>
+</html>

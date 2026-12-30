@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YJrc1vPmfvT9VNg2a2pwLmfM4jtl/dF7Vg+tgK970bs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub Action: deploy-center changed · Deploy Center docs</title>
+<meta name="description" content="A GitHub Action that lists what has changed with deploys changed --json, and deploys only with deploy: true.">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/docs/integrations/action/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/docs/integrations/action/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/docs/integrations/action/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/docs/integrations/action/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:title" content="GitHub Action: deploy-center changed">
+<meta property="og:description" content="A GitHub Action that lists what has changed with deploys changed --json, and deploys only with deploy: true.">
+<meta property="og:url" content="https://deploycenter.app/docs/integrations/action/">
+<meta property="og:image" content="https://deploycenter.app/img/og-docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center docs: the app, the CLI and every host.">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-11-10">
+<meta property="article:modified_time" content="2026-12-28">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GitHub Action: deploy-center changed">
+<meta name="twitter:description" content="A GitHub Action that lists what has changed with deploys changed --json, and deploys only with deploy: true.">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-docs.png">
+<meta name="twitter:image:alt" content="Deploy Center docs: the app, the CLI and every host.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.xml">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "GitHub Action: deploy-center changed", "name": "GitHub Action: deploy-center changed", "description": "A GitHub Action that lists what has changed with deploys changed --json, and deploys only with deploy: true.", "url": "https://deploycenter.app/docs/integrations/action/", "mainEntityOfPage": "https://deploycenter.app/docs/integrations/action/", "inLanguage": "en", "datePublished": "2026-11-10", "dateModified": "2026-12-28", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://deploycenter.app/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://deploycenter.app/docs/"}, {"@type": "ListItem", "position": 3, "name": "Integrations", "item": "https://deploycenter.app/docs/integrations/"}, {"@type": "ListItem", "position": 4, "name": "GitHub Action", "item": "https://deploycenter.app/docs/integrations/action/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="/"><img src="/img/icon-64.png" alt="" width="26" height="26">Deploy Center</a>
+  <a class="section" href="/docs/">Docs</a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Search the docs</label>
+    <input id="q" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-controls="results">
+    <div class="sr" id="rstatus" role="status" aria-live="polite"></div>
+    <kbd>/</kbd>
+    <ul id="results" hidden></ul>
+  </div>
+  <a class="nav" href="/guides/">Guides</a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <button class="theme" type="button" aria-label="Switch to light mode" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Download</a>
+</div></header>
+<div class="layout">
+<aside class="side"><details id="sidenav" open><summary>Docs menu</summary>
+<nav aria-label="Docs">
+<p class="group"><a href="/docs/">Docs home</a></p>
+<p class="group">Start</p><ul>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/howto/">How to, by task</a></li>
+<li><a href="/docs/safe-start/">Try it safely</a></li>
+<li><a href="/docs/first-start/">First start</a></li>
+<li><a href="/docs/install-cli/">Install the CLI</a></li>
+<li><a href="/docs/cli/">CLI reference</a></li>
+<li><a href="/docs/cheat-sheet/">Cheat sheet</a></li>
+<li><a href="/docs/migrating/">Moving from auto-deploy</a></li>
+</ul>
+<p class="group">Using it</p><ul>
+<li><a href="/docs/deploy-from-app/">Deploying from the app</a></li>
+<li><a href="/docs/journal/">The deploy journal</a></li>
+<li><a href="/docs/search/">Search and saved searches</a></li>
+<li><a href="/docs/auto-deploy/">Auto-deploy off and on</a></li>
+<li><a href="/docs/autofix/">Autofix</a></li>
+<li><a href="/docs/state/">Project memory</a></li>
+<li><a href="/docs/worklog/">Worklog of a pull request</a></li>
+<li><a href="/docs/tasks/">Tasks</a></li>
+<li><a href="/docs/daily-ideas/">Daily ideas</a></li>
+<li><a href="/docs/scan/">Bug scan and security check</a></li>
+<li><a href="/docs/ads/">Ads</a></li>
+<li><a href="/docs/live-errors/">Live errors</a></li>
+<li><a href="/docs/iphone/">The iPhone app</a></li>
+<li><a href="/docs/remote/">Control the Mac from the iPhone</a></li>
+<li><a href="/docs/widgets-ios/">Widgets and iPhone app</a></li>
+<li><a href="/docs/safe-deploy/">Safe deploys</a></li>
+<li><a href="/docs/guard/">Auto-deploy guard</a></li>
+<li><a href="/docs/test-logins/">Test logins</a></li>
+<li><a href="/docs/perf/">Performance guard</a></li>
+<li><a href="/docs/video-editor/">Video editor</a></li>
+<li><a href="/docs/local-sessions/">Local session counter</a></li>
+<li><a href="/docs/claude-watch/">Watching Claude Code sessions</a></li>
+<li><a href="/docs/watchdog/">Watchdog</a></li>
+<li><a href="/docs/prs/">Pull request upkeep</a></li>
+<li><a href="/docs/extras/">Extra commands</a></li>
+<li><a href="/docs/repos/">Repo upkeep</a></li>
+<li><a href="/docs/savings/">Savings: simulate and ledger</a></li>
+<li><a href="/docs/team/">Team mode</a></li>
+<li><a href="/docs/change-management/">Change management</a></li>
+<li><a href="/docs/keys/">Keys and tokens</a></li>
+<li><a href="/docs/enterprise/">Deploy Center in a company</a></li>
+<li><a href="/docs/policy/">Policy: why a deploy goes ahead</a></li>
+<li><a href="/docs/claude/">Claude in the app</a></li>
+<li><a href="/docs/chat/">Chat in the app</a></li>
+<li><a href="/docs/claude-code/">Claude Code</a></li>
+<li><a href="/docs/agent-rules/">Rules for coding agents</a></li>
+<li><a href="/docs/gitlab/">GitLab as a source</a></li>
+<li><a href="/docs/ci/">Deploy from CI</a></li>
+<li><a href="/docs/new-mac/">Set up a new Mac</a></li>
+<li><a href="/docs/uninstall/">Uninstall</a></li>
+<li><a href="/docs/upgrading/">Upgrading</a></li>
+<li><a href="/docs/recipes/">Recipes</a></li>
+<li><a href="/docs/answers/">Answers for forums</a></li>
+<li><a href="/docs/missing-guides/">Guides that are missing</a></li>
+</ul>
+<p class="group">Hosts</p><ul>
+<li><a href="/docs/deploy-hooks/">Deploy hooks (any host)</a></li>
+<li><a href="/docs/vercel/">Vercel</a></li>
+<li><a href="/docs/render/">Render</a></li>
+<li><a href="/docs/netlify/">Netlify</a></li>
+<li><a href="/docs/cloudflare-pages/">Cloudflare Pages</a></li>
+<li><a href="/docs/argo-cd/">Argo CD</a></li>
+<li><a href="/docs/cloudflare-workers/">Cloudflare Workers</a></li>
+<li><a href="/docs/aws-amplify/">AWS Amplify</a></li>
+<li><a href="/docs/digitalocean/">DigitalOcean App Platform</a></li>
+<li><a href="/docs/coolify/">Coolify</a></li>
+<li><a href="/docs/hosts/">Hosts and what they can do</a></li>
+<li><a href="/docs/fly-io/">Fly.io</a></li>
+<li><a href="/docs/railway/">Railway</a></li>
+<li><a href="/docs/heroku/">Heroku</a></li>
+<li><a href="/docs/firebase-hosting/">Firebase Hosting</a></li>
+<li><a href="/docs/github-pages/">GitHub Pages</a></li>
+<li><a href="/docs/koyeb/">Koyeb</a></li>
+<li><a href="/docs/azureswa/">Azure Static Web Apps</a></li>
+<li><a href="/docs/cloudrun/">Cloud Run</a></li>
+<li><a href="/docs/northflank/">Northflank</a></li>
+<li><a href="/docs/google-cloud-build/">Google Cloud Build</a></li>
+<li><a href="/docs/sevalla/">Sevalla</a></li>
+<li><a href="/docs/dokploy/">Dokploy</a></li>
+<li><a href="/docs/scalingo/">Scalingo</a></li>
+<li><a href="/docs/clevercloud/">Clever Cloud</a></li>
+<li><a href="/docs/platformsh/">Platform.sh</a></li>
+<li><a href="/docs/deno-deploy/">Deno Deploy</a></li>
+</ul>
+<p class="group">Reference</p><ul>
+<li><a href="/docs/command-versions/">Since which version</a></li>
+<li><a href="/docs/architecture/">Architecture in ten minutes</a></li>
+<li><a href="/docs/security-model/">Security model</a></li>
+<li><a href="/docs/iphone-data/">iPhone app: data and network</a></li>
+<li><a href="/docs/privacy-enterprise/">Data protection in a company</a></li>
+<li><a href="/docs/compliance/">Compliance (SOC 2, ISO 27001)</a></li>
+<li><a href="/docs/audit/">iPhone audit log</a></li>
+<li><a href="/docs/security-questionnaire/">Security questionnaire</a></li>
+<li><a href="/docs/mdm/">Managed iPhones (MDM)</a></li>
+<li><a href="/docs/settings/">Settings with examples</a></li>
+<li><a href="/docs/numbers/">Numbers explained</a></li>
+<li><a href="/docs/glossary/">Glossary</a></li>
+<li><a href="/docs/changelog/">Changelog</a></li>
+<li><a href="/docs/faq/">FAQ</a></li>
+<li><a href="/docs/troubleshooting/">Troubleshooting</a></li>
+<li><a href="/docs/providers/">Adding a host</a></li>
+<li><a href="/docs/git-hosts/">Adding a git host</a></li>
+<li><a href="/docs/verify/">Verify a release</a></li>
+</ul>
+<p class="group">Integrations</p><ul>
+<li><a href="/docs/integrations/">Overview</a></li>
+<li><a href="/docs/integrations/action/" aria-current="page">GitHub Action</a></li>
+<li><a href="/docs/integrations/badge/">Status badges</a></li>
+<li><a href="/docs/integrations/statuspage/">Status page</a></li>
+<li><a href="/docs/integrations/notify/">Daily summary</a></li>
+<li><a href="/docs/integrations/hooks/">pre-push hook</a></li>
+<li><a href="/docs/integrations/mcp/">MCP server</a></li>
+<li><a href="/docs/integrations/claude-code/">Claude Code plugin</a></li>
+<li><a href="/docs/integrations/digest/">Agent digest</a></li>
+<li><a href="/docs/integrations/raycast/">Raycast extension</a></li>
+<li><a href="/docs/integrations/vscode/">VS Code extension</a></li>
+<li><a href="/docs/integrations/neovim/">Neovim plugin</a></li>
+<li><a href="/docs/integrations/emacs/">Emacs package</a></li>
+<li><a href="/docs/integrations/ide/">JetBrains IDEs and Zed</a></li>
+<li><a href="/docs/integrations/fzf/">fzf picker</a></li>
+<li><a href="/docs/integrations/rofi/">rofi, wofi and dmenu</a></li>
+<li><a href="/docs/integrations/alfred/">Alfred workflow</a></li>
+<li><a href="/docs/integrations/swiftbar/">SwiftBar and xbar</a></li>
+<li><a href="/docs/integrations/prompt/">Shell prompt and tmux</a></li>
+<li><a href="/docs/integrations/streamdeck/">Stream Deck</a></li>
+<li><a href="/docs/integrations/vercel-shim/">vercel shim</a></li>
+<li><a href="/docs/integrations/docker/">Docker image</a></li>
+<li><a href="/docs/integrations/devcontainer/">Dev container feature</a></li>
+<li><a href="/docs/integrations/agent-rules/">agent-rules</a></li>
+<li><a href="/docs/integrations/backstage/">backstage</a></li>
+<li><a href="/docs/integrations/chat-command/">chat-command</a></li>
+<li><a href="/docs/integrations/discord-command/">discord-command</a></li>
+<li><a href="/docs/integrations/gh-extension/">gh-extension</a></li>
+<li><a href="/docs/integrations/hammerspoon/">hammerspoon</a></li>
+<li><a href="/docs/integrations/oh-my-zsh/">oh-my-zsh</a></li>
+<li><a href="/docs/integrations/protection-rule/">protection-rule</a></li>
+<li><a href="/docs/integrations/worker/">worker</a></li>
+</ul>
+</nav></details></aside>
+<main class="main">
+<div class="head">
+<nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li> <li><a href="/docs/">Docs</a></li> <li><a href="/docs/integrations/">Integrations</a></li> <li aria-current="page">GitHub Action</li></ol></nav>
+<h1 id="content" tabindex="-1">GitHub Action: deploy-center changed</h1>
+<p class="meta">Last updated <time datetime="2026-12-28">December 28, 2026</time></p>
+</div>
+
+<div class="prose">
+
+<p><a href="/de/docs/integrations/action/">Deutsch</a></p>
+<p>Runs <code>deploys changed --json</code> on a Linux runner and gives you the result as outputs. It deploys
+only when the workflow sets <code>deploy: true</code>, and then it runs <code>deploys deploy-changed --yes</code> for the
+projects that deploy from <strong>this</strong> repository (input <code>repo</code>), not for every project the tokens can see.</p>
+<div class="code" data-lang="yaml"><pre tabindex="0" role="region" aria-label="Code example: GitHub Action: deploy-center changed"><code class="language-yaml">- uses: Pschmetzer/deploy-center/integrations/action@&lt;tag or commit SHA&gt;
+  id: dc
+  with:
+    vercel-token: ${{ secrets.VERCEL_TOKEN }}
+    render-api-key: ${{ secrets.RENDER_API_KEY }}
+    repos-json: ${{ vars.DEPLOYS_REPOS_JSON }}   # your ~/.config/deploys/vercel-repos.json
+    # deploy: true                               # only where a person asked for it
+- env:   # outputs through env, never inside run: (a project name must not become shell code)
+    COUNT: ${{ steps.dc.outputs.count }}
+    NAMES: ${{ steps.dc.outputs.names }}
+  run: echo "$COUNT waiting: $NAMES"</code></pre></div>
+<p>Pin the action to a full commit SHA or a release tag, not to <code>main</code>. Tags up to <code>v0.9.1</code> do not
+have the inputs <code>repo</code>, <code>only</code>, <code>exclude</code>, <code>dry-run</code> and <code>setup</code> yet: there <code>deploy: true</code> starts
+every changed project the tokens can see. The action gets your Vercel and Render tokens, and a
+branch runs whatever is pushed to it next. Dependabot or
+Renovate can keep the tag current. Give the job a <code>timeout-minutes</code>: a wrong Render key fails after a short while with 401 or 403, and the timeout covers a host that does not answer.</p>
+<div class="tablewrap" role="region" aria-label="Table: GitHub Action: deploy-center changed" tabindex="0"><table><thead><tr><th scope="col">Input</th><th scope="col">Default</th><td></td></tr></thead><tbody><tr><td><code>deploy</code></td><td><code>false</code></td><td><code>true</code> starts the deploys. <code>dry-run</code> writes what would be deployed to the job summary and starts nothing. <code>setup</code> only sets up <code>$DEPLOYS</code> (and the vercel CLI) for later steps and asks nothing. Any other value only reports.</td></tr><tr><td><code>only</code></td><td>none</td><td>Comma-separated names or <code>platform:name</code> (<code>vercel:web</code>): only these projects count and deploy. An entry that matches no project fails the step before anything is deployed.</td></tr><tr><td><code>exclude</code></td><td>none</td><td>Comma-separated names or <code>platform:name</code> to leave out, also of the deploy. A plain name leaves it out on every host. An entry that matches no project fails the step.</td></tr><tr><td><code>repo</code></td><td><code>github.repository</code></td><td>With <code>deploy: true</code>, only projects whose repo is this one are started (<code>owner/name</code>, or <code>host/group/name</code> for GitLab; case does not matter). From an "ops" repo, name the app repo here. <code>*</code> starts every changed project in every repo (what <code>deploy: true</code> did in 0.9.1 and earlier).</td></tr><tr><td><code>vercel-token</code></td><td>none</td><td>Read by the Vercel CLI (<code>VERCEL_TOKEN</code>). Leave it empty if you have no Vercel projects.</td></tr><tr><td><code>vercel-team</code></td><td>none</td><td>The team id, if the token sees several teams.</td></tr><tr><td><code>render-api-key</code></td><td>none</td><td>Leave it empty to skip Render.</td></tr><tr><td><code>github-token</code></td><td><code>github.token</code></td><td>Reads branch heads and pull requests. Other private repos need a token that can read them.</td></tr><tr><td><code>repos-json</code></td><td>none</td><td>The content of <code>vercel-repos.json</code>. Without it, Vercel projects whose Git connection is off are never counted.</td></tr><tr><td><code>wait</code></td><td>none</td><td>With <code>deploy: true</code>: follow each started build (<code>deploys watch</code>) until it is live or failed, at most this long (<code>20m</code>, <code>90s</code>, <code>1h</code>; a plain number is minutes; up to <code>6h</code>). A failed build fails the step. Without it, <code>deployed</code> only means "started".</td></tr><tr><td><code>when-green</code></td><td><code>false</code></td><td><code>true</code>: with <code>deploy: true</code>, only commits whose CI checks passed are started (<code>deploy-changed --when-green</code>); a project with failing or still running checks is left out.</td></tr><tr><td><code>strict</code></td><td><code>false</code></td><td><code>true</code>: with <code>when-green</code>, a project whose checks are still running after the wait is left out (<code>--strict</code>).</td></tr><tr><td><code>by-rules</code></td><td><code>false</code></td><td><code>true</code>: only what a <code>deploy</code> rule of <code>rules.json</code> matches is started; <code>hold</code> rules always count (<code>--by-rules</code>). Applies to <code>deploy: dry-run</code> as well.</td></tr><tr><td><code>max-cost</code></td><td>none</td><td>A number of US dollars: fail before anything is deployed when the estimate of the next deploy (<code>deploys plan --json</code>) is higher. An estimate, not a bill. It also fails when the limit cannot be checked: no plan, a build without a price (set <code>DEPLOYS_&lt;PROVIDER&gt;_USD_PER_MIN</code> in the job's <code>env:</code>), or a project whose state could not be read.</td></tr><tr><td><code>allow-untrusted-event</code></td><td><code>false</code></td><td>With <code>deploy: true</code> the action refuses events that run with secrets and that anyone can start: <code>pull_request_target</code>, <code>workflow_run</code>, <code>issues</code>, <code>issue_comment</code>, <code>pull_request_review(_comment)</code>, <code>discussion(_comment)</code>, <code>fork</code>, <code>watch</code> and <code>gollum</code>. <code>true</code> allows it.</td></tr><tr><td><code>fail-on-risk</code></td><td>none</td><td><code>red</code> (or <code>yellow</code>): fail before anything is deployed when a project with changes has that risk or higher (migrations, lockfiles, config, size; see <code>deploys risk</code>). It also fails when a project's risk was not checked (nothing to compare with, output <code>unchecked</code>) or its state could not be read. Empty only reports it.</td></tr><tr><td><code>dry-run</code></td><td><code>false</code></td><td><code>true</code>: nothing is started, even with <code>deploy: true</code>; the plan goes to the job summary and the <code>plan</code> output (like <code>deploy: dry-run</code>). One switch for a workflow that deploys on <code>main</code> and only plans on a pull request: <code>dry-run: ${{ github.event_name == &#x27;pull_request&#x27; }}</code>.</td></tr><tr><td><code>only-changed</code></td><td><code>false</code></td><td><code>true</code>: a quiet run when nothing waits and every project was read: one line in the summary, no pull request comment, and the output <code>skipped</code> is <code>true</code>.</td></tr><tr><td><code>comment-on-pr</code></td><td><code>false</code></td><td><code>true</code>: on a pull request, one comment with what waits, its highest risk and the plan (or what was started), updated on the next run instead of adding another. The job needs <code>pull-requests: write</code>; a comment that cannot be written warns and does not fail the run. Only names that look like project names go into it, in code spans.</td></tr><tr><td><code>cost-label</code></td><td><code>false</code></td><td><code>true</code>: on a pull request, one label with the estimated cost of the next deploy (<code>deploys plan --json</code>): <code>deploy-cost: none</code>, <code>deploy-cost: &lt;$1</code>, <code>deploy-cost: $1-10</code> or <code>deploy-cost: &gt;$10</code>. The label of an earlier run is replaced; the output <code>cost-label</code> names it. An estimate, not a bill; nothing is started. Needs <code>pull-requests: write</code>; a label that cannot be set warns and does not fail the run.</td></tr><tr><td><code>cost-label-steps</code></td><td><code>1,10</code></td><td>The two dollar amounts that split the cost labels, low first: <code>1,10</code> gives <code>deploy-cost: &lt;$1</code>, <code>deploy-cost: $1-10</code> and <code>deploy-cost: &gt;$10</code>.</td></tr><tr><td><code>notify-url</code></td><td>none</td><td>A chat webhook from a secret (<code>${{ secrets.DEPLOYS_NOTIFY_URL }}</code>), several comma-separated: after <code>deploy: true</code>, one message per started project (live, failed, or still building when there was no <code>wait</code>) and per failed start, with the commit, who ran the workflow and a link to the run. Same formats as <a href="/docs/integrations/notify/">notify</a> (Slack, Discord, Teams, ntfy, Telegram ...); their extra settings (<code>DEPLOYS_NOTIFY_PRIORITY</code>, <code>DEPLOYS_SIGNAL_NUMBER</code> ...) come from the job's <code>env:</code>. The URL is masked in the log and goes to curl on stdin. A message that cannot be sent warns and does not fail the run.</td></tr><tr><td><code>notify-format</code></td><td>guessed</td><td>The format of <code>notify-url</code> when its address does not say it (sets <code>DEPLOYS_NOTIFY_FORMAT</code>; <code>slack</code>, <code>discord</code>, <code>teams</code>, <code>ntfy</code>, <code>plain</code>, <code>json</code> ...).</td></tr><tr><td><code>github-deployments</code></td><td><code>false</code></td><td><code>true</code>: with <code>deploy: true</code>, a GitHub deployment (environment "Production – &lt;project&gt;") for the commit of every started project, so the repo's Deployments list and the pull request show it. The commit is the one the host names for that deploy; where it names none, no record is written. With <code>wait</code> it ends as success or failure; without it, and when the end is not known (<code>timeout</code>, <code>unknown</code>), it stays "in progress". The token needs <code>deployments: write</code> in the project's repo; a record that cannot be written only warns. Leave it off when another service starts builds on GitHub deployments.</td></tr><tr><td><code>verify</code></td><td><code>false</code></td><td>With <code>deploy: true</code> and <code>wait</code>: check the live site of every build that went live (<code>deploys verify --no-rollback</code>). A failed check fails the step; nothing is rolled back.</td></tr><tr><td><code>vercel-cli-version</code></td><td><code>65.12.1</code></td><td>Installed only when no <code>vercel</code> is on the runner, into the runner's temp folder (no global install), without running install scripts. The Actions cache keeps only npm's downloads (per version and runner type), which npm checks again before it uses them. <code>scripts/bump-vercel-cli.sh</code> moves the default.</td></tr></tbody></table></div>
+<p><strong>Do not set <code>deploy: true</code> under <code>pull_request_target</code> or another event that anyone can start: the job runs with your
+secrets.</strong> The action refuses these events unless <code>allow-untrusted-event</code> is <code>true</code>.</p>
+<p><strong>Permissions.</strong> <code>contents: read</code> and <code>pull-requests: read</code> are enough for reading, planning and <code>deploy: true</code> (the
+<code>github-token</code> only reads; the deploys use your platform keys). <code>comment-on-pr</code> and <code>cost-label</code> need
+<code>pull-requests: write</code>. Do not run the action under <code>pull_request_target</code>.</p>
+<p>Each call of the CLI is bounded (a composite action has no <code>timeout-minutes</code> of its own): 15 minutes for reading,
+30 for the starts of <code>deploy: true</code>. <code>DEPLOYS_ACTION_TIMEOUT</code> (seconds) in the job's <code>env:</code> sets another limit. The run's
+summary lists what started, with its link, and what failed to start.</p>
+<p>With <code>deploy: true</code>, write <code>true</code> and <code>false</code> in lower case. Any other value of <code>dry-run</code>, <code>when-green</code>, <code>strict</code> or
+<code>by-rules</code> (such as <code>yes</code> or <code>True</code>) fails the step, and nothing is deployed.</p>
+<div class="tablewrap" role="region" aria-label="Table: GitHub Action: deploy-center changed (2)" tabindex="0"><table><thead><tr><th scope="col">Output</th><td></td></tr></thead><tbody><tr><td><code>cost-label</code></td><td>The cost label set with <code>cost-label: true</code> (like <code>deploy-cost: &lt;$1</code>), or empty.</td></tr><tr><td><code>count</code></td><td>How many projects have changes.</td></tr><tr><td><code>names</code></td><td>Their names, comma-separated.</td></tr><tr><td><code>projects</code></td><td>The JSON array from <code>deploys changed --json</code>.</td></tr><tr><td><code>started</code>, <code>failed</code></td><td>How many deploys were started, and how many failed to start.</td></tr><tr><td><code>started-json</code></td><td>With <code>deploy: true</code>: the started deploys as a JSON array of <code>{platform, name, id, url}</code> (<code>url</code> may be <code>null</code>), for a PR comment, a smoke test or a Slack step.</td></tr><tr><td><code>plan</code></td><td>With <code>deploy: dry-run</code>: what would be started, a JSON array of <code>{platform, name, action}</code> from <code>deploys deploy-changed --json</code>. Nothing was started.</td></tr><tr><td><code>deployed</code></td><td><code>true</code> when every start succeeded and every state could be read. Otherwise the step fails, after writing the outputs.</td></tr><tr><td><code>risk</code>, <code>risky</code></td><td>The highest risk of what waits (<code>green</code>, <code>yellow</code>, <code>red</code>; empty when nothing was compared), and the projects that are yellow or red.</td></tr><tr><td><code>unchecked</code></td><td>The projects with changes whose risk was not checked.</td></tr><tr><td><code>states</code></td><td>With <code>wait</code>: JSON, project name to <code>ready</code>, <code>failed</code>, <code>timeout</code> or <code>unknown</code> (the platform could not be asked).</td></tr><tr><td><code>skipped</code></td><td>With <code>only-changed</code>: <code>true</code> when nothing waits and every project was read, so later steps can skip their work.</td></tr><tr><td><code>failed-builds</code>, <code>live</code></td><td>With <code>wait</code>: the projects whose build failed, and <code>true</code> when every build went live in time.</td></tr></tbody></table></div>
+<p>As a gate on pull requests or before a scheduled deploy, <code>fail-on-risk: red</code> turns a red risk into
+a failed check, so a migration or a lockfile change gets a look first. <code>max-cost: 5</code> does the same
+for the estimated cost of the next deploy.</p>
+<p>On a pull request, <code>dry-run: true</code> with <code>comment-on-pr: true</code> shows the plan as a comment and starts
+nothing; see <code>examples/pr-plan-comment.yml</code>. To answer only when asked, <code>examples/pr-command.yml</code> writes
+the same comment when someone with write access comments <code>/deploy-center plan</code>.</p>
+<p>The two-person rule in the pull request: <code>examples/team-approval.yml</code> keeps one comment with what a production deploy of
+the project still needs (<code>deploys team ask &lt;project&gt; --json</code>: approvals needed and given). It approves and deploys nothing.</p>
+<p><code>plan</code> feeds an approval step: run the action with <code>deploy: dry-run</code>, show <code>steps.&lt;id&gt;.outputs.plan</code>
+in a job summary or a message, and let a second job with <code>environment:</code> (required reviewers) run
+the real <code>deploy: true</code>.</p>
+<p>The outputs <code>count</code>, <code>names</code> and <code>projects</code> still list every changed project the tokens see; only
+the deploy is limited to <code>repo</code>. How: every other project goes into <code>ignored.json</code> of the run's own
+config folder (in <code>RUNNER_TEMP</code>, gone after the job), and <code>deploy-changed --json</code> is asked first what
+it would start. The step fails and starts nothing when the project list cannot be read, when a name
+exists in this repo and in another one (deploying it would start both), or when anything outside
+<code>repo</code> would still be started.</p>
+<p>Each step also writes a short summary to the job page. When some project's state cannot be read,
+the step warns and leaves that project out. It is never counted as up to date.</p>
+<p>The example <a href="/docs/">examples/deploy-on-marker.yml</a> deploys only when the
+last commit of a push starts with <code>[deploy]</code>, or when someone runs the workflow by hand and ticks the box.
+For a time-based deploy, see <a href="/docs/">../../examples/daily-deploy.yml</a>.</p>
+<p>Not tested yet: a run on GitHub's runners against real accounts. The steps' scripts are tested
+locally with a stand-in <code>deploys</code> (<code>integrations/tests/run.sh</code>); see the table in
+<a href="/docs/integrations/#what-is-tested-and-what-is-not">Overview</a>.</p>
+</div>
+</main>
+</div>
+<footer><div class="bar">
+  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/privacy.html">Privacy</a> </span>
+  <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
+</div></footer>
+<script src="/docs/assets/docs.js?v=0c0f115a09" defer></script>
+</body>
+</html>

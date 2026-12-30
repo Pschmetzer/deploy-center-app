@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YJrc1vPmfvT9VNg2a2pwLmfM4jtl/dF7Vg+tgK970bs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Performance guard · Deploy Center docs</title>
+<meta name="description" content="deploys perf shows how full the Mac is, holds heavy checks like tsc or next build until there is room, and finds orphaned dev processes.">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/docs/perf/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/docs/perf/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/docs/perf/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/docs/perf/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:title" content="Performance guard">
+<meta property="og:description" content="deploys perf shows how full the Mac is, holds heavy checks like tsc or next build until there is room, and finds orphaned dev processes.">
+<meta property="og:url" content="https://deploycenter.app/docs/perf/">
+<meta property="og:image" content="https://deploycenter.app/img/og-docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center docs: the app, the CLI and every host.">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-11-25">
+<meta property="article:modified_time" content="2026-12-29">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Performance guard">
+<meta name="twitter:description" content="deploys perf shows how full the Mac is, holds heavy checks like tsc or next build until there is room, and finds orphaned dev processes.">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-docs.png">
+<meta name="twitter:image:alt" content="Deploy Center docs: the app, the CLI and every host.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.xml">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Performance guard", "name": "Performance guard", "description": "deploys perf shows how full the Mac is, holds heavy checks like tsc or next build until there is room, and finds orphaned dev processes.", "url": "https://deploycenter.app/docs/perf/", "mainEntityOfPage": "https://deploycenter.app/docs/perf/", "inLanguage": "en", "datePublished": "2026-11-25", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://deploycenter.app/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://deploycenter.app/docs/"}, {"@type": "ListItem", "position": 3, "name": "Performance guard", "item": "https://deploycenter.app/docs/perf/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="/"><img src="/img/icon-64.png" alt="" width="26" height="26">Deploy Center</a>
+  <a class="section" href="/docs/">Docs</a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Search the docs</label>
+    <input id="q" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-controls="results">
+    <div class="sr" id="rstatus" role="status" aria-live="polite"></div>
+    <kbd>/</kbd>
+    <ul id="results" hidden></ul>
+  </div>
+  <a class="nav" href="/guides/">Guides</a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <button class="theme" type="button" aria-label="Switch to light mode" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Download</a>
+</div></header>
+<div class="layout">
+<aside class="side"><details id="sidenav" open><summary>Docs menu</summary>
+<nav aria-label="Docs">
+<p class="group"><a href="/docs/">Docs home</a></p>
+<p class="group">Start</p><ul>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/howto/">How to, by task</a></li>
+<li><a href="/docs/safe-start/">Try it safely</a></li>
+<li><a href="/docs/first-start/">First start</a></li>
+<li><a href="/docs/install-cli/">Install the CLI</a></li>
+<li><a href="/docs/cli/">CLI reference</a></li>
+<li><a href="/docs/cheat-sheet/">Cheat sheet</a></li>
+<li><a href="/docs/migrating/">Moving from auto-deploy</a></li>
+</ul>
+<p class="group">Using it</p><ul>
+<li><a href="/docs/deploy-from-app/">Deploying from the app</a></li>
+<li><a href="/docs/journal/">The deploy journal</a></li>
+<li><a href="/docs/search/">Search and saved searches</a></li>
+<li><a href="/docs/auto-deploy/">Auto-deploy off and on</a></li>
+<li><a href="/docs/autofix/">Autofix</a></li>
+<li><a href="/docs/state/">Project memory</a></li>
+<li><a href="/docs/worklog/">Worklog of a pull request</a></li>
+<li><a href="/docs/tasks/">Tasks</a></li>
+<li><a href="/docs/daily-ideas/">Daily ideas</a></li>
+<li><a href="/docs/scan/">Bug scan and security check</a></li>
+<li><a href="/docs/ads/">Ads</a></li>
+<li><a href="/docs/live-errors/">Live errors</a></li>
+<li><a href="/docs/iphone/">The iPhone app</a></li>
+<li><a href="/docs/remote/">Control the Mac from the iPhone</a></li>
+<li><a href="/docs/widgets-ios/">Widgets and iPhone app</a></li>
+<li><a href="/docs/safe-deploy/">Safe deploys</a></li>
+<li><a href="/docs/guard/">Auto-deploy guard</a></li>
+<li><a href="/docs/test-logins/">Test logins</a></li>
+<li><a href="/docs/perf/" aria-current="page">Performance guard</a></li>
+<li><a href="/docs/video-editor/">Video editor</a></li>
+<li><a href="/docs/local-sessions/">Local session counter</a></li>
+<li><a href="/docs/claude-watch/">Watching Claude Code sessions</a></li>
+<li><a href="/docs/watchdog/">Watchdog</a></li>
+<li><a href="/docs/prs/">Pull request upkeep</a></li>
+<li><a href="/docs/extras/">Extra commands</a></li>
+<li><a href="/docs/repos/">Repo upkeep</a></li>
+<li><a href="/docs/savings/">Savings: simulate and ledger</a></li>
+<li><a href="/docs/team/">Team mode</a></li>
+<li><a href="/docs/change-management/">Change management</a></li>
+<li><a href="/docs/keys/">Keys and tokens</a></li>
+<li><a href="/docs/enterprise/">Deploy Center in a company</a></li>
+<li><a href="/docs/policy/">Policy: why a deploy goes ahead</a></li>
+<li><a href="/docs/claude/">Claude in the app</a></li>
+<li><a href="/docs/chat/">Chat in the app</a></li>
+<li><a href="/docs/claude-code/">Claude Code</a></li>
+<li><a href="/docs/agent-rules/">Rules for coding agents</a></li>
+<li><a href="/docs/gitlab/">GitLab as a source</a></li>
+<li><a href="/docs/ci/">Deploy from CI</a></li>
+<li><a href="/docs/new-mac/">Set up a new Mac</a></li>
+<li><a href="/docs/uninstall/">Uninstall</a></li>
+<li><a href="/docs/upgrading/">Upgrading</a></li>
+<li><a href="/docs/recipes/">Recipes</a></li>
+<li><a href="/docs/answers/">Answers for forums</a></li>
+<li><a href="/docs/missing-guides/">Guides that are missing</a></li>
+</ul>
+<p class="group">Hosts</p><ul>
+<li><a href="/docs/deploy-hooks/">Deploy hooks (any host)</a></li>
+<li><a href="/docs/vercel/">Vercel</a></li>
+<li><a href="/docs/render/">Render</a></li>
+<li><a href="/docs/netlify/">Netlify</a></li>
+<li><a href="/docs/cloudflare-pages/">Cloudflare Pages</a></li>
+<li><a href="/docs/argo-cd/">Argo CD</a></li>
+<li><a href="/docs/cloudflare-workers/">Cloudflare Workers</a></li>
+<li><a href="/docs/aws-amplify/">AWS Amplify</a></li>
+<li><a href="/docs/digitalocean/">DigitalOcean App Platform</a></li>
+<li><a href="/docs/coolify/">Coolify</a></li>
+<li><a href="/docs/hosts/">Hosts and what they can do</a></li>
+<li><a href="/docs/fly-io/">Fly.io</a></li>
+<li><a href="/docs/railway/">Railway</a></li>
+<li><a href="/docs/heroku/">Heroku</a></li>
+<li><a href="/docs/firebase-hosting/">Firebase Hosting</a></li>
+<li><a href="/docs/github-pages/">GitHub Pages</a></li>
+<li><a href="/docs/koyeb/">Koyeb</a></li>
+<li><a href="/docs/azureswa/">Azure Static Web Apps</a></li>
+<li><a href="/docs/cloudrun/">Cloud Run</a></li>
+<li><a href="/docs/northflank/">Northflank</a></li>
+<li><a href="/docs/google-cloud-build/">Google Cloud Build</a></li>
+<li><a href="/docs/sevalla/">Sevalla</a></li>
+<li><a href="/docs/dokploy/">Dokploy</a></li>
+<li><a href="/docs/scalingo/">Scalingo</a></li>
+<li><a href="/docs/clevercloud/">Clever Cloud</a></li>
+<li><a href="/docs/platformsh/">Platform.sh</a></li>
+<li><a href="/docs/deno-deploy/">Deno Deploy</a></li>
+</ul>
+<p class="group">Reference</p><ul>
+<li><a href="/docs/command-versions/">Since which version</a></li>
+<li><a href="/docs/architecture/">Architecture in ten minutes</a></li>
+<li><a href="/docs/security-model/">Security model</a></li>
+<li><a href="/docs/iphone-data/">iPhone app: data and network</a></li>
+<li><a href="/docs/privacy-enterprise/">Data protection in a company</a></li>
+<li><a href="/docs/compliance/">Compliance (SOC 2, ISO 27001)</a></li>
+<li><a href="/docs/audit/">iPhone audit log</a></li>
+<li><a href="/docs/security-questionnaire/">Security questionnaire</a></li>
+<li><a href="/docs/mdm/">Managed iPhones (MDM)</a></li>
+<li><a href="/docs/settings/">Settings with examples</a></li>
+<li><a href="/docs/numbers/">Numbers explained</a></li>
+<li><a href="/docs/glossary/">Glossary</a></li>
+<li><a href="/docs/changelog/">Changelog</a></li>
+<li><a href="/docs/faq/">FAQ</a></li>
+<li><a href="/docs/troubleshooting/">Troubleshooting</a></li>
+<li><a href="/docs/providers/">Adding a host</a></li>
+<li><a href="/docs/git-hosts/">Adding a git host</a></li>
+<li><a href="/docs/verify/">Verify a release</a></li>
+</ul>
+<p class="group">Integrations</p><ul>
+<li><a href="/docs/integrations/">Overview</a></li>
+<li><a href="/docs/integrations/action/">GitHub Action</a></li>
+<li><a href="/docs/integrations/badge/">Status badges</a></li>
+<li><a href="/docs/integrations/statuspage/">Status page</a></li>
+<li><a href="/docs/integrations/notify/">Daily summary</a></li>
+<li><a href="/docs/integrations/hooks/">pre-push hook</a></li>
+<li><a href="/docs/integrations/mcp/">MCP server</a></li>
+<li><a href="/docs/integrations/claude-code/">Claude Code plugin</a></li>
+<li><a href="/docs/integrations/digest/">Agent digest</a></li>
+<li><a href="/docs/integrations/raycast/">Raycast extension</a></li>
+<li><a href="/docs/integrations/vscode/">VS Code extension</a></li>
+<li><a href="/docs/integrations/neovim/">Neovim plugin</a></li>
+<li><a href="/docs/integrations/emacs/">Emacs package</a></li>
+<li><a href="/docs/integrations/ide/">JetBrains IDEs and Zed</a></li>
+<li><a href="/docs/integrations/fzf/">fzf picker</a></li>
+<li><a href="/docs/integrations/rofi/">rofi, wofi and dmenu</a></li>
+<li><a href="/docs/integrations/alfred/">Alfred workflow</a></li>
+<li><a href="/docs/integrations/swiftbar/">SwiftBar and xbar</a></li>
+<li><a href="/docs/integrations/prompt/">Shell prompt and tmux</a></li>
+<li><a href="/docs/integrations/streamdeck/">Stream Deck</a></li>
+<li><a href="/docs/integrations/vercel-shim/">vercel shim</a></li>
+<li><a href="/docs/integrations/docker/">Docker image</a></li>
+<li><a href="/docs/integrations/devcontainer/">Dev container feature</a></li>
+<li><a href="/docs/integrations/agent-rules/">agent-rules</a></li>
+<li><a href="/docs/integrations/backstage/">backstage</a></li>
+<li><a href="/docs/integrations/chat-command/">chat-command</a></li>
+<li><a href="/docs/integrations/discord-command/">discord-command</a></li>
+<li><a href="/docs/integrations/gh-extension/">gh-extension</a></li>
+<li><a href="/docs/integrations/hammerspoon/">hammerspoon</a></li>
+<li><a href="/docs/integrations/oh-my-zsh/">oh-my-zsh</a></li>
+<li><a href="/docs/integrations/protection-rule/">protection-rule</a></li>
+<li><a href="/docs/integrations/worker/">worker</a></li>
+</ul>
+</nav></details></aside>
+<main class="main">
+<div class="head">
+<nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li> <li><a href="/docs/">Docs</a></li> <li aria-current="page">Performance guard</li></ol></nav>
+<h1 id="content" tabindex="-1">Performance guard</h1>
+<p class="meta">Last updated <time datetime="2026-12-29">December 29, 2026</time></p>
+</div>
+<details class="toc" id="toc" open><summary>On this page</summary><nav aria-label="On this page"><p class="group">On this page</p><ul><li class="l2"><a href="#how-full-is-the-mac">How full is the Mac?</a></li><li class="l2"><a href="#the-gate-heavy-commands-wait-for-room">The gate: heavy commands wait for room</a></li><li class="l3"><a href="#claude-code-hook">Claude Code hook</a></li><li class="l3"><a href="#tests-off-on-this-mac">Tests off on this Mac</a></li><li class="l2"><a href="#cleanup-and-notifications">Cleanup and notifications</a></li><li class="l2"><a href="#hung-and-orphaned-processes-reap">Hung and orphaned processes (reap)</a></li><li class="l2"><a href="#docker-simulators-and-caches">Docker, simulators and caches</a></li><li class="l2"><a href="#disk-space">Disk space</a></li><li class="l3"><a href="#installers-app-leftovers-mail-ios-logs-ai-models">Installers, app leftovers, Mail, iOS, logs, AI models</a></li><li class="l3"><a href="#routine-upkeep-weekly">Routine upkeep (weekly)</a></li><li class="l2"><a href="#shedding-load-under-memory-pressure">Shedding load under memory pressure</a></li><li class="l3"><a href="#dev-servers-of-finished-work">Dev servers of finished work</a></li><li class="l3"><a href="#mcp-servers">MCP servers</a></li><li class="l3"><a href="#quitting-apps">Quitting apps</a></li><li class="l3"><a href="#lower-priority-for-heavy-checks">Lower priority for heavy checks</a></li><li class="l3"><a href="#check-runs-are-no-longer-paused">Check runs are no longer paused</a></li><li class="l2"><a href="#shared-build-cache-turborepo-remote-cache">Shared build cache (Turborepo remote cache)</a></li><li class="l2"><a href="#warnings-before-it-gets-tight">Warnings before it gets tight</a></li><li class="l2"><a href="#is-the-mac-still-as-fast">Is the Mac still as fast?</a></li><li class="l2"><a href="#docker-stacks-over-time">Docker stacks over time</a></li><li class="l2"><a href="#what-could-run-elsewhere">What could run elsewhere</a></li><li class="l2"><a href="#settings">Settings</a></li><li class="l2"><a href="#night-window-for-heavy-local-runs">Night window for heavy local runs</a></li><li class="l2"><a href="#the-app">The app</a></li><li class="l3"><a href="#the-performance-window">The performance window</a></li><li class="l3"><a href="#relieve-the-mac">Relieve the Mac</a></li><li class="l3"><a href="#cooling-pad">Cooling pad</a></li><li class="l2"><a href="#reports-from-the-history">Reports from the history</a></li><li class="l3"><a href="#who-uses-the-mac-and-why-it-was-full">Who uses the Mac, and why it was full</a></li><li class="l3"><a href="#what-the-load-brake-and-the-protection-brought">What the load brake and the protection brought</a></li><li class="l3"><a href="#the-load-elsewhere-prometheus-claude-code-status-line-reports">The load elsewhere: Prometheus, Claude Code, status line, reports</a></li><li class="l2"><a href="#reading-once-for-several-commands">Reading once for several commands</a></li></ul></nav></details>
+<div class="prose">
+
+<p>Running many Claude Code sessions on one Mac works until a dozen of them start <code>tsc</code>, <code>vitest</code> or <code>next build</code> at the
+same moment: memory fills up, macOS swaps, and the whole Mac hangs. The performance guard shows how full the Mac is
+and holds heavy commands until there is room. It is read-only by default: it never stops a live session.</p>
+<p>German: <a href="/de/docs/perf/">Performance guard</a></p>
+<h2 id="how-full-is-the-mac">How full is the Mac?<a class="anchor" href="#how-full-is-the-mac" aria-label="Link to section: How full is the Mac?">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: How full is the Mac?"><code class="language-bash">deploys perf status          # level, reasons, biggest groups and processes
+deploys perf status --json   # the same for scripts, the app and the MCP server (deploys_perf)</code></pre></div>
+<div class="tablewrap" role="region" aria-label="Table: How full is the Mac?" tabindex="0"><table><thead><tr><th scope="col">Level</th><th scope="col">Means</th></tr></thead><tbody><tr><td>green</td><td>Memory pressure normal, no swapping. Start anything.</td></tr><tr><td>yellow</td><td>Busy: pressure at "warn", some swapping or over 3 GB swap in use. Heavy commands may still start if the gate lets them.</td></tr><tr><td>red</td><td>Overloaded: pressure critical, swap almost full and still growing, or under 10 % memory free. Heavy commands wait; after the wait they are refused.</td></tr></tbody></table></div>
+<p>The signals: the kernel's memory pressure level (<code>kern.memorystatus_vm_pressure_level</code>), the swap-out rate (the
+<code>Swapouts</code> counter of <code>vm_stat</code>, in MB per minute between two readings), free swap (<code>vm.swapusage</code>), load per core,
+and how many heavy checks already run. The "free %" of <code>memory_pressure</code> counts inactive and compressible pages and
+ignores swap, so it is only a side signal.</p>
+<p>The level that the app, the history and <code>deploys perf status</code> show changes only after two equal readings of the agent, a minute
+apart, so a short spike does not turn the menu bar yellow and back. Red because of memory (critical pressure, swap almost full,
+under 10 % free) shows at once. When two readings in a row differ but are both worse (yellow, then red) or both better, the nearer
+one shows. <code>perf/status.json</code> keeps the reading itself in <code>levelRaw</code> and <code>reasonsRaw</code>, the minute line in <code>lr</code>; causes, runs and
+builds are noted with it. The gate below always goes by the reading.</p>
+<p>Groups: Claude Code sessions, the Claude app, MCP servers, checks and builds, dev servers, Xcode and Swift, Chrome,
+Docker and VMs, other.</p>
+<h2 id="the-gate-heavy-commands-wait-for-room">The gate: heavy commands wait for room<a class="anchor" href="#the-gate-heavy-commands-wait-for-room" aria-label="Link to section: The gate: heavy commands wait for room">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: The gate: heavy commands wait for room"><code class="language-bash">deploys perf gate [--max-wait 2m] [--fail-open] [--quiet] -- npm run verify
+deploys perf wait [--max-wait 2m] [--fail-open] [--light]   # the same, without a command</code></pre></div>
+<p>A heavy command starts when all of these hold:</p>
+<ul><li>memory pressure is normal, or at "warn" with a swap-out rate under 20 MB/min and at least 2 GB swap free;</li><li>load is under 1 per core, now or over the last five minutes (a short spike from one build does not hold the next).
+With no heavy check running, normal memory pressure and a Mac that is not red, load does not hold: waiting would not
+lower the load of everything else, so the first in line starts after the usual spacing (the colour of the light never depends on the load: macOS also counts its throttled
+background threads there);</li><li>the heavy checks that run weigh less than the cap (<code>max(2, cores / 4)</code>, see below);</li><li>the last start through the gate was at least 20 s ago (so the new process shows up before the next one starts);</li><li>it is first in line: commands that had to wait start one after the other, oldest first (<code>perf/queue</code>), and a newcomer
+does not jump ahead of them;</li><li>a command that had to wait saw room in two readings in a row (<code>settle</code>, 10 s apart), so a short dip in the load does
+not release all waiting commands at once.</li></ul>
+<p>A check counts by what it costs, in units of one ordinary check (about four busy cores): a run with a worker pool
+(<code>vitest</code>, <code>jest</code>, <code>playwright</code>, <code>next build</code>) weighs its workers / 4, taken from <code>--maxWorkers</code>, <code>--workers</code> or <code>-w</code>,
+else from the node processes below it, else from the runner's default (cores - 1, for playwright cores / 2); a <code>tsc</code>
+with a heap of 4 GB or more (<code>--max-old-space-size</code>) and any run over 4 GB of memory weigh at least 2; everything else
+weighs 1. A run is the whole tree, so <code>npm run test</code> with its shell and its vitest counts once. On 14 cores a
+<code>vitest run</code> with 13 workers weighs 3.25 and holds the next heavy command until it is done; three <code>eslint</code> runs fit
+side by side. <code>deploys perf status</code> lists the runs with their weight. Compiler and
+test runs outside node count the same way (<code>cargo build|test|check|clippy|nextest</code>, <code>swift build|test</code>,
+<code>go build|test|vet</code>, <code>pytest</code>, <code>python -m unittest</code>, <code>mypy</code>, <code>pyright</code>, <code>docker build</code>, <code>docker buildx bake</code>, <code>deno test</code>,
+<code>dotnet build|test|publish</code>, <code>rspec</code>, <code>mix test</code>, <code>flutter build|test</code>, <code>gradle</code> and <code>mvn</code> build and test runs,
+<code>vite|nuxt|astro|ng|react-router build</code>, <code>vue-tsc</code>, <code>svelte-check</code>, <code>astro check</code>, <code>ng test</code>,
+<code>webpack</code>, <code>node --test</code>, <code>tsx --test</code>, <code>cypress run</code>, <code>tauri build</code>, <code>electron-builder</code>, <code>cmake --build</code>,
+<code>bazel build|test</code>), but not an editor's background builds, watchers or idle build daemons; they are only
+counted, never stopped, paused or lowered.</p>
+<p>It polls every 10 s and prints one status line a minute. <strong>A wait lasts 2 minutes at most</strong>, whatever <code>--max-wait</code> or
+<code>maxWait</code> say; then the command starts. It is refused (exit 75) only while the kernel's memory pressure is critical,
+and not with <code>--fail-open</code>. Any error of the guard itself lets the command run.</p>
+<h3 id="claude-code-hook">Claude Code hook<a class="anchor" href="#claude-code-hook" aria-label="Link to section: Claude Code hook">#</a></h3>
+<p><code>integrations/claude-code/hooks/perf-gate.sh</code> is a <code>PreToolUse</code> hook for the Bash tool. It recognises heavy commands
+(<code>tsc</code>, <code>tsgo</code>, <code>vue-tsc</code>, <code>vitest</code>, <code>jest</code>, <code>eslint</code>, <code>playwright</code>, <code>pytest</code> (also <code>python -m</code> and <code>uv run</code>), <code>rspec</code>,
+<code>mypy</code>, <code>pyright</code>, <code>basedpyright</code>,
+<code>next|astro|nuxt|ng|vite|react-router build</code>, <code>webpack</code> (not <code>webpack serve</code>), <code>svelte-check</code>, <code>astro check</code>, <code>ng test</code>,
+<code>node --test</code>, <code>tsx --test</code>, <code>cypress run</code>, <code>tauri build</code>, <code>electron-builder</code>, <code>cmake --build</code>, <code>bazel build|test</code>, <code>nx run-many</code>, <code>turbo build|test|lint|typecheck</code>,
+<code>npm|pnpm|yarn|bun run verify|test|build|typecheck|type-check|lint|e2e</code> (also for workspaces: <code>pnpm -r</code>, <code>--filter</code>,
+<code>npm --prefix</code>, <code>-w</code>, <code>yarn workspace</code>), <code>npm test</code>, <code>npm ci|install</code>, <code>pnpm|yarn|bun install</code>, <code>deno test</code>,
+<code>xcodebuild</code>, <code>swift build|test</code>, <code>cargo build|test|check|clippy|nextest</code>, <code>go build|test|vet</code>, <code>dotnet build|test</code>,
+<code>mix test</code>, <code>flutter build|test</code>, <code>make</code>, <code>gradle build|test|check|assemble…</code>, <code>mvn compile|test|package|install|verify</code>, <code>docker build</code>, <code>docker buildx build|bake</code>,
+<code>docker compose build|up --build</code>, <code>./build.sh</code>) only as commands of their own, so <code>grep tsc</code> passes. Your own patterns
+go into <code>DEPLOYS_PERF_HEAVY_EXTRA</code> or <code>heavy.txt</code> in the config folder (one extended regular expression per line).
+Light commands pass at once without starting anything. A heavy one waits through <code>deploys perf wait</code> (2 minutes at most);
+only while memory pressure is critical the command is not started, and Claude is told to wait or use a cloud session.
+<code>DEPLOYS_PERF_GATE=0</code> turns it off for one session. A copy of the hook in <code>~/.claude/hooks</code> learns new commands only
+when you copy it again.</p>
+<p>A targeted run is light and waits only while the Mac is red, not in the line, not for the cap or the stagger:
+<code>vitest</code>, <code>jest</code> or <code>playwright test</code> on named test files (<code>cart.test.ts</code>) or one test name (<code>-t</code>,
+<code>--testNamePattern</code>, <code>--grep</code>), <code>node --test</code> on named test files (not a glob), and <code>eslint</code> on named source files, when nothing else heavy is in the same command.
+One test file costs about one core for a few seconds; holding it for minutes behind a full run costs more than it saves.
+<code>deploys perf wait --light</code> and <code>deploys perf gate --light</code> do the same by hand.</p>
+<p>A full test run or a build (<code>vitest</code>, <code>jest</code>, <code>playwright test</code>, <code>next build</code>, <code>vite build</code>, <code>turbo</code>,
+<code>npm|pnpm|yarn|bun run test|verify|build|e2e</code>) starts a worker pool. The hook passes <code>--pool</code>, and it starts only when
+its expected weight ((cores - 1) / 4) fits under the cap on top of the checks that run, or when no heavy check runs.
+So two full runs do not start side by side, even when the first has not spawned its workers yet. While it waits first
+in line, the commands behind it wait too, so it is not starved by smaller ones.</p>
+<p><code>deploys perf brake pause 30m</code> pauses the load brake for a while (1 hour without a time, 24 hours at most): heavy
+commands then start at once, from the hook and from <code>perf gate</code>. It switches itself back on when the time is over;
+<code>deploys perf brake on</code> does it now and <code>deploys perf brake</code> shows the state. Shortcuts has the same ("Pause the load
+brake").</p>
+<h3 id="tests-off-on-this-mac">Tests off on this Mac<a class="anchor" href="#tests-off-on-this-mac" aria-label="Link to section: Tests off on this Mac">#</a></h3>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Tests off on this Mac"><code class="language-bash">deploys perf tests off       # no tests, type checks, linters or check builds on this Mac (perf.json "tests": "off")
+deploys perf tests on        # as before (the default)
+deploys perf tests status    # and whether the installed hook is current</code></pre></div>
+<p>Off, the hook refuses those commands at once (exit 2) with one text for Claude: do not wait, do not retry, commit, push
+and open the pull request; the cloud checks it. It never waits for them. A build whose result is needed (<code>xcodebuild</code>,
+<code>swift build</code>, <code>./build.sh</code>, <code>docker build</code>, or <code>BUILD=1</code> before the command) starts at once and waits only while the
+Mac is red, two minutes at most. Installs (<code>npm ci</code>) are not affected. The hook also reads tools that run a shell under
+another name (<code>tool_input.code</code> with language <code>shell</code>, a list of commands), so its matcher is <code>Bash|mcp__.*</code>.
+Deploy Center's own local runs follow the switch: the bug scan, conflict and check fixes of <code>deploys prs</code> and a
+Codex finding only read and edit; the local check of <code>deploys prs check</code> and <code>deploys main-check</code> do not run, and their
+pull requests are not merged unchecked. The autofix of a broken production build still builds. The cloud checks and the
+nightly full test stay. The switch is in the config folder, so an app update keeps it; <code>off</code> also brings an installed
+hook up to date. The Mac app has the same switch under Settings → Performance &amp; Keep Awake.</p>
+<p>The Shortcuts action "How busy is my Mac?" reads the level, load, swap, temperature and the waiting checks aloud and gives
+the level (<code>green</code>, <code>yellow</code>, <code>red</code>, <code>unknown</code>) to the next action. Put it into a shortcut of that name and Siri answers to it.</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Tests off on this Mac (2)"><code class="language-bash">deploys perf hook    # prints the entry for ~/.claude/settings.json; nothing is changed</code></pre></div>
+<p>Copy the script to <code>~/.claude/hooks/perf-gate.sh</code> and add the printed entry under <code>hooks.PreToolUse</code>. The hook
+timeout is 130 s, above the 2-minute wait.</p>
+<h2 id="cleanup-and-notifications">Cleanup and notifications<a class="anchor" href="#cleanup-and-notifications" aria-label="Link to section: Cleanup and notifications">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Cleanup and notifications"><code class="language-bash">deploys perf clean            # dry run: lists orphaned dev processes
+deploys perf clean --yes      # stops them (TERM, then KILL after 10 s)
+deploys perf install --yes    # launchd agent every minute (stops nothing; the weekly upkeep below does delete)
+deploys perf install --clean --yes   # ... and let it stop orphans every 10 minutes
+deploys perf uninstall</code></pre></div>
+<p>The agent measures at normal priority, so the readings stay on time while the Mac is full; its cleanup runs in the background. An
+agent installed before 0.19 gets this with <code>deploys perf install --yes</code> once more (it keeps what is switched on).</p>
+<p>Orphaned means, for processes of your user only:</p>
+<ul><li><strong>A</strong>: a short-lived check (<code>tsc</code>, <code>vitest</code>, a jest worker, <code>eslint</code>, <code>playwright</code>, <code>next build</code>) whose parent is
+launchd, older than 30 minutes: its session or terminal is gone.</li><li><strong>B</strong>: a node process, check or dev server whose working folder is inside a <code>.claude/worktrees/&lt;name&gt;</code> folder that no
+longer exists, older than 10 minutes, with no live Claude Code session above it.</li></ul>
+<p>Never stopped: processes launchd runs as a job, anything listening on a TCP port (except rule C below), Claude, Docker, databases, Chrome
+and Xcode. Before the KILL the start time and command line are checked again, so a reused process id is left alone.</p>
+<p>The agent writes <code>~/.config/deploys/perf/status.json</code> (the app and the menu bar read it), keeps samples for the
+swap rate, logs to <code>~/.config/deploys/perf/clean.log</code>, and sends a macOS notification naming the biggest consumers
+when the Mac has been red for 5 minutes (at most every 30 minutes).</p>
+<p>Two more rules: <strong>P</strong>, a test browser (Playwright's, Chrome for Testing, chrome-headless-shell) whose parent is
+launchd, older than 30 minutes, stopped with its process group; <strong>C</strong>, a dev server (<code>next dev</code>, <code>vite</code>) started
+without a terminal, older than 2 hours, with no Claude Code session above it or in its folder: listed, and stopped only
+with <code>--dev</code>. Your own Chrome (<code>/Applications/Google Chrome.app</code>) is never touched.</p>
+<h2 id="hung-and-orphaned-processes-reap">Hung and orphaned processes (reap)<a class="anchor" href="#hung-and-orphaned-processes-reap" aria-label="Link to section: Hung and orphaned processes (reap)">#</a></h2>
+<p>Everything that costs memory belongs to a class with one rule. <code>deploys perf reap</code> lists what hangs or is orphaned
+(a dry run), <code>--all</code> every member with its class and verdict, <code>--yes</code> stops what may be stopped, <code>--pid N --yes</code> one
+tree of any verdict (what the app's menu item does). <code>deploys perf install --reap --yes</code> lets the agent do the <code>--yes</code>
+part every 5 minutes. It sends no notification: there is nothing to do about a process that is gone; <code>perf/clean.log</code> names each.</p>
+<div class="tablewrap" role="region" aria-label="Table: Hung and orphaned processes (reap)" tabindex="0"><table><thead><tr><th scope="col">Class</th><th scope="col">What</th><th scope="col">Stopped on its own (after <code>install --reap</code>)</th><th scope="col">Only reported (stop by click or <code>--pid</code>)</th></tr></thead><tbody><tr><td>check</td><td><code>npm run lint/typecheck/test/verify/build</code>, <code>npm exec tsc</code>, <code>eslint</code>, <code>tsc</code>, <code>vitest run</code>, <code>jest</code>, <code>playwright test</code>, <code>next build</code></td><td><strong>hang</strong>: older than 45 min without CPU progress for 15 min (and over 500 MB), or older than 90 min; <strong>orphan</strong>: its session is gone (parent launchd) for 10 min</td><td></td></tr><tr><td>testbrowser</td><td>Playwright's browsers, Chrome for Testing, headless shell</td><td><strong>orphan</strong> after 30 min</td><td>older than 1 h, no CPU progress for 15 min and over 500 MB (not <code>--headed</code>, <code>--ui</code>)</td></tr><tr><td>mcp</td><td>MCP servers</td><td><strong>orphan</strong> after 10 min</td><td></td></tr><tr><td>npmexec</td><td>other <code>npm exec</code> / <code>npx</code> runs</td><td><strong>orphan</strong> after 30 min</td><td></td></tr><tr><td>devserver</td><td><code>next dev</code>, <code>vite</code>, <code>webpack-dev</code>, <code>nodemon</code>, checks in watch mode</td><td></td><td><strong>useless</strong>: no terminal, no Claude Code session above it or in its folder for 2 h</td></tr></tbody></table></div>
+<p>The topmost process of a tree counts, with everything below it; the tree gets SIGTERM, survivors SIGKILL after 10 s
+(only when start time and command line are unchanged). Hang limits shrink with pressure (yellow x0.6, red x0.35, never
+under 15 min for checks); the orphan waits never shrink. <code>reap.perCommand</code> sets the hard limit per command
+(<code>{&quot;playwright&quot;: 120, &quot;verify&quot;: 60}</code>). A session that is only quiet is never a reason to stop its MCP servers.
+Never touched: Claude, your Chrome, databases, Docker, launchd jobs, a stopped process (state T), anything under an
+editor (VS Code, Cursor, Xcode) or a debugger, and deploys itself. Each stop is logged with class, reason, folder,
+command, run time and memory in <code>~/.config/deploys/perf/clean.log</code>.</p>
+<h2 id="docker-simulators-and-caches">Docker, simulators and caches<a class="anchor" href="#docker-simulators-and-caches" aria-label="Link to section: Docker, simulators and caches">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Docker, simulators and caches"><code class="language-bash">deploys perf consumers [--json]      # Docker stacks, booted simulators, cache sizes
+deploys perf docker [--json]         # the Docker stacks: running, RAM, CPU, in use or idle
+deploys perf stop &lt;stack&gt; --yes      # docker stop of its containers (Supabase: the db last)
+deploys perf wake &lt;stack&gt;            # docker start again (Supabase: the db first)
+deploys perf stop simulators --yes   # shut down booted simulators, unless Xcode or Simulator.app runs</code></pre></div>
+<p>A stack is a compose project, a Supabase CLI project or a single container. Only <code>docker stop</code> and <code>docker start</code>:
+containers, volumes and data always stay. A stack is "in use" while a TCP connection to one of its ports is open, its
+CPU is over 1 %, or a Claude Code session works in its compose folder.</p>
+<p>Idle stop is off by default. <code>deploys perf install --docker --yes</code> (or <code>&quot;docker&quot;: {&quot;autoStop&quot;: true}</code> in perf.json)
+lets the agent stop a stack that was not in use for 2 hours (1 hour when the Mac is yellow, 30 minutes when red), with
+a notification; <code>deploys perf wake &lt;stack&gt;</code> starts it again. Stacks in <code>&quot;docker&quot;: {&quot;always&quot;: [...]}</code> are never
+stopped. Note: the Docker VM gives freed memory back to macOS slowly, so Docker Desktop's own Resource Saver (it
+stops the VM when no container runs) and a lower memory limit in Docker's settings often help more.</p>
+<p>Caches (npm, Playwright browsers, Xcode DerivedData, simulator caches, <code>~/.cache</code>) are measured once a day with low
+priority and only reported, never deleted. To free disk space, see the next section.</p>
+<h2 id="disk-space">Disk space<a class="anchor" href="#disk-space" aria-label="Link to section: Disk space">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Disk space"><code class="language-bash">deploys disk [--refresh] [--json]       # where the space goes, per category (cached 6 hours)
+deploys disk free [--yes] [--json]      # cleanup (listed below); without --yes nothing is deleted
+deploys disk schedule on|off|status [--min-free 100] [--yes]   # the perf agent frees space below &lt;GB&gt;</code></pre></div>
+<p><code>deploys disk</code> measures every category at once, each <code>du</code> with a time limit (<code>DEPLOYS_DISK_TIMEOUT</code>, 120 seconds) at
+the lowest priority. A category that runs out of time shows the last full count, marked as such. Categories: build
+folders of old worktrees (<code>deploys clean</code>), Docker (images, build cache, volumes, containers), the npm, pnpm, Yarn,
+bun, pip and Homebrew caches, Xcode DerivedData, iOS simulators, the rest of <code>~/Library/Caches</code>, the Trash, Claude
+Code transcripts (<code>~/.claude/projects</code>), the Claude app's folders, temporary files (<code>$TMPDIR</code>), Node's compile cache
+(<code>node-compile-cache</code>, not counted in the two around it), <code>~/.cache</code> (models in
+<code>~/.cache/huggingface</code> separately), <code>/Applications</code>, <code>/Library</code> and local APFS snapshots (<code>tmutil listlocalsnapshots</code>:
+installing or cancelling a pending macOS update frees an update snapshot; only shown). When the disk's used space is
+well above what was measured, the report names the rest as not assigned (other users, system data, snapshots).</p>
+<p><code>deploys disk free --yes</code> runs <code>deploys clean --yes --docker --worktrees</code> (build folders of old worktrees, merged
+worktrees without changes, Docker's build cache older than 3 days, dangling images), <code>npm cache clean --force</code>,
+<code>pnpm store prune</code>, <code>yarn cache clean</code> (Yarn 2+: its global cache folder, never a project's own <code>.yarn/cache</code>),
+<code>brew cleanup -s</code> (at most once a week), Xcode DerivedData older than 7 days (not while Xcode runs), <code>xcrun simctl delete unavailable</code>,
+Xcode's test devices in <code>~/Library/Developer/XCTestDevices</code> (<code>xcrun simctl --set testing delete all</code>, not while Xcode
+or xcodebuild runs), entries in your own <code>$TMPDIR</code> older than 3 days that no running process has open (<code>lsof</code>; never
+<code>com.apple.*</code>), Deploy Center's own leftovers, files of Node's compile cache neither read nor written for a day (in
+<code>$TMPDIR/node-compile-cache</code>, the folder <code>NODE_COMPILE_CACHE</code> names and <code>~/.cache/node-compile-cache</code>; only folders of
+that name, links are not followed), and finished Claude worktrees (pull request
+merged, no changes). Run by hand it also takes <code>node_modules</code> and build output (also Rust <code>target</code> and SwiftPM <code>.build</code>) of projects unchanged for 14 days
+(<code>DEPLOYS_DEPS_DAYS</code>), Claude worktrees and <code>scratchDirs</code> folders unused for the transcript days, and Claude Code
+transcripts older than that (<code>disk transcript-days</code>, else <code>cleanupPeriodDays</code> in <code>~/.claude/settings.json</code>, else 30, Claude Code's default; an invalid value deletes none),
+packed into <code>disk/backup/transcripts</code> for 7 days. It never touches the Trash, Docker volumes or containers, the Claude
+app's own folders, downloaded models in <code>~/.cache/huggingface</code>, or bun and pip caches.
+<a href="/docs/cli/#disk-what-is-gone-for-good-what-can-come-back">CLI reference</a> says what can be brought back.</p>
+<p>Before a worktree goes, its ignored files are copied to <code>disk/backup</code> (build output, <code>node_modules</code> and
+<code>vendor/Sparkle-*</code> are left out: they come back by themselves). When what is left is over 50 MB, the worktree stays.
+That is not a failed step: the run names these worktrees and their sizes once, in one summary.</p>
+<p><strong>Disk guard</strong> (runs with the perf agent, no switch):</p>
+<ul><li><strong>Growth alarm.</strong> When free space fell by more than 20 GB within 24 hours, or is below <code>minFreeGB</code>, the main folders
+(in the home folder, <code>~/Library</code>, below the clean roots, <code>$TMPDIR</code>) are measured in the background and compared with
+the sizes stored the day before. One notification names the 3 folders that grew most, at most once every 6 hours;
+<code>deploys disk</code> and <code>--json</code> (<code>growth</code>) show the same for 24 hours. The sizes are stored once a day in the config
+folder (<code>disk/folders.jsonl</code>, 8 days), so the first day has nothing to compare with.</li><li><strong>Broken git upkeep.</strong> A repository below the clean roots with 3 or more <code>tmp_pack_*</code> files of the last 24 hours and a
+commit-graph that names a missing object (every <code>git maintenance</code> then dies and leaves another pack behind) is
+repaired: only when no git process works there and <code>git rev-list --all --reflog</code> succeeds without the graph. The graph
+moves to <code>.git/commit-graph-backup-&lt;date&gt;</code>, is written again, and <code>git maintenance run --auto</code> runs; if that fails the
+old graph comes back. Objects, refs and reflogs are never deleted. Broken refs: nothing is changed, you are told
+once a day. Both are in the journal (<code>git-upkeep</code>).</li><li><strong>Deploy Center's repository copies</strong> (<code>scan</code>, <code>prscheck</code>, <code>prs-cache</code> in the config folder) are listed with their size.
+<code>disk free</code> removes those unused for 7 days that are not locked and lend no objects to another copy; they are cloned
+again when needed.</li></ul>
+<p><code>deploys disk schedule on --yes</code> writes <code>&quot;auto&quot;: true</code> to <code>disk.json</code> in the config folder. The perf agent then looks
+every 10 minutes; below <code>minFreeGB</code> (100) free it runs <code>disk free --yes</code> in the background (without <code>auto-all</code> it leaves out the idle
+projects' dependencies, transcripts, old worktrees and scratch folders), at most every <code>everyHours</code>
+(6) hours, with a journal entry of the GB freed and no notification. Once a day it measures the report again for the
+app (<code>DEPLOYS_DISK_TICK_TIMEOUT</code>, 2400 seconds: a big <code>~/.cache</code> takes 20 minutes). It needs the perf agent (<code>deploys perf install --yes</code>).
+<code>DEPLOYS_DISK_NOW</code> fixes the clock in tests and <code>DEPLOYS_DISK_TEST_AFTER_LOCK</code> runs a command right after the lock is taken (tests only); <code>DEPLOYS_DISK_APPS</code> and <code>DEPLOYS_DISK_LIBRARY</code> point the two shown-only
+system folders elsewhere.</p>
+<p><code>deploys disk clear sim-runtimes [--yes] [--json]</code> deletes the simulator runtimes that are not the newest of their
+platform (<code>xcrun simctl runtime list -j</code>, then <code>xcrun simctl runtime delete &lt;id&gt;</code>); the newest stays, also when it
+comes with Xcode. Without <code>--yes</code> it only lists them; it refuses while Xcode or xcodebuild runs. Never automatic.</p>
+<p><code>deploys disk clear docker-volumes [--yes] [--json]</code> runs <code>docker volume prune -f</code>: Docker volumes that no container
+uses go <strong>with their data</strong> (a database of a project whose containers were removed, for example). Volumes of
+existing containers, also stopped ones, stay; Docker 23 and newer removes only anonymous volumes. The size is what
+<code>docker system df</code> calls reclaimable. Only by click or <code>--yes</code>, never in <code>disk free</code> or the automatic run.</p>
+<p><code>deploys disk clear hf-old [--yes] [--json]</code> looks into the Hugging Face hub cache (<code>$HF_HUB_CACHE</code>, else
+<code>${HF_HOME:-~/.cache/huggingface}/hub</code>). In each <code>models--*</code>, <code>datasets--*</code> and <code>spaces--*</code> folder it keeps every
+revision a file in <code>refs/</code> names (without any ref, the newest snapshot) and deletes the other <code>snapshots/&lt;revision&gt;</code>
+folders and the blobs only they link to. A model that is in use keeps working; a program that asks for an old commit
+downloads it again. A folder with a download in progress (<code>*.incomplete</code>) is left alone. The plan lists the models and
+GB. Only by click or <code>--yes</code>.</p>
+<h3 id="installers-app-leftovers-mail-ios-logs-ai-models">Installers, app leftovers, Mail, iOS, logs, AI models<a class="anchor" href="#installers-app-leftovers-mail-ios-logs-ai-models" aria-label="Link to section: Installers, app leftovers, Mail, iOS, logs, AI models">#</a></h3>
+<p>Each of these shows its plan without <code>--yes</code> (<code>--json</code> lists the items with their KB) and changes nothing:</p>
+<div class="tablewrap" role="region" aria-label="Table: Installers, app leftovers, Mail, iOS, logs, AI models" tabindex="0"><table><thead><tr><th scope="col">Command</th><th scope="col">What goes</th></tr></thead><tbody><tr><td><code>deploys disk clear installers</code></td><td><code>.dmg</code>, <code>.pkg</code>, <code>.xip</code> and <code>.ipsw</code> files in Downloads, Desktop and Documents (three folders deep) older than 14 days that <code>hdiutil info</code> does not show as mounted. <strong>To the Trash.</strong></td></tr><tr><td><code>deploys disk clear app-leftovers</code></td><td>Entries in <code>~/Library</code> (Application Support, Caches, Containers, Group Containers, Preferences, Saved Application State, HTTPStorages, WebKit) named after a bundle id whose maker (the first two parts, <code>com.example</code>) has no app in <code>/Applications</code>, <code>~/Applications</code>, <code>/System/Applications</code> (three levels deep), <code>/Volumes/*/Applications</code>, among the running apps or in Spotlight. Only what nobody changed for 30 days and no process has open (<code>lsof</code>). Never <code>com.apple.*</code>, Deploy Center's or Claude's, nor those of command line tools (<code>com.vercel.*</code>, <code>org.swift.*</code>, <code>org.nodejs.*</code> and ids that name a program on the <code>PATH</code>), nor ids in <code>&quot;leftoverKeep&quot;</code> in <code>disk.json</code> (an id or a prefix). Nothing at all when no app is found or <code>lsof</code> fails. <strong>To the Trash.</strong></td></tr><tr><td><code>deploys disk clear mail-downloads</code></td><td>Entries in Mail's <code>Mail Downloads</code> folder older than 30 days: copies of opened attachments; the mails keep them.</td></tr><tr><td><code>deploys disk clear ios-leftovers</code></td><td>Folders in <code>~/Library/Developer/Xcode/&lt;platform&gt; DeviceSupport</code> other than the newest (last used) of each platform (not while Xcode or xcodebuild runs), and <code>.ipsw</code> files in <code>~/Library/iTunes</code>.</td></tr><tr><td><code>deploys disk clear xcode-archives</code></td><td>Archives in <code>~/Library/Developer/Xcode/Archives</code> older than 90 days. <strong>To the Trash.</strong></td></tr><tr><td><code>deploys disk clear ios-backups</code></td><td>Lists the backups in <code>~/Library/Application Support/MobileSync/Backup</code> with device, model and date. <code>--yes</code> alone is refused: <code>--yes --only &lt;folder&gt;</code> moves one to the Trash, not while a backup runs.</td></tr><tr><td><code>deploys disk clear logs</code></td><td>Files in <code>~/Library/Logs</code> (DiagnosticReports too) older than 14 days.</td></tr><tr><td><code>deploys disk clear ai-models</code></td><td>Only shown: Ollama models (<code>ollama rm &lt;name&gt;</code>), LM Studio models, <code>~/.cache/torch</code>, Whisper models in <code>~/.cache/whisper</code> and the Hugging Face hub cache (<code>huggingface-cli delete-cache</code>, or <code>disk clear hf-old</code>), each with how its own tool removes it. <code>--yes</code> is refused.</td></tr></tbody></table></div>
+<p>What goes to the Trash frees space only when the Trash is emptied (<code>deploys disk clear trash --yes</code>); the result says
+how much went there (<code>trashedKB</code>). <code>deploys disk auto-all on</code> turns the automatic run on and runs it at least once a day. It then takes everything
+<code>disk free</code> does by hand, plus <code>installers</code>, <code>mail-downloads</code>, <code>logs</code>, idle and merged Claude worktrees,
+<code>repo-copies</code>, <code>app-copies</code> and, weekly, <code>dedupe</code>; the other commands here go only by click or <code>--yes</code>. The app shows them under "You decide"; backups and
+AI models open a list ("Show …"), and each backup asks again before it goes.</p>
+<p><code>disk free</code> also has a <code>wt-deps</code> step on macOS: a Claude worktree under the clean roots whose <code>node_modules</code> is a
+real copy (its big files take their own blocks) while its lockfiles equal the main checkout's gets the main
+checkout's <code>node_modules</code> as an APFS clone (<code>deploys worktree-deps</code>); not while a process has that folder as its own.</p>
+<p><code>deploys disk clear media-caches [--yes] [--json]</code> searches the home folder (one file system, not <code>~/Library</code>, not
+hidden folders or <code>node_modules</code>, <code>DEPLOYS_MEDIA_DEPTH</code> 6 levels deep, <code>DEPLOYS_MEDIA_TIMEOUT</code> 120 seconds) for Final
+Cut Pro libraries (<code>*.fcpbundle</code>) and Lightroom catalogs (<code>*.lrcat</code>). Of a library where nothing changed for
+<code>DEPLOYS_MEDIA_DAYS</code> (30) days it deletes the <code>Render Files</code> and <code>Transcoded Media/Proxy Media</code> folders; of a catalog
+unchanged that long and not open (no <code>.lrcat.lock</code>) the <code>&lt;name&gt; Previews.lrdata</code> and <code>&lt;name&gt; Smart Previews.lrdata</code>
+next to it. A Final Cut Pro library is skipped while Final Cut Pro runs, a Lightroom catalog while Lightroom runs
+(<code>pgrep</code>); the other app's caches can still go. <code>DEPLOYS_MEDIA_DAYS</code> must be a whole number of 1 or more, else 30
+counts. Paths with a newline or tab are left alone. The app makes them again when the library or
+catalog is opened, which can take time; proxies and smart previews only while the original media is reachable. Only
+by click or <code>--yes</code>.</p>
+<h3 id="routine-upkeep-weekly">Routine upkeep (weekly)<a class="anchor" href="#routine-upkeep-weekly" aria-label="Link to section: Routine upkeep (weekly)">#</a></h3>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Routine upkeep (weekly)"><code class="language-bash">deploys perf maint [--json]     # what the weekly upkeep would do on this Mac
+deploys perf maint --yes        # run it now</code></pre></div>
+<p>Once a week, while the Mac is green, the perf agent runs the upkeep a cleaner app would do, detached and at the lowest
+priority (<code>taskpolicy -b</code>, else <code>nice 19</code>). Only what comes back by itself:</p>
+<ul><li>Deploy Center's own logs over 1 MB (<code>*.log</code> in the config folder, <code>~/Library/Logs/DeployCenter-*.log</code>) become
+<code>&lt;name&gt;.log.1</code>; the one before goes.</li><li>Docker or OrbStack, only while its engine already runs (a <code>docker</code> call is never used to start OrbStack; <code>docker context</code> picks the engine): build cache older than 7 days, dangling images and images from a registry that no
+container uses (also no stopped one) older than <code>dockerImageDays</code> (30). Images built on this Mac stay (with Docker's
+containerd image store, which cannot tell them apart, no unused image goes). Never containers or volumes.</li><li>Xcode DerivedData unchanged for 7 days and <code>xcrun simctl delete unavailable</code>, not while Xcode, a build or the
+Simulator runs.</li><li><code>pnpm store prune</code>, <code>npm cache verify</code> (garbage collection; the cache stays), <code>uv cache prune</code>, <code>brew cleanup --prune=30</code> (at most once a week, shared with the disk category).</li><li>Git: a repository whose git objects are over <code>gitTuneMB</code> (200) MB gets <code>core.untrackedCache=true</code> and
+<code>index.version=4</code> in its own config (only values not set yet, not with <code>feature.manyFiles</code>; <code>deploys git-tune</code> does
+the same by hand).</li><li>Claude Code's own leftovers older than <code>claudeDays</code> (30, at least 7): <code>~/.claude/debug</code> logs, <code>shell-snapshots</code>,
+<code>todos</code> and <code>file-history</code> (the <code>/rewind</code> checkpoints) of sessions that ended long ago. Nothing whose name holds the
+id of a running session, and shell snapshots only from before the oldest running session. Transcripts stay with
+Claude Code's own <code>cleanupPeriodDays</code> and <code>deploys disk</code>.</li><li>Time Machine leaves out what comes back by itself (<code>tmutil addexclusion</code>: sticky, no administrator; the folders
+stay on disk): <code>node_modules</code>, <code>.next</code>, <code>.turbo</code> and <code>.build</code> in the clean roots (<code>clean.json</code>) and in the repos
+of the running Claude Code sessions (four levels deep), Xcode DerivedData, simulator caches, <code>~/.npm</code>, the pnpm
+store and <code>~/.cache</code>. A worktree's <code>node_modules</code> cloned by <code>worktreeDeps</code> is left out right away: the clone takes
+no space on the Mac, but a backup would copy it in full.</li></ul>
+<p>The result is in <code>perf/maint.json</code> (steps, GB freed) and <code>perf/maint.log</code>. <code>&quot;maintenance&quot;: {&quot;enabled&quot;: false}</code> in
+<code>perf.json</code> turns it off; <code>everyDays</code> (7) and <code>dockerImageDays</code> (30) set the rhythm and the image age. The bigger
+cleanup stays with <code>deploys disk free</code> and <code>disk schedule</code>; their automatic runs (and the daily report) start at the
+same lowest priority. In the process groups, OrbStack, Colima and Lima count
+as "Docker, OrbStack and VMs".</p>
+<h2 id="shedding-load-under-memory-pressure">Shedding load under memory pressure<a class="anchor" href="#shedding-load-under-memory-pressure" aria-label="Link to section: Shedding load under memory pressure">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Shedding load under memory pressure"><code class="language-bash">deploys perf shed              # what it would stop now (dry run)
+deploys perf shed --yes        # stop them, only while memory is tight
+deploys perf install --clean --shed --yes   # let the agent do it (off by default)</code></pre></div>
+<p>When memory is tight (pressure at "warn", swapping, under 10 % memory or under 2 GB swap free; load alone does not
+count, a sleeping dev server costs no CPU) the agent stops, at most every 5 minutes and at most <code>shed.maxPerRun</code> (3)
+at a time, biggest first, dev servers (<code>next dev</code>, <code>vite</code>, <code>webpack-dev</code>, <code>nodemon</code>, with everything they started)
+that nobody uses any more. The folder decides, by the most specific Claude desktop session folder that holds it
+(read-only, as <code>deploys desktop-sessions</code> reads them):</p>
+<div class="tablewrap" role="region" aria-label="Table: Shedding load under memory pressure" tabindex="0"><table><thead><tr><th scope="col">Rule S</th><th scope="col">Stopped when</th></tr></thead><tbody><tr><td>archived</td><td>every session with that folder is archived</td></tr><tr><td>done</td><td>every session with that folder is archived or done, and no client was connected to its port for <code>shed.idleMin</code> (30) minutes</td></tr><tr><td>idle</td><td>no client for 30 minutes, no Claude Code process above it, no terminal, and no open session with that folder</td></tr></tbody></table></div>
+<p>"No client" means no open TCP connection on the server's side of one of its listening ports; the agent looks every
+minute. A server that comes back after a stop (same folder and command) is left alone for 24 hours. With shedding on,
+the Docker idle stop below also runs under memory pressure, for stacks without a database container (Postgres,
+Supabase, Redis, MySQL, Mongo ...). Every stop sends a notification, goes to the journal and to
+<code>~/.config/deploys/perf/clean.log</code>; TERM first, KILL after 10 s. Never stopped: Claude, Chrome, databases, launchd
+jobs, anything under an editor or a debugger. <code>deploys perf clean</code> lists the same servers as rule S, but never stops
+them.</p>
+<h3 id="dev-servers-of-finished-work">Dev servers of finished work<a class="anchor" href="#dev-servers-of-finished-work" aria-label="Link to section: Dev servers of finished work">#</a></h3>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Dev servers of finished work"><code class="language-bash">deploys perf finished          # what it would stop (dry run)
+deploys perf install --clean --shed --stop-finished --yes   # the agent does it every 5 minutes</code></pre></div>
+<p>At any load, not only under pressure: a dev server (the same ones as rule S) whose folder belongs to a desktop session
+that is archived or done (and to no open one), or, without a session, whose branch's pull request is merged or closed
+(<code>gh</code>, cached for an hour), is stopped once it stayed so for <code>stopFinished.graceMin</code> (10)
+minutes. TERM, KILL after 10 s and a journal entry, no notification (that work is done); one that comes back is left alone for 24 hours.</p>
+<h3 id="mcp-servers">MCP servers<a class="anchor" href="#mcp-servers" aria-label="Link to section: MCP servers">#</a></h3>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: MCP servers"><code class="language-bash">deploys perf mcp [--days 7] [--json]</code></pre></div>
+<p>Every Claude Code session starts its own MCP servers, so 20 sessions run 20 copies of each. This groups them by name
+(processes, memory, in how many sessions), counts their tool calls in the last days in the session transcripts
+(<code>~/.claude/projects/*/*.jsonl</code>, read-only, cached per file in <code>perf/mcp-usage.tsv</code>) per project (a worktree counts
+as its repo) and reads only the server names in <code>~/.claude.json</code> (global or per project, never a command or env
+value). The suggestion: off where it had no call at all, off in the projects that never used it, or only in the
+projects that use it instead of everywhere. Nothing is changed: turning a server off is yours (<code>claude mcp remove</code>,
+the plugin or connector settings, a project's <code>.mcp.json</code>). The Mac app shows the same in the performance panel.</p>
+<h3 id="quitting-apps">Quitting apps<a class="anchor" href="#quitting-apps" aria-label="Link to section: Quitting apps">#</a></h3>
+<p>Settings → Performance &amp; Keep Awake → "Quit apps I picked when the Mac is overloaded" (off by default) lists the running apps with
+their memory and a "Not needed?" suggestion (everything running except Chrome and the never list) to pick with one
+click; the list is <code>&quot;quitApps&quot;: {&quot;enabled&quot;, &quot;apps&quot;: [bundle ids], &quot;idleMin&quot;: 30, &quot;helpers&quot;: false}</code> in <code>perf.json</code>.
+Deploy Center itself does it, so it has to run, and it needs shedding on (<code>--shed</code>): only when the Mac is red with
+memory pressure for 5 minutes and a shedding pass in that time had 90 s to work, one app at a time (at most one every 2 minutes), biggest first, only apps in the
+background that were not active for <code>idleMin</code> minutes. Only like ⌘Q (<code>terminate</code>), never forced: an app with unsaved
+documents asks and stays open, and is left alone until the pressure is over. With <code>helpers</code>, windowless helper
+processes inside the quit app's bundle get a TERM (never login items, XPC services, launchd jobs or system services,
+nothing with sudo). Each quit sends a notification with the app's name and the memory it held and goes to the journal.
+The same quit also runs when the load per core stays at <code>&quot;loadPerCore&quot;</code> (1.0; 0 turns it off) or more for 5 minutes, without memory pressure or shedding: then only picked, idle apps that use at least 3 % CPU, busiest first. An app whose work in the background is its purpose (a sender, a sync, a recorder) is idle for this trigger too: list its bundle id under <code>&quot;neverQuitOnLoad&quot;</code> in <code>quitApps</code> and the load trigger never quits it. The <code>memhog</code> and <code>cpuhog</code> notifications about an agent that starts with the Mac also name the switch for it (<code>deploys login-items off &lt;label&gt; --yes</code>).
+Never quit, whatever the file says: Claude, Terminal, iTerm, Xcode, the Simulator, Finder, Deploy Center.
+<code>deploys perf clean</code> shows which apps would be quit now (from <code>perf/quit-plan.json</code>, which the app writes).</p>
+<h3 id="lower-priority-for-heavy-checks">Lower priority for heavy checks<a class="anchor" href="#lower-priority-for-heavy-checks" aria-label="Link to section: Lower priority for heavy checks">#</a></h3>
+<p><code>deploys perf gate</code> starts the command through <code>taskpolicy -b</code> (background QoS: efficiency cores, low disk priority,
+no admin needed) while the Mac is yellow or red. <code>&quot;lowPriority&quot;: &quot;always&quot;</code> does it always, <code>false</code> never.</p>
+<p>The agent (<code>deploys perf install</code>) does the same for check runs that are already running, also those started without
+the gate: every minute while the Mac is yellow or red, each process of a check run of your user (the runner and its
+workers) gets <code>taskpolicy -b -p &lt;pid&gt;</code>. Children started later inherit it. When the Mac is green again, it gets
+<code>taskpolicy -B -p &lt;pid&gt;</code>, so a check runs at full speed on an idle Mac. Where <code>taskpolicy</code> cannot change a running
+process, <code>renice -n 10</code> is used instead (only lowered, never raised again). <code>perf/lowered.tsv</code> remembers what was
+lowered, checked by start time so a reused pid is never touched; <code>clean.log</code> notes each round. Protected processes
+(Claude, Xcode, databases, deploys itself) are never changed.</p>
+<h3 id="check-runs-are-no-longer-paused">Check runs are no longer paused<a class="anchor" href="#check-runs-are-no-longer-paused" aria-label="Link to section: Check runs are no longer paused">#</a></h3>
+<p>The agent used to pause check runs while the load was high. macOS counts its own throttled background threads in that
+figure, so it paused work on a Mac that had free cores. It pauses nothing now; <code>--pause-checks</code> and <code>pauseChecks</code> in
+<code>perf.json</code> are still accepted and change nothing. Runs an earlier version left paused are continued at the next look, or
+at once with <code>deploys perf resume --yes</code>. The Claude Code hook only waits: changing the command it runs would need
+<code>updatedInput</code> with <code>permissionDecision: &quot;allow&quot;</code>, which skips your permission rules.</p>
+<p>Shedding helps a Mac over a peak. It is no answer to a Mac that is full all day: then fewer local sessions, and more
+work in cloud sessions, are.</p>
+<h2 id="shared-build-cache-turborepo-remote-cache">Shared build cache (Turborepo remote cache)<a class="anchor" href="#shared-build-cache-turborepo-remote-cache" aria-label="Link to section: Shared build cache (Turborepo remote cache)">#</a></h2>
+<p><code>deploys build-cache</code> sets up one remote cache that this Mac, the Claude Code cloud sessions and the night runs share: a build or test that ran once anywhere is a cache hit everywhere else. There are two options that cost nothing:</p>
+<ul><li><strong>Vercel Remote Cache</strong>: free on every Vercel plan, fair use (on Hobby about 100 GB of uploads a month), also for repos not hosted on Vercel. <code>deploys build-cache setup vercel --team &lt;slug&gt;</code> (on Hobby the slug of your own account), then a Vercel access token: <code>pbpaste | deploys build-cache set-token</code>.</li><li><strong>A server of your own</strong>, e.g. the open-source <code>ducktors/turborepo-remote-cache</code> (Docker, local disk or S3), on a machine you have anyway: <code>deploys build-cache setup self --url https://cache.example.com [--team &lt;name&gt;]</code>, then its token the same way.</li></ul>
+<p>Per repo: <code>deploys build-cache on &lt;owner/repo&gt;</code> (or <code>--all</code> for the repos of the nightly check), <code>off</code> the same way. <code>deploys build-cache check [&lt;dir&gt;]</code> says whether a repo can use it: Turborepo with a <code>turbo.json</code> whose tasks name their <code>outputs</code>; a plain Next.js app gets a <code>turbo.json</code> to add (<code>next build</code> has no remote cache of its own; Turborepo caches <code>.next/**</code> without <code>.next/cache/**</code>).</p>
+<ul><li><strong>On this Mac</strong>: <code>deploys build-cache exec -- npx turbo run build</code> (the repo from the folder's <code>origin</code>, or <code>--repo</code>). The token goes from the keychain into that one command's environment only.</li><li><strong>In cloud sessions</strong>: <code>deploys build-cache cloud</code> lists what to set in the environment: <code>TURBO_TEAM</code> (and <code>TURBO_API</code>) as variables, <code>TURBO_TOKEN</code> only as a stand-in, and the real token as a network secret for the cache's host (<code>api.vercel.com</code>), which the proxy puts into the requests. The nightly full tests (<code>deploys nightly-tests</code>) use it when these are set.</li><li><strong>The token</strong> is in the keychain (service <code>deploy-center-build-cache</code>) or in <code>DEPLOYS_BUILD_CACHE_TOKEN</code>; it is never printed, never in the repo, never in the journal. <code>deploys build-cache env &lt;owner/repo&gt;</code> prints the variables without it.</li></ul>
+<h2 id="warnings-before-it-gets-tight">Warnings before it gets tight<a class="anchor" href="#warnings-before-it-gets-tight" aria-label="Link to section: Warnings before it gets tight">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Warnings before it gets tight"><code class="language-bash">deploys perf warn                     # what holds now; an estimate says so
+deploys perf warn quiet 22-7          # no notice from 22:00 to 6:59 (off: always)
+deploys perf warn off                 # no notices (on is the default)
+deploys perf warn red-message on      # after 15 minutes red a message through `deploys notify` (off by default)</code></pre></div>
+<p>The perf agent looks at its own minute lines and tells, with the cause:</p>
+<div class="tablewrap" role="region" aria-label="Table: Warnings before it gets tight" tabindex="0"><table><thead><tr><th scope="col">Key</th><th scope="col">When</th></tr></thead><tbody><tr><td><code>red-soon</code></td><td>estimate: a straight line through the last 10 minutes of load or free memory reaches the red limit within 15 minutes</td></tr><tr><td><code>throttle-soon</code></td><td>estimate: the CPU gets warmer by over 2 °C a minute and has 65 °C or more (needs the app's temperature)</td></tr><tr><td><code>throttled</code></td><td>macOS holds the CPU back, or its thermal state is serious</td></tr><tr><td><code>disk-full</code></td><td>estimate of <code>deploys disk history</code>, 14 days or less; the notice itself is the one of <code>deploys disk</code> (under 7 days)</td></tr><tr><td><code>unusual</code></td><td>load or swap is over twice what this Mac has at this weekday and hour (the median of at least 3 weeks in <code>hourly.jsonl</code>)</td></tr><tr><td><code>leak</code></td><td>a process that only grew for 60 minutes, by 300 MB and a fifth: name, age, MB per hour</td></tr><tr><td><code>restart</code></td><td>swap over <code>maxSwapUsedMB</code> for 4 hours: a restart empties it</td></tr><tr><td><code>free</code></td><td>green for 10 minutes after an hour that was mostly busy: a good time for the full tests</td></tr><tr><td><code>battery</code></td><td>the battery drains for 10 minutes although the Mac is on mains: the charger gives too little</td></tr><tr><td><code>agent-gap</code></td><td>the agent did not run for 15 minutes or more although the Mac was awake</td></tr></tbody></table></div>
+<p>A notice comes when a warning starts, not while it lasts. What starts in the same minute is one notice, and the same cause is told
+at most every 30 minutes. In quiet hours (<code>DEPLOYS_CONTROL_QUIET</code> when nothing is set) nothing is told; what still holds is told
+afterwards. When the agent itself stands still, <code>deploys perf status</code> and <code>deploys perf warn</code> say so with the command that starts
+it. Warnings are advice: nothing is stopped, paused or moved, and no limit is changed.</p>
+<p><code>&quot;warn&quot;</code> in perf.json: <code>enabled</code>, <code>quiet</code>, <code>everyMin</code> (30), <code>redMessage</code>, <code>redAfterMin</code> (15) and <code>off</code>, a list of keys you do not want
+(<code>[&quot;free&quot;, &quot;unusual&quot;]</code>).</p>
+<h2 id="is-the-mac-still-as-fast">Is the Mac still as fast?<a class="anchor" href="#is-the-mac-still-as-fast" aria-label="Link to section: Is the Mac still as fast?">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Is the Mac still as fast?"><code class="language-bash">deploys perf bench                    # 50 seconds of full load and a score; only while the Mac is green
+deploys perf bench --pad on           # the same with the cooling pad on (the switch in the app counts too)
+deploys perf bench history            # the runs, the best of 90 days, with and without pad
+deploys perf bench monthly on         # once a month by itself, on mains and while little else runs (off by default)
+deploys perf battery                  # charge cycles and capacity by week, and whether it drains on mains</code></pre></div>
+<p>The load is the same arithmetic every time: 5 seconds on one core, then 45 on all. The score counts what all cores did per second;
+"left at the end" compares the last 10 seconds with the first 10, so it shows what heat takes away. A run also notes the macOS
+version, mains or battery, the temperature before it, the highest until three minutes after, and the seconds until 80 °C. The app
+logs the temperature once a minute, so that time is as coarse. Scores of two different Macs say little about each other.
+<code>perf/bench.jsonl</code> and <code>perf/battery.jsonl</code> keep the figures. The warning <code>battery</code> tells when the battery drains for ten minutes
+although the Mac is on mains.</p>
+<h2 id="docker-stacks-over-time">Docker stacks over time<a class="anchor" href="#docker-stacks-over-time" aria-label="Link to section: Docker stacks over time">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Docker stacks over time"><code class="language-bash">deploys perf stacks                   # each stack: now, mean, most, hours, growing or not (--days 1 to 14)</code></pre></div>
+<p>While Docker runs, the perf agent notes every 10 minutes how much memory each stack holds (<code>perf/stacks.jsonl</code>, 14 days). Next to it stands
+what Docker and its virtual machine take of the Mac; that stays high after a stack has stopped. Below: open simulators and test
+browsers with memory and age, and the hit rate of the shared build cache. For that, <code>deploys build-cache exec</code> asks Turborepo for its run
+summary (<code>TURBO_RUN_SUMMARY</code>, files under <code>.turbo/runs</code> in the repo); only counts and the folder's name are kept.</p>
+<h2 id="what-could-run-elsewhere">What could run elsewhere<a class="anchor" href="#what-could-run-elsewhere" aria-label="Link to section: What could run elsewhere">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: What could run elsewhere"><code class="language-bash">deploys perf cloud                    # sessions moved to the cloud, build times, power, a suggestion (--days 30)
+deploys perf cloud price 0.30         # the price of one kWh, for the cost of the power (off: none)</code></pre></div>
+<ul><li><strong>Moved sessions</strong>: those <code>deploys cloud-move</code> asked and that used no CPU here on a later day. What that saved cannot be measured on this Mac;
+the estimate is one more day like their last one here, in CPU minutes and GB hours of memory.</li><li><strong>Build time</strong>: the median of local builds against the host's, for projects whose name is the folder's name.</li><li><strong>Power</strong>: kWh from the watts the Mac reports, for the hours in which it did.</li><li><strong>Suggestion</strong>: when up to three open sessions that need nothing of this Mac used 40 % or more of today's CPU time, it says so and names
+<code>deploys cloud-move</code>. Nothing is moved by it.</li></ul>
+<h2 id="settings">Settings<a class="anchor" href="#settings" aria-label="Link to section: Settings">#</a></h2>
+<p><code>~/.config/deploys/perf.json</code>, every key optional:</p>
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Code example: Settings"><code class="language-json">{
+  "maxLoadPerCore": 1.0, "redLoadPerCore": 4, "maxSwapUsedMB": 3072,
+  "maxSwapoutMBPerMin": 20, "redSwapoutMBPerMin": 50,
+  "minSwapFreeMB": 2048, "redSwapFreeMB": 1536,
+  "maxChecks": 0, "maxWait": "2m", "stagger": 20, "pollEvery": 10, "settle": 2,
+  "clean": false, "lowPriority": "busy", "notifyAfterMin": 5, "notifyEveryMin": 30, "worktreeDeps": true,
+  "reap": { "enabled": false, "limitMin": 45, "hardLimitMin": 90, "stallMin": 15, "stallMB": 500,
+            "devserverIdleMin": 120, "perCommand": { "playwright": 120 } },
+  "shed": { "enabled": false, "idleMin": 30, "maxPerRun": 3 },
+  "stopFinished": { "enabled": false, "graceMin": 10 },
+  "pauseChecks": { "enabled": false, "maxMin": 10 },
+  "quitApps": { "enabled": false, "apps": [], "idleMin": 30, "helpers": false },
+  "docker": { "autoStop": false, "always": [], "idleMin": 120, "idleMinYellow": 60, "idleMinRed": 30 },
+  "maintenance": { "enabled": true, "everyDays": 7, "dockerImageDays": 30, "claudeDays": 30 },
+  "warn": { "enabled": true, "everyMin": 30, "redMessage": false, "redAfterMin": 15, "off": [] },
+  "bench": { "monthly": false }, "energy": { "pricePerKWh": 0.30 }
+}</code></pre></div>
+<p><code>maxChecks: 0</code> means <code>max(2, cores / 4)</code>; it is a weight, not a number of processes (see the gate above). <code>maxSwapUsedMB</code>: swap in use at or over it makes the level yellow, but does
+not hold heavy commands (macOS keeps swap in use for hours after the pressure is gone; the swap rate and free swap
+hold them).</p>
+<p><code>worktreeDeps</code> (on unless <code>false</code>): when a session file changed (a session started or moved to another folder), and
+every 30 minutes anyway, the perf agent looks at the git worktrees of the repos the running Claude Code sessions work
+in (their folder in <code>~/.claude/sessions/*.json</code>, then <code>git worktree list</code>). A worktree made
+in the last day without <code>node_modules</code> gets the main checkout's as an APFS clone (<code>deploys worktree-deps</code>), so the
+session's <code>npm install</code> finds everything there and the worktree takes no extra space. Only when the lockfiles are
+byte for byte the main checkout's, macOS only, not while the Mac is red, at most 5 a minute, each worktree once
+(<code>perf/wtdeps-seen</code>); what it cloned goes to <code>perf/clean.log</code>.</p>
+<h2 id="night-window-for-heavy-local-runs">Night window for heavy local runs<a class="anchor" href="#night-window-for-heavy-local-runs" aria-label="Link to section: Night window for heavy local runs">#</a></h2>
+<p>What the gate holds back by day and only this Mac can run (Xcode builds, the full tests of the Mac apps) can wait for the night: <code>deploys night-queue add -- xcodebuild -scheme MyApp test</code> in the project's folder (or <code>--dir</code>, <code>--name</code>, <code>--timeout &lt;minutes&gt;</code>, 180 by default) puts it in a queue. <code>deploys night-queue schedule on</code> starts the queue every night when the window opens (01:00-06:00, <code>window</code> changes it); <code>deploys night-queue run --yes</code> runs it by hand (<code>--now</code> also outside the window).</p>
+<ul><li><strong>One after the other, with the whole Mac</strong>: the gate is off for these runs (<code>DEPLOYS_PERF_GATE=0</code>), the Mac stays awake (<code>caffeinate</code>), and a run that is on for the build cache (<code>deploys build-cache</code>) uses it. A new run starts only while the window is open; the rest waits for the next night. A run added inside the window starts the same night (with the schedule on). A run is ended after its time limit.</li><li><strong>Results in the journal</strong>: one line per run (platform <code>local</code>, the run's name, <code>ok</code> or <code>failed</code>); its output is a log under <code>night-queue/logs/</code> in the config folder. <code>deploys night-queue</code> lists the queue and the last results. A notification only when a run failed.</li><li><strong>A command is given word by word</strong> (a shell line as <code>-- bash -c &#x27;…&#x27;</code>): one quoted <code>&quot;bash /path/script.sh&quot;</code> is refused.</li><li><strong>A failure becomes a fix order</strong> (not when the command or folder was not found, exit 127, or the run was stopped from outside): a prompt with the command and the end of its log (secrets masked) under <code>night-queue/fixes/</code>, and, for a folder on GitHub, a one-time task of <code>deploys tasks</code> that the tasks job sends to Claude with the account in use. <code>deploys night-queue autofix off</code> keeps only the file.</li><li>The same command in the same folder is queued once. Nothing is deployed, merged or pushed by the queue.</li></ul>
+<h2 id="the-app">The app<a class="anchor" href="#the-app" aria-label="Link to section: The app">#</a></h2>
+<p>The menu bar icon gets a green dot, a yellow triangle or a red square, so the level can be read without its colour; a
+grey ring means there is no level now, and the menu says why (nothing measured yet, the last reading is over 3 minutes
+old, or it names no level). Settings → Startup &amp; Menu Bar can show the load per core as a number instead. The menu shows the reason, the three biggest groups, the
+number of Claude Code sessions and heavy checks, and whether a heavy check may start now. Settings → Startup &amp; Menu Bar →
+"Show how full the Mac is" turns it off. Under "Docker" each running stack has a Stop item and each stack the guard
+stopped has a Wake item; under "Processes" the hung, orphaned and unused trees come first, then the biggest others, each
+with class, run time, memory and a Stop item. Nothing happens without that click.</p>
+<p>The pill "Mac: …" in the main window names the level and, while the Mac is busy, what weighs most (the heaviest check, or
+the biggest process under memory pressure), with the peak load of the last 30 minutes as a small line, the load, the
+memory pressure as macOS judges it, and the age of the reading. The arrows compare the last 5 minutes with the 20 before:
+load counts from 0.15 per core, swap from 0.25 GB, both from a fifth. In demo mode only the names of common tools are
+shown as they are.</p>
+<p>The panel behind it keeps the level and the reason at the top and shows four gauges (memory in use, load per core, swap, free disk),
+coloured by the guard's own limits (<code>maxLoadPerCore</code>, <code>redLoadPerCore</code>, <code>maxSwapUsedMB</code> in perf.json, <code>minFreeGB</code> in
+disk.json), the last 60 minutes as small charts with the limits as dashed lines, and the biggest consumers as bars.
+The history comes from the agent: one line a minute in <code>perf/history.jsonl</code> in the config folder, the last 24 hours
+kept (<code>DEPLOYS_PERF_HISTORY_SEC</code> sets another window, for tests). A switch over the charts picks 1 hour, 6 hours or
+24 hours; a coloured strip shows the level of every minute, and moving over a chart names what filled the Mac in that
+minute. Each line also carries the kernel pressure, the swap-out rate, the check weight, whether a heavy command could
+start, the number of Claude Code sessions, the peak load and swap since the last line (<code>pk</code>; every status reading
+notes its figures in <code>perf/peak.tsv</code>), the biggest groups (<code>g</code>) and the biggest processes (<code>top</code>). Lines from before
+that have only the first seven keys; the charts handle both.</p>
+<p>A line's <code>t</code> is UTC, <code>tz</code> the minutes this Mac was ahead of it. After a time without a line, the next one says how long (<code>gap</code>,
+seconds) and why (<code>gw</code>): <code>sleep</code>, <code>restart</code>, or <code>agent</code> when the Mac was awake and the agent did not run. <code>clk</code> says by how many
+seconds the clock was moved; when it was wrong by an hour or more for a while, the history from before comes back once it is
+right again. <code>tc</code>, <code>fan</code> and <code>th</code> are the temperature (°C), the fan (RPM) and macOS's thermal state from the app's
+<code>perf/thermal.jsonl</code>; <code>null</code> where there was no reading in the last 150 seconds.</p>
+<p>Since the sensors were added, each line also has these keys; <code>null</code> always means "no value", never 0. All are read without <code>sudo</code>:</p>
+<div class="tablewrap" role="region" aria-label="Table: The app" tabindex="0"><table><thead><tr><th scope="col">Keys</th><th scope="col">What</th><th scope="col">From</th></tr></thead><tbody><tr><td><code>cu</code> <code>cs</code> <code>ci</code></td><td>CPU for programs, for the system, idle, in % over one second</td><td><code>iostat</code></td></tr><tr><td><code>gpu</code></td><td>busiest graphics unit, %</td><td><code>ioreg</code></td></tr><tr><td><code>cmp</code>, <code>pi</code> <code>po</code></td><td>MB the memory compressor holds; MB per minute paged in and out</td><td><code>vm_stat</code></td></tr><tr><td><code>dr</code> <code>dw</code>, <code>ni</code> <code>no</code></td><td>MB per second read and written; in and out over Wi-Fi and cable (not the VPN a second time)</td><td><code>ioreg</code>, <code>netstat</code></td></tr><tr><td><code>np</code> <code>nt</code>, <code>up</code></td><td>processes, threads (every 5 minutes), seconds since the start</td><td><code>ps</code>, <code>top</code>, <code>sysctl</code></td></tr><tr><td><code>bat</code> <code>ac</code> <code>bw</code> <code>sw</code></td><td>battery %, 1 on mains, watts into (+) or out of (-) the battery, watts of the whole Mac</td><td><code>ioreg</code></td></tr><tr><td><code>lim</code></td><td>CPU speed limit in %; 100 is no limit, <code>null</code> where macOS does not say (often on Apple silicon)</td><td><code>pmset -g therm</code></td></tr><tr><td><code>spot</code> <code>tm</code> <code>xp</code></td><td>CPU of Spotlight, Time Machine and XProtect, % of one core</td><td><code>ps</code></td></tr><tr><td><code>sim</code> <code>tb</code></td><td>open simulators and test browsers (every 5 minutes; age and MB of each in <code>perf/open.json</code>)</td><td><code>ps</code></td></tr><tr><td><code>own</code></td><td>CPU milliseconds the agent's run before this one used, with everything it started</td><td><code>times</code></td></tr></tbody></table></div>
+<p>Rates are the mean since the line before, <code>null</code> after a gap over 5 minutes or a restart. Once a day the agent adds a line to
+<code>perf/sizes.jsonl</code> (two years): MB written to the disks on the day before (<code>ssdMB</code>), TB written over the life of the SSD
+(<code>ssdTotalTB</code>, only with <code>smartctl</code> installed), the size of all Docker images and of Docker's build cache (only while Docker runs)
+and the build caches from <code>perf/caches.json</code>.</p>
+<p>While the Mac is yellow or red, the agent looks at load and swap every 5 seconds instead of once a minute (a few milliseconds a
+look); the line of the minute keeps the peaks (<code>pk</code>). <code>schema</code> in <code>perf/status.json</code> is the version of these files (2).</p>
+<p>The agent writes <code>perf/hourly.jsonl</code> (a line per finished hour, 90 days) and <code>perf/daily.jsonl</code> (a line per day of this Mac's
+calendar, <code>d</code>, two years). Besides the keys below, each has <code>miss</code> (minutes without a line) with the reasons in <code>why</code>, and <code>st</code>: least,
+mean, most and P95 of load, swap, free memory, checks, swap-out rate, temperature, fan, <code>ci</code>, <code>gpu</code>, <code>dr</code>, <code>dw</code>, <code>sw</code>, <code>bat</code> and <code>lim</code>. A day that is put together from its
+hours, because its minutes are gone, has no P95 (<code>null</code>). <code>deploys perf uninstall</code> first copies what was measured to
+<code>perf/archive/&lt;date&gt;/</code>; the five newest copies stay, and the files themselves are not deleted.</p>
+<p>7 and 30 days appear as soon as <code>perf/hourly.jsonl</code> holds an hour the app can read. Of each line it reads <code>t</code> (start of
+the hour), <code>n</code> (minutes measured), <code>y</code> and <code>r</code> (minutes yellow and red), all four needed, and <code>lpc</code> (mean load per
+core), <code>pk</code> (<code>l</code>, <code>s</code>: peak load per core and swap MB), <code>swap</code>, <code>free</code> (lowest), <code>checks</code> and <code>g</code> (mean MB per group).</p>
+<p>Where nothing was measured the charts, the strip and the sums have a hole, and a sensor that gave nothing is left out,
+never drawn as 0.</p>
+<p>Lines over the charts mark deploys, speed rounds and started sessions, when the gate was closed for 3 minutes or more
+(not over days), what the guard ended, what was paused or quit, stopped Docker stacks (from <code>perf/clean.log</code> and
+<code>perf/relief-history.json</code>) and the last restart of the Mac; the legend counts them. The time the load brake was paused
+by hand is hatched (the last pause; older ones leave no trace). A click on a spike shows what ran then: the level, load,
+swap, pressure, checks, gate, sessions, the biggest processes and groups, and what happened within 5 minutes of it. The
+click takes the highest value close by; another click closes it.</p>
+<p>VoiceOver reads each chart's highest value, the limit and the gaps, and plays it as an audio graph.</p>
+<p>While heavy commands wait at the gate, the panel and the window list them: the place in the line, how long they have
+waited, why the gate is closed, and about how long it still takes, judged by how long it was closed in the last 24 hours.
+The command is shown up to its first option, path or assignment; a wait started by the Claude Code hook does not know it.
+When the agent is older than the app (its lines have no <code>adm</code>), the panel says so and how to update it.</p>
+<h3 id="the-performance-window">The performance window<a class="anchor" href="#the-performance-window" aria-label="Link to section: The performance window">#</a></h3>
+<p>⌥⌘P (or the window button in the panel) opens the same charts in large, with: tiles for today (minutes yellow and red,
+peak load and swap, the longest time the gate was closed, how often you relieved the Mac), today as one line (level,
+deploys, session starts, a restart), the memory of the groups as a stacked area, the week as a heat map (weekday by hour,
+mean minutes yellow and red), and a table of every line with a filter. "Compare with" draws yesterday or the same
+weekday of last week as a pale line; it needs <code>perf/hourly.jsonl</code>. Export writes every line of the chosen range as CSV
+or JSON; a missing sensor is an empty field or a missing key.</p>
+<p>"Replay a file …" in the window shows a <code>history.jsonl</code>, also one from another Mac, as if its time were now: in the pill,
+the menu, the panel and the window, with a slider and a play button (a minute of the file every half second). Process
+names that are not common tools are always replaced by demo mode's stand-ins. Only what is shown changes: whatever acts
+on its own keeps reading the real figures, and the buttons that stop something are hidden until "End replay". The file
+holds no reasons, deploys or sessions, so those stay empty; the limits are this Mac's.</p>
+<h3 id="relieve-the-mac">Relieve the Mac<a class="anchor" href="#relieve-the-mac" aria-label="Link to section: Relieve the Mac">#</a></h3>
+<p>While the Mac is overloaded (load per core over <code>maxLoadPerCore</code>, memory pressure or swapping, or macOS's thermal
+state "serious" or worse), the panel shows "Relieve the Mac": a short list, ranked by what helps against the cause
+(memory freed under memory pressure, CPU freed when the CPU is busy or hot), each line with what it frees and one
+button. Nothing happens without a click; "Relieve now" runs the ticked lines after one confirmation that lists them.</p>
+<div class="tablewrap" role="region" aria-label="Table: Relieve the Mac" tabindex="0"><table><thead><tr><th scope="col">Suggestion</th><th scope="col">Button</th></tr></thead><tbody><tr><td>An app not in front for 15 minutes with 300 MB or 10 % CPU</td><td>Quit, like ⌘Q (the same quit as "Quitting apps" above: unsaved documents ask first)</td></tr><tr><td>A dev server or test browser without a terminal; a check or <code>npm exec</code> helper without a Claude Code session above it</td><td>Pause (SIGSTOP for the tree), or Quit (<code>deploys perf reap --pid</code>); one that listens on a port (most dev servers): Quit only</td></tr><tr><td>An MCP server, anything with a terminal, a check under a live session</td><td>Quit only: a pause would hang the session or the terminal</td></tr><tr><td>An idle Docker stack</td><td>Stop (the same as under "Docker")</td></tr><tr><td>The busiest idle Claude Code session</td><td>Pause when it has no terminal (the Claude app's sessions), else "End …" with the usual question</td></tr><tr><td>Spotlight, Time Machine, photo analysis, downloads, iCloud Drive using CPU</td><td>A hint what you can do; no button, nothing needs admin rights</td></tr></tbody></table></div>
+<p>Never suggested: the app in front, Claude, terminals, Xcode, the Simulator, Finder, the Dock, apps inside macOS,
+Deploy Center, and the apps under "Never suggest …" (<code>&quot;quitApps&quot;: {&quot;neverSuggest&quot;: [bundle ids]}</code> in <code>perf.json</code>).
+A pause frees CPU, not memory: macOS can compress or swap the paused memory out. Paused processes are listed with
+Resume (and Quit) and resume on their own: one a minute once the Mac has been calm for 10 minutes, each after 30
+minutes at the latest, and all when Deploy Center quits or starts again after a crash. The agent resumes them after the
+30 minutes too, when the app is not running (<code>perf/relief-paused.json</code>, only the same process by its start time); the
+cleanup passes leave paused processes alone. <code>deploys perf resume</code> lists them, <code>--yes</code> resumes them now. A small
+history (<code>perf/relief-history.json</code>, the last 50, on this Mac only) shows what was paused or quit, when, and the load
+and free memory 3 minutes later from <code>perf/history.jsonl</code>. The card itself measures again 30 seconds after a click and
+shows load and free memory before and after. The "Never suggest" list shows since when an app is on it, takes a reason,
+and asks after 30 days whether it is still needed (<code>perf/relief-never.json</code>); an app never leaves the list on its own.</p>
+<h3 id="cooling-pad">Cooling pad<a class="anchor" href="#cooling-pad" aria-label="Link to section: Cooling pad">#</a></h3>
+<p>The cooling card compares the Mac with and without a cooling pad. Once a minute the app writes the CPU temperature, fan
+speed, thermal state and load to <code>perf/thermal.jsonl</code> (about a week, on this Mac only). Set "Cooling pad on" whenever
+you put the Mac on or off the pad.</p>
+<ul><li><strong>Comparison:</strong> per load band the medians, the minutes behind each side and the range of the middle half. With too few
+minutes on a side the row says so. The first minutes after switching the pad or changing the place are left out.</li><li><strong>Marks by hand:</strong> where the Mac stands (desk, stand, lid closed, external display) and the room temperature. The room
+counts for 12 hours; with enough such minutes the card also shows the degrees above the room. The comparison can be
+limited to minutes with the same place.</li><li><strong>Forgotten switch:</strong> when the last 15 minutes are 8 °C or 500 RPM away from the hour before, at a similar load and
+the same place, the card asks whether the switch is still right. It never flips the switch on its own.</li><li><strong>Charts:</strong> temperature over time, temperature against fan speed, and for the last seven days the minutes macOS
+reported "serious" or "critical", with their share of the measured time. A missing sensor, a sleeping Mac or a day
+without readings is a gap, never 0.</li><li><strong>Export:</strong> the CSV has a column for the room and one for the place; what was not measured is empty.</li></ul>
+<h2 id="reports-from-the-history">Reports from the history<a class="anchor" href="#reports-from-the-history" aria-label="Link to section: Reports from the history">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Reports from the history"><code class="language-bash">deploys perf history --since 6h              # minutes green, yellow and red, the peaks, what filled the Mac
+deploys perf history --since 1d --csv        # one row a minute, for a spreadsheet
+deploys perf history --summary               # one line
+deploys perf export --day 2027-01-15         # that day as mac-load-2027-01-15.html</code></pre></div>
+<p><code>perf history</code> reads <code>perf/history.jsonl</code> (one line a minute, the last 24 hours) and, for a longer <code>--since</code>, the hours of
+<code>perf/hourly.jsonl</code> that have no minute line, when that file is there (<code>--csv</code> has the minutes only). Minutes without a line are named with the
+reason (asleep, restart, the agent did not run) and count as neither green nor red. Lines of an older version have
+only seven keys: what they lack stays empty. <code>--json</code> gives the minutes, the shares, the peaks with their time, the
+causes by group and the course in blocks of 10 minutes.</p>
+<p><code>perf export</code> writes one static page (no server, no request to anywhere) with the load, the level of every minute and
+a table per hour. It holds no name of a project, program, folder or session, so it can be passed on. <code>--lang de</code> writes it in
+German, <code>--out -</code> prints it.</p>
+<h3 id="who-uses-the-mac-and-why-it-was-full">Who uses the Mac, and why it was full<a class="anchor" href="#who-uses-the-mac-and-why-it-was-full" aria-label="Link to section: Who uses the Mac, and why it was full">#</a></h3>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Who uses the Mac, and why it was full"><code class="language-bash">deploys perf usage                    # today: sessions by title, projects, the biggest other apps, the share that is not Claude
+deploys perf commands --days 7        # per kind of command: median, P95, CPU, peak RAM, gate weight
+deploys perf causes --since 24h       # what caused the red minutes and load spikes
+deploys perf why                      # one sentence: what slows the Mac right now
+deploys perf at 14:32                 # what ran then
+deploys perf builds                   # deploys with the load of the Mac at their start</code></pre></div>
+<p>The perf agent looks at all processes once a minute. The CPU time a process used since the last look goes to the Claude
+Code session above it, else to Deploy Center, the Claude app or the app it belongs to. <code>perf usage</code> adds that up per session
+and project (a worktree counts as its repo) with GB hours (memory held times time) and finished test runs; a running session
+that needs nothing of this Mac is marked <code>cloud-fit</code> (<code>deploys cloud-fit</code>). What processes used that started and ended between
+two looks is taken from their parent's figure for ended children (<code>proc_pid_rusage</code>), and what was counted of them while they
+still ran is taken off, so nothing counts twice. Where macOS does not say (another user's processes) <code>ps</code> alone is read and such
+short processes are missing. Such a run is still not listed as a run of its own. The CPU time of a Docker build is spent in
+Docker's VM and shows there.</p>
+<p><code>perf commands</code> compares the weight the gate gives a run with what it measured (four busy cores are 1; over 4 GB count at least
+2). From five runs on, a factor under 0.7 or over 1.3 is printed as a suggestion. The gate is never changed by it.</p>
+<p>A minute that is red, or whose peak load is over <code>redLoadPerCore</code>, gets a cause: with busy cores the check runs of one kind in
+one folder ("3x vitest in shop"), the session or the app with the most CPU time in that minute, else the group with the most
+memory. Each goes to <code>perf/causes.jsonl</code> (14 days). The journal gets a line too, but one cause at most every
+<code>causeEveryMin</code> minutes (<code>perf.json</code>, 30; 0 writes none).</p>
+<p><code>perf at</code> puts together the history line, the check runs, causes, the agent's log and the journal around a time, and names the
+five programs that used the most CPU in that minute (<code>perf/top.jsonl</code>, 7 days). <code>perf builds</code>
+keeps the load at the start of every deploy, from the app and the terminal alike, in <code>perf/journal-load.jsonl</code> (90 days); the
+journal itself is hash-chained and stays as it is.</p>
+<p>All of it stays on this Mac, readable by your user only: <code>perf/usage/&lt;day&gt;.json</code> and <code>perf/runs.jsonl</code> (35 days). They hold
+session titles, app names and the last part of folders, no path, no command line.</p>
+<h3 id="what-the-load-brake-and-the-protection-brought">What the load brake and the protection brought<a class="anchor" href="#what-the-load-brake-and-the-protection-brought" aria-label="Link to section: What the load brake and the protection brought">#</a></h3>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: What the load brake and the protection brought"><code class="language-bash">deploys perf gate-stats               # the load brake: how many commands waited, how long, time lost today
+deploys perf balance --days 7         # what was stopped, paused and quit, and what it brought
+deploys perf calibrate                # were check runs really slower on a yellow or red Mac?</code></pre></div>
+<p>Every heavy command that reaches <code>perf wait</code>, <code>perf gate</code> or the Claude Code hook leaves one line in <code>perf/gate.jsonl</code> (35 days):
+when it came, how long it waited, light, normal or pool, the level then and at the end, how many were in line and how it ended
+(started, <code>--fail-open</code> on a red Mac, exit 75, brake paused). No command and no folder. One that is killed while it waits leaves
+none. The log changes nothing: the brake answers as before, also when the log cannot be written.</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: What the load brake and the protection brought (2)"><code class="language-bash">deploys perf focus on                 # concentrate: heavy commands start on a green Mac only, no notices from the agent
+deploys perf limits --load 1.2        # the limits, and how many minutes of the last 24 h would have been over
+deploys perf limits set redGoalMin 20 # the daily goal for red minutes, shown with its row in `deploys evening`
+deploys perf why --yesterday          # the worst hour of yesterday: causes and who used the CPU</code></pre></div>
+<p><code>perf brake pause</code> also releases the commands that wait already.</p>
+<p><code>perf gate-stats</code> also adds up what the load cost today: the waits, plus the minutes the Mac was slowed by heat. <code>perf stacks</code>
+says how long no Docker stack has run (the virtual machine stays) and when a simulator has been open for hours. The agent
+also notes the number of open files.</p>
+<p><code>perf gate-stats</code> suggests one more or one less for <code>maxChecks</code> when the last 24 hours have 20 minutes at the cap: one less when
+the Mac was overloaded in a third of them, one more when it had room and commands waited all the same. <code>perf gate-stats --set-cap &lt;n&gt;</code> sets it (the app has an Apply button for the suggestion).</p>
+<p><code>perf balance</code> counts what is in the agent's log (hung runs, orphans, dev servers, paused runs, busy cores), MCP servers that run
+but were not called, the share of the night window (<code>deploys night-queue</code>), and what the relief window of the app did. Ten
+minutes after a pause or quit there, the agent notes the load three to five minutes later and whether a quit app was opened again
+(<code>perf/relief-effects.jsonl</code>, 90 days). That is what happened afterwards, not proof of the cause.</p>
+<p><code>perf calibrate</code> compares each check run with the usual time (median) of the same command in the same folder on a green Mac; more
+than 1.5 times that is slow. It names the lowest load at which half of the runs were slow (<code>maxLoadPerCore</code>) or took three times
+as long (<code>redLoadPerCore</code>). All three only suggest; <code>perf.json</code> is yours to change.</p>
+<h3 id="the-load-elsewhere-prometheus-claude-code-status-line-reports">The load elsewhere: Prometheus, Claude Code, status line, reports<a class="anchor" href="#the-load-elsewhere-prometheus-claude-code-status-line-reports" aria-label="Link to section: The load elsewhere: Prometheus, Claude Code, status line, reports">#</a></h3>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: The load elsewhere: Prometheus, Claude Code, status line, reports"><code class="language-bash">deploys perf metrics                  # Prometheus' text format
+deploys perf advice                   # a full test run now or later, and why
+deploys perf selftest                 # our figures next to what top says</code></pre></div>
+<p><code>perf metrics</code> prints what the perf agent wrote last: level, load per core, memory, swap, disk, sessions, checks, the minutes per
+level and the load brake over 24 hours, and today's CPU time for Claude, Deploy Center and the rest. The names all start with
+<code>deploycenter_mac_</code>; no session, project, app or folder is in it. For node_exporter's textfile collector, every minute from cron:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: The load elsewhere: Prometheus, Claude Code, status line, reports (2)"><code class="language-bash">deploys perf metrics &gt; "$DIR/deploycenter.prom.new" &amp;&amp; mv "$DIR/deploycenter.prom.new" "$DIR/deploycenter.prom"</code></pre></div>
+<p><code>perf advice</code> measures now and answers as <code>perf wait --pool</code> would: later while the Mac is overloaded or when a full run does not
+fit next to the checks that run, with the usual time of a test run and of a wait. Sessions ask it through the MCP tool
+<code>deploys_perf</code> (<code>view: &quot;advice&quot;</code>, also <code>history</code> and <code>causes</code>).</p>
+<p><code>perf selftest</code> reads our figures and <code>top -l 2</code> at the same moment and puts them side by side: load, CPU, memory, compressor,
+pages swapped out, processes. It ends with 1 when one differs more than allowed; a figure without a value is not counted. The last
+line says when the perf agent ran and how much CPU its run used.</p>
+<p><code>deploys-prompt.sh --mac</code> puts "Mac yellow, load 2.1" into a prompt or the status line of Claude Code
+(<a href="/docs/integrations/prompt/#the-load-of-the-mac">how</a>). <code>deploys evening</code> has three lines about the day (level and main
+cause, load brake, the session with the most Mac time), <code>deploys report</code> the last 7 days against the 7 before, as figures only.
+Both leave it out when the agent has no figures.</p>
+<h2 id="reading-once-for-several-commands">Reading once for several commands<a class="anchor" href="#reading-once-for-several-commands" aria-label="Link to section: Reading once for several commands">#</a></h2>
+<p><code>DEPLOYS_SNAPSHOT_TTL=30</code> (off unless set) keeps the list of all projects for that many seconds, so a script that runs one read-only command after another (<code>changed</code>, <code>status</code>, <code>plan</code> …) asks the platforms once. Commands that can start, change or roll back something always read fresh.</p>
+</div>
+</main>
+</div>
+<footer><div class="bar">
+  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/privacy.html">Privacy</a> </span>
+  <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
+</div></footer>
+<script src="/docs/assets/docs.js?v=0c0f115a09" defer></script>
+</body>
+</html>

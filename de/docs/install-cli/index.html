@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YJrc1vPmfvT9VNg2a2pwLmfM4jtl/dF7Vg+tgK970bs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>deploys: die CLI von Deploy Center</title>
+<meta name="description" content="Die CLI deploys allein installieren, auf macOS, Linux, WSL oder in CI: Skript, Homebrew, Docker und die Variablen für CI.">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/de/docs/install-cli/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/docs/install-cli/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/docs/install-cli/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/docs/install-cli/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:title" content="deploys: die CLI von Deploy Center">
+<meta property="og:description" content="Die CLI deploys allein installieren, auf macOS, Linux, WSL oder in CI: Skript, Homebrew, Docker und die Variablen für CI.">
+<meta property="og:url" content="https://deploycenter.app/de/docs/install-cli/">
+<meta property="og:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<meta property="og:locale" content="de_DE">
+<meta property="article:published_time" content="2026-12-13">
+<meta property="article:modified_time" content="2026-12-29">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="deploys: die CLI von Deploy Center">
+<meta name="twitter:description" content="Die CLI deploys allein installieren, auf macOS, Linux, WSL oder in CI: Skript, Homebrew, Docker und die Variablen für CI.">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta name="twitter:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.de.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.de.xml">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "deploys: die CLI von Deploy Center", "name": "deploys: die CLI von Deploy Center", "description": "Die CLI deploys allein installieren, auf macOS, Linux, WSL oder in CI: Skript, Homebrew, Docker und die Variablen für CI.", "url": "https://deploycenter.app/de/docs/install-cli/", "mainEntityOfPage": "https://deploycenter.app/de/docs/install-cli/", "inLanguage": "de", "datePublished": "2026-12-13", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://deploycenter.app/de/"}, {"@type": "ListItem", "position": 2, "name": "Doku", "item": "https://deploycenter.app/de/docs/"}, {"@type": "ListItem", "position": 3, "name": "deploys", "item": "https://deploycenter.app/de/docs/install-cli/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#content">Zum Inhalt springen</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="/de/"><img src="/img/icon-64.png" alt="" width="26" height="26">Deploy Center</a>
+  <a class="section" href="/de/docs/">Doku</a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Die Doku durchsuchen</label>
+    <input id="q" type="search" placeholder="Doku durchsuchen" autocomplete="off" spellcheck="false" aria-controls="results">
+    <div class="sr" id="rstatus" role="status" aria-live="polite"></div>
+    <kbd>/</kbd>
+    <ul id="results" hidden></ul>
+  </div>
+  <a class="nav" href="/de/anleitungen/">Anleitungen</a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <button class="theme" type="button" aria-label="Zum hellen Modus wechseln" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Herunterladen</a>
+</div></header>
+<div class="layout">
+<aside class="side"><details id="sidenav" open><summary>Doku-Menü</summary>
+<nav aria-label="Doku">
+<p class="group"><a href="/de/docs/">Doku-Start</a></p>
+<p class="group">Start</p><ul>
+<li><a href="/de/docs/getting-started/">Erste Schritte</a></li>
+<li><a href="/de/docs/howto/">Anleitungen nach Aufgabe</a></li>
+<li><a href="/de/docs/safe-start/">Sicher ausprobieren</a></li>
+<li><a href="/de/docs/first-start/">Erster Start</a></li>
+<li><a href="/de/docs/install-cli/" aria-current="page">deploys</a></li>
+<li><a href="/de/docs/cli/">Kommandozeile</a></li>
+<li><a href="/de/docs/cheat-sheet/">Spickzettel</a></li>
+<li><a href="/de/docs/migrating/">Von Auto-Deploy auf Deploys per Hand umsteigen</a></li>
+</ul>
+<p class="group">Benutzen</p><ul>
+<li><a href="/de/docs/deploy-from-app/">Aus der App deployen</a></li>
+<li><a href="/de/docs/journal/">Das Deploy-Journal</a></li>
+<li><a href="/de/docs/search/">Suche und gespeicherte Suchen</a></li>
+<li><a href="/de/docs/auto-deploy/">Auto-Deploy ausschalten und wieder einschalten</a></li>
+<li><a href="/de/docs/autofix/">Autofix</a></li>
+<li><a href="/de/docs/state/">Projekt-Gedächtnis</a></li>
+<li><a href="/de/docs/worklog/">Arbeitsprotokoll eines Pull Requests</a></li>
+<li><a href="/de/docs/tasks/">Aufgaben</a></li>
+<li><a href="/de/docs/daily-ideas/">Tägliche Ideen</a></li>
+<li><a href="/de/docs/scan/">Bug-Scan</a></li>
+<li><a href="/de/docs/ads/">Anzeigen</a></li>
+<li><a href="/de/docs/live-errors/">Live-Fehler</a></li>
+<li><a href="/de/docs/iphone/">Die iPhone-App</a></li>
+<li><a href="/de/docs/remote/">Den Mac vom iPhone steuern</a></li>
+<li><a href="/de/docs/widgets-ios/">Widgets und die iOS-App</a></li>
+<li><a href="/de/docs/safe-deploy/">Sichere Deploys</a></li>
+<li><a href="/de/docs/guard/">Der Auto-Deploy-Wächter und Auto-Deploy für eine Weile erlauben</a></li>
+<li><a href="/de/docs/test-logins/">Test-Logins</a></li>
+<li><a href="/de/docs/perf/">Leistungswächter</a></li>
+<li><a href="/de/docs/video-editor/">Video-Editor</a></li>
+<li><a href="/de/docs/local-sessions/">Sitzungszähler</a></li>
+<li><a href="/de/docs/claude-watch/">Claude-Code-Sitzungen im Blick</a></li>
+<li><a href="/de/docs/watchdog/">Wächter</a></li>
+<li><a href="/de/docs/prs/">Pull Requests pflegen</a></li>
+<li><a href="/de/docs/extras/">Zusatzbefehle</a></li>
+<li><a href="/de/docs/repos/">Repo-Pflege</a></li>
+<li><a href="/de/docs/savings/">Ersparnis</a></li>
+<li><a href="/de/docs/team/">Team-Modus</a></li>
+<li><a href="/de/docs/change-management/">Change-Management mit Deploy Center</a></li>
+<li><a href="/de/docs/keys/">Schlüssel und Tokens</a></li>
+<li><a href="/de/docs/enterprise/">Deploy Center im Unternehmen</a></li>
+<li><a href="/de/docs/policy/">Regeln</a></li>
+<li><a href="/de/docs/claude/">Claude in Deploy Center</a></li>
+<li><a href="/de/docs/chat/">Der Chat in der Mac-App</a></li>
+<li><a href="/de/docs/claude-code/">Deploy Center mit Claude Code</a></li>
+<li><a href="/de/docs/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/gitlab/">GitLab als Quelle</a></li>
+<li><a href="/de/docs/ci/">Beispiele</a></li>
+<li><a href="/de/docs/new-mac/">Deploy Center auf einem neuen Mac einrichten</a></li>
+<li><a href="/de/docs/uninstall/">Deinstallieren</a></li>
+<li><a href="/de/docs/upgrading/">Aktualisieren</a></li>
+<li><a href="/de/docs/recipes/">Rezepte</a></li>
+</ul>
+<p class="group">Hosts</p><ul>
+<li><a href="/de/docs/deploy-hooks/">Deploy-Hooks</a></li>
+<li><a href="/de/docs/vercel/">Vercel</a></li>
+<li><a href="/de/docs/render/">Render</a></li>
+<li><a href="/de/docs/netlify/">Netlify</a></li>
+<li><a href="/de/docs/cloudflare-pages/">Cloudflare Pages</a></li>
+<li><a href="/de/docs/argo-cd/">Argo CD in Deploy Center</a></li>
+<li><a href="/de/docs/cloudflare-workers/">Cloudflare Workers in Deploy Center</a></li>
+<li><a href="/de/docs/aws-amplify/">AWS Amplify Hosting</a></li>
+<li><a href="/de/docs/digitalocean/">DigitalOcean App Platform</a></li>
+<li><a href="/de/docs/coolify/">Coolify</a></li>
+<li><a href="/de/docs/hosts/">Hosts und was sie können</a></li>
+<li><a href="/de/docs/fly-io/">Fly.io in Deploy Center</a></li>
+<li><a href="/de/docs/railway/">Railway in Deploy Center</a></li>
+<li><a href="/de/docs/heroku/">Heroku in Deploy Center</a></li>
+<li><a href="/de/docs/firebase-hosting/">Firebase Hosting in Deploy Center</a></li>
+<li><a href="/de/docs/github-pages/">GitHub Pages in Deploy Center</a></li>
+<li><a href="/de/docs/koyeb/">Koyeb in Deploy Center</a></li>
+<li><a href="/de/docs/azureswa/">Azure Static Web Apps in Deploy Center</a></li>
+<li><a href="/de/docs/cloudrun/">Cloud Run in Deploy Center</a></li>
+<li><a href="/de/docs/northflank/">Northflank in Deploy Center</a></li>
+<li><a href="/de/docs/google-cloud-build/">Google Cloud Build in Deploy Center</a></li>
+<li><a href="/de/docs/sevalla/">Sevalla in Deploy Center</a></li>
+<li><a href="/de/docs/dokploy/">Dokploy in Deploy Center</a></li>
+<li><a href="/de/docs/scalingo/">Scalingo in Deploy Center</a></li>
+<li><a href="/de/docs/clevercloud/">Clever Cloud in Deploy Center</a></li>
+<li><a href="/de/docs/platformsh/">Platform.sh in Deploy Center</a></li>
+<li><a href="/de/docs/deno-deploy/">Deno Deploy in Deploy Center</a></li>
+</ul>
+<p class="group">Nachschlagen</p><ul>
+<li><a href="/de/docs/command-versions/">Seit welcher Version</a></li>
+<li><a href="/de/docs/architecture/">Architektur in zehn Minuten</a></li>
+<li><a href="/de/docs/security-model/">Sicherheitsmodell</a></li>
+<li><a href="/de/docs/iphone-data/">Die iPhone-App</a></li>
+<li><a href="/de/docs/privacy-enterprise/">Datenschutz im Unternehmen</a></li>
+<li><a href="/de/docs/compliance/">Compliance</a></li>
+<li><a href="/de/docs/audit/">Das Audit-Log der iPhone-App</a></li>
+<li><a href="/de/docs/security-questionnaire/">Sicherheitsfragebogen</a></li>
+<li><a href="/de/docs/mdm/">Verwaltete iPhones</a></li>
+<li><a href="/de/docs/settings/">Einstellungen, jeweils mit Beispiel</a></li>
+<li><a href="/de/docs/numbers/">Wie die App zählt</a></li>
+<li><a href="/de/docs/glossary/">Glossar</a></li>
+<li><a href="/de/docs/faq/">FAQ</a></li>
+<li><a href="/de/docs/troubleshooting/">Fehlerbehebung</a></li>
+<li><a href="/de/docs/providers/">Provider</a></li>
+<li><a href="/de/docs/git-hosts/">Einen Git-Host hinzufügen</a></li>
+<li><a href="/de/docs/verify/">Ein Release prüfen, bevor du es öffnest</a></li>
+</ul>
+<p class="group">Integrationen</p><ul>
+<li><a href="/de/docs/integrations/">Integrationen</a></li>
+<li><a href="/de/docs/integrations/action/">GitHub Action</a></li>
+<li><a href="/de/docs/integrations/badge/">Status-Badges</a></li>
+<li><a href="/de/docs/integrations/statuspage/">Statusseite</a></li>
+<li><a href="/de/docs/integrations/notify/">Tägliche Zusammenfassung</a></li>
+<li><a href="/de/docs/integrations/hooks/">pre-push-Hook</a></li>
+<li><a href="/de/docs/integrations/mcp/">MCP-Server für KI-Agenten</a></li>
+<li><a href="/de/docs/integrations/claude-code/">Claude-Code-Plugin</a></li>
+<li><a href="/de/docs/integrations/digest/">Agent-Digest und Freigabe</a></li>
+<li><a href="/de/docs/integrations/raycast/">Deploy Center für Raycast</a></li>
+<li><a href="/de/docs/integrations/vscode/">Deploy Center für VS Code, Cursor und Windsurf</a></li>
+<li><a href="/de/docs/integrations/neovim/">Deploy Center für Neovim</a></li>
+<li><a href="/de/docs/integrations/emacs/">Deploy Center für Emacs</a></li>
+<li><a href="/de/docs/integrations/ide/">Deploy Center in JetBrains-IDEs und Zed</a></li>
+<li><a href="/de/docs/integrations/fzf/">Ein Projekt mit fzf auswählen</a></li>
+<li><a href="/de/docs/integrations/rofi/">Deploys in rofi, wofi, fuzzel oder dmenu</a></li>
+<li><a href="/de/docs/integrations/alfred/">Alfred</a></li>
+<li><a href="/de/docs/integrations/swiftbar/">SwiftBar und xbar</a></li>
+<li><a href="/de/docs/integrations/prompt/">Shell-Prompt und tmux</a></li>
+<li><a href="/de/docs/integrations/streamdeck/">Stream Deck</a></li>
+<li><a href="/de/docs/integrations/vercel-shim/">vercel-Shim</a></li>
+<li><a href="/de/docs/integrations/docker/">Docker-Image</a></li>
+<li><a href="/de/docs/integrations/devcontainer/">deploys im Dev-Container oder Codespace</a></li>
+<li><a href="/de/docs/integrations/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/integrations/backstage/">Backstage-Karte</a></li>
+<li><a href="/de/docs/integrations/chat-command/">Slash-Befehl für Slack</a></li>
+<li><a href="/de/docs/integrations/discord-command/">Discord-Slash-Befehl</a></li>
+<li><a href="/de/docs/integrations/gh-extension/">gh deploys</a></li>
+<li><a href="/de/docs/integrations/hammerspoon/">Hammerspoon</a></li>
+<li><a href="/de/docs/integrations/oh-my-zsh/">Plugin für oh-my-zsh</a></li>
+<li><a href="/de/docs/integrations/protection-rule/">Deployment-Protection-Rule</a></li>
+<li><a href="/de/docs/integrations/worker/">Empfänger</a></li>
+</ul>
+</nav></details></aside>
+<main class="main">
+<div class="head">
+<nav aria-label="Brotkrumen"><ol class="crumbs"><li><a href="/de/">Start</a></li> <li><a href="/de/docs/">Doku</a></li> <li aria-current="page">deploys</li></ol></nav>
+<h1 id="content" tabindex="-1">deploys: die CLI von Deploy Center</h1>
+<p class="meta">Zuletzt geändert <time datetime="2026-12-29">29. Dezember 2026</time></p>
+</div>
+<details class="toc" id="toc" open><summary>Auf dieser Seite</summary><nav aria-label="Auf dieser Seite"><p class="group">Auf dieser Seite</p><ul><li class="l2"><a href="#installieren">Installieren</a></li><li class="l2"><a href="#voraussetzungen">Voraussetzungen</a></li><li class="l2"><a href="#linux-und-wsl">Linux und WSL</a></li><li class="l2"><a href="#wo-jeder-befehl-beschrieben-ist">Wo jeder Befehl beschrieben ist</a></li><li class="l2"><a href="#erste-schritte">Erste Schritte</a></li><li class="l2"><a href="#claude-code-sitzungen">Claude-Code-Sitzungen</a></li><li class="l2"><a href="#in-ci">In CI</a></li><li class="l2"><a href="#aktualisieren-und-deinstallieren">Aktualisieren und deinstallieren</a></li><li class="l2"><a href="#startzeit-und-geschwindigkeit">Startzeit und Geschwindigkeit</a></li></ul></nav></details>
+<div class="prose">
+
+<p>Die deutsche Fassung von <a href="/docs/install-cli/">Install the CLI</a>.</p>
+<p><code>deploys</code> schaltet Auto-Deploy bei Vercel und Render ab (und, wenn du es einschaltest, bei Netlify, Cloudflare Pages,
+AWS Amplify, DigitalOcean App Platform, Coolify, Fly.io, Railway, Heroku, Firebase Hosting, GitHub Pages, Dokploy, Google Cloud Build, Sevalla, Koyeb,
+Northflank, Scalingo, Azure Static Web Apps, Cloud Run, Clever Cloud, Platform.sh, Argo CD, Cloudflare Workers, Deno Deploy und jedem Deploy-Hook) und deployt dann von Hand: was sich geändert hat, wenn du es sagst. Es
+ist dasselbe Skript, das die Mac-App ausführt, und es läuft allein auf macOS, Linux, WSL und in CI. MIT-Lizenz.
+Website: <a href="https://deploycenter.app/">deploycenter.app</a>.</p>
+<h2 id="installieren">Installieren<a class="anchor" href="#installieren" aria-label="Link zum Abschnitt: Installieren">#</a></h2>
+<p><strong>Skript</strong> (macOS, Linux, WSL): lädt das neueste Release, prüft seine SHA-256 gegen die <code>checksums.txt</code> des Releases
+und installiert nach <code>~/.local/bin</code>. Ohne sudo.</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Installieren"><code class="language-bash">curl -fsSL https://deploycenter.app/install.sh | sh</code></pre></div>
+<p>Optionen kommen hinter <code>sh -s --</code>:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Installieren (2)"><code class="language-bash">curl -fsSL https://deploycenter.app/install.sh | sh -s -- --prefix /usr/local     # /usr/local/bin; fragt nur nach sudo, wenn nötig, und sagt es
+curl -fsSL https://deploycenter.app/install.sh | sh -s -- --version &lt;x.y.z&gt;       # ein bestimmtes Release
+curl -fsSL https://deploycenter.app/install.sh | sh -s -- --uninstall             # wieder entfernen (die Konfiguration bleibt)</code></pre></div>
+<p>Das Skript erst lesen: <code>curl -fsSLO https://deploycenter.app/install.sh</code>, dann <code>sh install.sh --help</code>.
+Zwei Umgebungsvariablen für CI: <code>DEPLOYS_INSTALL_BASE</code> lädt von einem Spiegel statt von den GitHub-Releases, <code>DEPLOYS_REQUIRE_DEPS=1</code> lässt die Installation bei einem fehlenden Pflichtwerkzeug scheitern (Exit 3).
+In CI hol dir eine Kopie, die an ein Release gebunden ist und standardmäßig dieses Release installiert:
+<code>curl -fsSL https://deploycenter.app/install/&lt;x.y.z&gt;.sh | sh</code> (die Kopie eines Releases ist das Skript zum Stand
+seines Tags; <code>--version latest</code> fragt weiterhin nach dem neuesten). Mit <code>--sha256 &lt;hash&gt;</code> ist auch das Tarball
+festgelegt. Es installiert die Dateien nach <code>&lt;prefix&gt;/lib/deploys/</code> und einen kleinen Starter nach
+<code>&lt;prefix&gt;/bin/deploys</code> und listet dann auf, was fehlt (<code>jq</code>, <code>gh</code>, <code>vercel</code>, …), mit dem Installationsbefehl für dein
+System.</p>
+<p><strong>Homebrew</strong> (macOS und Linux):</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Installieren (3)"><code class="language-bash">brew install pschmetzer/tap/deploys</code></pre></div>
+<p>Homebrew 6 bittet dich einmal, einem fremden Tap zu vertrauen: <code>brew trust pschmetzer/tap</code>. Die Mac-App
+(<code>brew install --cask deploy-center</code>) hat ihre eigene Kopie der CLI dabei; du brauchst nicht beides.</p>
+<p><strong>Nix</strong> (Linux und macOS, mit Flakes): <code>nix run github:Pschmetzer/deploy-center -- changed</code> oder
+<code>nix profile install github:Pschmetzer/deploy-center</code>. Für oh-my-zsh gibt es ein kleines <a href="/de/docs/integrations/oh-my-zsh/">Plugin</a>.</p>
+<p><strong>Docker</strong> (CI, oder lokal nichts installiert): Das Image hat bash, jq, curl, git, gh und eine festgelegte
+Vercel-CLI. Baue es aus einem Checkout:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Installieren (4)"><code class="language-bash">docker build -f integrations/docker/Dockerfile -t deploys .
+docker run --rm -e VERCEL_TOKEN -e RENDER_API_KEY -e GH_TOKEN -v "$PWD/deploys-config:/config" deploys changed --json</code></pre></div>
+<p>Siehe <a href="/de/docs/integrations/docker/">integrations/docker</a>. Für GitHub Actions gibt es außerdem
+<a href="/de/docs/integrations/action/">eine Action</a>.</p>
+<p><strong>Von Hand:</strong> Lade <code>deploys-cli-&lt;version&gt;.tar.gz</code> und <code>checksums.txt</code> von den
+<a href="https://github.com/Pschmetzer/deploy-center/releases" rel="noopener">Releases</a>, führe <code>sha256sum -c checksums.txt --ignore-missing</code>
+aus (macOS: <code>shasum -a 256 -c checksums.txt --ignore-missing</code>), entpacke und lege den Ordner irgendwohin; starte
+<code>deploys</code> aus ihm heraus (es liest <code>VERSION</code> und <code>providers/</code> neben sich).</p>
+<h2 id="voraussetzungen">Voraussetzungen<a class="anchor" href="#voraussetzungen" aria-label="Link zum Abschnitt: Voraussetzungen">#</a></h2>
+<div class="tablewrap" role="region" aria-label="Tabelle: Voraussetzungen" tabindex="0"><table><thead><tr><th scope="col">Werkzeug</th><th scope="col">Gebraucht für</th></tr></thead><tbody><tr><td><code>bash</code> (3.2 oder neuer), <code>curl</code></td><td>alles</td></tr><tr><td><code>jq</code> (1.6 oder neuer)</td><td>alles</td></tr><tr><td>Vercel-CLI (<code>npm i -g vercel</code>)</td><td>Vercel-Projekte</td></tr><tr><td>GitHub-CLI <code>gh</code></td><td>optional: was auf GitHub auf einen Deploy wartet (Commits, PRs)</td></tr><tr><td>GitLab-CLI <code>glab</code> oder <code>GITLAB_TOKEN</code></td><td>optional: dasselbe für Repos auf GitLab (<a href="/de/docs/gitlab/">GitLab as a source</a>)</td></tr><tr><td><code>aws</code>-CLI</td><td>nur für AWS Amplify</td></tr><tr><td><code>openssl</code></td><td>nur für <code>deploys certs</code> (Daten der TLS-Zertifikate)</td></tr><tr><td><code>git</code></td><td>nur für <code>deploys hooks install</code></td></tr><tr><td><code>perl</code></td><td><code>autofix</code> und <code>ai</code> (Schlüssel in Logs maskieren), <code>check</code> und das Zeitlimit für Aufrufe von <code>gh</code>/<code>vercel</code>; auf jedem Mac und in den meisten Linux-Images</td></tr><tr><td><code>security</code> (macOS)</td><td>der Schlüsselbund; auf Linux und in CI kommen die Schlüssel stattdessen aus Umgebungsvariablen (unten)</td></tr><tr><td><code>column</code></td><td>optional: ohne es füllt awk die Tabellen auf (<code>bsdextrautils</code> auf Debian/Ubuntu)</td></tr></tbody></table></div>
+<h2 id="linux-und-wsl">Linux und WSL<a class="anchor" href="#linux-und-wsl" aria-label="Link zum Abschnitt: Linux und WSL">#</a></h2>
+<p>Die CLI ist reines Bash mit <code>curl</code> und <code>jq</code>; Lesen, Deployen, <code>deploys changed</code>, <code>plan</code>, <code>verify</code>, <code>ci</code> und die Prüfungen
+laufen unter Linux, in WSL und in Shells mit diesen Werkzeugen genauso. Anders ist:</p>
+<ul><li><strong>Schlüssel</strong> kommen aus Umgebungsvariablen (oder <code>&lt;NAME&gt;_CMD</code>, einem Befehl, der den Schlüssel ausgibt) statt aus dem
+Schlüsselbund: unter Linux gibt es kein <code>security</code>. <code>deploys doctor</code> zeigt, wo jeder Schlüssel gefunden wurde. Soll <code>set-key</code> den
+Schlüssel stattdessen in einer Datei ablegen, die nur du lesen kannst: <code>DEPLOYS_KEY_STORE=file deploys render set-key</code>
+(<a href="/docs/keys/">Keys and tokens</a>).</li><li><strong>Geplante Jobs</strong> (<code>schedule</code>, <code>guard</code>, <code>autofix</code>, <code>nightly</code> und die anderen) legen auf dem Mac einen Launch-Agent an
+(<code>launchctl</code>). Sonst richtet der Befehl nichts ein und gibt aus, was dasselbe tut: eine Zeile für <code>crontab -e</code> (Linux,
+WSL) oder einen Befehl für die Windows-Aufgabenplanung (Git Bash). Mit <code>DEPLOYS_SYSTEMD=1</code> davor richtet er stattdessen
+einen systemd-Benutzer-Timer ein (<code>deploys timers</code> listet sie). WSL startet cron nur auf Wunsch (<code>sudo service cron start</code>).</li><li><strong>Nur für den Mac</strong>: <code>desktop-sessions</code>, <code>login-items</code>, <code>startup</code> und die Time-Machine- und Xcode-Teile von <code>perf</code> und
+<code>disk</code> lesen macOS-Ordner und -Werkzeuge; unter Linux finden sie nichts und sagen das.</li><li><strong>WSL</strong>: <code>deploys</code> in der Linux-Seite ausführen, mit <code>~/.config/deploys</code> als Konfigurationsordner; eine Shell auf der
+Windows-Seite sieht ihn nicht. Aus WSL und Git Bash erscheinen Benachrichtigungen als Windows-Sprechblasen, und
+<code>deploys open</code> nimmt den Windows-Browser; <code>DEPLOYS_NOTIFY_CMD</code> (etwa ein Webhook mit <code>curl</code>) ersetzt die Sprechblase.</li></ul>
+<h2 id="wo-jeder-befehl-beschrieben-ist">Wo jeder Befehl beschrieben ist<a class="anchor" href="#wo-jeder-befehl-beschrieben-ist" aria-label="Link zum Abschnitt: Wo jeder Befehl beschrieben ist">#</a></h2>
+<p><code>deploys --help</code> listet alle auf. Die vollständige Referenz ist <a href="/docs/cli/">CLI reference</a>
+(<a href="https://deploycenter.app/docs/cli/">online</a>, eine deutsche Kurzfassung in <a href="/de/docs/cli/">CLI reference</a>); die
+Handbuchseite wird mit dem Skript und mit Homebrew installiert (<code>man deploys</code>).</p>
+<div class="tablewrap" role="region" aria-label="Tabelle: Wo jeder Befehl beschrieben ist" tabindex="0"><table><thead><tr><th scope="col">Befehle</th><th scope="col">Seite</th></tr></thead><tbody><tr><td><code>list</code>, <code>changed</code>, <code>deploy</code>, <code>deploy-changed</code>, <code>watch</code>, <code>logs</code>, <code>rollback</code>, <code>cancel</code>, <code>open</code>, <code>diff</code>, <code>notes</code>, <code>history</code>, <code>explain</code></td><td><a href="/docs/cli/">CLI reference</a></td></tr><tr><td><code>plan</code>, <code>ci</code>, <code>window</code>, <code>verify</code>, <code>readonly</code>, <code>rules</code>, <code>risk</code>, <code>simulate</code>, <code>idle</code>, <code>status</code></td><td><a href="/de/docs/safe-deploy/">Safe deploys</a></td></tr><tr><td><code>guard</code>, <code>autodeploy allow|allowed|revoke</code></td><td><a href="/de/docs/guard/">Auto-deploy guard</a></td></tr><tr><td><code>autofix</code>, <code>ai</code></td><td><a href="/de/docs/autofix/">Autofix</a>, <a href="/de/docs/claude/">Claude in the app</a></td></tr><tr><td><code>scan</code>, <code>check</code></td><td><a href="/de/docs/scan/">Bug scan and security check</a></td></tr><tr><td><code>costs</code>, <code>ledger</code>, <code>price</code>, <code>budget</code></td><td><a href="/de/docs/savings/">Savings: simulate and ledger</a>, <a href="/docs/cli/">CLI reference</a></td></tr><tr><td><code>journal</code>, <code>triggers</code>, <code>certs</code>, <code>metrics</code>, <code>creds</code>, <code>schedule</code>, <code>watch</code></td><td><a href="/docs/cli/">CLI reference</a>, <a href="/de/docs/journal/">The deploy journal</a></td></tr><tr><td><code>team</code>, <code>config</code></td><td><a href="/de/docs/team/">Team mode</a></td></tr><tr><td><code>providers</code>, <code>netlify</code>, <code>cloudflare</code>, <code>amplify</code>, <code>coolify</code>, <code>fly</code>, <code>railway</code>, <code>heroku</code>, <code>firebase</code>, <code>ghpages</code>, <code>dokploy</code>, <code>cloudbuild</code>, <code>sevalla</code>, <code>koyeb</code>, <code>northflank</code>, <code>scalingo</code>, <code>azureswa</code>, <code>cloudrun</code>, <code>clevercloud</code>, <code>platformsh</code>, <code>argocd</code>, <code>workers</code>, <code>deno</code>, <code>hook</code></td><td><a href="/de/docs/providers/">Adding a host</a>, <a href="/de/docs/hosts/">Hosts and what they can do</a></td></tr><tr><td><code>gitlab</code></td><td><a href="/de/docs/gitlab/">GitLab as a source</a></td></tr><tr><td><code>hooks install</code> (ein Git-Hook in einem Repo) und der Ordner <code>hooks.d</code> (Skripte rund um einen Deploy)</td><td><a href="/docs/cli/">CLI reference</a></td></tr><tr><td><code>control</code> (Claude-Code-Sitzungen: auflisten, Nachricht senden, abbrechen, aufräumen)</td><td><a href="#claude-code-sitzungen">Claude-Code-Sitzungen</a> unten</td></tr><tr><td><code>prs</code> (Pflege der Pull Requests, <code>speed</code> für einen Rückstau)</td><td><a href="/de/docs/prs/">Pull request upkeep</a></td></tr><tr><td><code>perf</code> (Leistungswächter: Zustand des Macs, Aufräumen von Docker, Simulator und Caches)</td><td><a href="/de/docs/perf/">Performance guard</a></td></tr><tr><td><code>sys-watch</code>, <code>stuck-checks</code>, <code>notify</code> (Platte, RAM, Akku und große Caches; hängende Testläufe deiner Claude-Sitzungen; eine Mitteilung am Mac und ein Push-Webhook)</td><td><a href="/docs/cli/">CLI reference</a>, geplante Vorlagen in <a href="/docs/">examples/scheduled/</a></td></tr><tr><td><code>repos</code> (Checkouts, Aufräumen, Rettung in Entwurfs-PRs)</td><td><a href="/de/docs/repos/">Repo upkeep</a></td></tr><tr><td><code>local-sessions</code>, <code>desktop-sessions</code></td><td><a href="/de/docs/local-sessions/">Local session counter</a></td></tr><tr><td><code>tasks</code> (deine Prompts für eine Claude-Routine nach Zeitplan)</td><td><a href="/de/docs/tasks/">Tasks</a></td></tr><tr><td><code>disk</code> (was Platz belegt, was wiederkommen kann)</td><td><a href="/docs/cli/#disk-what-is-gone-for-good-what-can-come-back">CLI reference</a></td></tr><tr><td><code>site-check</code> (fünfzehn Checks der Produktionsseiten) und <code>repo-check</code> (die GitHub-Repos), jeder auch einzeln</td><td><a href="/docs/cli/">CLI reference</a></td></tr><tr><td><code>settings</code> (die Einstellungen dieses Macs als eine Datei für einen anderen Mac, datierte Sicherungen, <code>diff</code>), <code>export</code> (Journal und Vercel-Kosten als CSV oder JSON)</td><td><a href="/docs/cli/">CLI reference</a>, <a href="https://deploycenter.app/de/anleitungen/deploy-center-auf-einen-neuen-mac-umziehen/">Umzug auf einen neuen Mac</a></td></tr></tbody></table></div>
+<h2 id="erste-schritte">Erste Schritte<a class="anchor" href="#erste-schritte" aria-label="Link zum Abschnitt: Erste Schritte">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Erste Schritte"><code class="language-bash">deploys setup                       # was eingerichtet ist, und der Befehl für den nächsten Schritt
+deploys doctor --text               # Werkzeuge und Zugänge, je eine Zeile mit der Abhilfe
+vercel login                        # oder VERCEL_TOKEN, siehe unten
+deploys vercel list                 # deine Projekte, und ob ein Push sie noch deployt
+deploys vercel autodeploy-off --all # Pushes bauen nicht mehr (das Repo wird vorher gemerkt)
+deploys changed                     # was auf GitHub Commits hat, die nicht live sind
+deploys deploy-changed              # zeigt die Liste; mit --yes wird sie deployt</code></pre></div>
+<p>Render: <code>export RENDER_API_KEY=…</code> (auf einem Mac legt <code>deploys render set-key</code> ihn stattdessen im Schlüsselbund ab),
+dann <code>deploys render list</code>. <code>deploys --help</code> listet jeden Befehl. Tab-Vervollständigung:
+<code>eval &quot;$(deploys completion bash)&quot;</code> in <code>~/.bashrc</code> (oder <code>zsh</code> in <code>~/.zshrc</code>; fish: <code>deploys completion fish | source</code>).</p>
+<h2 id="claude-code-sitzungen">Claude-Code-Sitzungen<a class="anchor" href="#claude-code-sitzungen" aria-label="Link zum Abschnitt: Claude-Code-Sitzungen">#</a></h2>
+<p><code>deploys control</code> beobachtet die Claude-Code-Sitzungen auf diesem Mac. Es braucht die Plugin-Option <code>session_control</code>
+(standardmäßig aus; siehe <a href="/de/docs/integrations/claude-code/">integrations/claude-code</a>), die je Sitzung eine kleine
+Heartbeat-Datei nach <code>~/.config/deploys/control</code> schreibt.</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Claude-Code-Sitzungen"><code class="language-bash">deploys control list                       # jede Sitzung: Ordner, Zustand, der laufende Bash-Aufruf und wie lange schon
+deploys control list --stuck-min 20        # Sitzungen nach 20 min ohne Schritt oder in einem Aufruf als hängend markieren
+deploys control send &lt;session&gt; "Please stop after this step and report."   # --stop bittet sie anzuhalten
+deploys control abort &lt;session&gt;            # zeigt, welche Bash-Aufrufe enden würden (länger als 60 s)
+deploys control abort &lt;session&gt; --yes      # beendet sie; die Sitzung erfährt, warum
+deploys control clean --days 1             # entfernt die Einträge von Sitzungen, die vor über einem Tag endeten
+deploys control watch                      # die Liste alle 5 s neu, bis Ctrl-C
+deploys control watch --notify             # und eine Mitteilung mit dem Ordner, wenn eine Sitzung hängt
+deploys control log &lt;session&gt;              # was dieser Sitzung übergeben wurde, wann und bei welchem Schritt
+deploys control unsend &lt;session&gt;           # eine Nachricht zurücknehmen, die die Sitzung noch nicht gelesen hat
+deploys control limit xcodebuild 60        # ein Bash-Aufruf mit xcodebuild gilt nach 60 min als hängend (limit: die Regeln)</code></pre></div>
+<p>Eine Sitzung wird über ihre ID genannt, deren Anfang (vier Zeichen oder mehr) oder ihren Ordner, wenn dort nur eine
+Sitzung arbeitet. Grenzen: Eine untätige Sitzung (sie wartet auf dich) liest eine Nachricht erst bei ihrem nächsten
+Schritt. Cloud-Sitzungen sind nicht erreichbar, weil ihre Dateien nicht auf diesem Mac liegen. Eine Nachricht ist dein
+Wort an die Sitzung, keine Berechtigung: Sie kann nichts genehmigen, und kein Text daraus wird ausgeführt.</p>
+<h2 id="in-ci">In CI<a class="anchor" href="#in-ci" aria-label="Link zum Abschnitt: In CI">#</a></h2>
+<p>Kein Login, kein Schlüsselbund: Schlüssel kommen aus der Umgebung und werden nie ausgegeben.</p>
+<div class="tablewrap" role="region" aria-label="Tabelle: In CI" tabindex="0"><table><thead><tr><th scope="col">Variable</th><th scope="col">Was</th></tr></thead><tbody><tr><td><code>VERCEL_TOKEN</code></td><td>Vercel-Zugangstoken (vercel.com/account/tokens), von der Vercel-CLI gelesen</td></tr><tr><td><code>RENDER_API_KEY</code></td><td>Render-API-Schlüssel (Dashboard: Account settings, API keys)</td></tr><tr><td><code>GH_TOKEN</code></td><td>optional, für <code>gh</code>: die GitHub-API ohne das niedrige anonyme Limit</td></tr><tr><td><code>GITLAB_TOKEN</code>, <code>GITLAB_HOST</code></td><td>optional: GitLab-Repos; <code>GITLAB_HOST</code> für ein selbst betriebenes GitLab (Standard gitlab.com)</td></tr><tr><td><code>NETLIFY_AUTH_TOKEN</code></td><td>Netlify, sobald mit <code>deploys providers enable netlify</code> eingeschaltet</td></tr><tr><td><code>CLOUDFLARE_API_TOKEN</code>, <code>CLOUDFLARE_ACCOUNT_ID</code></td><td>Cloudflare Pages (die Account-ID nur, wenn das Token mehr als einen Account sieht)</td></tr><tr><td><code>AWS_PROFILE</code> oder <code>DEPLOYS_AMPLIFY_PROFILE</code>, <code>AWS_REGION</code></td><td>AWS Amplify, über die <code>aws</code>-CLI</td></tr><tr><td><code>DIGITALOCEAN_TOKEN</code></td><td>DigitalOcean App Platform</td></tr><tr><td><code>COOLIFY_TOKEN</code>, <code>COOLIFY_URL</code></td><td>Coolify und die URL deiner Instanz</td></tr><tr><td><code>&lt;NAME&gt;_CMD</code></td><td>ein Befehl, der einen Schlüssel ausgibt, wenn die Variable nicht gesetzt ist, z. B. <code>RENDER_API_KEY_CMD=&#x27;op read op://vault/render/key&#x27;</code> (1Password, pass, Vault; kein Schlüsselbund nötig)</td></tr><tr><td><code>DEPLOYS_NOTIFY_CMD</code></td><td>dein eigener Benachrichtigungsbefehl (ntfy, Slack über <code>curl</code>); der Text steht in <code>DEPLOYS_MESSAGE</code> und auf stdin</td></tr><tr><td><code>DEPLOYS_SCAN_FOREGROUND</code></td><td><code>1</code>: <code>scan</code> und <code>check</code> sind fertig, bevor der Befehl zurückkehrt, damit ein CI-Job nicht vorher endet</td></tr><tr><td><code>DEPLOYS_VERCEL_TEAM</code></td><td>die Vercel-Team-ID, wenn das Token mehrere Teams sieht</td></tr><tr><td><code>DEPLOYS_CLI_TIMEOUT</code></td><td>Sekunden, die ein Aufruf von <code>gh</code> oder <code>vercel api</code> dauern darf (Standard 90; <code>0</code> ohne Grenze). Die <code>vercel</code>-CLI nimmt zuerst <code>DEPLOYS_VERCEL_TIMEOUT</code> (Standard 60); <code>glab</code> folgt <code>DEPLOYS_GITLAB_TIMEOUT</code></td></tr><tr><td><code>DEPLOYS_NO_GITHUB</code></td><td><code>1</code>: keinen Git-Host fragen (dann zählt nichts als geändert)</td></tr><tr><td><code>DEPLOYS_CONFIG</code></td><td>Konfigurationsordner (Standard <code>~/.config/deploys</code>); behalte <code>vercel-repos.json</code> dort zwischen den Läufen</td></tr></tbody></table></div>
+<p>Die zuschaltbaren Hosts sind aus, bis <code>deploys providers enable &lt;name&gt;</code>; siehe <a href="/de/docs/providers/">Adding a host</a>.</p>
+<p>Lege in CI das getestete Release mit <code>--version</code> fest: Die Läufe bleiben reproduzierbar, und ein neues Release (gut oder
+schlecht) erreicht deine Pipeline erst, wenn du die Nummer hochsetzt.</p>
+<p>Vercel braucht in CI zwei Dinge, die ein Mac schon hat: die Vercel-CLI und <code>vercel-repos.json</code> (von wo jedes getrennte
+Projekt deployt). Ohne die CLI ist Vercel nicht eingerichtet und wird ausgelassen; ohne die Datei ist kein
+Vercel-Projekt deploybar. Behalte den Konfigurationsordner zwischen den Läufen:</p>
+<div class="code" data-lang="yaml"><pre tabindex="0" role="region" aria-label="Codebeispiel: In CI"><code class="language-yaml">- run: curl -fsSL https://deploycenter.app/install.sh | sh -s -- --version &lt;x.y.z&gt;   # ein Release festlegen, siehe die Releases-Seite
+- run: echo "$HOME/.local/bin" &gt;&gt; "$GITHUB_PATH"
+- run: npm i -g vercel
+- uses: actions/cache@v4
+  with:
+    path: deploys-config
+    key: deploys-config-${{ github.run_id }}
+    restore-keys: deploys-config-
+- run: deploys deploy-changed --yes
+  env:
+    DEPLOYS_CONFIG: ${{ github.workspace }}/deploys-config
+    VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+    RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+    GH_TOKEN: ${{ github.token }}</code></pre></div>
+<p>Team-Modus: Wenn eine gemeinsame <code>deploy-center.json</code> Beobachter aufführt, muss <code>deploys</code> wissen, wer es ausführt, und
+deployt sonst nicht. Das <code>github.token</code> von Actions kann <code>/user</code> nicht lesen: Nimm dort ein Token, das es kann (ein
+fein granulares Personal Access Token), als <code>GH_TOKEN</code>.</p>
+<p>Beim ersten Mal lege <code>deploys-config/vercel-repos.json</code> mit <code>deploys vercel map &lt;project&gt; &lt;owner/repo&gt; &lt;branch&gt;</code> an (oder
+kopiere sie aus <code>~/.config/deploys</code> auf deinem Mac).</p>
+<h2 id="aktualisieren-und-deinstallieren">Aktualisieren und deinstallieren<a class="anchor" href="#aktualisieren-und-deinstallieren" aria-label="Link zum Abschnitt: Aktualisieren und deinstallieren">#</a></h2>
+<p>Führe den Installationsbefehl erneut aus für das neueste Release, oder <code>brew upgrade deploys</code>. Zum Entfernen:
+<code>… | sh -s -- --uninstall</code> (mit demselben <code>--prefix</code> wie bei der Installation) oder <code>brew uninstall deploys</code>. Deine
+Konfiguration in <code>~/.config/deploys</code> bleibt; lösche sie von Hand, wenn sie weg soll.</p>
+<h2 id="startzeit-und-geschwindigkeit">Startzeit und Geschwindigkeit<a class="anchor" href="#startzeit-und-geschwindigkeit" aria-label="Link zum Abschnitt: Startzeit und Geschwindigkeit">#</a></h2>
+<p><code>scripts/bench-cli.sh</code> misst den Start und wie viele Programme und API-Aufrufe jeder Befehl startet; <code>deploys timing &lt;Befehl&gt;</code> zeigt beides für einen Befehl auf deinem Mac. <code>DEPLOYS_PARALLEL</code> legt fest, wie viele Plattformen gleichzeitig gelesen werden, <code>DEPLOYS_CLI_TIMEOUT</code>, wie lange ein <code>gh</code>- oder <code>vercel api</code>-Aufruf dauern darf, <code>DEPLOYS_FOLLOW_EVERY</code>, wie oft <code>logs --follow</code> neu liest.</p>
+</div>
+</main>
+</div>
+<footer><div class="bar">
+  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> </span>
+  <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
+</div></footer>
+<script src="/docs/assets/docs.js?v=0c0f115a09" defer></script>
+</body>
+</html>

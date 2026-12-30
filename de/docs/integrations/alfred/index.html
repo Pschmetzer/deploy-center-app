@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YJrc1vPmfvT9VNg2a2pwLmfM4jtl/dF7Vg+tgK970bs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alfred · Deploy Center Doku</title>
+<meta name="description" content="Alfred-Script-Filter: Projekte, die bauen, fehlgeschlagen sind oder warten, dazu Kosten, Rollback-Vorschau, Journal und Wächter. Nur lesend.">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/de/docs/integrations/alfred/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/docs/integrations/alfred/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/docs/integrations/alfred/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/docs/integrations/alfred/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:title" content="Alfred">
+<meta property="og:description" content="Alfred-Script-Filter: Projekte, die bauen, fehlgeschlagen sind oder warten, dazu Kosten, Rollback-Vorschau, Journal und Wächter. Nur lesend.">
+<meta property="og:url" content="https://deploycenter.app/de/docs/integrations/alfred/">
+<meta property="og:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<meta property="og:locale" content="de_DE">
+<meta property="article:published_time" content="2026-12-13">
+<meta property="article:modified_time" content="2026-12-26">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Alfred">
+<meta name="twitter:description" content="Alfred-Script-Filter: Projekte, die bauen, fehlgeschlagen sind oder warten, dazu Kosten, Rollback-Vorschau, Journal und Wächter. Nur lesend.">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta name="twitter:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.de.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.de.xml">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Alfred", "name": "Alfred", "description": "Alfred-Script-Filter: Projekte, die bauen, fehlgeschlagen sind oder warten, dazu Kosten, Rollback-Vorschau, Journal und Wächter. Nur lesend.", "url": "https://deploycenter.app/de/docs/integrations/alfred/", "mainEntityOfPage": "https://deploycenter.app/de/docs/integrations/alfred/", "inLanguage": "de", "datePublished": "2026-12-13", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://deploycenter.app/de/"}, {"@type": "ListItem", "position": 2, "name": "Doku", "item": "https://deploycenter.app/de/docs/"}, {"@type": "ListItem", "position": 3, "name": "Integrationen", "item": "https://deploycenter.app/de/docs/integrations/"}, {"@type": "ListItem", "position": 4, "name": "Alfred", "item": "https://deploycenter.app/de/docs/integrations/alfred/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#content">Zum Inhalt springen</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="/de/"><img src="/img/icon-64.png" alt="" width="26" height="26">Deploy Center</a>
+  <a class="section" href="/de/docs/">Doku</a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Die Doku durchsuchen</label>
+    <input id="q" type="search" placeholder="Doku durchsuchen" autocomplete="off" spellcheck="false" aria-controls="results">
+    <div class="sr" id="rstatus" role="status" aria-live="polite"></div>
+    <kbd>/</kbd>
+    <ul id="results" hidden></ul>
+  </div>
+  <a class="nav" href="/de/anleitungen/">Anleitungen</a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <button class="theme" type="button" aria-label="Zum hellen Modus wechseln" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Herunterladen</a>
+</div></header>
+<div class="layout">
+<aside class="side"><details id="sidenav" open><summary>Doku-Menü</summary>
+<nav aria-label="Doku">
+<p class="group"><a href="/de/docs/">Doku-Start</a></p>
+<p class="group">Start</p><ul>
+<li><a href="/de/docs/getting-started/">Erste Schritte</a></li>
+<li><a href="/de/docs/howto/">Anleitungen nach Aufgabe</a></li>
+<li><a href="/de/docs/safe-start/">Sicher ausprobieren</a></li>
+<li><a href="/de/docs/first-start/">Erster Start</a></li>
+<li><a href="/de/docs/install-cli/">deploys</a></li>
+<li><a href="/de/docs/cli/">Kommandozeile</a></li>
+<li><a href="/de/docs/cheat-sheet/">Spickzettel</a></li>
+<li><a href="/de/docs/migrating/">Von Auto-Deploy auf Deploys per Hand umsteigen</a></li>
+</ul>
+<p class="group">Benutzen</p><ul>
+<li><a href="/de/docs/deploy-from-app/">Aus der App deployen</a></li>
+<li><a href="/de/docs/journal/">Das Deploy-Journal</a></li>
+<li><a href="/de/docs/search/">Suche und gespeicherte Suchen</a></li>
+<li><a href="/de/docs/auto-deploy/">Auto-Deploy ausschalten und wieder einschalten</a></li>
+<li><a href="/de/docs/autofix/">Autofix</a></li>
+<li><a href="/de/docs/state/">Projekt-Gedächtnis</a></li>
+<li><a href="/de/docs/worklog/">Arbeitsprotokoll eines Pull Requests</a></li>
+<li><a href="/de/docs/tasks/">Aufgaben</a></li>
+<li><a href="/de/docs/daily-ideas/">Tägliche Ideen</a></li>
+<li><a href="/de/docs/scan/">Bug-Scan</a></li>
+<li><a href="/de/docs/ads/">Anzeigen</a></li>
+<li><a href="/de/docs/live-errors/">Live-Fehler</a></li>
+<li><a href="/de/docs/iphone/">Die iPhone-App</a></li>
+<li><a href="/de/docs/remote/">Den Mac vom iPhone steuern</a></li>
+<li><a href="/de/docs/widgets-ios/">Widgets und die iOS-App</a></li>
+<li><a href="/de/docs/safe-deploy/">Sichere Deploys</a></li>
+<li><a href="/de/docs/guard/">Der Auto-Deploy-Wächter und Auto-Deploy für eine Weile erlauben</a></li>
+<li><a href="/de/docs/test-logins/">Test-Logins</a></li>
+<li><a href="/de/docs/perf/">Leistungswächter</a></li>
+<li><a href="/de/docs/video-editor/">Video-Editor</a></li>
+<li><a href="/de/docs/local-sessions/">Sitzungszähler</a></li>
+<li><a href="/de/docs/claude-watch/">Claude-Code-Sitzungen im Blick</a></li>
+<li><a href="/de/docs/watchdog/">Wächter</a></li>
+<li><a href="/de/docs/prs/">Pull Requests pflegen</a></li>
+<li><a href="/de/docs/extras/">Zusatzbefehle</a></li>
+<li><a href="/de/docs/repos/">Repo-Pflege</a></li>
+<li><a href="/de/docs/savings/">Ersparnis</a></li>
+<li><a href="/de/docs/team/">Team-Modus</a></li>
+<li><a href="/de/docs/change-management/">Change-Management mit Deploy Center</a></li>
+<li><a href="/de/docs/keys/">Schlüssel und Tokens</a></li>
+<li><a href="/de/docs/enterprise/">Deploy Center im Unternehmen</a></li>
+<li><a href="/de/docs/policy/">Regeln</a></li>
+<li><a href="/de/docs/claude/">Claude in Deploy Center</a></li>
+<li><a href="/de/docs/chat/">Der Chat in der Mac-App</a></li>
+<li><a href="/de/docs/claude-code/">Deploy Center mit Claude Code</a></li>
+<li><a href="/de/docs/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/gitlab/">GitLab als Quelle</a></li>
+<li><a href="/de/docs/ci/">Beispiele</a></li>
+<li><a href="/de/docs/new-mac/">Deploy Center auf einem neuen Mac einrichten</a></li>
+<li><a href="/de/docs/uninstall/">Deinstallieren</a></li>
+<li><a href="/de/docs/upgrading/">Aktualisieren</a></li>
+<li><a href="/de/docs/recipes/">Rezepte</a></li>
+</ul>
+<p class="group">Hosts</p><ul>
+<li><a href="/de/docs/deploy-hooks/">Deploy-Hooks</a></li>
+<li><a href="/de/docs/vercel/">Vercel</a></li>
+<li><a href="/de/docs/render/">Render</a></li>
+<li><a href="/de/docs/netlify/">Netlify</a></li>
+<li><a href="/de/docs/cloudflare-pages/">Cloudflare Pages</a></li>
+<li><a href="/de/docs/argo-cd/">Argo CD in Deploy Center</a></li>
+<li><a href="/de/docs/cloudflare-workers/">Cloudflare Workers in Deploy Center</a></li>
+<li><a href="/de/docs/aws-amplify/">AWS Amplify Hosting</a></li>
+<li><a href="/de/docs/digitalocean/">DigitalOcean App Platform</a></li>
+<li><a href="/de/docs/coolify/">Coolify</a></li>
+<li><a href="/de/docs/hosts/">Hosts und was sie können</a></li>
+<li><a href="/de/docs/fly-io/">Fly.io in Deploy Center</a></li>
+<li><a href="/de/docs/railway/">Railway in Deploy Center</a></li>
+<li><a href="/de/docs/heroku/">Heroku in Deploy Center</a></li>
+<li><a href="/de/docs/firebase-hosting/">Firebase Hosting in Deploy Center</a></li>
+<li><a href="/de/docs/github-pages/">GitHub Pages in Deploy Center</a></li>
+<li><a href="/de/docs/koyeb/">Koyeb in Deploy Center</a></li>
+<li><a href="/de/docs/azureswa/">Azure Static Web Apps in Deploy Center</a></li>
+<li><a href="/de/docs/cloudrun/">Cloud Run in Deploy Center</a></li>
+<li><a href="/de/docs/northflank/">Northflank in Deploy Center</a></li>
+<li><a href="/de/docs/google-cloud-build/">Google Cloud Build in Deploy Center</a></li>
+<li><a href="/de/docs/sevalla/">Sevalla in Deploy Center</a></li>
+<li><a href="/de/docs/dokploy/">Dokploy in Deploy Center</a></li>
+<li><a href="/de/docs/scalingo/">Scalingo in Deploy Center</a></li>
+<li><a href="/de/docs/clevercloud/">Clever Cloud in Deploy Center</a></li>
+<li><a href="/de/docs/platformsh/">Platform.sh in Deploy Center</a></li>
+<li><a href="/de/docs/deno-deploy/">Deno Deploy in Deploy Center</a></li>
+</ul>
+<p class="group">Nachschlagen</p><ul>
+<li><a href="/de/docs/command-versions/">Seit welcher Version</a></li>
+<li><a href="/de/docs/architecture/">Architektur in zehn Minuten</a></li>
+<li><a href="/de/docs/security-model/">Sicherheitsmodell</a></li>
+<li><a href="/de/docs/iphone-data/">Die iPhone-App</a></li>
+<li><a href="/de/docs/privacy-enterprise/">Datenschutz im Unternehmen</a></li>
+<li><a href="/de/docs/compliance/">Compliance</a></li>
+<li><a href="/de/docs/audit/">Das Audit-Log der iPhone-App</a></li>
+<li><a href="/de/docs/security-questionnaire/">Sicherheitsfragebogen</a></li>
+<li><a href="/de/docs/mdm/">Verwaltete iPhones</a></li>
+<li><a href="/de/docs/settings/">Einstellungen, jeweils mit Beispiel</a></li>
+<li><a href="/de/docs/numbers/">Wie die App zählt</a></li>
+<li><a href="/de/docs/glossary/">Glossar</a></li>
+<li><a href="/de/docs/faq/">FAQ</a></li>
+<li><a href="/de/docs/troubleshooting/">Fehlerbehebung</a></li>
+<li><a href="/de/docs/providers/">Provider</a></li>
+<li><a href="/de/docs/git-hosts/">Einen Git-Host hinzufügen</a></li>
+<li><a href="/de/docs/verify/">Ein Release prüfen, bevor du es öffnest</a></li>
+</ul>
+<p class="group">Integrationen</p><ul>
+<li><a href="/de/docs/integrations/">Integrationen</a></li>
+<li><a href="/de/docs/integrations/action/">GitHub Action</a></li>
+<li><a href="/de/docs/integrations/badge/">Status-Badges</a></li>
+<li><a href="/de/docs/integrations/statuspage/">Statusseite</a></li>
+<li><a href="/de/docs/integrations/notify/">Tägliche Zusammenfassung</a></li>
+<li><a href="/de/docs/integrations/hooks/">pre-push-Hook</a></li>
+<li><a href="/de/docs/integrations/mcp/">MCP-Server für KI-Agenten</a></li>
+<li><a href="/de/docs/integrations/claude-code/">Claude-Code-Plugin</a></li>
+<li><a href="/de/docs/integrations/digest/">Agent-Digest und Freigabe</a></li>
+<li><a href="/de/docs/integrations/raycast/">Deploy Center für Raycast</a></li>
+<li><a href="/de/docs/integrations/vscode/">Deploy Center für VS Code, Cursor und Windsurf</a></li>
+<li><a href="/de/docs/integrations/neovim/">Deploy Center für Neovim</a></li>
+<li><a href="/de/docs/integrations/emacs/">Deploy Center für Emacs</a></li>
+<li><a href="/de/docs/integrations/ide/">Deploy Center in JetBrains-IDEs und Zed</a></li>
+<li><a href="/de/docs/integrations/fzf/">Ein Projekt mit fzf auswählen</a></li>
+<li><a href="/de/docs/integrations/rofi/">Deploys in rofi, wofi, fuzzel oder dmenu</a></li>
+<li><a href="/de/docs/integrations/alfred/" aria-current="page">Alfred</a></li>
+<li><a href="/de/docs/integrations/swiftbar/">SwiftBar und xbar</a></li>
+<li><a href="/de/docs/integrations/prompt/">Shell-Prompt und tmux</a></li>
+<li><a href="/de/docs/integrations/streamdeck/">Stream Deck</a></li>
+<li><a href="/de/docs/integrations/vercel-shim/">vercel-Shim</a></li>
+<li><a href="/de/docs/integrations/docker/">Docker-Image</a></li>
+<li><a href="/de/docs/integrations/devcontainer/">deploys im Dev-Container oder Codespace</a></li>
+<li><a href="/de/docs/integrations/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/integrations/backstage/">Backstage-Karte</a></li>
+<li><a href="/de/docs/integrations/chat-command/">Slash-Befehl für Slack</a></li>
+<li><a href="/de/docs/integrations/discord-command/">Discord-Slash-Befehl</a></li>
+<li><a href="/de/docs/integrations/gh-extension/">gh deploys</a></li>
+<li><a href="/de/docs/integrations/hammerspoon/">Hammerspoon</a></li>
+<li><a href="/de/docs/integrations/oh-my-zsh/">Plugin für oh-my-zsh</a></li>
+<li><a href="/de/docs/integrations/protection-rule/">Deployment-Protection-Rule</a></li>
+<li><a href="/de/docs/integrations/worker/">Empfänger</a></li>
+</ul>
+</nav></details></aside>
+<main class="main">
+<div class="head">
+<nav aria-label="Brotkrumen"><ol class="crumbs"><li><a href="/de/">Start</a></li> <li><a href="/de/docs/">Doku</a></li> <li><a href="/de/docs/integrations/">Integrationen</a></li> <li aria-current="page">Alfred</li></ol></nav>
+<h1 id="content" tabindex="-1">Alfred</h1>
+<p class="meta">Zuletzt geändert <time datetime="2026-12-26">26. Dezember 2026</time></p>
+</div>
+<details class="toc" id="toc" open><summary>Auf dieser Seite</summary><nav aria-label="Auf dieser Seite"><p class="group">Auf dieser Seite</p><ul><li class="l2"><a href="#was-der-nächste-deploy-kostet">Was der nächste Deploy kostet</a></li><li class="l2"><a href="#was-ein-rollback-täte">Was ein Rollback täte</a></li><li class="l2"><a href="#kosten-journal-wächter-und-seiten-checks">Kosten, Journal, Wächter und Seiten-Checks</a></li><li class="l2"><a href="#einrichten">Einrichten</a></li></ul></nav></details>
+<div class="prose">
+
+<p>Die deutsche Fassung von <a href="/docs/integrations/alfred/">Alfred workflow</a>.</p>
+<p>Eine Anleitung mit Beispielen: <a href="https://deploycenter.app/de/anleitungen/deploys-in-raycast-alfred-swiftbar-und-im-prompt/">Deploys in Raycast, Alfred, SwiftBar und im Prompt</a>.</p>
+<p>Ein Script Filter für <a href="https://www.alfredapp.com" rel="noopener">Alfred</a> (Powerpack): Tippe ein Schlüsselwort und sieh, welche Projekte
+bauen, fehlgeschlagen sind oder warten: bauen und fehlgeschlagen aus <code>deploys status --json --no-github</code>, warten aus
+<code>deploys changed --json</code>, also zählen ignorierte und zurückgestellte Projekte nicht als wartend. Er deployt nichts.</p>
+<p>Titel, Untertitel und Meldungen sind deutsch, wenn <code>DEPLOYS_LANG</code>, die Sprache der Umgebung oder macOS das sagen, sonst englisch.</p>
+<div class="tablewrap" role="region" aria-label="Tabelle: Alfred" tabindex="0"><table><thead><tr><th scope="col">Taste</th><th scope="col">Was passiert</th></tr></thead><tbody><tr><td>↵</td><td>Das Projekt in Deploy Center (<code>deploycenter://select?project=…</code>)</td></tr><tr><td>⌘↵</td><td>Seine Website (<code>deploys open</code>)</td></tr><tr><td>⌥↵</td><td>Ein fehlgeschlagener Build: kopiert den ersten Fehler seines Build-Logs (<code>deploys logs</code>, Schlüssel maskiert die CLI) als Prompt für Claude Code, Cursor oder einen Chat</td></tr><tr><td>⌃↵</td><td>Ein wartendes Projekt: kopiert seine Release Notes (<code>deploys notes</code>: was gemergt, aber nicht live ist, als Markdown)</td></tr></tbody></table></div>
+<p>Zuerst kommt, was baut, dann Fehlgeschlagenes, dann Wartendes, dann der Rest. Tippen filtert nach Namen.</p>
+<h2 id="was-der-nächste-deploy-kostet">Was der nächste Deploy kostet<a class="anchor" href="#was-der-nächste-deploy-kostet" aria-label="Link zum Abschnitt: Was der nächste Deploy kostet">#</a></h2>
+<p>Ein zweiter Script Filter, <code>deploys-plan.sh</code> (Schlüsselwort <code>dcp</code>), liest <code>deploys plan --json</code>: Der erste Eintrag ist die
+Summe („3 Builds, etwa $1.20“), danach ein Eintrag je Projekt mit seinem Preis. Die Zahlen sind eine Schätzung (Minuten mal
+der Satz, den du mit <code>deploys price set &lt;provider&gt; &lt;usd&gt;</code> setzt); ein Projekt ohne Preis wird getrennt gezählt. ↵ zeigt
+das Projekt in Deploy Center. Er startet nichts. Richte ihn wie den ersten Filter ein, mit eigenem Schlüsselwort.</p>
+<h2 id="was-ein-rollback-täte">Was ein Rollback täte<a class="anchor" href="#was-ein-rollback-täte" aria-label="Link zum Abschnitt: Was ein Rollback täte">#</a></h2>
+<p>Ein dritter Script Filter, <code>deploys-rollback.sh</code> (Schlüsselwort <code>dcr</code>), zeigt einen Rollback vorab. Tippe einen Teil eines
+Namens, ergänze ihn mit Tab („web “), und die Liste zeigt den Produktions-Deploy, der live ist („Live now“), den Deploy, auf
+den die Produktion zurückginge, und die neuesten Deploys (Vorschauen markiert), aus <code>deploys history &lt;project&gt; 20 --json</code>.
+Vercel und Render nennen genau den Deploy, den ihr Rollback wählt (<code>deploys rollback &lt;project&gt; --dry-run --json</code>); bei anderen
+Hosts ist es der neueste frühere Produktions-Deploy eines anderen Commits, der live ging, eine Vermutung. Vorschauen und
+fehlgeschlagene oder laufende Builds sind nie „live“ oder das Ziel. <code>--dry-run</code> wird nur gesendet, wenn <code>deploys help</code> es
+nennt: Vor 0.17.0 gab die CLI es an den echten Rollback weiter. ↵ zeigt das Projekt in Deploy Center. Er rollt nichts zurück:
+Ein Rollback geschieht in Deploy Center, Raycast oder der CLI, die vorher fragen. Richte ihn wie den ersten Filter ein, mit
+eigenem Schlüsselwort.</p>
+<h2 id="kosten-journal-wächter-und-seiten-checks">Kosten, Journal, Wächter und Seiten-Checks<a class="anchor" href="#kosten-journal-wächter-und-seiten-checks" aria-label="Link zum Abschnitt: Kosten, Journal, Wächter und Seiten-Checks">#</a></h2>
+<p>Fünf weitere Script Filter, jeder nur lesend (sie starten, rollen und führen nichts aus):</p>
+<div class="tablewrap" role="region" aria-label="Tabelle: Kosten, Journal, Wächter und Seiten-Checks" tabindex="0"><table><thead><tr><th scope="col">Skript</th><th scope="col">Schlüsselwort</th><th scope="col">Was es zeigt</th></tr></thead><tbody><tr><td><code>deploys-costs.sh</code></td><td><code>dcc</code></td><td>Die Vercel-Kosten dieses Monats (<code>deploys costs 31</code>), dann jedes Projekt der letzten 7 Tage mit seinem Preis und, wo die Zahl bekannt ist, dem Preis eines Builds. ↵ zeigt das Projekt in Deploy Center. Alfred behält die Antwort 5 Minuten: Die CLI macht einen Abrechnungs-Aufruf am Tag.</td></tr><tr><td><code>deploys-timeline.sh</code></td><td><code>dct</code></td><td>Was in den letzten 7 Tagen geschah, das Neueste zuerst (<code>deploys timeline --json</code>): Deploys, Fehlschläge, Rollbacks, erzwungene Starts. Jedes Wort der Suche muss passen. ↵ zeigt das Projekt in Deploy Center.</td></tr><tr><td><code>deploys-journal.sh</code></td><td><code>dcj</code></td><td>Das Journal der letzten 90 Tage durchsuchen (<code>deploys journal export</code>): Jedes Wort der Suche muss in Projekt, Plattform, Ergebnis oder Text stehen. Das Neueste zuerst, höchstens 40. ↵ zeigt das Projekt, ⌘C kopiert die Zeile.</td></tr><tr><td><code>deploys-guard.sh</code></td><td><code>dcg</code></td><td>Ob der Wächter an ist, wann er zuletzt lief, was er tat, die laufenden Freigaben und ob Deploys gerade gesperrt sind (<code>deploys freeze</code>). Er führt den Wächter nie aus.</td></tr><tr><td><code>deploys-sites.sh</code></td><td><code>dcs</code></td><td>Die fünfzehn Seiten-Checks der Produktionsseiten (<code>deploys site-check</code>): zuerst die Summe, dann jeder Check, die mit Problemen zuerst, mit den Seiten, die einen Blick brauchen. ↵ öffnet die Anleitung zu dem Check, ⌘C kopiert seinen Befehl (<code>deploys tls-check</code> …). Alfred behält die Antwort 10 Minuten.</td></tr></tbody></table></div>
+<p>Richte jeden wie den ersten Filter ein (Script Filter, <code>/bin/bash</code>, „with input as argv“, das Skript mit <code>&quot;$1&quot;</code>), mit eigenem
+Schlüsselwort und einer Aktion <strong>Open URL</strong> mit <code>{query}</code> für ↵ (die Einträge von Kosten und Journal).</p>
+<h2 id="einrichten">Einrichten<a class="anchor" href="#einrichten" aria-label="Link zum Abschnitt: Einrichten">#</a></h2>
+<p>Baue den ganzen Workflow und öffne ihn per Doppelklick (alle acht Stichwörter, <code>dc</code>, <code>dcp</code>, <code>dcr</code>, <code>dcc</code>, <code>dct</code>,
+<code>dcj</code>, <code>dcg</code>, <code>dcs</code>, mit den Aktionen für ⌘, ⌥ und ⌃):</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Einrichten"><code class="language-bash">integrations/alfred/build-workflow.sh     # schreibt build/alfred/DeployCenter.alfredworkflow</code></pre></div>
+<p>Oder baue ihn von Hand:</p>
+<ol><li>Alfred Preferences → Workflows → <strong>+</strong> → Blank Workflow, Name „Deploy Center“.</li><li>Füge <strong>Inputs → Script Filter</strong> hinzu: Schlüsselwort <code>dc</code>, Language <code>/bin/bash</code>, „with input as argv“, und als Skript
+<code>&quot;/path/to/deploy-center/integrations/alfred/deploys-filter.sh&quot; &quot;$1&quot;</code>.</li><li>Verbinde ihn mit <strong>Actions → Open URL</strong> mit <code>{query}</code> (für ↵).</li><li>Füge <strong>Actions → Run Script</strong> hinzu (<code>/bin/bash</code>, input as argv):
+<code>&quot;/path/to/deploy-center/integrations/alfred/deploys-open.sh&quot; &quot;$1&quot;</code>, und verbinde es mit dem Modifier ⌘.</li><li>Für ⌥↵: Füge <strong>Actions → Run Script</strong> hinzu (<code>/bin/bash</code>, input as argv) mit
+<code>&quot;/path/to/deploy-center/integrations/alfred/deploys-error.sh&quot; &quot;$1&quot;</code>, verbinde es mit dem Modifier ⌥ und seine Ausgabe mit
+<strong>Outputs → Copy to Clipboard</strong> mit <code>{query}</code>. Es nimmt denselben Ausschnitt wie <code>deploys ai</code>: ab 10 Zeilen vor der ersten
+Fehlerzeile, höchstens 80 Zeilen.</li><li>Für ⌃↵: dasselbe mit <code>&quot;/path/to/deploy-center/integrations/alfred/deploys-notes.sh&quot; &quot;$1&quot;</code>, verbunden mit dem Modifier ⌃ und
+mit <strong>Copy to Clipboard</strong>. Schlägt das Lesen der Notes fehl, wird nichts kopiert (nicht die halben Notes).</li></ol>
+<p>Die Skripte finden <code>deploys</code> in der App Deploy Center, dann im <code>PATH</code> (die Ordner von Homebrew werden ergänzt), oder in
+<code>DEPLOYS</code>, wenn du es in den Umgebungsvariablen des Workflows setzt. Ein Deploy bleibt in Deploy Center, im Terminal oder in
+Raycast, wo vorher gefragt wird. Die Suche steht in <code>find-cli.sh</code>, das jedes Skript aus seinem eigenen Ordner liest: Ein in
+den Workflow-Ordner kopiertes Skript braucht <code>find-cli.sh</code> daneben.</p>
+<p>Hier getestet: das JSON des Filters gegen ein Stellvertreter-<code>deploys</code> (<code>integrations/tests/run.sh</code>) und die Filter für Kosten,
+Journal und Wächter mit <code>integrations/alfred/test.sh</code>. Nicht getestet: innerhalb von Alfred.</p>
+</div>
+</main>
+</div>
+<footer><div class="bar">
+  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> </span>
+  <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
+</div></footer>
+<script src="/docs/assets/docs.js?v=0c0f115a09" defer></script>
+</body>
+</html>

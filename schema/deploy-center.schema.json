@@ -1,0 +1,1142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Pschmetzer/deploy-center/main/docs/deploy-center.schema.json",
+  "title": "deploy-center.json",
+  "description": "The shared Deploy Center config at the root of a repo (also read as .deploy-center.json), from its default branch. Each Mac merges it below its own files: repo file < ~/.config/deploys. See docs/TEAM.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "The address of this schema, so editors show help and check the file."
+    },
+    "version": {
+      "const": 1,
+      "description": "The format of this file. Only 1 exists."
+    },
+    "approvals": {
+      "$ref": "#/$defs/approvals",
+      "description": "Default for every project that deploys from this repo."
+    },
+    "approvalsByDay": {
+      "$ref": "#/$defs/approvalsByDay"
+    },
+    "approvalsValidHours": {
+      "$ref": "#/$defs/approvalsValidHours"
+    },
+    "approvalsFromGroups": {
+      "$ref": "#/$defs/approvalsFromGroups"
+    },
+    "approverGroups": {
+      "type": "object",
+      "description": "Groups of people for approvalsFromGroups: a name and the GitHub logins or teams (@org/slug) in it, such as {\"dev\": [\"dev-one\", \"@example/dev\"], \"ops\": [\"ops-one\"]}. Team members are read from GitHub (kept an hour). Read from the team's file only; overrides.json cannot bring its own.",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^([A-Za-z0-9-]+|@[A-Za-z0-9-]+/[A-Za-z0-9_-]+)$"
+        }
+      }
+    },
+    "membersOnly": {
+      "type": "boolean",
+      "description": "true: only members of the repository's organization approve. A review counts when GitHub names its author OWNER or MEMBER, a deploy-approved-by label when its person is a member. Bots never approve, with or without it. overrides.json can only turn it on."
+    },
+    "approvalComment": {
+      "type": "boolean",
+      "description": "true: an approval counts only with a written reason. A review needs a text; a deploy-approved-by label needs a comment by the same person on that issue or pull request. Approvals without one are named, not counted. overrides.json can only turn it on."
+    },
+    "dismissStale": {
+      "type": "boolean",
+      "description": "true: an approval counts only for the newest commit of its pull request. A review counts only when GitHub names the head commit it saw, and a deploy-approved-by label on a pull request only when it was added after that commit. A label on an issue naming the commit stays. overrides.json can only turn it on."
+    },
+    "blockOnChangesRequested": {
+      "type": "boolean",
+      "description": "true: a person who may push and whose newest review on a pull request of the commit asks for changes holds the production deploy back, however many approvals there are (only with approvals of 1 or more; --force goes past it and is journaled). overrides.json can only turn it on."
+    },
+    "requireRollbackPlan": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3650
+        }
+      ],
+      "description": "A production deploy needs a way back: a successful production deploy of the same project in the history (journal) to roll back to. A number also asks it to be at most that many days old. Without one the deploy is refused (--force goes past it and is journaled). overrides.json can only tighten it. See docs/CHANGE-MANAGEMENT.md."
+    },
+    "health": {
+      "$ref": "#/$defs/health",
+      "description": "Default health path for every project that deploys from this repo."
+    },
+    "window": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/windowOne"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/windowOne"
+          },
+          "minItems": 1
+        }
+      ],
+      "description": "Default deploy window for every project that deploys from this repo. A list of windows: any one open is enough."
+    },
+    "freeze": {
+      "$ref": "#/$defs/freeze"
+    },
+    "projects": {
+      "type": "object",
+      "description": "Per project (the Vercel project or Render service name). A project named here deploys from this repo unless it says otherwise.",
+      "propertyNames": {
+        "$ref": "#/$defs/name"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/project"
+      }
+    },
+    "ignored": {
+      "type": "array",
+      "description": "Projects left out of `deploys changed` and `deploy-changed` (a Mac can count one again: deploys ignore <p> --undo).",
+      "items": {
+        "$ref": "#/$defs/name"
+      },
+      "uniqueItems": true
+    },
+    "groups": {
+      "type": "object",
+      "description": "Projects deployed together, in order: `deploys deploy <group>` starts each one when the one before is live (backend before frontend).",
+      "propertyNames": {
+        "$ref": "#/$defs/name"
+      },
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/name"
+            },
+            "minItems": 1
+          },
+          {
+            "type": "object",
+            "required": [
+              "order"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "order": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/name"
+                },
+                "minItems": 1
+              },
+              "checks": {
+                "type": "boolean",
+                "description": "Run each member's health checks once it is live (and roll it back when one fails)."
+              },
+              "stopOnFail": {
+                "type": "boolean",
+                "description": "A failed check stops the rest of the group."
+              }
+            }
+          }
+        ]
+      }
+    },
+    "observers": {
+      "type": "array",
+      "description": "GitHub logins or teams (@org/slug, members read from GitHub and kept an hour; not readable counts as observer) that may look but not deploy. Joined across all files and this Mac's overrides; a Mac cannot take a name off.",
+      "items": {
+        "oneOf": [
+          {
+            "type": "string",
+            "pattern": "^([A-Za-z0-9](?:[A-Za-z0-9-]{0,38})|@[A-Za-z0-9-]+/[A-Za-z0-9_-]+)$"
+          },
+          {
+            "type": "object",
+            "required": [
+              "login"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "login": {
+                "type": "string",
+                "pattern": "^([A-Za-z0-9](?:[A-Za-z0-9-]{0,38})|@[A-Za-z0-9-]+/[A-Za-z0-9_-]+)$"
+              },
+              "until": {
+                "type": "string",
+                "description": "A day (YYYY-MM-DD, counts to its end in UTC) or a full ISO time."
+              }
+            }
+          }
+        ]
+      },
+      "uniqueItems": true
+    },
+    "iphone": {
+      "$ref": "#/$defs/iphone"
+    },
+    "changeNoteTemplate": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096,
+      "description": "The team's format of a change note in the iPhone app (no screen shows it yet). Placeholders in braces: {project}, {sha}, {commits}, {count}, {class}, {risk}, {approvers}, {ticket}, {when}, {by}; an unknown one stays as written. See docs/CHANGE-MANAGEMENT.md."
+    },
+    "releaseTrain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "days",
+        "at"
+      ],
+      "description": "A release train: fixed days and one time when the listed projects are deployed together. Deploy Center only shows the next departures (a departure inside a top-level freeze is skipped); nothing starts on its own.",
+      "properties": {
+        "days": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "at": {
+          "type": "string",
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+        },
+        "tz": {
+          "type": "string",
+          "minLength": 1,
+          "description": "IANA time zone of \"at\" (default UTC)."
+        },
+        "projects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/name"
+          },
+          "uniqueItems": true,
+          "description": "The projects that ride along (default: every project of the file that is not ignored)."
+        }
+      }
+    },
+    "runbookUrl": {
+      "$ref": "#/$defs/link",
+      "description": "What to do when this breaks: shown first on a failed project (iPhone app; deploys open <p> runbook). Default for every project of this repo."
+    },
+    "monitoringUrl": {
+      "$ref": "#/$defs/link",
+      "description": "Monitoring (Datadog, Sentry …) of the project. Default for every project of this repo."
+    },
+    "dashboardUrl": {
+      "$ref": "#/$defs/link",
+      "description": "A dashboard (Grafana …) of the project. Default for every project of this repo."
+    },
+    "incidentUrl": {
+      "$ref": "#/$defs/link",
+      "description": "The incident tool (PagerDuty, Opsgenie …): opened from an incident on the iPhone. Default for every project of this repo."
+    },
+    "contactUrl": {
+      "$ref": "#/$defs/link",
+      "description": "The customer's contact (CRM, ticket form): for agencies with one project per customer. Default for every project of this repo."
+    },
+    "severities": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "What SEV1 to SEV4 mean in this team: the iPhone app shows these words when an incident gets a severity.",
+      "properties": {
+        "sev1": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "sev2": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "sev3": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "sev4": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      }
+    },
+    "previewPolicy": {
+      "$ref": "#/$defs/previewPolicy"
+    },
+    "rollbackPolicy": {
+      "$ref": "#/$defs/rollbackPolicy"
+    },
+    "bulkPolicy": {
+      "$ref": "#/$defs/bulkPolicy"
+    },
+    "requireTicket": {
+      "$ref": "#/$defs/requireTicket"
+    },
+    "cooldownMinutes": {
+      "$ref": "#/$defs/cooldownMinutes"
+    },
+    "changeClasses": {
+      "$ref": "#/$defs/changeClasses"
+    },
+    "exceptions": {
+      "type": "array",
+      "description": "Exceptions with an end: lift the window, the iPhone hours or the ticket rule for one project (or \"*\") until a day. A freeze and approvals cannot be lifted. Without a reason an exception does not count.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "project",
+          "rule",
+          "until",
+          "reason"
+        ],
+        "properties": {
+          "project": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The project, or * for every project."
+          },
+          "rule": {
+            "enum": [
+              "window",
+              "hours",
+              "ticket"
+            ],
+            "description": "The rule lifted."
+          },
+          "until": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(T.*)?$",
+            "description": "The last day (counts until it ends, UTC), or an ISO time."
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "description": "Why; shown in reports and the audit log."
+          }
+        }
+      }
+    },
+    "identities": {
+      "description": "Who is who across the hosts, by GitHub login: the Vercel user name, the e-mail domain at Render and a name to show (docs/TEAM.md, deploys identity).",
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,38}$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "vercel": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "renderDomain": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "displayName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        }
+      }
+    },
+    "roles": {
+      "description": "Roles from GitHub teams (\"@org/team\") or logins: viewer, deployer or admin. The highest that matches counts; whoever matches nothing is a viewer.",
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^(@[A-Za-z0-9-]+/[A-Za-z0-9_-]+|[A-Za-z0-9][A-Za-z0-9-]{0,38})$"
+      },
+      "additionalProperties": {
+        "enum": [
+          "viewer",
+          "deployer",
+          "admin"
+        ]
+      }
+    },
+    "phoneUsers": {
+      "description": "Only these GitHub logins deploy from the iPhone app; everyone else looks.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,38}$"
+      },
+      "uniqueItems": true
+    },
+    "breakGlassTeams": {
+      "description": "Only an admin or a member of these teams may force past a freeze or missing approvals (--force, the iPhone's break glass).",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^@[A-Za-z0-9-]+/[A-Za-z0-9_-]+$"
+      },
+      "uniqueItems": true
+    },
+    "requireSignedCommits": {
+      "description": "A production deploy waits while commits that are not signed (verified on GitHub) wait to go live.",
+      "type": "boolean"
+    },
+    "allowedWebhookHosts": {
+      "description": "Webhooks of the repos may send to these hosts (and hosts below them); others are named by deploys repo-access.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"
+      },
+      "uniqueItems": true
+    },
+    "blockOnCriticalAlerts": {
+      "$ref": "#/$defs/p_blockOnCriticalAlerts"
+    },
+    "requireGreenMain": {
+      "$ref": "#/$defs/p_requireGreenMain"
+    },
+    "requireNoOpenIncident": {
+      "$ref": "#/$defs/p_requireNoOpenIncident"
+    },
+    "lockWhileBuilding": {
+      "$ref": "#/$defs/p_lockWhileBuilding"
+    },
+    "requireStaging": {
+      "$ref": "#/$defs/p_requireStaging"
+    },
+    "bakeMinutes": {
+      "$ref": "#/$defs/p_bakeMinutes"
+    },
+    "maxDeploysPerDay": {
+      "$ref": "#/$defs/p_maxDeploysPerDay"
+    },
+    "minMinutesBetweenDeploys": {
+      "$ref": "#/$defs/p_minMinutesBetweenDeploys"
+    },
+    "noDeployAfterFailureMinutes": {
+      "$ref": "#/$defs/p_noDeployAfterFailureMinutes"
+    },
+    "sensitivePaths": {
+      "$ref": "#/$defs/p_sensitivePaths"
+    },
+    "revertsNeedApproval": {
+      "$ref": "#/$defs/p_revertsNeedApproval"
+    },
+    "quietDays": {
+      "$ref": "#/$defs/p_quietDays"
+    },
+    "escalation": {
+      "$ref": "#/$defs/p_escalation"
+    },
+    "sbomUrl": {
+      "$ref": "#/$defs/p_sbomUrl"
+    },
+    "hotfixApprovals": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10,
+      "description": "The approvals a hotfix needs instead: a pull request of the commit labelled hotfix or emergency. Only ever fewer than approvals; approvalsByDay still holds. Journaled as kind hotfix. Read from the file in the repo only; whoever may set labels may use it."
+    },
+    "requireCodeOwner": {
+      "type": "boolean",
+      "description": "true: only approvals of an owner of a changed path count (CODEOWNERS, the last matching line wins; by name or as a member of an @org/team). Without a CODEOWNERS file, or with files that cannot be read, no approval counts. overrides.json can only turn it on."
+    },
+    "production": {
+      "type": "boolean",
+      "description": "true on a project: it is production. Render has no such flag of its own; the iPhone app asks for approvals only for production. Read from the file in the repo only."
+    },
+    "requireLabel": {
+      "$ref": "#/$defs/p_requireLabel"
+    },
+    "requirePreviewWhenRed": {
+      "$ref": "#/$defs/p_requirePreviewWhenRed"
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "monthlyUsd"
+      ],
+      "properties": {
+        "monthlyUsd": {
+          "type": "number",
+          "minimum": 0.01
+        }
+      },
+      "description": "The monthly amount of Vercel build charges to compare with on every Mac that reads this file: a warning over it, nothing is stopped. A Mac's own `deploys budget set` counts there instead."
+    }
+  },
+  "$defs": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "approvals": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10,
+      "description": "Two-person rule: how many people other than the deployer must approve the commit (a PR review, or the label deploy-approved-by:<login>). 0 is off. A Mac can raise it, not lower it."
+    },
+    "health": {
+      "type": "string",
+      "pattern": "^/",
+      "description": "Path checked after a deploy, e.g. /api/health."
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "platform": {
+          "description": "Where the project is deployed: vercel or render.",
+          "enum": [
+            "vercel",
+            "render"
+          ]
+        },
+        "repo": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$",
+          "description": "owner/name; default: the repo this file is in."
+        },
+        "branch": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The production branch."
+        },
+        "health": {
+          "$ref": "#/$defs/health"
+        },
+        "window": {
+          "$ref": "#/$defs/window"
+        },
+        "iphone": {
+          "$ref": "#/$defs/iphone"
+        },
+        "freeze": {
+          "$ref": "#/$defs/freeze"
+        },
+        "approvals": {
+          "$ref": "#/$defs/approvals"
+        },
+        "approvalsByDay": {
+          "$ref": "#/$defs/approvalsByDay"
+        },
+        "approvalsValidHours": {
+          "$ref": "#/$defs/approvalsValidHours"
+        },
+        "approvalsFromGroups": {
+          "$ref": "#/$defs/approvalsFromGroups"
+        },
+        "blockOnChangesRequested": {
+          "type": "boolean",
+          "description": "As at the top, for this project."
+        },
+        "dismissStale": {
+          "type": "boolean",
+          "description": "As at the top, for this project."
+        },
+        "requireRollbackPlan": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3650
+            }
+          ],
+          "description": "As at the top, for this project."
+        },
+        "freezeExempt": {
+          "type": "boolean",
+          "description": "true: the freeze at the top of this file does not hold for this project (a docs page that may go live in a freeze). A freeze in its own entry, in another file or on a Mac still holds."
+        },
+        "approvalComment": {
+          "type": "boolean",
+          "description": "As at the top, for this project."
+        },
+        "membersOnly": {
+          "type": "boolean",
+          "description": "As at the top, for this project."
+        },
+        "ignored": {
+          "type": "boolean",
+          "description": "true: left out of `deploys changed` and `deploy-changed` (as the list \"ignored\" at the top)."
+        },
+        "checks": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Paths asked after a deploy (deploys verify); each may name the status it expects.",
+          "items": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^/"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "path"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "pattern": "^/"
+                  },
+                  "expect": {
+                    "type": "string",
+                    "pattern": "^([1-5][0-9][0-9]|[1-5]xx)$"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "runbookUrl": {
+          "$ref": "#/$defs/link",
+          "description": "What to do when this breaks: shown first on a failed project (iPhone app; deploys open <p> runbook)."
+        },
+        "monitoringUrl": {
+          "$ref": "#/$defs/link",
+          "description": "Monitoring (Datadog, Sentry …) of the project."
+        },
+        "dashboardUrl": {
+          "$ref": "#/$defs/link",
+          "description": "A dashboard (Grafana …) of the project."
+        },
+        "incidentUrl": {
+          "$ref": "#/$defs/link",
+          "description": "The incident tool (PagerDuty, Opsgenie …): opened from an incident on the iPhone."
+        },
+        "contactUrl": {
+          "$ref": "#/$defs/link",
+          "description": "The customer's contact (CRM, ticket form): for agencies with one project per customer."
+        },
+        "previewPolicy": {
+          "$ref": "#/$defs/previewPolicy"
+        },
+        "rollbackPolicy": {
+          "$ref": "#/$defs/rollbackPolicy"
+        },
+        "bulkPolicy": {
+          "$ref": "#/$defs/bulkPolicy"
+        },
+        "requireTicket": {
+          "$ref": "#/$defs/requireTicket"
+        },
+        "cooldownMinutes": {
+          "$ref": "#/$defs/cooldownMinutes"
+        },
+        "changeClasses": {
+          "$ref": "#/$defs/changeClasses"
+        },
+        "blockOnCriticalAlerts": {
+          "$ref": "#/$defs/p_blockOnCriticalAlerts"
+        },
+        "requireGreenMain": {
+          "$ref": "#/$defs/p_requireGreenMain"
+        },
+        "requireNoOpenIncident": {
+          "$ref": "#/$defs/p_requireNoOpenIncident"
+        },
+        "lockWhileBuilding": {
+          "$ref": "#/$defs/p_lockWhileBuilding"
+        },
+        "requireStaging": {
+          "$ref": "#/$defs/p_requireStaging"
+        },
+        "bakeMinutes": {
+          "$ref": "#/$defs/p_bakeMinutes"
+        },
+        "maxDeploysPerDay": {
+          "$ref": "#/$defs/p_maxDeploysPerDay"
+        },
+        "minMinutesBetweenDeploys": {
+          "$ref": "#/$defs/p_minMinutesBetweenDeploys"
+        },
+        "noDeployAfterFailureMinutes": {
+          "$ref": "#/$defs/p_noDeployAfterFailureMinutes"
+        },
+        "sensitivePaths": {
+          "$ref": "#/$defs/p_sensitivePaths"
+        },
+        "revertsNeedApproval": {
+          "$ref": "#/$defs/p_revertsNeedApproval"
+        },
+        "quietDays": {
+          "$ref": "#/$defs/p_quietDays"
+        },
+        "escalation": {
+          "$ref": "#/$defs/p_escalation"
+        },
+        "sbomUrl": {
+          "$ref": "#/$defs/p_sbomUrl"
+        },
+        "hotfixApprovals": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "The approvals a hotfix needs instead: a pull request of the commit labelled hotfix or emergency. Only ever fewer than approvals; approvalsByDay still holds. Journaled as kind hotfix. Read from the file in the repo only; whoever may set labels may use it."
+        },
+        "requireCodeOwner": {
+          "type": "boolean",
+          "description": "true: only approvals of an owner of a changed path count (CODEOWNERS, the last matching line wins; by name or as a member of an @org/team). Without a CODEOWNERS file, or with files that cannot be read, no approval counts. overrides.json can only turn it on."
+        },
+        "production": {
+          "type": "boolean",
+          "description": "true on a project: it is production. Render has no such flag of its own; the iPhone app asks for approvals only for production. Read from the file in the repo only."
+        },
+        "requireLabel": {
+          "$ref": "#/$defs/p_requireLabel"
+        },
+        "requirePreviewWhenRed": {
+          "$ref": "#/$defs/p_requirePreviewWhenRed"
+        }
+      }
+    },
+    "windowOne": {
+      "type": "object",
+      "description": "When production deploys are allowed. ~/.config/deploys/window.json on a Mac replaces it.",
+      "properties": {
+        "days": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "from": {
+          "type": "string",
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+        },
+        "to": {
+          "type": "string",
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+        },
+        "tz": {
+          "type": "string",
+          "description": "An IANA time zone, e.g. Europe/Berlin. Without it the time zone of the machine that checks counts, so set it in a shared file."
+        },
+        "dates": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          "description": "Only on these days (YYYY-MM-DD)."
+        }
+      }
+    },
+    "window": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/windowOne"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/windowOne"
+          },
+          "minItems": 1
+        }
+      ],
+      "description": "When production deploys are allowed. ~/.config/deploys/window.json on a Mac replaces it."
+    },
+    "freezeOne": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from",
+        "to"
+      ],
+      "description": "Closed for deploys from \"from\" to \"to\", both included: a date (the whole day) or a date and time HH:MM, read in \"tz\" (default UTC). Freezes of every file and of overrides.json add up: none can lift another.",
+      "properties": {
+        "from": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}([ T]([01][0-9]|2[0-3]):[0-5][0-9])?$"
+        },
+        "to": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}([ T]([01][0-9]|2[0-3]):[0-5][0-9])?$"
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "tz": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9/_+-]+$"
+        }
+      }
+    },
+    "freezeHolidays": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["holidays"],
+      "description": "Every public holiday there is a freeze of that whole day (deploys holidays lists them).",
+      "properties": {
+        "holidays": {
+          "type": "string",
+          "pattern": "^([Dd][Ee](-([Bb][WwYyEeBb]|[Hh][BbHhEe]|[Mm][Vv]|[Nn][IiWw]|[Rr][Pp]|[Ss][LlNnTtHh]|[Tt][Hh]))?|[Aa][Tt]|[Cc][Hh]|[Uu][Ss])$",
+          "description": "DE (nationwide), DE-<Land> such as DE-BY, AT, CH or US."
+        },
+        "reason": { "type": "string", "description": "Shown in place of the holiday's name." },
+        "tz": { "type": "string", "description": "The time zone of the day (default UTC)." }
+      }
+    },
+    "freezeEntry": {
+      "oneOf": [
+        { "$ref": "#/$defs/freezeOne" },
+        { "$ref": "#/$defs/freezeHolidays" }
+      ]
+    },
+    "freeze": {
+      "description": "Closed spans of days without production deploys: {from, to, reason}. A list adds up, and no other file or Mac lifts one.",
+      "oneOf": [
+        { "$ref": "#/$defs/freezeEntry" },
+        { "type": "array", "items": { "$ref": "#/$defs/freezeEntry" }, "minItems": 1 }
+      ]
+    },
+    "approvalsValidHours": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Hours an approval counts after it was given (the review's time, or when its person added the label). overrides.json can only shorten it."
+    },
+    "approvalsFromGroups": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10,
+      "description": "The approvals must come from this many different groups of approverGroups (one each at least, so it needs at least this many approvals). More groups than approverGroups names: the deploy stays shut until the file is fixed. overrides.json can only raise it."
+    },
+    "iphone": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "What the iPhone app may do. The app refuses a production deploy from the phone when allowDeploy is false, or outside hours; a rollback stays allowed unless allowRollback is false. Deploys on a Mac do not read it.",
+      "properties": {
+        "allowDeploy": {
+          "type": "boolean",
+          "description": "false: no production deploy from the iPhone app (default true)."
+        },
+        "hours": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/windowOne"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/windowOne"
+              },
+              "minItems": 1
+            }
+          ],
+          "description": "When production deploys from the iPhone app are allowed, as a window (days, from, to, tz)."
+        },
+        "allowRollback": {
+          "type": "boolean",
+          "description": "false: no rollback from the iPhone app either (default true: the way back stays open)."
+        },
+        "biometricsOnly": {
+          "type": "boolean",
+          "description": "true: a deploy or rollback from the iPhone app needs Face ID or Touch ID, not the device passcode."
+        },
+        "maxBulk": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "description": "At most this many projects in one bulk deploy from the iPhone app."
+        },
+        "breakGlassPerDay": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "How often a day the iPhone app may deploy through a freeze or a closed window with a written reason (break glass); 0: never. Not set: never. The app has no screen for it yet."
+        },
+        "approvals": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "A deploy from the iPhone app needs at least this many approvals (the higher of this and approvals). The Mac does not read it."
+        }
+      }
+    },
+    "approvalsByDay": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "More approvals on some weekdays, e.g. {\"fri\": 2, \"tz\": \"Europe/Berlin\"}: on that day a deploy needs the higher of this and approvals. The day is read in tz (default UTC); an unknown zone keeps the deploy shut. overrides.json can only raise a day.",
+      "properties": {
+        "mon": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "tue": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "wed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "thu": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "fri": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "sat": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "sun": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "tz": {
+          "type": "string",
+          "minLength": 1,
+          "description": "An IANA time zone such as Europe/Berlin."
+        }
+      }
+    },
+    "previewPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "What a preview deploy needs (ios/App/Policy.swift, deploys policy explain). Default: no approval, any time.",
+      "properties": {
+        "approvals": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "Approvals a preview needs (default 0)."
+        },
+        "window": {
+          "type": "boolean",
+          "description": "true: previews keep to the shared window too (default false)."
+        }
+      }
+    },
+    "rollbackPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "What a rollback needs. A rollback is how a bad deploy is undone: allowed by default, in a freeze and outside the window too.",
+      "properties": {
+        "allow": {
+          "type": "boolean",
+          "description": "false: no rollback from the iPhone app (default true)."
+        },
+        "approvals": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "Approvals a rollback needs (default 0)."
+        }
+      }
+    },
+    "link": {
+      "type": "string",
+      "maxLength": 500,
+      "pattern": "^https://[A-Za-z0-9.-]+\\.[A-Za-z]{2,}(:[0-9]+)?([/?#][^\\s]*)?$",
+      "description": "An https:// address without a user or password. Only opened (iPhone app, deploys open); an MDM can limit the hosts (allowedLinkHosts)."
+    },
+    "bulkPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "What a deploy of many projects at once needs.",
+      "properties": {
+        "max": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 500,
+          "description": "At most this many projects in one go."
+        },
+        "approvals": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "Approvals each project needs then (the higher of this and approvals counts)."
+        }
+      }
+    },
+    "requireTicket": {
+      "type": "boolean",
+      "description": "true: a production deploy needs a ticket (like OPS-123 or #42) in the commit or pull request."
+    },
+    "cooldownMinutes": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "A production deploy waits until the newest commit is this many minutes old (time to look once more, for a team of one); --force goes past it with a reason."
+    },
+    "changeClasses": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The team's own size limits for the change class (deploys cab, the iPhone's approvals). A larger change is a normal change, not a standard one. A project's block replaces the top one. Nothing is stopped.",
+      "properties": {
+        "maxFiles": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000,
+          "description": "More changed files than this make a normal change (default 30)."
+        },
+        "maxLines": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000000,
+          "description": "More added and removed lines than this make a normal change (default 500); lockfiles and generated files do not count."
+        }
+      }
+    },
+    "p_blockOnCriticalAlerts": {
+      "type": "boolean",
+      "description": "true: an open critical Dependabot alert in the repo holds the production deploy back (lib/teampolicy.sh; --force goes past it and is journaled). overrides.json can only turn it on."
+    },
+    "p_requireGreenMain": {
+      "type": "boolean",
+      "description": "true: the checks of the newest commit of the production branch must have passed, not failed and not still running."
+    },
+    "p_requireNoOpenIncident": {
+      "type": "boolean",
+      "description": "true: an open issue labelled incident in the repo holds production deploys back. A rollback is never held back."
+    },
+    "p_lockWhileBuilding": {
+      "oneOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9 ._-]{1,64}$"
+        }
+      ],
+      "description": "true (Production) or an environment name: while a GitHub deployment of that environment is queued or building, the next production deploy waits."
+    },
+    "p_requireStaging": {
+      "oneOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9 ._-]{1,64}$"
+        }
+      ],
+      "description": "true (Staging) or an environment name: the same commit must have a successful GitHub deployment there before it goes to production."
+    },
+    "p_bakeMinutes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10080,
+      "description": "With requireStaging: how long the commit must have been on staging first."
+    },
+    "p_maxDeploysPerDay": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000,
+      "description": "At most this many production deploys a day (UTC), counted in the journal."
+    },
+    "p_minMinutesBetweenDeploys": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10080,
+      "description": "At least this many minutes between two production deploys."
+    },
+    "p_noDeployAfterFailureMinutes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1440,
+      "description": "After a failed deploy, a pause of this many minutes (a rollback is not held back)."
+    },
+    "p_sensitivePaths": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Globs in CODEOWNERS style (migrations/**, /infra/, *.lock): a change to one needs one approval more."
+    },
+    "p_revertsNeedApproval": {
+      "oneOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "const": "incident"
+        }
+      ],
+      "description": "false: a revert commit needs no approval; \"incident\": only while an incident (SEV1) is open. Default true."
+    },
+    "p_quietDays": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+      },
+      "description": "Whole days without deploys (a short form of freeze)."
+    },
+    "p_escalation": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Who to call when it breaks, in order (teams or logins): shown, not enforced."
+    },
+    "p_sbomUrl": {
+      "type": "string",
+      "pattern": "^https://",
+      "description": "Where the software bill of materials of this project is."
+    },
+    "p_requireLabel": {
+      "type": "string",
+      "pattern": "^[^,]{1,50}$",
+      "description": "A label every pull request that would go live must carry, for example the client's yes: client-approved. A commit without a pull request holds the deploy back."
+    },
+    "p_requirePreviewWhenRed": {
+      "type": "boolean",
+      "description": "true: when the risk of what waits is red (database migrations), the same commit needs a finished preview before it goes to production."
+    }
+  }
+}

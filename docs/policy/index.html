@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YJrc1vPmfvT9VNg2a2pwLmfM4jtl/dF7Vg+tgK970bs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Policy: why a deploy goes ahead or not · Deploy Center docs</title>
+<meta name="description" content="One decision on the iPhone and the Mac: the order of the checks, the reason codes, exceptions with an end, deploys policy explain.">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/docs/policy/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/docs/policy/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/docs/policy/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/docs/policy/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:title" content="Policy: why a deploy goes ahead or not">
+<meta property="og:description" content="One decision on the iPhone and the Mac: the order of the checks, the reason codes, exceptions with an end, deploys policy explain.">
+<meta property="og:url" content="https://deploycenter.app/docs/policy/">
+<meta property="og:image" content="https://deploycenter.app/img/og-docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center docs: the app, the CLI and every host.">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-19">
+<meta property="article:modified_time" content="2026-12-27">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Policy: why a deploy goes ahead or not">
+<meta name="twitter:description" content="One decision on the iPhone and the Mac: the order of the checks, the reason codes, exceptions with an end, deploys policy explain.">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-docs.png">
+<meta name="twitter:image:alt" content="Deploy Center docs: the app, the CLI and every host.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.xml">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Policy: why a deploy goes ahead or not", "name": "Policy: why a deploy goes ahead or not", "description": "One decision on the iPhone and the Mac: the order of the checks, the reason codes, exceptions with an end, deploys policy explain.", "url": "https://deploycenter.app/docs/policy/", "mainEntityOfPage": "https://deploycenter.app/docs/policy/", "inLanguage": "en", "datePublished": "2026-12-19", "dateModified": "2026-12-27", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://deploycenter.app/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://deploycenter.app/docs/"}, {"@type": "ListItem", "position": 3, "name": "Policy: why a deploy goes ahead", "item": "https://deploycenter.app/docs/policy/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="/"><img src="/img/icon-64.png" alt="" width="26" height="26">Deploy Center</a>
+  <a class="section" href="/docs/">Docs</a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Search the docs</label>
+    <input id="q" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-controls="results">
+    <div class="sr" id="rstatus" role="status" aria-live="polite"></div>
+    <kbd>/</kbd>
+    <ul id="results" hidden></ul>
+  </div>
+  <a class="nav" href="/guides/">Guides</a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <button class="theme" type="button" aria-label="Switch to light mode" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Download</a>
+</div></header>
+<div class="layout">
+<aside class="side"><details id="sidenav" open><summary>Docs menu</summary>
+<nav aria-label="Docs">
+<p class="group"><a href="/docs/">Docs home</a></p>
+<p class="group">Start</p><ul>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/howto/">How to, by task</a></li>
+<li><a href="/docs/safe-start/">Try it safely</a></li>
+<li><a href="/docs/first-start/">First start</a></li>
+<li><a href="/docs/install-cli/">Install the CLI</a></li>
+<li><a href="/docs/cli/">CLI reference</a></li>
+<li><a href="/docs/cheat-sheet/">Cheat sheet</a></li>
+<li><a href="/docs/migrating/">Moving from auto-deploy</a></li>
+</ul>
+<p class="group">Using it</p><ul>
+<li><a href="/docs/deploy-from-app/">Deploying from the app</a></li>
+<li><a href="/docs/journal/">The deploy journal</a></li>
+<li><a href="/docs/search/">Search and saved searches</a></li>
+<li><a href="/docs/auto-deploy/">Auto-deploy off and on</a></li>
+<li><a href="/docs/autofix/">Autofix</a></li>
+<li><a href="/docs/state/">Project memory</a></li>
+<li><a href="/docs/worklog/">Worklog of a pull request</a></li>
+<li><a href="/docs/tasks/">Tasks</a></li>
+<li><a href="/docs/daily-ideas/">Daily ideas</a></li>
+<li><a href="/docs/scan/">Bug scan and security check</a></li>
+<li><a href="/docs/ads/">Ads</a></li>
+<li><a href="/docs/live-errors/">Live errors</a></li>
+<li><a href="/docs/iphone/">The iPhone app</a></li>
+<li><a href="/docs/remote/">Control the Mac from the iPhone</a></li>
+<li><a href="/docs/widgets-ios/">Widgets and iPhone app</a></li>
+<li><a href="/docs/safe-deploy/">Safe deploys</a></li>
+<li><a href="/docs/guard/">Auto-deploy guard</a></li>
+<li><a href="/docs/test-logins/">Test logins</a></li>
+<li><a href="/docs/perf/">Performance guard</a></li>
+<li><a href="/docs/video-editor/">Video editor</a></li>
+<li><a href="/docs/local-sessions/">Local session counter</a></li>
+<li><a href="/docs/claude-watch/">Watching Claude Code sessions</a></li>
+<li><a href="/docs/watchdog/">Watchdog</a></li>
+<li><a href="/docs/prs/">Pull request upkeep</a></li>
+<li><a href="/docs/extras/">Extra commands</a></li>
+<li><a href="/docs/repos/">Repo upkeep</a></li>
+<li><a href="/docs/savings/">Savings: simulate and ledger</a></li>
+<li><a href="/docs/team/">Team mode</a></li>
+<li><a href="/docs/change-management/">Change management</a></li>
+<li><a href="/docs/keys/">Keys and tokens</a></li>
+<li><a href="/docs/enterprise/">Deploy Center in a company</a></li>
+<li><a href="/docs/policy/" aria-current="page">Policy: why a deploy goes ahead</a></li>
+<li><a href="/docs/claude/">Claude in the app</a></li>
+<li><a href="/docs/chat/">Chat in the app</a></li>
+<li><a href="/docs/claude-code/">Claude Code</a></li>
+<li><a href="/docs/agent-rules/">Rules for coding agents</a></li>
+<li><a href="/docs/gitlab/">GitLab as a source</a></li>
+<li><a href="/docs/ci/">Deploy from CI</a></li>
+<li><a href="/docs/new-mac/">Set up a new Mac</a></li>
+<li><a href="/docs/uninstall/">Uninstall</a></li>
+<li><a href="/docs/upgrading/">Upgrading</a></li>
+<li><a href="/docs/recipes/">Recipes</a></li>
+<li><a href="/docs/answers/">Answers for forums</a></li>
+<li><a href="/docs/missing-guides/">Guides that are missing</a></li>
+</ul>
+<p class="group">Hosts</p><ul>
+<li><a href="/docs/deploy-hooks/">Deploy hooks (any host)</a></li>
+<li><a href="/docs/vercel/">Vercel</a></li>
+<li><a href="/docs/render/">Render</a></li>
+<li><a href="/docs/netlify/">Netlify</a></li>
+<li><a href="/docs/cloudflare-pages/">Cloudflare Pages</a></li>
+<li><a href="/docs/argo-cd/">Argo CD</a></li>
+<li><a href="/docs/cloudflare-workers/">Cloudflare Workers</a></li>
+<li><a href="/docs/aws-amplify/">AWS Amplify</a></li>
+<li><a href="/docs/digitalocean/">DigitalOcean App Platform</a></li>
+<li><a href="/docs/coolify/">Coolify</a></li>
+<li><a href="/docs/hosts/">Hosts and what they can do</a></li>
+<li><a href="/docs/fly-io/">Fly.io</a></li>
+<li><a href="/docs/railway/">Railway</a></li>
+<li><a href="/docs/heroku/">Heroku</a></li>
+<li><a href="/docs/firebase-hosting/">Firebase Hosting</a></li>
+<li><a href="/docs/github-pages/">GitHub Pages</a></li>
+<li><a href="/docs/koyeb/">Koyeb</a></li>
+<li><a href="/docs/azureswa/">Azure Static Web Apps</a></li>
+<li><a href="/docs/cloudrun/">Cloud Run</a></li>
+<li><a href="/docs/northflank/">Northflank</a></li>
+<li><a href="/docs/google-cloud-build/">Google Cloud Build</a></li>
+<li><a href="/docs/sevalla/">Sevalla</a></li>
+<li><a href="/docs/dokploy/">Dokploy</a></li>
+<li><a href="/docs/scalingo/">Scalingo</a></li>
+<li><a href="/docs/clevercloud/">Clever Cloud</a></li>
+<li><a href="/docs/platformsh/">Platform.sh</a></li>
+<li><a href="/docs/deno-deploy/">Deno Deploy</a></li>
+</ul>
+<p class="group">Reference</p><ul>
+<li><a href="/docs/command-versions/">Since which version</a></li>
+<li><a href="/docs/architecture/">Architecture in ten minutes</a></li>
+<li><a href="/docs/security-model/">Security model</a></li>
+<li><a href="/docs/iphone-data/">iPhone app: data and network</a></li>
+<li><a href="/docs/privacy-enterprise/">Data protection in a company</a></li>
+<li><a href="/docs/compliance/">Compliance (SOC 2, ISO 27001)</a></li>
+<li><a href="/docs/audit/">iPhone audit log</a></li>
+<li><a href="/docs/security-questionnaire/">Security questionnaire</a></li>
+<li><a href="/docs/mdm/">Managed iPhones (MDM)</a></li>
+<li><a href="/docs/settings/">Settings with examples</a></li>
+<li><a href="/docs/numbers/">Numbers explained</a></li>
+<li><a href="/docs/glossary/">Glossary</a></li>
+<li><a href="/docs/changelog/">Changelog</a></li>
+<li><a href="/docs/faq/">FAQ</a></li>
+<li><a href="/docs/troubleshooting/">Troubleshooting</a></li>
+<li><a href="/docs/providers/">Adding a host</a></li>
+<li><a href="/docs/git-hosts/">Adding a git host</a></li>
+<li><a href="/docs/verify/">Verify a release</a></li>
+</ul>
+<p class="group">Integrations</p><ul>
+<li><a href="/docs/integrations/">Overview</a></li>
+<li><a href="/docs/integrations/action/">GitHub Action</a></li>
+<li><a href="/docs/integrations/badge/">Status badges</a></li>
+<li><a href="/docs/integrations/statuspage/">Status page</a></li>
+<li><a href="/docs/integrations/notify/">Daily summary</a></li>
+<li><a href="/docs/integrations/hooks/">pre-push hook</a></li>
+<li><a href="/docs/integrations/mcp/">MCP server</a></li>
+<li><a href="/docs/integrations/claude-code/">Claude Code plugin</a></li>
+<li><a href="/docs/integrations/digest/">Agent digest</a></li>
+<li><a href="/docs/integrations/raycast/">Raycast extension</a></li>
+<li><a href="/docs/integrations/vscode/">VS Code extension</a></li>
+<li><a href="/docs/integrations/neovim/">Neovim plugin</a></li>
+<li><a href="/docs/integrations/emacs/">Emacs package</a></li>
+<li><a href="/docs/integrations/ide/">JetBrains IDEs and Zed</a></li>
+<li><a href="/docs/integrations/fzf/">fzf picker</a></li>
+<li><a href="/docs/integrations/rofi/">rofi, wofi and dmenu</a></li>
+<li><a href="/docs/integrations/alfred/">Alfred workflow</a></li>
+<li><a href="/docs/integrations/swiftbar/">SwiftBar and xbar</a></li>
+<li><a href="/docs/integrations/prompt/">Shell prompt and tmux</a></li>
+<li><a href="/docs/integrations/streamdeck/">Stream Deck</a></li>
+<li><a href="/docs/integrations/vercel-shim/">vercel shim</a></li>
+<li><a href="/docs/integrations/docker/">Docker image</a></li>
+<li><a href="/docs/integrations/devcontainer/">Dev container feature</a></li>
+<li><a href="/docs/integrations/agent-rules/">agent-rules</a></li>
+<li><a href="/docs/integrations/backstage/">backstage</a></li>
+<li><a href="/docs/integrations/chat-command/">chat-command</a></li>
+<li><a href="/docs/integrations/discord-command/">discord-command</a></li>
+<li><a href="/docs/integrations/gh-extension/">gh-extension</a></li>
+<li><a href="/docs/integrations/hammerspoon/">hammerspoon</a></li>
+<li><a href="/docs/integrations/oh-my-zsh/">oh-my-zsh</a></li>
+<li><a href="/docs/integrations/protection-rule/">protection-rule</a></li>
+<li><a href="/docs/integrations/worker/">worker</a></li>
+</ul>
+</nav></details></aside>
+<main class="main">
+<div class="head">
+<nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li> <li><a href="/docs/">Docs</a></li> <li aria-current="page">Policy: why a deploy goes ahead</li></ol></nav>
+<h1 id="content" tabindex="-1">Policy: why a deploy goes ahead or not</h1>
+<p class="meta">Last updated <time datetime="2026-12-27">December 27, 2026</time></p>
+</div>
+<details class="toc" id="toc" open><summary>On this page</summary><nav aria-label="On this page"><p class="group">On this page</p><ul><li class="l2"><a href="#the-order-of-the-checks">The order of the checks</a></li><li class="l2"><a href="#the-policy-parts-of-deploy-centerjson">The policy parts of deploy-center.json</a></li><li class="l2"><a href="#reason-codes">Reason codes</a></li><li class="l2"><a href="#profiles-templates">Profiles (templates)</a></li><li class="l2"><a href="#on-the-iphone">On the iPhone</a></li><li class="l2"><a href="#on-the-mac">On the Mac</a></li></ul></nav></details>
+<div class="prose">
+
+<p>One decision, the same on the iPhone and on the Mac: may this deploy, preview, rollback, cancel or deploy of many
+projects go ahead now, and if not, every reason why. The iPhone app makes it in <code>ios/App/Policy.swift</code>;
+<code>deploys policy</code> (lib/x-policy.sh) answers the same decision table with the same reason codes, so a support question
+can be answered with one code, whichever device refused.</p>
+<p>Nothing here starts a deploy. <code>deploys policy explain</code> only says what would happen.</p>
+<h2 id="the-order-of-the-checks">The order of the checks<a class="anchor" href="#the-order-of-the-checks" aria-label="Link to section: The order of the checks">#</a></h2>
+<p>The checks always run in this order, and all of them run: a refusal lists every reason, not only the first.</p>
+<p>device → mdm → role → projects → freeze → window → approval → ticket</p>
+<div class="tablewrap" role="region" aria-label="Table: The order of the checks" tabindex="0"><table><thead><tr><th scope="col">Stage</th><th scope="col">What it checks</th><th scope="col">Comes from</th></tr></thead><tbody><tr><td>device</td><td>a passcode on the iPhone</td><td>the device</td></tr><tr><td>mdm</td><td>deploys or rollbacks switched off, blocked projects, at most N projects at once</td><td>the company's device management (<a href="/docs/iphone/">MDM</a>)</td></tr><tr><td>role</td><td>the viewer role, observers, a GitHub login, observer mode on the Mac</td><td>MDM, <code>deploy-center.json</code> and the Mac link</td></tr><tr><td>projects</td><td>errors in the team file, team rules older than an hour, <code>iphone.allowDeploy</code>, <code>iphone.allowRollback</code>, <code>rollbackPolicy</code>, <code>bulkPolicy</code></td><td><code>deploy-center.json</code></td></tr><tr><td>freeze</td><td>a shared freeze</td><td><code>deploy-center.json</code></td></tr><tr><td>window</td><td>the shared window, the iPhone hours</td><td><code>deploy-center.json</code></td></tr><tr><td>approval</td><td>the two-person rule (<a href="/docs/team/">Team mode</a>)</td><td>GitHub reviews and labels</td></tr><tr><td>ticket</td><td>a ticket number in the change (<code>requireTicket</code>)</td><td>the commit or pull request</td></tr></tbody></table></div>
+<p><strong>Fail closed.</strong> A check that cannot be made (a file that cannot be read, a time zone that does not exist, GitHub not
+answering) refuses with <code>check.failed</code> or <code>approval.unreadable</code>. Team rules the Mac passed on count for an hour; after
+that the phone reads the team file itself or refuses with <code>team.stale</code>. They stand in only for a file the app has read
+since it started and that has no <code>roles</code>, <code>phoneUsers</code> or <code>requireSignedCommits</code>.</p>
+<p><strong>Cancel is always allowed.</strong> A freeze, a window, approvals, a ticket or deploys being switched off never hold back a
+cancel: it only stops something. A viewer and an observer still cannot cancel (they look only), and a device without a
+passcode cannot either.</p>
+<p><strong>Previews</strong> need no approval and keep no window unless <code>previewPolicy</code> says so. <strong>Rollbacks</strong> are allowed in a freeze
+and outside the window (they undo a bad deploy); <code>rollbackPolicy</code> can turn them off on the iPhone or ask for approvals.</p>
+<h2 id="the-policy-parts-of-deploy-centerjson">The policy parts of deploy-center.json<a class="anchor" href="#the-policy-parts-of-deploy-centerjson" aria-label="Link to section: The policy parts of deploy-center.json">#</a></h2>
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Code example: The policy parts of deploy-center.json"><code class="language-json">{
+  "requireTicket": true,
+  "previewPolicy": { "approvals": 0, "window": false },
+  "rollbackPolicy": { "allow": true, "approvals": 0 },
+  "bulkPolicy": { "max": 5, "approvals": 2 },
+  "exceptions": [
+    { "project": "shop-web", "rule": "window", "until": "2026-12-20", "reason": "Launch week, agreed in the change board" }
+  ]
+}</code></pre></div>
+<p>Each of <code>requireTicket</code>, <code>previewPolicy</code>, <code>rollbackPolicy</code> and <code>bulkPolicy</code> may also stand in a project's entry; there it
+replaces the top one. <code>deploys team validate</code> and <a href="/docs/">the schema</a> know them. The iPhone app
+applies <code>previewPolicy</code>, <code>rollbackPolicy</code> and <code>bulkPolicy</code>; on the Mac, <code>deploys policy explain</code> shows what they say and
+notes that the real command does not apply them yet. A window exception counts on both.</p>
+<p><strong>Exceptions</strong> lift the window (<code>window</code>), the iPhone hours (<code>hours</code>) or the ticket rule (<code>ticket</code>) for one project, or
+<code>*</code> for all, until the end of a day (UTC) or an ISO time. A freeze and approvals cannot be lifted: that is what
+<code>--force &quot;reason&quot;</code> on the Mac is for, written to the team journal. An exception without a reason does not count.
+<code>deploys policy exceptions</code> lists them and marks those that end within 7 days.</p>
+<h2 id="reason-codes">Reason codes<a class="anchor" href="#reason-codes" aria-label="Link to section: Reason codes">#</a></h2>
+<p>The codes are stable: the audit log, support and scripts use them. <code>deploys policy codes</code> prints this table;
+<code>scripts/check-policy-codes.py</code> holds the app, the CLI and this page together.</p>
+<div class="tablewrap" role="region" aria-label="Table: Reason codes" tabindex="0"><table><thead><tr><th scope="col">Code</th><th scope="col">Stage</th><th scope="col">Source</th><th scope="col">Meaning</th><th scope="col">What to do</th></tr></thead><tbody><tr><td><code>device.passcode</code></td><td>device</td><td>device</td><td>This iPhone has no passcode.</td><td>Set a passcode in Settings › Face ID &amp; Passcode.</td></tr><tr><td><code>device.audit</code></td><td>device</td><td>device</td><td>The audit log cannot be written on this iPhone.</td><td>Free some storage, then try again; cancelling a build still works.</td></tr><tr><td><code>mdm.deploy.off</code></td><td>mdm</td><td>mdm</td><td>Your organization does not allow deploys from this iPhone.</td><td>Deploy from a Mac, or ask your IT.</td></tr><tr><td><code>mdm.rollback.off</code></td><td>mdm</td><td>mdm</td><td>Your organization does not allow rollbacks from this iPhone.</td><td>Roll back from a Mac, or ask your IT.</td></tr><tr><td><code>mdm.project.blocked</code></td><td>mdm</td><td>mdm</td><td>Your organization blocks this project on an iPhone.</td><td>Use a Mac for this project.</td></tr><tr><td><code>mdm.bulk.max</code></td><td>mdm</td><td>mdm</td><td>More projects at once than your organization allows.</td><td>Pick fewer projects.</td></tr><tr><td><code>role.viewer</code></td><td>role</td><td>mdm</td><td>This iPhone is set to look only.</td><td>Ask your IT for the deployer role.</td></tr><tr><td><code>mac.observer</code></td><td>role</td><td>app</td><td>Your Mac is in observer mode.</td><td>Turn it off where it was set (deploys readonly off, DEPLOYS_READONLY or the team observer list), then pull to refresh.</td></tr><tr><td><code>role.observer</code></td><td>role</td><td>team</td><td>You are an observer in deploy-center.json.</td><td>Ask a team admin to take you off the observers.</td></tr><tr><td><code>login.unknown</code></td><td>role</td><td>team</td><td>The team lists observers, and this iPhone does not know your GitHub login.</td><td>Add a GitHub token.</td></tr><tr><td><code>role.team</code></td><td>role</td><td>team</td><td>deploy-center.json does not let your GitHub login do this from the iPhone (roles, phoneUsers).</td><td>Add a GitHub token, or ask a team admin for a role.</td></tr><tr><td><code>team.file</code></td><td>projects</td><td>team</td><td>deploy-center.json has errors.</td><td>Fix the file (deploys team validate).</td></tr><tr><td><code>team.stale</code></td><td>projects</td><td>team</td><td>The team rules from the Mac are older than an hour.</td><td>Pull to refresh, so the phone reads them itself.</td></tr><tr><td><code>phone.off</code></td><td>projects</td><td>team</td><td>deploy-center.json does not allow production deploys from the iPhone.</td><td>Deploy from a Mac.</td></tr><tr><td><code>commit.unsigned</code></td><td>projects</td><td>team</td><td>GitHub does not show this commit as verified (requireSignedCommits).</td><td>Sign the commit and push it again.</td></tr><tr><td><code>rollback.plan</code></td><td>projects</td><td>team</td><td>No successful production deploy in the history to roll back to (requireRollbackPlan).</td><td>Deploy from a Mac with --force and a reason.</td></tr><tr><td><code>rollback.off</code></td><td>projects</td><td>team</td><td>deploy-center.json does not allow rollbacks from the iPhone (rollbackPolicy, iphone.allowRollback).</td><td>Roll back from a Mac.</td></tr><tr><td><code>bulk.max</code></td><td>projects</td><td>team</td><td>More projects at once than the team allows (bulkPolicy, iphone.maxBulk).</td><td>Pick fewer projects.</td></tr><tr><td><code>freeze.active</code></td><td>freeze</td><td>team</td><td>Deploys are frozen.</td><td>Wait until the freeze ends, or ask a team admin.</td></tr><tr><td><code>window.closed</code></td><td>window</td><td>team</td><td>Outside the shared deploy window.</td><td>Wait for the window, or ask for an exception.</td></tr><tr><td><code>hours.outside</code></td><td>window</td><td>team</td><td>Outside the hours for deploys from the iPhone.</td><td>Wait for the hours, or deploy from a Mac.</td></tr><tr><td><code>approval.unreadable</code></td><td>approval</td><td>team</td><td>The approvals could not be checked.</td><td>Check the connection and the GitHub token, then try again.</td></tr><tr><td><code>approval.blocked</code></td><td>approval</td><td>team</td><td>Changes were requested.</td><td>Resolve the review first.</td></tr><tr><td><code>approval.missing</code></td><td>approval</td><td>team</td><td>Not enough approvals.</td><td>Ask a teammate to approve.</td></tr><tr><td><code>approval.groups</code></td><td>approval</td><td>team</td><td>The approvals do not come from enough groups.</td><td>Ask someone from another group of approverGroups to approve.</td></tr><tr><td><code>ticket.missing</code></td><td>ticket</td><td>team</td><td>No ticket named in the change.</td><td>Name the ticket (like OPS-123) in the commit or pull request.</td></tr><tr><td><code>check.failed</code></td><td>(any)</td><td>app</td><td>A check could not be made, so nothing goes ahead.</td><td>Try again; if it stays, send the diagnostics to your admin.</td></tr></tbody></table></div>
+<p>Every refusal on the iPhone goes into the audit log (<code>policy.refused</code>) with its codes and the policy version: the first
+12 hex digits of the SHA-256 of the facts the decision rested on.</p>
+<p>When the audit log cannot be written (a full disk, a broken file), changes stop with <code>device.audit</code>: a deploy without
+its record could not be shown later, so the app fails closed. Cancelling a build still works, since stopping is always
+safe. Device management cannot lift this, because a managed value only tightens.</p>
+<h2 id="profiles-templates">Profiles (templates)<a class="anchor" href="#profiles-templates" aria-label="Link to section: Profiles (templates)">#</a></h2>
+<p><code>deploys policy template &lt;name&gt;</code> prints a <code>deploy-center.json</code> to start from; it writes nothing. Edit it for your team.</p>
+<div class="tablewrap" role="region" aria-label="Table: Profiles (templates)" tabindex="0"><table><thead><tr><th scope="col">Profile</th><th scope="col">For</th><th scope="col">What it sets</th></tr></thead><tbody><tr><td><code>small</code></td><td>one person or a tiny team</td><td>no approvals, weekdays 08:00 to 18:00, rollback allowed</td></tr><tr><td><code>agency</code></td><td>a studio with several clients</td><td>one approval valid 72 hours, weekdays 09:00 to 17:00, per-project overrides, a limit for bulk deploys, groups</td></tr><tr><td><code>regulated</code></td><td>a team that has to show who approved what</td><td>one approval valid 24 hours, changes-requested blocks, stale approvals dismissed, a ticket required, Monday to Thursday 09:00 to 16:00, a year-end freeze, restricted iPhone hours</td></tr></tbody></table></div>
+<p>The points of each profile are listed in <a href="/docs/">policy-profiles.json</a>. On the iPhone, Settings › Policy in force shows how many of them a project's team file meets and shares a monthly report; MDM can pick one profile with <code>complianceProfile</code> (<a href="/docs/mdm/">Managed iPhones (MDM)</a>).</p>
+<p><code>deploys team init --strict</code> prints <code>regulated</code>. The values are examples: check the dates of the freeze and the time zone
+before you use one.</p>
+<p>Profiles are recommendations, not a certification. Using one does not make a team compliant with any standard, and
+Deploy Center does not certify anyone (see <a href="/docs/compliance/">Compliance (SOC 2, ISO 27001)</a>).</p>
+<h2 id="on-the-iphone">On the iPhone<a class="anchor" href="#on-the-iphone" aria-label="Link to section: On the iPhone">#</a></h2>
+<p>Settings › <strong>Policy in force</strong> shows, per project, the rules of the device management and of <code>deploy-center.json</code> with their
+sources, and where the iPhone is stricter than the file. <strong>What if I deploy … now?</strong> runs the same checks as a deploy.
+It only reads: no build, no Face ID question, no audit entry.</p>
+<h2 id="on-the-mac">On the Mac<a class="anchor" href="#on-the-mac" aria-label="Link to section: On the Mac">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: On the Mac"><code class="language-bash">deploys policy explain shop-web                    # would a production deploy go ahead now? every reason
+deploys policy explain shop-web --phone --json     # as the iPhone app would decide (allowDeploy, hours)
+deploys policy explain shop-web --action rollback  # deploy, preview, rollback, cancel or bulk
+deploys policy diff old.json deploy-center.json    # what a change of the team file changes for which project
+deploys policy export                              # the team rules each project gets here, as JSON
+deploys policy exceptions --days 7                 # the exceptions, and which end soon
+deploys policy template regulated                  # a strict deploy-center.json to start from (also: small, agency)
+deploys policy decide tests/fixtures/shared/policy-table.json   # the decision table, case by case</code></pre></div>
+<p><code>deploys team init --strict</code> prints the <code>regulated</code> template; <code>deploys team doctor [--json]</code> also checks that the
+default branch the file is read from is protected and that CODEOWNERS covers the file (<a href="/docs/team/">Team mode</a>).</p>
+</div>
+</main>
+</div>
+<footer><div class="bar">
+  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/privacy.html">Privacy</a> </span>
+  <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
+</div></footer>
+<script src="/docs/assets/docs.js?v=0c0f115a09" defer></script>
+</body>
+</html>

@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YJrc1vPmfvT9VNg2a2pwLmfM4jtl/dF7Vg+tgK970bs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status page · Deploy Center docs</title>
+<meta name="description" content="A static what-shipped-when page with an Atom feed and status.json, for any static host.">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/docs/integrations/statuspage/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/docs/integrations/statuspage/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/docs/integrations/statuspage/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/docs/integrations/statuspage/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:title" content="Status page">
+<meta property="og:description" content="A static what-shipped-when page with an Atom feed and status.json, for any static host.">
+<meta property="og:url" content="https://deploycenter.app/docs/integrations/statuspage/">
+<meta property="og:image" content="https://deploycenter.app/img/og-docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center docs: the app, the CLI and every host.">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-11-10">
+<meta property="article:modified_time" content="2026-12-26">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Status page">
+<meta name="twitter:description" content="A static what-shipped-when page with an Atom feed and status.json, for any static host.">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-docs.png">
+<meta name="twitter:image:alt" content="Deploy Center docs: the app, the CLI and every host.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.xml">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Status page", "name": "Status page", "description": "A static what-shipped-when page with an Atom feed and status.json, for any static host.", "url": "https://deploycenter.app/docs/integrations/statuspage/", "mainEntityOfPage": "https://deploycenter.app/docs/integrations/statuspage/", "inLanguage": "en", "datePublished": "2026-11-10", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://deploycenter.app/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://deploycenter.app/docs/"}, {"@type": "ListItem", "position": 3, "name": "Integrations", "item": "https://deploycenter.app/docs/integrations/"}, {"@type": "ListItem", "position": 4, "name": "Status page", "item": "https://deploycenter.app/docs/integrations/statuspage/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="/"><img src="/img/icon-64.png" alt="" width="26" height="26">Deploy Center</a>
+  <a class="section" href="/docs/">Docs</a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Search the docs</label>
+    <input id="q" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-controls="results">
+    <div class="sr" id="rstatus" role="status" aria-live="polite"></div>
+    <kbd>/</kbd>
+    <ul id="results" hidden></ul>
+  </div>
+  <a class="nav" href="/guides/">Guides</a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <button class="theme" type="button" aria-label="Switch to light mode" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Download</a>
+</div></header>
+<div class="layout">
+<aside class="side"><details id="sidenav" open><summary>Docs menu</summary>
+<nav aria-label="Docs">
+<p class="group"><a href="/docs/">Docs home</a></p>
+<p class="group">Start</p><ul>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/howto/">How to, by task</a></li>
+<li><a href="/docs/safe-start/">Try it safely</a></li>
+<li><a href="/docs/first-start/">First start</a></li>
+<li><a href="/docs/install-cli/">Install the CLI</a></li>
+<li><a href="/docs/cli/">CLI reference</a></li>
+<li><a href="/docs/cheat-sheet/">Cheat sheet</a></li>
+<li><a href="/docs/migrating/">Moving from auto-deploy</a></li>
+</ul>
+<p class="group">Using it</p><ul>
+<li><a href="/docs/deploy-from-app/">Deploying from the app</a></li>
+<li><a href="/docs/journal/">The deploy journal</a></li>
+<li><a href="/docs/search/">Search and saved searches</a></li>
+<li><a href="/docs/auto-deploy/">Auto-deploy off and on</a></li>
+<li><a href="/docs/autofix/">Autofix</a></li>
+<li><a href="/docs/state/">Project memory</a></li>
+<li><a href="/docs/worklog/">Worklog of a pull request</a></li>
+<li><a href="/docs/tasks/">Tasks</a></li>
+<li><a href="/docs/daily-ideas/">Daily ideas</a></li>
+<li><a href="/docs/scan/">Bug scan and security check</a></li>
+<li><a href="/docs/ads/">Ads</a></li>
+<li><a href="/docs/live-errors/">Live errors</a></li>
+<li><a href="/docs/iphone/">The iPhone app</a></li>
+<li><a href="/docs/remote/">Control the Mac from the iPhone</a></li>
+<li><a href="/docs/widgets-ios/">Widgets and iPhone app</a></li>
+<li><a href="/docs/safe-deploy/">Safe deploys</a></li>
+<li><a href="/docs/guard/">Auto-deploy guard</a></li>
+<li><a href="/docs/test-logins/">Test logins</a></li>
+<li><a href="/docs/perf/">Performance guard</a></li>
+<li><a href="/docs/video-editor/">Video editor</a></li>
+<li><a href="/docs/local-sessions/">Local session counter</a></li>
+<li><a href="/docs/claude-watch/">Watching Claude Code sessions</a></li>
+<li><a href="/docs/watchdog/">Watchdog</a></li>
+<li><a href="/docs/prs/">Pull request upkeep</a></li>
+<li><a href="/docs/extras/">Extra commands</a></li>
+<li><a href="/docs/repos/">Repo upkeep</a></li>
+<li><a href="/docs/savings/">Savings: simulate and ledger</a></li>
+<li><a href="/docs/team/">Team mode</a></li>
+<li><a href="/docs/change-management/">Change management</a></li>
+<li><a href="/docs/keys/">Keys and tokens</a></li>
+<li><a href="/docs/enterprise/">Deploy Center in a company</a></li>
+<li><a href="/docs/policy/">Policy: why a deploy goes ahead</a></li>
+<li><a href="/docs/claude/">Claude in the app</a></li>
+<li><a href="/docs/chat/">Chat in the app</a></li>
+<li><a href="/docs/claude-code/">Claude Code</a></li>
+<li><a href="/docs/agent-rules/">Rules for coding agents</a></li>
+<li><a href="/docs/gitlab/">GitLab as a source</a></li>
+<li><a href="/docs/ci/">Deploy from CI</a></li>
+<li><a href="/docs/new-mac/">Set up a new Mac</a></li>
+<li><a href="/docs/uninstall/">Uninstall</a></li>
+<li><a href="/docs/upgrading/">Upgrading</a></li>
+<li><a href="/docs/recipes/">Recipes</a></li>
+<li><a href="/docs/answers/">Answers for forums</a></li>
+<li><a href="/docs/missing-guides/">Guides that are missing</a></li>
+</ul>
+<p class="group">Hosts</p><ul>
+<li><a href="/docs/deploy-hooks/">Deploy hooks (any host)</a></li>
+<li><a href="/docs/vercel/">Vercel</a></li>
+<li><a href="/docs/render/">Render</a></li>
+<li><a href="/docs/netlify/">Netlify</a></li>
+<li><a href="/docs/cloudflare-pages/">Cloudflare Pages</a></li>
+<li><a href="/docs/argo-cd/">Argo CD</a></li>
+<li><a href="/docs/cloudflare-workers/">Cloudflare Workers</a></li>
+<li><a href="/docs/aws-amplify/">AWS Amplify</a></li>
+<li><a href="/docs/digitalocean/">DigitalOcean App Platform</a></li>
+<li><a href="/docs/coolify/">Coolify</a></li>
+<li><a href="/docs/hosts/">Hosts and what they can do</a></li>
+<li><a href="/docs/fly-io/">Fly.io</a></li>
+<li><a href="/docs/railway/">Railway</a></li>
+<li><a href="/docs/heroku/">Heroku</a></li>
+<li><a href="/docs/firebase-hosting/">Firebase Hosting</a></li>
+<li><a href="/docs/github-pages/">GitHub Pages</a></li>
+<li><a href="/docs/koyeb/">Koyeb</a></li>
+<li><a href="/docs/azureswa/">Azure Static Web Apps</a></li>
+<li><a href="/docs/cloudrun/">Cloud Run</a></li>
+<li><a href="/docs/northflank/">Northflank</a></li>
+<li><a href="/docs/google-cloud-build/">Google Cloud Build</a></li>
+<li><a href="/docs/sevalla/">Sevalla</a></li>
+<li><a href="/docs/dokploy/">Dokploy</a></li>
+<li><a href="/docs/scalingo/">Scalingo</a></li>
+<li><a href="/docs/clevercloud/">Clever Cloud</a></li>
+<li><a href="/docs/platformsh/">Platform.sh</a></li>
+<li><a href="/docs/deno-deploy/">Deno Deploy</a></li>
+</ul>
+<p class="group">Reference</p><ul>
+<li><a href="/docs/command-versions/">Since which version</a></li>
+<li><a href="/docs/architecture/">Architecture in ten minutes</a></li>
+<li><a href="/docs/security-model/">Security model</a></li>
+<li><a href="/docs/iphone-data/">iPhone app: data and network</a></li>
+<li><a href="/docs/privacy-enterprise/">Data protection in a company</a></li>
+<li><a href="/docs/compliance/">Compliance (SOC 2, ISO 27001)</a></li>
+<li><a href="/docs/audit/">iPhone audit log</a></li>
+<li><a href="/docs/security-questionnaire/">Security questionnaire</a></li>
+<li><a href="/docs/mdm/">Managed iPhones (MDM)</a></li>
+<li><a href="/docs/settings/">Settings with examples</a></li>
+<li><a href="/docs/numbers/">Numbers explained</a></li>
+<li><a href="/docs/glossary/">Glossary</a></li>
+<li><a href="/docs/changelog/">Changelog</a></li>
+<li><a href="/docs/faq/">FAQ</a></li>
+<li><a href="/docs/troubleshooting/">Troubleshooting</a></li>
+<li><a href="/docs/providers/">Adding a host</a></li>
+<li><a href="/docs/git-hosts/">Adding a git host</a></li>
+<li><a href="/docs/verify/">Verify a release</a></li>
+</ul>
+<p class="group">Integrations</p><ul>
+<li><a href="/docs/integrations/">Overview</a></li>
+<li><a href="/docs/integrations/action/">GitHub Action</a></li>
+<li><a href="/docs/integrations/badge/">Status badges</a></li>
+<li><a href="/docs/integrations/statuspage/" aria-current="page">Status page</a></li>
+<li><a href="/docs/integrations/notify/">Daily summary</a></li>
+<li><a href="/docs/integrations/hooks/">pre-push hook</a></li>
+<li><a href="/docs/integrations/mcp/">MCP server</a></li>
+<li><a href="/docs/integrations/claude-code/">Claude Code plugin</a></li>
+<li><a href="/docs/integrations/digest/">Agent digest</a></li>
+<li><a href="/docs/integrations/raycast/">Raycast extension</a></li>
+<li><a href="/docs/integrations/vscode/">VS Code extension</a></li>
+<li><a href="/docs/integrations/neovim/">Neovim plugin</a></li>
+<li><a href="/docs/integrations/emacs/">Emacs package</a></li>
+<li><a href="/docs/integrations/ide/">JetBrains IDEs and Zed</a></li>
+<li><a href="/docs/integrations/fzf/">fzf picker</a></li>
+<li><a href="/docs/integrations/rofi/">rofi, wofi and dmenu</a></li>
+<li><a href="/docs/integrations/alfred/">Alfred workflow</a></li>
+<li><a href="/docs/integrations/swiftbar/">SwiftBar and xbar</a></li>
+<li><a href="/docs/integrations/prompt/">Shell prompt and tmux</a></li>
+<li><a href="/docs/integrations/streamdeck/">Stream Deck</a></li>
+<li><a href="/docs/integrations/vercel-shim/">vercel shim</a></li>
+<li><a href="/docs/integrations/docker/">Docker image</a></li>
+<li><a href="/docs/integrations/devcontainer/">Dev container feature</a></li>
+<li><a href="/docs/integrations/agent-rules/">agent-rules</a></li>
+<li><a href="/docs/integrations/backstage/">backstage</a></li>
+<li><a href="/docs/integrations/chat-command/">chat-command</a></li>
+<li><a href="/docs/integrations/discord-command/">discord-command</a></li>
+<li><a href="/docs/integrations/gh-extension/">gh-extension</a></li>
+<li><a href="/docs/integrations/hammerspoon/">hammerspoon</a></li>
+<li><a href="/docs/integrations/oh-my-zsh/">oh-my-zsh</a></li>
+<li><a href="/docs/integrations/protection-rule/">protection-rule</a></li>
+<li><a href="/docs/integrations/worker/">worker</a></li>
+</ul>
+</nav></details></aside>
+<main class="main">
+<div class="head">
+<nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li> <li><a href="/docs/">Docs</a></li> <li><a href="/docs/integrations/">Integrations</a></li> <li aria-current="page">Status page</li></ol></nav>
+<h1 id="content" tabindex="-1">Status page</h1>
+<p class="meta">Last updated <time datetime="2026-12-26">December 26, 2026</time></p>
+</div>
+<details class="toc" id="toc" open><summary>On this page</summary><nav aria-label="On this page"><p class="group">On this page</p><ul><li class="l2"><a href="#what-the-page-shows">What the page shows</a></li><li class="l2"><a href="#components-and-maintenance-windows">Components and maintenance windows</a></li><li class="l2"><a href="#the-feeds-and-their-ids">The feeds and their ids</a></li><li class="l2"><a href="#the-config-statuspagejson">The config: statuspage.json</a></li><li class="l2"><a href="#the-journal">The journal</a></li><li class="l2"><a href="#publishing">Publishing</a></li><li class="l2"><a href="#reading-statusjson-from-other-tools">Reading status.json from other tools</a></li><li class="l2"><a href="#pushing-to-a-hosted-status-page">Pushing to a hosted status page</a></li><li class="l2"><a href="#tests">Tests</a></li><li class="l2"><a href="#settings">Settings</a></li></ul></nav></details>
+<div class="prose">
+
+<p><a href="/de/docs/integrations/statuspage/">Deutsch</a></p>
+<p>A static "what shipped when" page for customers and teams. The script writes four files and
+deploys nothing:</p>
+<div class="tablewrap" role="region" aria-label="Table: Status page" tabindex="0"><table><thead><tr><th scope="col">File</th><th scope="col">What is in it</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>One file, no external assets. Light and dark, readable on a phone.</td></tr><tr><td><code>feed.xml</code></td><td>An Atom feed: one entry per deploy in the timeline, per outage and per maintenance window.</td></tr><tr><td><code>feed.json</code></td><td>The same entries as a <a href="https://jsonfeed.org/version/1.1" rel="noopener">JSON Feed</a> 1.1, with the same ids.</td></tr><tr><td><code>status.json</code></td><td>The same data, for other tools. The page and the feed are made from it. It has <code>schema: 1</code>; a tool that reads it can tell when the format changes.</td></tr></tbody></table></div>
+<p>A <a href="https://deploycenter.app/demo/statuspage/">sample page</a> with invented projects shows what comes out
+(<code>scripts/statuspage-sample.sh</code> writes it again after a change to the page).</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Status page"><code class="language-bash">cp integrations/statuspage/statuspage.example.json statuspage.json   # then edit it
+integrations/statuspage/statuspage.sh                  # reads ./statuspage.json, writes ./public/
+integrations/statuspage/statuspage.sh --config statuspage.json --out public --no-check --no-notes</code></pre></div>
+<h2 id="what-the-page-shows">What the page shows<a class="anchor" href="#what-the-page-shows" aria-label="Link to section: What the page shows">#</a></h2>
+<p>For each project in the config:</p>
+<ul><li><strong>State and time</strong> of the live deploy: Live, Deploying, Failed, or "Live · last deploy failed"
+(Render: the newest attempt failed and the one before is still live).</li><li><strong>The live commit's message</strong>, or only "Updated" (see <code>hideMessages</code>).</li><li><strong>Coming next</strong>: what is merged but not live yet, from <code>deploys notes &lt;project&gt;</code>. Read only for
+projects with changes. Authors are left out unless <code>showAuthors</code> is on.</li><li><strong>Site check</strong> (optional): with a <code>url</code>, the address is fetched once while the page is made.
+2xx and 3xx count as up, and 401/403 too (a login wall answers). At most 5 redirects, http(s) only; a redirect into a private network is not followed, also not through a name that resolves there (a name that cannot be looked up is not followed either; a page that is itself inside may redirect to names inside, while a private address written as numbers is always refused). It is the result at that moment, not uptime over time.</li><li><strong>The last 30 days</strong> as a bar: one block per day (UTC), green with a deploy that went live, red with a failed
+one, grey without any, and a line such as "2 of 30 days with a failed deploy". Hover a block for the counts.
+<code>historyDays</code> sets the length (0 leaves the bar out). <code>status.json</code> has it as <code>projects[].history</code>.</li></ul>
+<p>Below that, <strong>Recent deploys</strong>: the last 30 that went live or failed, newest first, from the
+app's journal. Skipped and cancelled deploys are left out. The journal's error text is never
+published.</p>
+<h2 id="components-and-maintenance-windows">Components and maintenance windows<a class="anchor" href="#components-and-maintenance-windows" aria-label="Link to section: Components and maintenance windows">#</a></h2>
+<p>A project can list <strong>components</strong>: parts that are checked on their own, each with its own address.</p>
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Code example: Components and maintenance windows"><code class="language-json">{ "name": "app-web", "label": "Website", "components": [
+    { "name": "Pages", "url": "https://www.example.com/" },
+    { "name": "Login", "url": "https://login.example.com/health" } ] }</code></pre></div>
+<p>The card lists each component with "Site up · HTTP 200" or "Site not reachable". The <code>url</code> of the project itself still
+works beside them. The components share the time budget (<code>STATUSPAGE_CHECK_BUDGET</code>) of the site checks.</p>
+<p><strong>What "up" means</strong> for a project's <code>url</code> can be narrowed with <code>expect</code>: <code>status</code> (the exact HTTP code, e.g. 418 for
+a health check that answers so), <code>contains</code> (a text the page must hold, so a 200 error page counts as down: "Site
+answers, but not with the expected page") and <code>maxMs</code> (slower is still up, but the card says "Site slow").</p>
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Code example: Components and maintenance windows (2)"><code class="language-json">{ "name": "api", "url": "https://api.example.com/health", "expect": { "contains": "\"ok\":true", "maxMs": 1500 } }</code></pre></div>
+<p><strong>Uptime:</strong> every run adds its checks to <code>checks.jsonl</code> beside the page and keeps <code>uptimeDays</code> of them (90 by default).
+Each card says "99.8 % up in 30 days", the 90-day share when it differs, and when the site was last down;
+<code>status.json</code> has it as <code>projects[].uptime</code> (<code>d30</code>, <code>d90</code>, <code>checks</code>, <code>lastDown</code>). Keep <code>checks.jsonl</code> between runs
+(the Docker cron image writes into the same folder each time); a fresh folder starts the count again.</p>
+<p><strong>Schemas:</strong> <code>statuspage.schema.json</code> (the config; <code>&quot;$schema&quot;: &quot;https://deploycenter.app/schema/statuspage.schema.json&quot;</code>
+gives editors completion and errors, and the VS Code extension sets it up for <code>statuspage.json</code>) and
+<code>status.schema.json</code> (what <code>status.json</code> holds, at <code>https://deploycenter.app/schema/statuspage-status.schema.json</code>).</p>
+<p><strong>Maintenance windows</strong> are planned, so a failed check inside one is not an outage:</p>
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Code example: Components and maintenance windows (3)"><code class="language-json">"maintenance": [
+  { "id": "db-upgrade", "title": "Database upgrade", "start": "2027-01-10T22:00:00Z", "end": "2027-01-11T00:00:00Z",
+    "note": "Read-only for a short while.", "projects": ["API"] }
+]</code></pre></div>
+<p><code>start</code> and <code>end</code> are UTC times like <code>2027-01-10T22:00:00Z</code>; the end must be after the start. <code>projects</code> lists the names
+or labels it concerns (empty: all of them). <code>id</code> may hold letters, digits and <code>. _ -</code>; without one it is made from
+the title and the start day, so give it one if you may change the title. A window is <strong>scheduled</strong> until it starts,
+<strong>active</strong> until it ends, then <strong>completed</strong> and stays on the page for a week. While one is active, the projects it
+concerns say "Maintenance", and a site that does not answer says "Not reachable during planned maintenance"; it is not a
+feed entry as an outage. The page is made when the job runs, so run it at the start and the end of a window (or every
+hour) for the state to change on time. <code>status.json</code> has <code>maintenance</code> (the windows) and, per project, <code>maintenance</code>
+(true while a window concerns it) and <code>components</code>; <code>schema</code> stays 1, as these are additions.</p>
+<p><strong>Announce a planned deploy.</strong> <code>maintenance.sh</code> edits these windows, so you do not write the JSON by hand:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Components and maintenance windows (4)"><code class="language-bash">integrations/statuspage/maintenance.sh planned --config statuspage.json --for 15m
+integrations/statuspage/maintenance.sh add --title "Database upgrade" --start 2027-01-10T22:00:00Z --for 2h --project API
+integrations/statuspage/maintenance.sh end window-20270110-2200</code></pre></div>
+<p><code>planned</code> makes one window for each deploy you planned with <code>deploys deploy-at</code>, only for projects on this page. Run it
+before each <code>statuspage.sh</code>: a new plan appears, a cancelled one goes, and the window ends by itself. It never touches
+your own windows, deploys nothing, and publishes nothing until the page is made again. <code>end</code> closes a running window, or
+removes one that has not started; <code>list</code> shows them all.</p>
+<h2 id="the-feeds-and-their-ids">The feeds and their ids<a class="anchor" href="#the-feeds-and-their-ids" aria-label="Link to section: The feeds and their ids">#</a></h2>
+<p><code>feed.xml</code> and <code>feed.json</code> are made from one list, so a reader sees each entry once, whatever the format:</p>
+<div class="tablewrap" role="region" aria-label="Table: The feeds and their ids" tabindex="0"><table><thead><tr><th scope="col">Entry</th><th scope="col">Id</th></tr></thead><tbody><tr><td>A deploy</td><td><code>urn:deploy-center:&lt;platform&gt;:&lt;name&gt;:&lt;time&gt;</code></td></tr><tr><td>A site that is down</td><td><code>urn:deploy-center:check:&lt;platform&gt;:&lt;name&gt;</code>, and <code>…:&lt;component&gt;</code> for a component. No date: an outage that lasts is one entry, not a new one for every daily run.</td></tr><tr><td>A maintenance window</td><td><code>urn:deploy-center:maintenance:&lt;id&gt;</code>. It keeps its id when it changes from scheduled to active to completed; its <code>updated</code> time changes.</td></tr></tbody></table></div>
+<p>The name in an id is the project's <code>label</code> when you set one: changing a label changes its ids once. The feeds link to
+<code>baseUrl</code> (the JSON feed's <code>feed_url</code> is <code>&lt;baseUrl&gt;feed.json</code>) and carry no commit text.</p>
+<h2 id="the-config-statuspagejson">The config: <code>statuspage.json</code><a class="anchor" href="#the-config-statuspagejson" aria-label="Link to section: The config: statuspage.json">#</a></h2>
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Code example: The config: statuspage.json"><code class="language-json">{
+  "title": "Acme deploys",
+  "description": "What shipped when.",
+  "baseUrl": "https://status.example.com/",
+  "projects": [
+    "app-web",
+    "render/worker",
+    { "name": "api", "platform": "render", "label": "API", "url": "https://api.example.com/health" }
+  ],
+  "hideMessages": true,
+  "showAuthors": false,
+  "timeline": 30
+}</code></pre></div>
+<div class="tablewrap" role="region" aria-label="Table: The config: statuspage.json" tabindex="0"><table><thead><tr><th scope="col">Key</th><th scope="col">Default</th><td></td></tr></thead><tbody><tr><td><code>projects</code></td><td>none</td><td><strong>The allowlist.</strong> Only these are shown, in this order. A name, <code>platform/name</code>, or an object with <code>name</code>, <code>platform</code>, <code>label</code> (shown instead of the name) and <code>url</code> (the site check). Without it the script stops and writes nothing.</td></tr><tr><td><code>maintenance</code></td><td>none</td><td>Planned windows (see above): <code>title</code>, <code>start</code>, <code>end</code>, and optionally <code>id</code>, <code>note</code>, <code>projects</code>.</td></tr><tr><td><code>title</code></td><td><code>Deploys</code></td><td>Page and feed title.</td></tr><tr><td><code>description</code></td><td>empty</td><td>A line under the title.</td></tr><tr><td><code>baseUrl</code></td><td>empty</td><td>Where the page will live. Used for the feed's links and ids. Must be an <code>http(s)://</code> address.</td></tr><tr><td><code>strict</code></td><td><code>false</code></td><td><code>true</code> is the setting for a page anyone may see: it implies <code>hideMessages</code>, moves the page's script into <code>status.js</code> (no inline script, so a <code>script-src &#x27;self&#x27;</code> policy holds; the page carries one as a meta tag) and adds <code>noindex</code>. Off by default, so existing pages do not change.</td></tr><tr><td><code>texts</code></td><td>none</td><td>Your own wording for any text of the page: <code>{&quot;recent&quot;: &quot;History&quot;, &quot;noDeploys&quot;: &quot;Nothing yet.&quot;}</code> replaces the text of the chosen <code>lang</code> under that key. Plain strings only.</td></tr><tr><td><code>hideMessages</code></td><td><code>false</code></td><td><code>true</code> shows "Updated" instead of every commit message, in the page, the feed and <code>status.json</code>. The example config sets it to <code>true</code>: commit messages and the titles of waiting commits ("Coming next") are often not meant for the public. Set <code>false</code> only for a page you would show anyone.</td></tr><tr><td><code>shipped</code></td><td><code>false</code></td><td>Per project "Recently shipped": the titles of the newest pull requests that went live (from the journal). Off with <code>hideMessages</code> or <code>strict</code>.</td></tr><tr><td><code>showAuthors</code></td><td><code>false</code></td><td>Keep the author names that <code>deploys notes</code> adds.</td></tr><tr><td><code>timeline</code></td><td><code>30</code></td><td>How many deploys the timeline keeps.</td></tr><tr><td><code>timelinePerProject</code></td><td><code>10</code></td><td>At most this many of them per project, so one busy project does not push the others out of the list.</td></tr><tr><td><code>historyDays</code></td><td><code>30</code></td><td>Days in the bar of each project (0 to 90; 0: no bar). From the same journal, or the platforms' history without one.</td></tr><tr><td><code>certs</code></td><td><code>false</code></td><td><code>true</code>: each card with a <code>url</code> shows the days left on that address's TLS certificate (<code>deploys certs</code>; only the host of the <code>url</code>, never the platform's other addresses). Not read with <code>--no-check</code>.</td></tr><tr><td><code>uptimeDays</code></td><td><code>90</code></td><td>Days of site checks kept in <code>checks.jsonl</code> for the uptime on each card (0 to 365; 0: none kept).</td></tr><tr><td><code>lang</code></td><td><code>en</code></td><td><code>en</code> or <code>de</code>: the page's texts, the feed's titles and "Updated" in <code>status.json</code>. A list, <code>[&quot;en&quot;, &quot;de&quot;]</code>, makes both from the same checks: the first as above, each other one with its own page, feeds and <code>status.json</code> in a folder of its name (<code>de/index.html</code>), and the pages link to each other. Your own words (<code>title</code>, <code>description</code>, <code>texts</code>, notes, maintenance titles) are the same on both. A language you take out again leaves its old folder behind: delete it.</td></tr><tr><td><code>staleHours</code></td><td><code>48</code></td><td>When the page is older than this (the job that makes it may have stopped), a red line on the page says how old it is. Needs scripts in the browser.</td></tr><tr><td><code>journal</code></td><td>the app's</td><td>Path to a <code>journal.jsonl</code>. <code>DEPLOYS_JOURNAL</code> overrides it. Without a journal (in CI, on another machine) the timeline comes from each platform's history, when the CLI has <code>deploys history --json</code>.</td></tr></tbody></table></div>
+<p>What never leaves the script: projects not in the list, repos, commit SHAs, error texts, the
+URLs of site checks. A project in the list that cannot be read shows as "Unknown".</p>
+<h2 id="the-journal">The journal<a class="anchor" href="#the-journal" aria-label="Link to section: The journal">#</a></h2>
+<p>The Mac app writes every deploy that ended to
+<code>~/Library/Application Support/app.deploycenter.mac/journal.jsonl</code> (one JSON object per line;
+see <code>app/Journal.swift</code>). The <code>deploys</code> CLI alone does not write one. Without a journal the
+timeline says "No deploys recorded yet." and the rest of the page still works.</p>
+<h2 id="publishing">Publishing<a class="anchor" href="#publishing" aria-label="Link to section: Publishing">#</a></h2>
+<p>The output is plain files, so any static host works. Make it on the Mac (where the journal is)
+or in CI.</p>
+<p><strong>GitHub Pages.</strong> Copy <a href="/docs/">examples/statuspage-daily.yml</a> to
+<code>.github/workflows/</code> in a repo with your <code>statuspage.json</code>, and set Settings &gt; Pages &gt; Source to
+"GitHub Actions". It regenerates the page every day and on demand. It needs the same secrets as
+the <a href="/docs/integrations/action/">Action</a>: <code>VERCEL_TOKEN</code>, <code>RENDER_API_KEY</code>, and the variables <code>DEPLOYS_VERCEL_TEAM</code> and
+<code>DEPLOYS_REPOS_JSON</code> (the content of <code>~/.config/deploys/vercel-repos.json</code>). For "Coming next"
+from private repos, add a <code>DEPLOYS_GH_TOKEN</code> that can read them. With a <code>DEPLOYS_NOTIFY_URL</code> secret (a
+Slack, Discord, ntfy or Telegram webhook, as for <a href="/docs/integrations/notify/">notify</a>) a run whose page could not be built
+says so in your chat the same day; the old page stays up meanwhile. CI has no journal: to get the
+timeline there, commit a copy as <code>status/journal.jsonl</code>. From the Mac you can also push the
+output to a <code>gh-pages</code> branch:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Publishing"><code class="language-bash">integrations/statuspage/statuspage.sh --out /tmp/status
+cd /tmp/status &amp;&amp; git init -q &amp;&amp; git add . &amp;&amp; git commit -qm status &amp;&amp; git push -f git@github.com:you/status.git HEAD:gh-pages</code></pre></div>
+<p><strong>Netlify Drop.</strong> Run the script, then drag the <code>public/</code> folder onto
+<a href="https://app.netlify.com/drop" rel="noopener">https://app.netlify.com/drop</a>. To update it, drag the folder onto the site's Deploys page again.</p>
+<p><strong>Any static host.</strong> Upload the files: S3, Cloudflare Pages, a web server
+(<code>rsync -a public/ host:/var/www/status/</code>). Nothing runs on the server.</p>
+<p>To refresh it daily from the Mac, run the script from launchd or cron and then upload.</p>
+<h2 id="reading-statusjson-from-other-tools">Reading <code>status.json</code> from other tools<a class="anchor" href="#reading-statusjson-from-other-tools" aria-label="Link to section: Reading status.json from other tools">#</a></h2>
+<p><code>status.json</code> is a plain file on the same host as the page, so a dashboard or a monitor can read it without an
+account. Each project in <code>projects</code> has a <code>state</code>: <code>live</code>, <code>building</code>, <code>failed</code>, <code>live-failed</code> (the newest attempt
+failed, the one before is still live), <code>never</code> or <code>unknown</code>, and <code>waiting</code> (<code>true</code> when commits are merged but not
+live). The examples use <code>https://status.example.com/</code>; put in your page's address.</p>
+<p><strong>Home Assistant</strong>: a <a href="https://www.home-assistant.io/integrations/rest/" rel="noopener">RESTful sensor</a> in <code>configuration.yaml</code>.
+It reads the file every 5 minutes and gives two numbers and the names of what failed:</p>
+<div class="code" data-lang="yaml"><pre tabindex="0" role="region" aria-label="Code example: Reading status.json from other tools"><code class="language-yaml">rest:
+  - resource: https://status.example.com/status.json
+    scan_interval: 300
+    sensor:
+      - name: "Deploys failed"
+        value_template: "{{ value_json.projects | selectattr('state', 'in', ['failed', 'live-failed']) | list | count }}"
+      - name: "Deploys waiting"
+        value_template: "{{ value_json.projects | selectattr('waiting') | list | count }}"
+      - name: "Deploys failed names"
+        value_template: "{{ value_json.projects | selectattr('state', 'in', ['failed', 'live-failed']) | map(attribute='name') | join(', ') }}"</code></pre></div>
+<p><strong>Uptime Kuma</strong>: a monitor of the type "HTTP(s) - Json Query" on <code>https://status.example.com/status.json</code>, with
+this expression and the expected value <code>0</code>. It goes down when a project's newest deploy failed:</p>
+<div class="code"><pre tabindex="0" role="region" aria-label="Code example: Reading status.json from other tools (2)"><code class="language-text">$count(projects[state in ["failed", "live-failed"]])</code></pre></div>
+<p>Both only read the file. The page is as fresh as its last run (<code>staleHours</code>, <code>generatedAt</code>), so a monitor that checks
+every minute still sees the state of the last run.</p>
+<h2 id="pushing-to-a-hosted-status-page">Pushing to a hosted status page<a class="anchor" href="#pushing-to-a-hosted-status-page" aria-label="Link to section: Pushing to a hosted status page">#</a></h2>
+<p><code>push.sh</code> goes the other way: it sets the component status on <a href="https://www.atlassian.com/software/statuspage" rel="noopener">Atlassian Statuspage</a>
+or <a href="https://instatus.com" rel="noopener">Instatus</a> from the newest builds. A project whose newest build failed sets its component to a
+partial outage (<code>failed</code> in the config can say <code>major_outage</code> or <code>degraded_performance</code>), a live one sets it back to
+operational; building or unknown projects are left alone, and so is every project that is not in the config.</p>
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Code example: Pushing to a hosted status page"><code class="language-json">{ "provider": "statuspage", "page": "abc123", "components": { "app-web": "cmp1", "api": "cmp2" } }</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Pushing to a hosted status page (2)"><code class="language-bash">integrations/statuspage/push.sh --config push.json          # shows what it would set, sends nothing
+STATUSPAGE_PUSH_KEY=… integrations/statuspage/push.sh --config push.json --yes</code></pre></div>
+<p>A key in <code>components</code> is a project name, or <code>platform/name</code> (<code>render/app</code>) for a name two platforms have; a plain name on two platforms sets the worse of their states and warns. The key comes from <code>STATUSPAGE_PUSH_KEY</code> and goes to curl on stdin. <code>STATUSPAGE_PUSH_API</code> replaces the API address for a test server (https only). A 429 or 5xx is tried again up to three times. Add <code>&quot;failAfter&quot;: 2</code> to the config to set an outage only after two runs in a row saw the newest build failed (against flapping; the counts live in <code>statuspage-push-state.json</code> in the config folder, <code>STATUSPAGE_PUSH_STATE</code> moves it). The last line says how many components were set, not set and held back. It sets a status, it never deploys. Better Stack is not
+supported yet (its API differs).</p>
+<h2 id="tests">Tests<a class="anchor" href="#tests" aria-label="Link to section: Tests">#</a></h2>
+<p><code>integrations/tests/run.sh</code> runs the script against a stand-in <code>deploys</code>, a stand-in <code>curl</code> and a
+journal fixture, with no network. <code>integrations/tests/ops.sh</code> adds the components, the windows (scheduled, active,
+completed, bad configs), the ids of both feeds and German texts, with a fixed clock (<code>STATUSPAGE_NOW</code>). It checks the allowlist (nothing else leaks), <code>hideMessages</code>
+(no commit text anywhere), the timeline limit and order, escaping, and that no journal detail,
+SHA or repo is published. Not tested yet: a run against real accounts, and the example workflow on
+GitHub.
+All add-ons at a glance: <a href="/docs/integrations/#what-is-tested-and-what-is-not">what is tested</a>.</p>
+<h2 id="settings">Settings<a class="anchor" href="#settings" aria-label="Link to section: Settings">#</a></h2>
+<p><code>STATUSPAGE_RETRY_WAIT</code> (seconds, default 2) is the pause before the second try of a site check. The site checks send the user agent <code>deploy-center-statuspage</code>, so a site's owner can tell and allow them. The journal is read from <code>DEPLOYS_JOURNAL</code>, else the app's folder on a Mac and <code>$DEPLOYS_CONFIG/journal.jsonl</code> elsewhere (as the CLI writes it).</p>
+</div>
+</main>
+</div>
+<footer><div class="bar">
+  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/privacy.html">Privacy</a> </span>
+  <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
+</div></footer>
+<script src="/docs/assets/docs.js?v=0c0f115a09" defer></script>
+</body>
+</html>

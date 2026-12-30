@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YJrc1vPmfvT9VNg2a2pwLmfM4jtl/dF7Vg+tgK970bs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test logins: a test account for a repo in a few lines</title>
+<meta name="description" content="deploys logins test: a test account for each repo, made by a few lines of the repo itself, with the password only in the keychain; examples for Node with…">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/docs/test-logins/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/docs/test-logins/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/docs/test-logins/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/docs/test-logins/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:title" content="Test logins: a test account for a repo in a few lines">
+<meta property="og:description" content="deploys logins test: a test account for each repo, made by a few lines of the repo itself, with the password only in the keychain; examples for Node with…">
+<meta property="og:url" content="https://deploycenter.app/docs/test-logins/">
+<meta property="og:image" content="https://deploycenter.app/img/og-docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center docs: the app, the CLI and every host.">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-21">
+<meta property="article:modified_time" content="2026-12-24">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Test logins: a test account for a repo in a few lines">
+<meta name="twitter:description" content="deploys logins test: a test account for each repo, made by a few lines of the repo itself, with the password only in the keychain; examples for Node with…">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-docs.png">
+<meta name="twitter:image:alt" content="Deploy Center docs: the app, the CLI and every host.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.xml">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Test logins: a test account for a repo in a few lines", "name": "Test logins: a test account for a repo in a few lines", "description": "deploys logins test: a test account for each repo, made by a few lines of the repo itself, with the password only in the keychain; examples for Node with…", "url": "https://deploycenter.app/docs/test-logins/", "mainEntityOfPage": "https://deploycenter.app/docs/test-logins/", "inLanguage": "en", "datePublished": "2026-12-21", "dateModified": "2026-12-24", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://deploycenter.app/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://deploycenter.app/docs/"}, {"@type": "ListItem", "position": 3, "name": "Test logins", "item": "https://deploycenter.app/docs/test-logins/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="/"><img src="/img/icon-64.png" alt="" width="26" height="26">Deploy Center</a>
+  <a class="section" href="/docs/">Docs</a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Search the docs</label>
+    <input id="q" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-controls="results">
+    <div class="sr" id="rstatus" role="status" aria-live="polite"></div>
+    <kbd>/</kbd>
+    <ul id="results" hidden></ul>
+  </div>
+  <a class="nav" href="/guides/">Guides</a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <button class="theme" type="button" aria-label="Switch to light mode" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Download</a>
+</div></header>
+<div class="layout">
+<aside class="side"><details id="sidenav" open><summary>Docs menu</summary>
+<nav aria-label="Docs">
+<p class="group"><a href="/docs/">Docs home</a></p>
+<p class="group">Start</p><ul>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/howto/">How to, by task</a></li>
+<li><a href="/docs/safe-start/">Try it safely</a></li>
+<li><a href="/docs/first-start/">First start</a></li>
+<li><a href="/docs/install-cli/">Install the CLI</a></li>
+<li><a href="/docs/cli/">CLI reference</a></li>
+<li><a href="/docs/cheat-sheet/">Cheat sheet</a></li>
+<li><a href="/docs/migrating/">Moving from auto-deploy</a></li>
+</ul>
+<p class="group">Using it</p><ul>
+<li><a href="/docs/deploy-from-app/">Deploying from the app</a></li>
+<li><a href="/docs/journal/">The deploy journal</a></li>
+<li><a href="/docs/search/">Search and saved searches</a></li>
+<li><a href="/docs/auto-deploy/">Auto-deploy off and on</a></li>
+<li><a href="/docs/autofix/">Autofix</a></li>
+<li><a href="/docs/state/">Project memory</a></li>
+<li><a href="/docs/worklog/">Worklog of a pull request</a></li>
+<li><a href="/docs/tasks/">Tasks</a></li>
+<li><a href="/docs/daily-ideas/">Daily ideas</a></li>
+<li><a href="/docs/scan/">Bug scan and security check</a></li>
+<li><a href="/docs/ads/">Ads</a></li>
+<li><a href="/docs/live-errors/">Live errors</a></li>
+<li><a href="/docs/iphone/">The iPhone app</a></li>
+<li><a href="/docs/remote/">Control the Mac from the iPhone</a></li>
+<li><a href="/docs/widgets-ios/">Widgets and iPhone app</a></li>
+<li><a href="/docs/safe-deploy/">Safe deploys</a></li>
+<li><a href="/docs/guard/">Auto-deploy guard</a></li>
+<li><a href="/docs/test-logins/" aria-current="page">Test logins</a></li>
+<li><a href="/docs/perf/">Performance guard</a></li>
+<li><a href="/docs/video-editor/">Video editor</a></li>
+<li><a href="/docs/local-sessions/">Local session counter</a></li>
+<li><a href="/docs/claude-watch/">Watching Claude Code sessions</a></li>
+<li><a href="/docs/watchdog/">Watchdog</a></li>
+<li><a href="/docs/prs/">Pull request upkeep</a></li>
+<li><a href="/docs/extras/">Extra commands</a></li>
+<li><a href="/docs/repos/">Repo upkeep</a></li>
+<li><a href="/docs/savings/">Savings: simulate and ledger</a></li>
+<li><a href="/docs/team/">Team mode</a></li>
+<li><a href="/docs/change-management/">Change management</a></li>
+<li><a href="/docs/keys/">Keys and tokens</a></li>
+<li><a href="/docs/enterprise/">Deploy Center in a company</a></li>
+<li><a href="/docs/policy/">Policy: why a deploy goes ahead</a></li>
+<li><a href="/docs/claude/">Claude in the app</a></li>
+<li><a href="/docs/chat/">Chat in the app</a></li>
+<li><a href="/docs/claude-code/">Claude Code</a></li>
+<li><a href="/docs/agent-rules/">Rules for coding agents</a></li>
+<li><a href="/docs/gitlab/">GitLab as a source</a></li>
+<li><a href="/docs/ci/">Deploy from CI</a></li>
+<li><a href="/docs/new-mac/">Set up a new Mac</a></li>
+<li><a href="/docs/uninstall/">Uninstall</a></li>
+<li><a href="/docs/upgrading/">Upgrading</a></li>
+<li><a href="/docs/recipes/">Recipes</a></li>
+<li><a href="/docs/answers/">Answers for forums</a></li>
+<li><a href="/docs/missing-guides/">Guides that are missing</a></li>
+</ul>
+<p class="group">Hosts</p><ul>
+<li><a href="/docs/deploy-hooks/">Deploy hooks (any host)</a></li>
+<li><a href="/docs/vercel/">Vercel</a></li>
+<li><a href="/docs/render/">Render</a></li>
+<li><a href="/docs/netlify/">Netlify</a></li>
+<li><a href="/docs/cloudflare-pages/">Cloudflare Pages</a></li>
+<li><a href="/docs/argo-cd/">Argo CD</a></li>
+<li><a href="/docs/cloudflare-workers/">Cloudflare Workers</a></li>
+<li><a href="/docs/aws-amplify/">AWS Amplify</a></li>
+<li><a href="/docs/digitalocean/">DigitalOcean App Platform</a></li>
+<li><a href="/docs/coolify/">Coolify</a></li>
+<li><a href="/docs/hosts/">Hosts and what they can do</a></li>
+<li><a href="/docs/fly-io/">Fly.io</a></li>
+<li><a href="/docs/railway/">Railway</a></li>
+<li><a href="/docs/heroku/">Heroku</a></li>
+<li><a href="/docs/firebase-hosting/">Firebase Hosting</a></li>
+<li><a href="/docs/github-pages/">GitHub Pages</a></li>
+<li><a href="/docs/koyeb/">Koyeb</a></li>
+<li><a href="/docs/azureswa/">Azure Static Web Apps</a></li>
+<li><a href="/docs/cloudrun/">Cloud Run</a></li>
+<li><a href="/docs/northflank/">Northflank</a></li>
+<li><a href="/docs/google-cloud-build/">Google Cloud Build</a></li>
+<li><a href="/docs/sevalla/">Sevalla</a></li>
+<li><a href="/docs/dokploy/">Dokploy</a></li>
+<li><a href="/docs/scalingo/">Scalingo</a></li>
+<li><a href="/docs/clevercloud/">Clever Cloud</a></li>
+<li><a href="/docs/platformsh/">Platform.sh</a></li>
+<li><a href="/docs/deno-deploy/">Deno Deploy</a></li>
+</ul>
+<p class="group">Reference</p><ul>
+<li><a href="/docs/command-versions/">Since which version</a></li>
+<li><a href="/docs/architecture/">Architecture in ten minutes</a></li>
+<li><a href="/docs/security-model/">Security model</a></li>
+<li><a href="/docs/iphone-data/">iPhone app: data and network</a></li>
+<li><a href="/docs/privacy-enterprise/">Data protection in a company</a></li>
+<li><a href="/docs/compliance/">Compliance (SOC 2, ISO 27001)</a></li>
+<li><a href="/docs/audit/">iPhone audit log</a></li>
+<li><a href="/docs/security-questionnaire/">Security questionnaire</a></li>
+<li><a href="/docs/mdm/">Managed iPhones (MDM)</a></li>
+<li><a href="/docs/settings/">Settings with examples</a></li>
+<li><a href="/docs/numbers/">Numbers explained</a></li>
+<li><a href="/docs/glossary/">Glossary</a></li>
+<li><a href="/docs/changelog/">Changelog</a></li>
+<li><a href="/docs/faq/">FAQ</a></li>
+<li><a href="/docs/troubleshooting/">Troubleshooting</a></li>
+<li><a href="/docs/providers/">Adding a host</a></li>
+<li><a href="/docs/git-hosts/">Adding a git host</a></li>
+<li><a href="/docs/verify/">Verify a release</a></li>
+</ul>
+<p class="group">Integrations</p><ul>
+<li><a href="/docs/integrations/">Overview</a></li>
+<li><a href="/docs/integrations/action/">GitHub Action</a></li>
+<li><a href="/docs/integrations/badge/">Status badges</a></li>
+<li><a href="/docs/integrations/statuspage/">Status page</a></li>
+<li><a href="/docs/integrations/notify/">Daily summary</a></li>
+<li><a href="/docs/integrations/hooks/">pre-push hook</a></li>
+<li><a href="/docs/integrations/mcp/">MCP server</a></li>
+<li><a href="/docs/integrations/claude-code/">Claude Code plugin</a></li>
+<li><a href="/docs/integrations/digest/">Agent digest</a></li>
+<li><a href="/docs/integrations/raycast/">Raycast extension</a></li>
+<li><a href="/docs/integrations/vscode/">VS Code extension</a></li>
+<li><a href="/docs/integrations/neovim/">Neovim plugin</a></li>
+<li><a href="/docs/integrations/emacs/">Emacs package</a></li>
+<li><a href="/docs/integrations/ide/">JetBrains IDEs and Zed</a></li>
+<li><a href="/docs/integrations/fzf/">fzf picker</a></li>
+<li><a href="/docs/integrations/rofi/">rofi, wofi and dmenu</a></li>
+<li><a href="/docs/integrations/alfred/">Alfred workflow</a></li>
+<li><a href="/docs/integrations/swiftbar/">SwiftBar and xbar</a></li>
+<li><a href="/docs/integrations/prompt/">Shell prompt and tmux</a></li>
+<li><a href="/docs/integrations/streamdeck/">Stream Deck</a></li>
+<li><a href="/docs/integrations/vercel-shim/">vercel shim</a></li>
+<li><a href="/docs/integrations/docker/">Docker image</a></li>
+<li><a href="/docs/integrations/devcontainer/">Dev container feature</a></li>
+<li><a href="/docs/integrations/agent-rules/">agent-rules</a></li>
+<li><a href="/docs/integrations/backstage/">backstage</a></li>
+<li><a href="/docs/integrations/chat-command/">chat-command</a></li>
+<li><a href="/docs/integrations/discord-command/">discord-command</a></li>
+<li><a href="/docs/integrations/gh-extension/">gh-extension</a></li>
+<li><a href="/docs/integrations/hammerspoon/">hammerspoon</a></li>
+<li><a href="/docs/integrations/oh-my-zsh/">oh-my-zsh</a></li>
+<li><a href="/docs/integrations/protection-rule/">protection-rule</a></li>
+<li><a href="/docs/integrations/worker/">worker</a></li>
+</ul>
+</nav></details></aside>
+<main class="main">
+<div class="head">
+<nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li> <li><a href="/docs/">Docs</a></li> <li aria-current="page">Test logins</li></ol></nav>
+<h1 id="content" tabindex="-1">Test logins: a test account for a repo in a few lines</h1>
+<p class="meta">Last updated <time datetime="2026-12-24">December 24, 2026</time></p>
+</div>
+<details class="toc" id="toc" open><summary>On this page</summary><nav aria-label="On this page"><p class="group">On this page</p><ul><li class="l2"><a href="#the-short-way">The short way</a></li><li class="l2"><a href="#the-file">The file</a></li><li class="l2"><a href="#examples">Examples</a></li><li class="l3"><a href="#node-any-script-in-packagejson">Node: any script in package.json</a></li><li class="l3"><a href="#django">Django</a></li><li class="l3"><a href="#laravel">Laravel</a></li><li class="l3"><a href="#rails">Rails</a></li><li class="l3"><a href="#a-plain-website">A plain website</a></li><li class="l2"><a href="#what-stays-under-your-control">What stays under your control</a></li></ul></nav></details>
+<div class="prose">
+
+<p>Deploy Center can make a test account for each of your projects and keep its password in the keychain, so nobody has to sign in
+by hand to test. The repo only has to say <strong>how</strong> an account is made: one small file. This page is meant to be copied.</p>
+<h2 id="the-short-way">The short way<a class="anchor" href="#the-short-way" aria-label="Link to section: The short way">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: The short way"><code class="language-bash">deploys logins test suggest shop      # looks at the local checkout only; runs nothing, reads no .env
+deploys logins test init shop         # writes .deploy-center/test-login.json into the checkout (no commit, never over a file)
+deploys logins test approve shop      # you read the exact command once and confirm that text
+deploys logins test create shop       # user name + random password; the password goes into the keychain only</code></pre></div>
+<p><code>deploys logins test list</code> shows where every project stands: <code>ready</code>, <code>missing</code>, <code>needs-approval</code>, <code>no-description</code> (the repo does not
+say how yet) or <code>no-login</code> (there is no sign-in in the repo, for example a plain website: nothing to make, and it does not count as open).
+Projects deployed from one repo share its account (<code>shared</code>). In <code>~/.config/deploys/test-logins-config.json</code>, <code>{&quot;shop-ui&quot;: {&quot;sameAs&quot;: &quot;shop&quot;}}</code>
+shares an account across repos, and <code>{&quot;flyer&quot;: {&quot;login&quot;: false}}</code> says a project has no sign-in.
+In the app, the window Logins has the section "Test accounts" with the same, and "Suggestion …" for a project that does not say how.</p>
+<h2 id="the-file">The file<a class="anchor" href="#the-file" aria-label="Link to section: The file">#</a></h2>
+<p><code>.deploy-center/test-login.json</code> in the repo, a few lines:</p>
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Code example: The file"><code class="language-json">{"command": "npm run seed:test-user", "url": "http://localhost:3000", "passwordEnv": "TEST_USER_PASSWORD"}</code></pre></div>
+<ul><li><code>command</code>: runs in the checkout (<code>bash -c</code>), on your Mac, <strong>only after you confirmed exactly this text</strong> with <code>approve</code>. A change asks again.</li><li><code>url</code>: a test address: <code>localhost</code>, <code>127.0.0.1</code>, <code>*.localhost</code>, <code>*.test</code>, or a name with <code>staging</code>, <code>dev</code>, <code>test</code>, <code>qa</code>, <code>sandbox</code>
+or <code>preview</code> as a part of its own. A production address is refused.</li><li><code>user</code> (optional): the user name; it must contain <code>test</code>. Default: <code>dctest-&lt;project&gt;</code>.</li><li><code>passwordEnv</code> (optional): the name of a variable that also gets the password, in that one process only.</li></ul>
+<p>What your command gets: the <strong>password as the first line on stdin</strong>, the user name in <code>DEPLOY_CENTER_TEST_USER</code>, the address in
+<code>DEPLOY_CENTER_TEST_URL</code>. It must make that user (or set that password if the user exists) and exit 0. It must not print the password.
+Make it idempotent, and point it at your <strong>local or staging database</strong>, never at production.</p>
+<h2 id="examples">Examples<a class="anchor" href="#examples" aria-label="Link to section: Examples">#</a></h2>
+<h3 id="node-any-script-in-packagejson">Node: any script in <code>package.json</code><a class="anchor" href="#node-any-script-in-packagejson" aria-label="Link to section: Node: any script in package.json">#</a></h3>
+<p>Name it <code>seed:test-user</code> and <code>suggest</code> finds it (also <code>seed:test</code>, <code>create-user</code>, <code>db:seed</code>, <code>seed</code>). The pattern for every ORM is
+the same: read the password from stdin, the name from the environment.</p>
+<div class="code" data-lang="ts"><pre tabindex="0" role="region" aria-label="Code example: Node: any script in package.json"><code class="language-ts">// scripts/seed-test-user.ts
+import { createInterface } from "node:readline/promises";
+const password = (await createInterface({ input: process.stdin }).question("")).trim();
+const email = process.env.DEPLOY_CENTER_TEST_USER!;
+// ... create or update the user with `email` and a hash of `password` (below)</code></pre></div>
+<p><strong>Prisma</strong> (<code>prisma/schema.prisma</code> has a <code>User</code>):</p>
+<div class="code" data-lang="ts"><pre tabindex="0" role="region" aria-label="Code example: Node: any script in package.json (2)"><code class="language-ts">import { PrismaClient } from "@prisma/client";
+import { hash } from "bcryptjs";
+const db = new PrismaClient();
+const passwordHash = await hash(password, 10);
+await db.user.upsert({ where: { email }, update: { passwordHash }, create: { email, passwordHash } });
+await db.$disconnect();</code></pre></div>
+<p>With <code>&quot;prisma&quot;: {&quot;seed&quot;: &quot;tsx prisma/seed.ts&quot;}</code> in <code>package.json</code> the command can be <code>npx prisma db seed</code> (the seed reads stdin the same way).</p>
+<p><strong>Drizzle:</strong></p>
+<div class="code" data-lang="ts"><pre tabindex="0" role="region" aria-label="Code example: Node: any script in package.json (3)"><code class="language-ts">import { drizzle } from "drizzle-orm/node-postgres";
+import { users } from "./schema";
+const db = drizzle(process.env.DATABASE_URL!);   // your local database, set in your own shell
+await db.insert(users).values({ email, passwordHash: await hash(password, 10) })
+  .onConflictDoUpdate({ target: users.email, set: { passwordHash: await hash(password, 10) } });</code></pre></div>
+<p><strong>Supabase (local):</strong> make the user through the local auth API with the local service key (<code>supabase status</code>), never with a hosted
+project's key, and never run <code>supabase db reset</code> for this.</p>
+<div class="code" data-lang="ts"><pre tabindex="0" role="region" aria-label="Code example: Node: any script in package.json (4)"><code class="language-ts">import { createClient } from "@supabase/supabase-js";
+const admin = createClient("http://127.0.0.1:54321", process.env.SUPABASE_SERVICE_ROLE_KEY!);   // the local key, from your shell
+const { error } = await admin.auth.admin.createUser({ email, password, email_confirm: true });
+if (error &amp;&amp; !/already/i.test(error.message)) throw error;</code></pre></div>
+<h3 id="django">Django<a class="anchor" href="#django" aria-label="Link to section: Django">#</a></h3>
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Code example: Django"><code class="language-json">{"command": "python manage.py shell -c 'import os,sys; from django.contrib.auth import get_user_model; U=get_user_model(); f=U.USERNAME_FIELD; u,_=U.objects.get_or_create(**{f: os.environ[\"DEPLOY_CENTER_TEST_USER\"]}); u.set_password(sys.stdin.readline().strip()); u.save()'", "url": "http://localhost:8000"}</code></pre></div>
+<p>Start the virtualenv first, or change <code>python</code>. If <code>USERNAME_FIELD</code> is an email, add <code>&quot;user&quot;: &quot;dctest-shop@example.test&quot;</code>.</p>
+<h3 id="laravel">Laravel<a class="anchor" href="#laravel" aria-label="Link to section: Laravel">#</a></h3>
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Code example: Laravel"><code class="language-json">{"command": "php artisan tinker --execute='$p = trim(fgets(STDIN)); \\App\\Models\\User::updateOrCreate([\"email\" =&gt; getenv(\"DEPLOY_CENTER_TEST_USER\")], [\"name\" =&gt; \"Test\", \"password\" =&gt; bcrypt($p)]);'", "url": "http://localhost:8000", "user": "dctest-shop@example.test"}</code></pre></div>
+<h3 id="rails">Rails<a class="anchor" href="#rails" aria-label="Link to section: Rails">#</a></h3>
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Code example: Rails"><code class="language-json">{"command": "bin/rails runner 'u = User.find_or_initialize_by(email: ENV[\"DEPLOY_CENTER_TEST_USER\"]); u.password = STDIN.gets.to_s.strip; u.save!'", "url": "http://localhost:3000", "user": "dctest-shop@example.test"}</code></pre></div>
+<p>Works with Devise or <code>has_secure_password</code>.</p>
+<h3 id="a-plain-website">A plain website<a class="anchor" href="#a-plain-website" aria-label="Link to section: A plain website">#</a></h3>
+<p>No login page, no auth package, no user model, no seed script: <code>suggest</code> says "no sign-in found", the state is <code>no-login</code>, and
+there is nothing to do.</p>
+<h2 id="what-stays-under-your-control">What stays under your control<a class="anchor" href="#what-stays-under-your-control" aria-label="Link to section: What stays under your control">#</a></h2>
+<ul><li>A command runs only after you confirmed its exact text, address and user name, and again after any change. <code>init</code> never starts it.</li><li>The password is made at random, goes into the keychain and to your command's stdin, and nowhere else: not on a command line, not
+into a log, the journal or a file. <code>suggest</code> never opens a <code>.env</code>.</li><li>A login that exists already for that host and user is never overwritten or taken.</li><li>In the app, "Use for sign-in …" can copy a ready account into the built-in browser (https test addresses, and http on <code>localhost</code>,
+<code>127.0.0.1</code>, <code>*.localhost</code> and <code>*.test</code>). The automatic sign-in stays off until you tick it.</li></ul>
+<p>More: <a href="/docs/cli/#test-logins">CLI reference</a>, <a href="/docs/security-model/">Security model</a>.</p>
+</div>
+</main>
+</div>
+<footer><div class="bar">
+  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/privacy.html">Privacy</a> </span>
+  <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
+</div></footer>
+<script src="/docs/assets/docs.js?v=0c0f115a09" defer></script>
+</body>
+</html>

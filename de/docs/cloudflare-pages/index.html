@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YJrc1vPmfvT9VNg2a2pwLmfM4jtl/dF7Vg+tgK970bs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloudflare Pages · Deploy Center Doku</title>
+<meta name="description" content="Cloudflare Pages in Deploy Center: ein API-Token, Push-Deploys abschalten, ein Selbsttest und Projekte von Hand deployen.">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/de/docs/cloudflare-pages/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/docs/cloudflare-pages/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/docs/cloudflare-pages/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/docs/cloudflare-pages/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:title" content="Cloudflare Pages">
+<meta property="og:description" content="Cloudflare Pages in Deploy Center: ein API-Token, Push-Deploys abschalten, ein Selbsttest und Projekte von Hand deployen.">
+<meta property="og:url" content="https://deploycenter.app/de/docs/cloudflare-pages/">
+<meta property="og:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<meta property="og:locale" content="de_DE">
+<meta property="article:published_time" content="2026-12-12">
+<meta property="article:modified_time" content="2026-12-28">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cloudflare Pages">
+<meta name="twitter:description" content="Cloudflare Pages in Deploy Center: ein API-Token, Push-Deploys abschalten, ein Selbsttest und Projekte von Hand deployen.">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta name="twitter:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.de.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.de.xml">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Cloudflare Pages", "name": "Cloudflare Pages", "description": "Cloudflare Pages in Deploy Center: ein API-Token, Push-Deploys abschalten, ein Selbsttest und Projekte von Hand deployen.", "url": "https://deploycenter.app/de/docs/cloudflare-pages/", "mainEntityOfPage": "https://deploycenter.app/de/docs/cloudflare-pages/", "inLanguage": "de", "datePublished": "2026-12-12", "dateModified": "2026-12-28", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://deploycenter.app/de/"}, {"@type": "ListItem", "position": 2, "name": "Doku", "item": "https://deploycenter.app/de/docs/"}, {"@type": "ListItem", "position": 3, "name": "Cloudflare Pages", "item": "https://deploycenter.app/de/docs/cloudflare-pages/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#content">Zum Inhalt springen</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="/de/"><img src="/img/icon-64.png" alt="" width="26" height="26">Deploy Center</a>
+  <a class="section" href="/de/docs/">Doku</a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Die Doku durchsuchen</label>
+    <input id="q" type="search" placeholder="Doku durchsuchen" autocomplete="off" spellcheck="false" aria-controls="results">
+    <div class="sr" id="rstatus" role="status" aria-live="polite"></div>
+    <kbd>/</kbd>
+    <ul id="results" hidden></ul>
+  </div>
+  <a class="nav" href="/de/anleitungen/">Anleitungen</a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <button class="theme" type="button" aria-label="Zum hellen Modus wechseln" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Herunterladen</a>
+</div></header>
+<div class="layout">
+<aside class="side"><details id="sidenav" open><summary>Doku-Menü</summary>
+<nav aria-label="Doku">
+<p class="group"><a href="/de/docs/">Doku-Start</a></p>
+<p class="group">Start</p><ul>
+<li><a href="/de/docs/getting-started/">Erste Schritte</a></li>
+<li><a href="/de/docs/howto/">Anleitungen nach Aufgabe</a></li>
+<li><a href="/de/docs/safe-start/">Sicher ausprobieren</a></li>
+<li><a href="/de/docs/first-start/">Erster Start</a></li>
+<li><a href="/de/docs/install-cli/">deploys</a></li>
+<li><a href="/de/docs/cli/">Kommandozeile</a></li>
+<li><a href="/de/docs/cheat-sheet/">Spickzettel</a></li>
+<li><a href="/de/docs/migrating/">Von Auto-Deploy auf Deploys per Hand umsteigen</a></li>
+</ul>
+<p class="group">Benutzen</p><ul>
+<li><a href="/de/docs/deploy-from-app/">Aus der App deployen</a></li>
+<li><a href="/de/docs/journal/">Das Deploy-Journal</a></li>
+<li><a href="/de/docs/search/">Suche und gespeicherte Suchen</a></li>
+<li><a href="/de/docs/auto-deploy/">Auto-Deploy ausschalten und wieder einschalten</a></li>
+<li><a href="/de/docs/autofix/">Autofix</a></li>
+<li><a href="/de/docs/state/">Projekt-Gedächtnis</a></li>
+<li><a href="/de/docs/worklog/">Arbeitsprotokoll eines Pull Requests</a></li>
+<li><a href="/de/docs/tasks/">Aufgaben</a></li>
+<li><a href="/de/docs/daily-ideas/">Tägliche Ideen</a></li>
+<li><a href="/de/docs/scan/">Bug-Scan</a></li>
+<li><a href="/de/docs/ads/">Anzeigen</a></li>
+<li><a href="/de/docs/live-errors/">Live-Fehler</a></li>
+<li><a href="/de/docs/iphone/">Die iPhone-App</a></li>
+<li><a href="/de/docs/remote/">Den Mac vom iPhone steuern</a></li>
+<li><a href="/de/docs/widgets-ios/">Widgets und die iOS-App</a></li>
+<li><a href="/de/docs/safe-deploy/">Sichere Deploys</a></li>
+<li><a href="/de/docs/guard/">Der Auto-Deploy-Wächter und Auto-Deploy für eine Weile erlauben</a></li>
+<li><a href="/de/docs/test-logins/">Test-Logins</a></li>
+<li><a href="/de/docs/perf/">Leistungswächter</a></li>
+<li><a href="/de/docs/video-editor/">Video-Editor</a></li>
+<li><a href="/de/docs/local-sessions/">Sitzungszähler</a></li>
+<li><a href="/de/docs/claude-watch/">Claude-Code-Sitzungen im Blick</a></li>
+<li><a href="/de/docs/watchdog/">Wächter</a></li>
+<li><a href="/de/docs/prs/">Pull Requests pflegen</a></li>
+<li><a href="/de/docs/extras/">Zusatzbefehle</a></li>
+<li><a href="/de/docs/repos/">Repo-Pflege</a></li>
+<li><a href="/de/docs/savings/">Ersparnis</a></li>
+<li><a href="/de/docs/team/">Team-Modus</a></li>
+<li><a href="/de/docs/change-management/">Change-Management mit Deploy Center</a></li>
+<li><a href="/de/docs/keys/">Schlüssel und Tokens</a></li>
+<li><a href="/de/docs/enterprise/">Deploy Center im Unternehmen</a></li>
+<li><a href="/de/docs/policy/">Regeln</a></li>
+<li><a href="/de/docs/claude/">Claude in Deploy Center</a></li>
+<li><a href="/de/docs/chat/">Der Chat in der Mac-App</a></li>
+<li><a href="/de/docs/claude-code/">Deploy Center mit Claude Code</a></li>
+<li><a href="/de/docs/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/gitlab/">GitLab als Quelle</a></li>
+<li><a href="/de/docs/ci/">Beispiele</a></li>
+<li><a href="/de/docs/new-mac/">Deploy Center auf einem neuen Mac einrichten</a></li>
+<li><a href="/de/docs/uninstall/">Deinstallieren</a></li>
+<li><a href="/de/docs/upgrading/">Aktualisieren</a></li>
+<li><a href="/de/docs/recipes/">Rezepte</a></li>
+</ul>
+<p class="group">Hosts</p><ul>
+<li><a href="/de/docs/deploy-hooks/">Deploy-Hooks</a></li>
+<li><a href="/de/docs/vercel/">Vercel</a></li>
+<li><a href="/de/docs/render/">Render</a></li>
+<li><a href="/de/docs/netlify/">Netlify</a></li>
+<li><a href="/de/docs/cloudflare-pages/" aria-current="page">Cloudflare Pages</a></li>
+<li><a href="/de/docs/argo-cd/">Argo CD in Deploy Center</a></li>
+<li><a href="/de/docs/cloudflare-workers/">Cloudflare Workers in Deploy Center</a></li>
+<li><a href="/de/docs/aws-amplify/">AWS Amplify Hosting</a></li>
+<li><a href="/de/docs/digitalocean/">DigitalOcean App Platform</a></li>
+<li><a href="/de/docs/coolify/">Coolify</a></li>
+<li><a href="/de/docs/hosts/">Hosts und was sie können</a></li>
+<li><a href="/de/docs/fly-io/">Fly.io in Deploy Center</a></li>
+<li><a href="/de/docs/railway/">Railway in Deploy Center</a></li>
+<li><a href="/de/docs/heroku/">Heroku in Deploy Center</a></li>
+<li><a href="/de/docs/firebase-hosting/">Firebase Hosting in Deploy Center</a></li>
+<li><a href="/de/docs/github-pages/">GitHub Pages in Deploy Center</a></li>
+<li><a href="/de/docs/koyeb/">Koyeb in Deploy Center</a></li>
+<li><a href="/de/docs/azureswa/">Azure Static Web Apps in Deploy Center</a></li>
+<li><a href="/de/docs/cloudrun/">Cloud Run in Deploy Center</a></li>
+<li><a href="/de/docs/northflank/">Northflank in Deploy Center</a></li>
+<li><a href="/de/docs/google-cloud-build/">Google Cloud Build in Deploy Center</a></li>
+<li><a href="/de/docs/sevalla/">Sevalla in Deploy Center</a></li>
+<li><a href="/de/docs/dokploy/">Dokploy in Deploy Center</a></li>
+<li><a href="/de/docs/scalingo/">Scalingo in Deploy Center</a></li>
+<li><a href="/de/docs/clevercloud/">Clever Cloud in Deploy Center</a></li>
+<li><a href="/de/docs/platformsh/">Platform.sh in Deploy Center</a></li>
+<li><a href="/de/docs/deno-deploy/">Deno Deploy in Deploy Center</a></li>
+</ul>
+<p class="group">Nachschlagen</p><ul>
+<li><a href="/de/docs/command-versions/">Seit welcher Version</a></li>
+<li><a href="/de/docs/architecture/">Architektur in zehn Minuten</a></li>
+<li><a href="/de/docs/security-model/">Sicherheitsmodell</a></li>
+<li><a href="/de/docs/iphone-data/">Die iPhone-App</a></li>
+<li><a href="/de/docs/privacy-enterprise/">Datenschutz im Unternehmen</a></li>
+<li><a href="/de/docs/compliance/">Compliance</a></li>
+<li><a href="/de/docs/audit/">Das Audit-Log der iPhone-App</a></li>
+<li><a href="/de/docs/security-questionnaire/">Sicherheitsfragebogen</a></li>
+<li><a href="/de/docs/mdm/">Verwaltete iPhones</a></li>
+<li><a href="/de/docs/settings/">Einstellungen, jeweils mit Beispiel</a></li>
+<li><a href="/de/docs/numbers/">Wie die App zählt</a></li>
+<li><a href="/de/docs/glossary/">Glossar</a></li>
+<li><a href="/de/docs/faq/">FAQ</a></li>
+<li><a href="/de/docs/troubleshooting/">Fehlerbehebung</a></li>
+<li><a href="/de/docs/providers/">Provider</a></li>
+<li><a href="/de/docs/git-hosts/">Einen Git-Host hinzufügen</a></li>
+<li><a href="/de/docs/verify/">Ein Release prüfen, bevor du es öffnest</a></li>
+</ul>
+<p class="group">Integrationen</p><ul>
+<li><a href="/de/docs/integrations/">Integrationen</a></li>
+<li><a href="/de/docs/integrations/action/">GitHub Action</a></li>
+<li><a href="/de/docs/integrations/badge/">Status-Badges</a></li>
+<li><a href="/de/docs/integrations/statuspage/">Statusseite</a></li>
+<li><a href="/de/docs/integrations/notify/">Tägliche Zusammenfassung</a></li>
+<li><a href="/de/docs/integrations/hooks/">pre-push-Hook</a></li>
+<li><a href="/de/docs/integrations/mcp/">MCP-Server für KI-Agenten</a></li>
+<li><a href="/de/docs/integrations/claude-code/">Claude-Code-Plugin</a></li>
+<li><a href="/de/docs/integrations/digest/">Agent-Digest und Freigabe</a></li>
+<li><a href="/de/docs/integrations/raycast/">Deploy Center für Raycast</a></li>
+<li><a href="/de/docs/integrations/vscode/">Deploy Center für VS Code, Cursor und Windsurf</a></li>
+<li><a href="/de/docs/integrations/neovim/">Deploy Center für Neovim</a></li>
+<li><a href="/de/docs/integrations/emacs/">Deploy Center für Emacs</a></li>
+<li><a href="/de/docs/integrations/ide/">Deploy Center in JetBrains-IDEs und Zed</a></li>
+<li><a href="/de/docs/integrations/fzf/">Ein Projekt mit fzf auswählen</a></li>
+<li><a href="/de/docs/integrations/rofi/">Deploys in rofi, wofi, fuzzel oder dmenu</a></li>
+<li><a href="/de/docs/integrations/alfred/">Alfred</a></li>
+<li><a href="/de/docs/integrations/swiftbar/">SwiftBar und xbar</a></li>
+<li><a href="/de/docs/integrations/prompt/">Shell-Prompt und tmux</a></li>
+<li><a href="/de/docs/integrations/streamdeck/">Stream Deck</a></li>
+<li><a href="/de/docs/integrations/vercel-shim/">vercel-Shim</a></li>
+<li><a href="/de/docs/integrations/docker/">Docker-Image</a></li>
+<li><a href="/de/docs/integrations/devcontainer/">deploys im Dev-Container oder Codespace</a></li>
+<li><a href="/de/docs/integrations/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/integrations/backstage/">Backstage-Karte</a></li>
+<li><a href="/de/docs/integrations/chat-command/">Slash-Befehl für Slack</a></li>
+<li><a href="/de/docs/integrations/discord-command/">Discord-Slash-Befehl</a></li>
+<li><a href="/de/docs/integrations/gh-extension/">gh deploys</a></li>
+<li><a href="/de/docs/integrations/hammerspoon/">Hammerspoon</a></li>
+<li><a href="/de/docs/integrations/oh-my-zsh/">Plugin für oh-my-zsh</a></li>
+<li><a href="/de/docs/integrations/protection-rule/">Deployment-Protection-Rule</a></li>
+<li><a href="/de/docs/integrations/worker/">Empfänger</a></li>
+</ul>
+</nav></details></aside>
+<main class="main">
+<div class="head">
+<nav aria-label="Brotkrumen"><ol class="crumbs"><li><a href="/de/">Start</a></li> <li><a href="/de/docs/">Doku</a></li> <li aria-current="page">Cloudflare Pages</li></ol></nav>
+<h1 id="content" tabindex="-1">Cloudflare Pages</h1>
+<p class="meta">Zuletzt geändert <time datetime="2026-12-28">28. Dezember 2026</time></p>
+</div>
+<details class="toc" id="toc" open><summary>Auf dieser Seite</summary><nav aria-label="Auf dieser Seite"><p class="group">Auf dieser Seite</p><ul><li class="l2"><a href="#was-es-dir-spart-kontingent-nicht-geld">Was es dir spart: Kontingent, nicht Geld</a></li><li class="l2"><a href="#einrichten">Einrichten</a></li><li class="l2"><a href="#push-deploys-abschalten">Push-Deploys abschalten</a></li><li class="l2"><a href="#der-selbsttest-einmal-pro-projekt">Der Selbsttest (einmal pro Projekt)</a></li><li class="l2"><a href="#deployen">Deployen</a></li><li class="l3"><a href="#der-umschalt-ausweg-optional">Der Umschalt-Ausweg (optional)</a></li><li class="l2"><a href="#weitere-befehle">Weitere Befehle</a></li><li class="l2"><a href="#variablen-und-domains">Variablen und Domains</a></li><li class="l2"><a href="#rückgängig-machen">Rückgängig machen</a></li></ul></nav></details>
+<div class="prose">
+
+<p>Optionaler Anbieter. <code>deploys</code> listet Cloudflare-Pages-Projekte, sobald es ein Token hat; bis dahin
+lässt es Cloudflare in Ruhe.</p>
+<h2 id="was-es-dir-spart-kontingent-nicht-geld">Was es dir spart: Kontingent, nicht Geld<a class="anchor" href="#was-es-dir-spart-kontingent-nicht-geld" aria-label="Link zum Abschnitt: Was es dir spart: Kontingent, nicht Geld">#</a></h2>
+<p>Cloudflare berechnet keine Builds einzeln. Pages-Tarife haben eine <strong>Obergrenze für Builds</strong>: 500 im
+Monat auf Free, mehr auf bezahlten Tarifen, und nur ein Build (Free) oder wenige gleichzeitig. Jeder
+Git-Push in ein verbundenes Repository verbraucht einen Build, ebenso jeder Push auf einen
+Vorschau-Branch. Mit abgeschalteten Push-Deploys und einem Deploy von Hand pro Tag brauchst du etwa
+30 Builds im Monat statt einem pro Push, und Builds stauen sich nicht mehr hintereinander. Öfter zu
+pushen kostet kein Geld, verbraucht aber das Kontingent.</p>
+<h2 id="einrichten">Einrichten<a class="anchor" href="#einrichten" aria-label="Link zum Abschnitt: Einrichten">#</a></h2>
+<ol><li>Leg unter <strong>dash.cloudflare.com &gt; My Profile &gt; API Tokens &gt; Create Token</strong> ein API-Token an. Nimm
+die Vorlage "Edit Cloudflare Pages" oder ein eigenes Token mit <strong>Account &gt; Cloudflare Pages &gt; Edit</strong>
+für das Konto, das deine Projekte enthält.</li><li><p>Speichere es im Schlüsselbund (es wird vorher geprüft und nur gespeichert, wenn Cloudflare es als
+aktiv meldet):</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Einrichten"><code class="language-bash">pbpaste | deploys cloudflare set-key</code></pre></div>
+<p>Auf einem Server oder in CI setzt du stattdessen <code>CLOUDFLARE_API_TOKEN</code> in der Umgebung.</p></li><li><p>Das Konto wird von selbst gefunden, wenn das Token genau eins sieht. Bei mehreren wählst du eins:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Einrichten (2)"><code class="language-bash">deploys cloudflare account &lt;account-id&gt;</code></pre></div>
+<p><code>CLOUDFLARE_ACCOUNT_ID</code> in der Umgebung gewinnt vor dem gemerkten
+(<code>~/.config/deploys/cloudflare.json</code>).</p></li><li>Prüfen:
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Einrichten (3)"><code class="language-bash">deploys cloudflare doctor</code></pre></div></li></ol>
+<h2 id="push-deploys-abschalten">Push-Deploys abschalten<a class="anchor" href="#push-deploys-abschalten" aria-label="Link zum Abschnitt: Push-Deploys abschalten">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Push-Deploys abschalten"><code class="language-bash">deploys cloudflare off &lt;project&gt;</code></pre></div>
+<p>Das schaltet beide Git-Schalter des Projekts aus: <strong>Produktions-Deployments</strong> und
+<strong>Vorschau-Deployments</strong> (auf "none"). Es liest zuerst die ganze <code>source.config</code> und schickt sie mit
+nur diesen beiden geänderten Werten zurück, weil Cloudflare nicht dokumentiert, ob eine teilweise
+Änderung die übrigen Einstellungen behält. Wie die beiden Schalter vorher standen, steht danach in
+<code>~/.config/deploys/cloudflare.json</code>, nur beim ersten Mal.</p>
+<p>Projekte, die per Direkt-Upload (wrangler) entstanden sind, haben keine Git-Verbindung; Pushes bauen
+sie nie, und <code>deploys</code> sagt das, statt etwas zu ändern.</p>
+<h2 id="der-selbsttest-einmal-pro-projekt">Der Selbsttest (einmal pro Projekt)<a class="anchor" href="#der-selbsttest-einmal-pro-projekt" aria-label="Link zum Abschnitt: Der Selbsttest (einmal pro Projekt)">#</a></h2>
+<p>Cloudflare dokumentiert nicht, ob "create deployment" baut, während Produktions-Deployments aus sind.
+Es kann bauen, oder es legt ein Deployment an, das <strong>übersprungen</strong> wird
+(<code>skip_reason: production_deployments_disabled</code>). Solange das für dein Konto nicht feststeht, gelten
+Produktions-Projekte mit abgeschalteten Push-Deploys als nicht deploybar, <code>doctor</code> meldet
+<code>&quot;deployWhileOff&quot;: &quot;unverified&quot;</code>, und <code>deploy</code> lehnt ab.</p>
+<p>Ein echter Build klärt es:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Der Selbsttest (einmal pro Projekt)"><code class="language-bash">deploys cloudflare off &lt;project&gt;
+deploys cloudflare selftest &lt;project&gt; --yes</code></pre></div>
+<p>Ohne <code>--yes</code> erklärt es nur, was es tun würde. Mit <code>--yes</code> startet es ein Produktions-Deployment des
+Produktions-Branches und beobachtet es bis zu drei Minuten.</p>
+<ul><li><strong>Bestanden:</strong> Das Deployment hat die Stufe <code>build</code> mit einem Commit-Hash erreicht. Das wird für
+dieses Projekt 30 Tage lang gemerkt (<code>DEPLOYS_CLOUDFLARE_SELFTEST_TTL</code>, in Sekunden), und seine
+Deploys funktionieren so lange. Der Test eines Projekts gilt nicht für ein anderes: Jedes hat seinen
+eigenen Git-Anbieter, Tarif oder sein eigenes Konto. <code>doctor</code> sagt <code>verified</code> und listet das
+Ergebnis jedes Projekts unter <code>selftests</code>.</li><li><strong>Übersprungen:</strong> Cloudflare hat das Bauen verweigert, solange Push-Deploys aus sind. <code>doctor</code> sagt
+<code>failed</code>, und ein Deploy braucht den Umschalt-Ausweg unten.</li><li><strong>Ohne Ergebnis:</strong> Der Build ist fehlgeschlagen oder vor der Build-Stufe stehen geblieben (ein
+kaputtes Projekt, eine langsame Warteschlange). Nichts wird gemerkt; repariere das Projekt und
+starte den Test noch einmal.</li></ul>
+<p>Der Test verbraucht einen Build deines Kontingents.</p>
+<h2 id="deployen">Deployen<a class="anchor" href="#deployen" aria-label="Link zum Abschnitt: Deployen">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Deployen"><code class="language-bash">deploys cloudflare deploy &lt;project&gt;                         # neuester Commit des Produktions-Branches
+deploys cloudflare deploy &lt;project&gt; --preview --branch dev  # eine Vorschau eines anderen Branches</code></pre></div>
+<p>Cloudflare baut den neuesten Commit eines Branches; einen bestimmten Commit kann es nicht bauen,
+deshalb gibt es <code>--sha</code> hier nicht.</p>
+<h3 id="der-umschalt-ausweg-optional">Der Umschalt-Ausweg (optional)<a class="anchor" href="#der-umschalt-ausweg-optional" aria-label="Link zum Abschnitt: Der Umschalt-Ausweg (optional)">#</a></h3>
+<p>Überspringt Cloudflare den Build, wird nichts gebaut, und <code>deploys</code> sagt das. Um trotzdem zu bauen:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Der Umschalt-Ausweg (optional)"><code class="language-bash">deploys cloudflare deploy &lt;project&gt; --toggle</code></pre></div>
+<p>oder setz <code>DEPLOYS_CLOUDFLARE_TOGGLE=1</code>, um es für jedes Deploy zu erlauben. Dann:</p>
+<ol><li>schaltet <code>deploys</code> den einen Schalter ein, der den Build blockiert hat (Produktions-Deployments,
+oder Vorschauen bei einer Vorschau),</li><li>startet das Deployment,</li><li>stellt den Schalter genau auf den vorherigen Wert zurück, auch wenn Schritt 2 fehlgeschlagen ist.</li></ol>
+<p><strong>Das Zeitfenster:</strong> Zwischen Schritt 1 und 3, meist zwei oder drei Sekunden, deployt das Projekt
+wieder bei Push. Ein Push auf diesen Branch in genau diesen Sekunden startet auch einen eigenen Build
+und verbraucht einen weiteren Build deines Kontingents. Sonst ändert sich nichts. Schlägt Schritt 3
+fehl (das Netz bricht ab), sagt <code>deploys</code> das; <code>deploys cloudflare off &lt;project&gt;</code> schließt es wieder.</p>
+<h2 id="weitere-befehle">Weitere Befehle<a class="anchor" href="#weitere-befehle" aria-label="Link zum Abschnitt: Weitere Befehle">#</a></h2>
+<div class="tablewrap" role="region" aria-label="Tabelle: Weitere Befehle" tabindex="0"><table><thead><tr><th scope="col">Befehl</th><th scope="col">Was er tut</th></tr></thead><tbody><tr><td><code>deploys cloudflare list</code></td><td>Projekte, ob ein Push sie noch baut, und das neueste Deployment</td></tr><tr><td><code>deploys cloudflare status &lt;project&gt; [&lt;id&gt;]</code></td><td>ein Deployment (ohne id das neueste)</td></tr><tr><td><code>deploys cloudflare logs &lt;project&gt; [lines] [&lt;id&gt;]</code></td><td>das Ende des Build-Logs</td></tr><tr><td><code>deploys cloudflare rollback &lt;project&gt; [&lt;id&gt;]</code></td><td>Produktion zurück auf das neueste gute Deployment vor dem aktuellen, oder auf <code>&lt;id&gt;</code>; <code>deploys rollback &lt;project&gt; --dry-run</code> nennt es vorher und ändert nichts</td></tr><tr><td><code>deploys cloudflare url &lt;project&gt; [--dashboard]</code></td><td>die Site (eine eigene Domain vor <code>*.pages.dev</code>) oder ihre Seite im Dashboard</td></tr></tbody></table></div>
+<p>Phasen: <code>queued</code> (die Warteschlangen-Stufe), <code>building</code> (initialize, clone, build oder deploy laufen
+noch), <code>ready</code> (Deploy-Stufe erfolgreich), <code>failed</code>, <code>canceled</code> (auch ein übersprungenes Deployment).
+Cloudflare hat keinen dokumentierten Weg, ein Deployment abzubrechen, deshalb gibt es hier kein
+Abbrechen; stopp es im Dashboard.</p>
+<h2 id="variablen-und-domains">Variablen und Domains<a class="anchor" href="#variablen-und-domains" aria-label="Link zum Abschnitt: Variablen und Domains">#</a></h2>
+<p><code>deploys env-check &lt;project&gt;</code> und <code>deploys env-diff &lt;project&gt;</code> vergleichen die Variablennamen (nie Werte) der Einstellungen für Produktion und Preview. <code>deploys domains &lt;project&gt;</code> zeigt jede eigene Domain, ob Cloudflare sie aktiv nennt, und den TXT-Eintrag, den es noch verlangt.</p>
+<h2 id="rückgängig-machen">Rückgängig machen<a class="anchor" href="#rückgängig-machen" aria-label="Link zum Abschnitt: Rückgängig machen">#</a></h2>
+<p>Push-Deploys wieder einschalten, mit den Werten von vor <code>off</code>:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Rückgängig machen"><code class="language-bash">deploys cloudflare on &lt;project&gt;</code></pre></div>
+<p>(Beide an, Vorschauen "all", wenn nichts gemerkt war.) Dasselbe geht im Dashboard:
+<strong>Workers &amp; Pages &gt; Projekt &gt; Settings &gt; Build &gt; Branch control</strong>.</p>
+<p>Token und Gemerktes entfernen:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Rückgängig machen (2)"><code class="language-bash">security delete-generic-password -s deploy-center-cloudflare</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Rückgängig machen (3)"><code class="language-bash">rm ~/.config/deploys/cloudflare.json</code></pre></div>
+<p>Das API-Token selbst löschst du unter <strong>My Profile &gt; API Tokens</strong>.</p>
+</div>
+</main>
+</div>
+<footer><div class="bar">
+  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> </span>
+  <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
+</div></footer>
+<script src="/docs/assets/docs.js?v=0c0f115a09" defer></script>
+</body>
+</html>

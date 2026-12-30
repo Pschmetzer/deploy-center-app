@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wBdtWdXsHnAU2DdByySW4LlXFAScrBvmBgkXtydwJdg='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deploy Center blog: AI coding agents and build costs</title>
+<meta name="description" content="Articles from the Deploy Center project: what AI coding agents do to your build bill, and how to ship on purpose instead of on every push.">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/blog/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/blog/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/blog/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/blog/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Deploy Center blog">
+<meta property="og:description" content="Articles from the Deploy Center project: what AI coding agents do to your build bill, and how to ship on purpose instead of on every push.">
+<meta property="og:url" content="https://deploycenter.app/blog/">
+<meta property="og:image" content="https://deploycenter.app/img/og-blog.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center blog: deploying on purpose. Builds, coding agents, freezes and rollbacks.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Deploy Center blog">
+<meta name="twitter:description" content="Articles from the Deploy Center project: what AI coding agents do to your build bill, and how to ship on purpose instead of on every push.">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-blog.png">
+<meta name="twitter:image:alt" content="Deploy Center blog: deploying on purpose. Builds, coding agents, freezes and rollbacks.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/img/icon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/atom+xml" title="Deploy Center blog" href="/blog/feed.xml">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/site.css">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "name": "Deploy Center blog",
+  "description": "Articles from the Deploy Center project: what AI coding agents do to your build bill, and how to ship on purpose instead of on every push.",
+  "url": "https://deploycenter.app/blog/",
+  "inLanguage": "en",
+  "publisher": {
+   "@type": "Organization",
+   "@id": "https://deploycenter.app/#org",
+   "name": "Deploy Center",
+   "url": "https://deploycenter.app/"
+  },
+  "blogPost": [
+   {
+    "@type": "BlogPosting",
+    "headline": "Your agent pushes 40 times. You deploy once.",
+    "url": "https://deploycenter.app/blog/ai-coding-agents-build-bill/"
+   },
+   {
+    "@type": "BlogPosting",
+    "headline": "A Friday freeze should be a setting, not a rule",
+    "url": "https://deploycenter.app/blog/friday-freeze-is-a-setting/"
+   },
+   {
+    "@type": "BlogPosting",
+    "headline": "Count your builds before you cut them",
+    "url": "https://deploycenter.app/blog/count-your-builds-before-you-cut/"
+   },
+   {
+    "@type": "BlogPosting",
+    "headline": "Previews are for people: a policy for bots and agents",
+    "url": "https://deploycenter.app/blog/previews-are-for-people/"
+   },
+   {
+    "@type": "BlogPosting",
+    "headline": "Auto-deploy off on Render and Netlify: what changes",
+    "url": "https://deploycenter.app/blog/auto-deploy-off-on-render-and-netlify/"
+   },
+   {
+    "@type": "BlogPosting",
+    "headline": "What a preview build costs, and how to see yours",
+    "url": "https://deploycenter.app/blog/what-a-preview-build-costs/"
+   },
+   {
+    "@type": "BlogPosting",
+    "headline": "A rollback is a plan, not a button",
+    "url": "https://deploycenter.app/blog/rollback-is-a-plan-not-a-button/"
+   },
+   {
+    "@type": "BlogPosting",
+    "headline": "Deploy windows beyond Friday: nights, holidays, one-off dates",
+    "url": "https://deploycenter.app/blog/deploy-windows-beyond-friday/"
+   },
+   {
+    "@type": "BlogPosting",
+    "headline": "Monorepo: one push, many builds",
+    "url": "https://deploycenter.app/blog/monorepo-one-push-many-builds/"
+   },
+   {
+    "@type": "BlogPosting",
+    "headline": "A deploy workflow with Claude Code and MCP",
+    "url": "https://deploycenter.app/blog/claude-code-and-mcp-deploy-workflow/"
+   },
+   {
+    "@type": "BlogPosting",
+    "headline": "How the build cost calculator works, line by line",
+    "url": "https://deploycenter.app/blog/how-the-build-cost-calculator-works/"
+   },
+   {
+    "@type": "BlogPosting",
+    "headline": "Agents push often. Deploy once.",
+    "url": "https://deploycenter.app/blog/agents-push-often-deploy-once/"
+   },
+   {
+    "@type": "BlogPosting",
+    "headline": "Deploy only what is green",
+    "url": "https://deploycenter.app/blog/deploy-only-what-is-green/"
+   },
+   {
+    "@type": "BlogPosting",
+    "headline": "A green deploy is not a working site",
+    "url": "https://deploycenter.app/blog/a-green-deploy-is-not-a-working-site/"
+   },
+   {
+    "@type": "BlogPosting",
+    "headline": "Ten agents, one main branch",
+    "url": "https://deploycenter.app/blog/ten-agents-one-main-branch/"
+   },
+   {
+    "@type": "BlogPosting",
+    "headline": "Nothing starts without a yes",
+    "url": "https://deploycenter.app/blog/nothing-starts-without-a-yes/"
+   },
+   {
+    "@type": "BlogPosting",
+    "headline": "What coding agents leave on your disk",
+    "url": "https://deploycenter.app/blog/what-coding-agents-leave-on-your-disk/"
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "https://deploycenter.app/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Blog",
+    "item": "https://deploycenter.app/blog/"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top" aria-label="Main"><div class="wrap">
+  <a class="brand" href="/"><img src="/img/icon-64.png" width="24" height="24" alt=""><span>Deploy Center</span></a>
+  <div class="links"><a href="/docs/getting-started/">Docs</a><a href="/guides/">Guides</a><a href="/vercel-build-cost-calculator/">Calculator</a><a class="opt" href="https://github.com/Pschmetzer/deploy-center-app">GitHub</a><a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Download</a></div>
+</div></nav>
+
+<main id="main" class="wrap narrow"><article>
+<p class="crumbs"><a href="/">Home</a></p>
+<h1>Blog</h1>
+<p class="answer">Longer pieces around deploying on purpose. For step-by-step answers, see the <a href="/guides/">guides</a>.</p>
+<div class="site-search" role="search" hidden>
+<label class="sr" for="site-q">Search the guides, blog and docs</label>
+<input id="site-q" type="search" data-site-search placeholder="Search guides, blog and docs" autocomplete="off" aria-controls="site-results">
+<ul id="site-results" hidden></ul>
+</div>
+<div class="cards">
+  <a href="/blog/ai-coding-agents-build-bill/"><b>AI coding agents and your build bill</b><span>Your agent pushes 40 times. You deploy once.</span></a>
+  <a href="/blog/friday-freeze-is-a-setting/"><b>A Friday freeze should be a setting, not a rule</b><span>A deploy freeze that depends on people remembering fails when it matters. Put it in a file, record the exceptions, keep rollbacks open and close the side doors.</span></a>
+  <a href="/blog/count-your-builds-before-you-cut/"><b>Count your builds before you cut them</b><span>Before you change a single setting, find out where your builds come from. A formula, four commands and the order in which cutting builds pays off.</span></a>
+  <a href="/blog/previews-are-for-people/"><b>Previews are for people: a policy for bots and agents</b><span>A preview build earns its cost when a person looks at it. A short policy: previews for pull requests people review, none for bot and agent branches.</span></a>
+  <a href="/blog/auto-deploy-off-on-render-and-netlify/"><b>Auto-deploy off on Render and Netlify: what changes</b><span>Turning auto-deploy off on Render and Netlify moves the decision from the push to you. What stops, what stays, how to deploy afterwards and how to see what is manual.</span></a>
+  <a href="/blog/what-a-preview-build-costs/"><b>What a preview build costs, and how to see yours</b><span>A preview is a full build per push to a branch. How to see which previews exist, why the cost estimate leaves them out, and when a preview is worth its minutes.</span></a>
+  <a href="/blog/rollback-is-a-plan-not-a-button/"><b>A rollback is a plan, not a button</b><span>A rollback button is fast but answers none of the hard questions: back to what, who decides, what about the database. A short plan with the commands for each step.</span></a>
+  <a href="/blog/deploy-windows-beyond-friday/"><b>Deploy windows beyond Friday: nights, holidays, one-off dates</b><span>A deploy window is a list of closed times: days, dates and hours, also over midnight. How to write one, how to ask it from a script and where to schedule a deploy instead.</span></a>
+  <a href="/blog/monorepo-one-push-many-builds/"><b>Monorepo: one push, many builds</b><span>In a monorepo every connected project builds on every push. How to count the waste, which rule each host offers and why a shared package is the usual trap.</span></a>
+  <a href="/blog/claude-code-and-mcp-deploy-workflow/"><b>A deploy workflow with Claude Code and MCP</b><span>Let Claude Code write and push, and keep deploys yours. Read-only MCP tools, a question before each deploy, deny rules and a CLAUDE.md block, as the repo documents them.</span></a>
+  <a href="/blog/how-the-build-cost-calculator-works/"><b>How the build cost calculator works, line by line</b><span>The calculator is two multiplications and a subtraction. What each slider means, what the result leaves out and how to put your real cost per build into it.</span></a>
+  <a href="/blog/agents-push-often-deploy-once/"><b>Agents push often. Deploy once.</b><span>Coding agents push after almost every step. With auto-deploy off, the pushes pile up for free and one command turns them into one deploy. The commands and the checks around it.</span></a>
+  <a href="/blog/deploy-only-what-is-green/"><b>Deploy only what is green</b><span>Deploying the branch head ships whatever is on it. Deploying the commit whose checks passed ships what you tested. How the CI check treats green, pending, red and no checks.</span></a>
+  <a href="/blog/a-green-deploy-is-not-a-working-site/"><b>A green deploy is not a working site</b><span>Ready means the build exited 0 and the host serves files. Headers, redirects, the sitemap and missing pages can still break. What to check after each deploy.</span></a>
+  <a href="/blog/ten-agents-one-main-branch/"><b>Ten agents, one main branch</b><span>When many Claude Code sessions merge into one repo, pull requests conflict, checkouts fall behind and work is left in old worktrees. Four habits that keep it calm.</span></a>
+  <a href="/blog/nothing-starts-without-a-yes/"><b>Nothing starts without a yes</b><span>Deploy Center turns off builds on push, so it must never become the thing that builds on its own. Where the yes lives: --yes, a click, Face ID, an opt-in schedule.</span></a>
+  <a href="/blog/what-coding-agents-leave-on-your-disk/"><b>What coding agents leave on your disk</b><span>Every agent session gets a worktree, installs packages and builds. The Mac fills up in a week. What grows, what comes back by itself and what holds data you would miss.</span></a>
+  <a href="/blog/why-the-cli-stays-on-bash-3-2/"><b>Why the CLI stays on Bash 3.2</b><span>The shell every Mac ships, what it cannot do, and the check that keeps newer syntax out.</span></a>
+  <a href="/blog/updates-without-telemetry-or-a-server/"><b>No telemetry, no server: how updates work</b><span>A static file on GitHub Pages, a signature the app checks itself, and what GitHub still sees.</span></a>
+  <a href="/blog/netlify-credits-what-a-build-costs/"><b>Netlify credits instead of minutes</b><span>On credit-based plans a preview costs nothing and a production deploy costs 15 credits, however long it builds. That turns the usual advice around.</span></a>
+</div>
+<p><a href="/de/blog/" hreflang="de" lang="de">Der Blog auf Deutsch</a></p>
+</article></main>
+
+<footer class="site"><div class="wrap">
+  <div class="cols">
+    <div><h2>Guides</h2><ul>
+      <li><a href="/guides/disable-vercel-auto-deploy/">Disable Vercel auto-deploy</a></li>
+      <li><a href="/guides/stop-vercel-building-every-push/">Stop Vercel building every push</a></li>
+      <li><a href="/guides/vercel-ignored-build-step/">Vercel Ignored Build Step</a></li>
+      <li><a href="/guides/render-auto-deploy-off/">Turn off Render auto-deploy</a></li>
+      <li><a href="/guides/netlify-stop-builds/">Stop Netlify builds</a></li>
+      <li><a href="/guides/save-build-minutes/">Save build minutes</a></li>
+      <li><a href="/guides/deploy-to-vercel-from-github-actions/">Deploy to Vercel from GitHub Actions</a></li>
+      <li><a href="/guides/ignored-build-step-or-auto-deploy-off/">Ignored Build Step or auto-deploy off</a></li>
+      <li><a href="/guides/cloudflare-pages-stop-builds/">Stop Cloudflare Pages builds</a></li>
+      <li><a href="/guides/aws-amplify-disable-auto-build/">Disable AWS Amplify auto-build</a></li>
+      <li><a href="/guides/digitalocean-app-platform-deploy-on-push/">Stop DigitalOcean App Platform builds</a></li>
+      <li><a href="/guides/coolify-auto-deploy-off/">Coolify: Auto Deploy off</a></li>
+      <li><a href="/guides/roll-back-vercel-render-deployment/">Roll back a Vercel or Render deploy</a></li>
+      <li><a href="/guides/reduce-vercel-costs/">Reduce Vercel costs</a></li>
+      <li><a href="/guides/auto-fix-failed-vercel-builds-with-claude/">Auto-fix failed builds with Claude</a></li>
+      <li><a href="/guides/deploy-hooks/">Deploy hooks for any host</a></li>
+      <li><a href="/claude-code/">Deploy Center + Claude Code</a></li>
+      <li><a href="/vercel-build-cost-calculator/">Build cost calculator</a></li>
+      <li><a href="/blog/ai-coding-agents-build-bill/">AI coding agents and your build bill</a></li>
+      <li><a href="/guides/">All guides</a></li>
+    </ul></div>
+    <div><h2>Deploy Center</h2><ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/blog/">Blog</a></li>
+      <li><a href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Download for Mac</a></li>
+      <li><a href="https://github.com/Pschmetzer/deploy-center-app">GitHub</a></li>
+      <li><a href="/docs/changelog/">Changelog</a></li>
+      <li><a href="/llms.txt">llms.txt</a></li>
+    </ul></div>
+    <div><h2>Legal</h2><ul>
+      <li><a href="/impressum.html">Impressum</a></li>
+      <li><a href="/privacy.html">Privacy</a></li>
+    </ul></div>
+  </div>
+  <p class="fine">Deploy Center · free and open source (MIT) · not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Koyeb, Northflank, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</p>
+</div></footer>
+<script src="/js/site.js" defer></script>
+</body>
+</html>

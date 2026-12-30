@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YJrc1vPmfvT9VNg2a2pwLmfM4jtl/dF7Vg+tgK970bs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DigitalOcean App Platform · Deploy Center Doku</title>
+<meta name="description" content="DigitalOcean App Platform ist standardmäßig aus. So schaltest du es ein:">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/de/docs/digitalocean/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/docs/digitalocean/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/docs/digitalocean/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/docs/digitalocean/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:title" content="DigitalOcean App Platform">
+<meta property="og:description" content="DigitalOcean App Platform ist standardmäßig aus. So schaltest du es ein:">
+<meta property="og:url" content="https://deploycenter.app/de/docs/digitalocean/">
+<meta property="og:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<meta property="og:locale" content="de_DE">
+<meta property="article:published_time" content="2026-12-12">
+<meta property="article:modified_time" content="2026-12-28">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DigitalOcean App Platform">
+<meta name="twitter:description" content="DigitalOcean App Platform ist standardmäßig aus. So schaltest du es ein:">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta name="twitter:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.de.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.de.xml">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "DigitalOcean App Platform", "name": "DigitalOcean App Platform", "description": "DigitalOcean App Platform ist standardmäßig aus. So schaltest du es ein:", "url": "https://deploycenter.app/de/docs/digitalocean/", "mainEntityOfPage": "https://deploycenter.app/de/docs/digitalocean/", "inLanguage": "de", "datePublished": "2026-12-12", "dateModified": "2026-12-28", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://deploycenter.app/de/"}, {"@type": "ListItem", "position": 2, "name": "Doku", "item": "https://deploycenter.app/de/docs/"}, {"@type": "ListItem", "position": 3, "name": "DigitalOcean App Platform", "item": "https://deploycenter.app/de/docs/digitalocean/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#content">Zum Inhalt springen</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="/de/"><img src="/img/icon-64.png" alt="" width="26" height="26">Deploy Center</a>
+  <a class="section" href="/de/docs/">Doku</a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Die Doku durchsuchen</label>
+    <input id="q" type="search" placeholder="Doku durchsuchen" autocomplete="off" spellcheck="false" aria-controls="results">
+    <div class="sr" id="rstatus" role="status" aria-live="polite"></div>
+    <kbd>/</kbd>
+    <ul id="results" hidden></ul>
+  </div>
+  <a class="nav" href="/de/anleitungen/">Anleitungen</a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <button class="theme" type="button" aria-label="Zum hellen Modus wechseln" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Herunterladen</a>
+</div></header>
+<div class="layout">
+<aside class="side"><details id="sidenav" open><summary>Doku-Menü</summary>
+<nav aria-label="Doku">
+<p class="group"><a href="/de/docs/">Doku-Start</a></p>
+<p class="group">Start</p><ul>
+<li><a href="/de/docs/getting-started/">Erste Schritte</a></li>
+<li><a href="/de/docs/howto/">Anleitungen nach Aufgabe</a></li>
+<li><a href="/de/docs/safe-start/">Sicher ausprobieren</a></li>
+<li><a href="/de/docs/first-start/">Erster Start</a></li>
+<li><a href="/de/docs/install-cli/">deploys</a></li>
+<li><a href="/de/docs/cli/">Kommandozeile</a></li>
+<li><a href="/de/docs/cheat-sheet/">Spickzettel</a></li>
+<li><a href="/de/docs/migrating/">Von Auto-Deploy auf Deploys per Hand umsteigen</a></li>
+</ul>
+<p class="group">Benutzen</p><ul>
+<li><a href="/de/docs/deploy-from-app/">Aus der App deployen</a></li>
+<li><a href="/de/docs/journal/">Das Deploy-Journal</a></li>
+<li><a href="/de/docs/search/">Suche und gespeicherte Suchen</a></li>
+<li><a href="/de/docs/auto-deploy/">Auto-Deploy ausschalten und wieder einschalten</a></li>
+<li><a href="/de/docs/autofix/">Autofix</a></li>
+<li><a href="/de/docs/state/">Projekt-Gedächtnis</a></li>
+<li><a href="/de/docs/worklog/">Arbeitsprotokoll eines Pull Requests</a></li>
+<li><a href="/de/docs/tasks/">Aufgaben</a></li>
+<li><a href="/de/docs/daily-ideas/">Tägliche Ideen</a></li>
+<li><a href="/de/docs/scan/">Bug-Scan</a></li>
+<li><a href="/de/docs/ads/">Anzeigen</a></li>
+<li><a href="/de/docs/live-errors/">Live-Fehler</a></li>
+<li><a href="/de/docs/iphone/">Die iPhone-App</a></li>
+<li><a href="/de/docs/remote/">Den Mac vom iPhone steuern</a></li>
+<li><a href="/de/docs/widgets-ios/">Widgets und die iOS-App</a></li>
+<li><a href="/de/docs/safe-deploy/">Sichere Deploys</a></li>
+<li><a href="/de/docs/guard/">Der Auto-Deploy-Wächter und Auto-Deploy für eine Weile erlauben</a></li>
+<li><a href="/de/docs/test-logins/">Test-Logins</a></li>
+<li><a href="/de/docs/perf/">Leistungswächter</a></li>
+<li><a href="/de/docs/video-editor/">Video-Editor</a></li>
+<li><a href="/de/docs/local-sessions/">Sitzungszähler</a></li>
+<li><a href="/de/docs/claude-watch/">Claude-Code-Sitzungen im Blick</a></li>
+<li><a href="/de/docs/watchdog/">Wächter</a></li>
+<li><a href="/de/docs/prs/">Pull Requests pflegen</a></li>
+<li><a href="/de/docs/extras/">Zusatzbefehle</a></li>
+<li><a href="/de/docs/repos/">Repo-Pflege</a></li>
+<li><a href="/de/docs/savings/">Ersparnis</a></li>
+<li><a href="/de/docs/team/">Team-Modus</a></li>
+<li><a href="/de/docs/change-management/">Change-Management mit Deploy Center</a></li>
+<li><a href="/de/docs/keys/">Schlüssel und Tokens</a></li>
+<li><a href="/de/docs/enterprise/">Deploy Center im Unternehmen</a></li>
+<li><a href="/de/docs/policy/">Regeln</a></li>
+<li><a href="/de/docs/claude/">Claude in Deploy Center</a></li>
+<li><a href="/de/docs/chat/">Der Chat in der Mac-App</a></li>
+<li><a href="/de/docs/claude-code/">Deploy Center mit Claude Code</a></li>
+<li><a href="/de/docs/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/gitlab/">GitLab als Quelle</a></li>
+<li><a href="/de/docs/ci/">Beispiele</a></li>
+<li><a href="/de/docs/new-mac/">Deploy Center auf einem neuen Mac einrichten</a></li>
+<li><a href="/de/docs/uninstall/">Deinstallieren</a></li>
+<li><a href="/de/docs/upgrading/">Aktualisieren</a></li>
+<li><a href="/de/docs/recipes/">Rezepte</a></li>
+</ul>
+<p class="group">Hosts</p><ul>
+<li><a href="/de/docs/deploy-hooks/">Deploy-Hooks</a></li>
+<li><a href="/de/docs/vercel/">Vercel</a></li>
+<li><a href="/de/docs/render/">Render</a></li>
+<li><a href="/de/docs/netlify/">Netlify</a></li>
+<li><a href="/de/docs/cloudflare-pages/">Cloudflare Pages</a></li>
+<li><a href="/de/docs/argo-cd/">Argo CD in Deploy Center</a></li>
+<li><a href="/de/docs/cloudflare-workers/">Cloudflare Workers in Deploy Center</a></li>
+<li><a href="/de/docs/aws-amplify/">AWS Amplify Hosting</a></li>
+<li><a href="/de/docs/digitalocean/" aria-current="page">DigitalOcean App Platform</a></li>
+<li><a href="/de/docs/coolify/">Coolify</a></li>
+<li><a href="/de/docs/hosts/">Hosts und was sie können</a></li>
+<li><a href="/de/docs/fly-io/">Fly.io in Deploy Center</a></li>
+<li><a href="/de/docs/railway/">Railway in Deploy Center</a></li>
+<li><a href="/de/docs/heroku/">Heroku in Deploy Center</a></li>
+<li><a href="/de/docs/firebase-hosting/">Firebase Hosting in Deploy Center</a></li>
+<li><a href="/de/docs/github-pages/">GitHub Pages in Deploy Center</a></li>
+<li><a href="/de/docs/koyeb/">Koyeb in Deploy Center</a></li>
+<li><a href="/de/docs/azureswa/">Azure Static Web Apps in Deploy Center</a></li>
+<li><a href="/de/docs/cloudrun/">Cloud Run in Deploy Center</a></li>
+<li><a href="/de/docs/northflank/">Northflank in Deploy Center</a></li>
+<li><a href="/de/docs/google-cloud-build/">Google Cloud Build in Deploy Center</a></li>
+<li><a href="/de/docs/sevalla/">Sevalla in Deploy Center</a></li>
+<li><a href="/de/docs/dokploy/">Dokploy in Deploy Center</a></li>
+<li><a href="/de/docs/scalingo/">Scalingo in Deploy Center</a></li>
+<li><a href="/de/docs/clevercloud/">Clever Cloud in Deploy Center</a></li>
+<li><a href="/de/docs/platformsh/">Platform.sh in Deploy Center</a></li>
+<li><a href="/de/docs/deno-deploy/">Deno Deploy in Deploy Center</a></li>
+</ul>
+<p class="group">Nachschlagen</p><ul>
+<li><a href="/de/docs/command-versions/">Seit welcher Version</a></li>
+<li><a href="/de/docs/architecture/">Architektur in zehn Minuten</a></li>
+<li><a href="/de/docs/security-model/">Sicherheitsmodell</a></li>
+<li><a href="/de/docs/iphone-data/">Die iPhone-App</a></li>
+<li><a href="/de/docs/privacy-enterprise/">Datenschutz im Unternehmen</a></li>
+<li><a href="/de/docs/compliance/">Compliance</a></li>
+<li><a href="/de/docs/audit/">Das Audit-Log der iPhone-App</a></li>
+<li><a href="/de/docs/security-questionnaire/">Sicherheitsfragebogen</a></li>
+<li><a href="/de/docs/mdm/">Verwaltete iPhones</a></li>
+<li><a href="/de/docs/settings/">Einstellungen, jeweils mit Beispiel</a></li>
+<li><a href="/de/docs/numbers/">Wie die App zählt</a></li>
+<li><a href="/de/docs/glossary/">Glossar</a></li>
+<li><a href="/de/docs/faq/">FAQ</a></li>
+<li><a href="/de/docs/troubleshooting/">Fehlerbehebung</a></li>
+<li><a href="/de/docs/providers/">Provider</a></li>
+<li><a href="/de/docs/git-hosts/">Einen Git-Host hinzufügen</a></li>
+<li><a href="/de/docs/verify/">Ein Release prüfen, bevor du es öffnest</a></li>
+</ul>
+<p class="group">Integrationen</p><ul>
+<li><a href="/de/docs/integrations/">Integrationen</a></li>
+<li><a href="/de/docs/integrations/action/">GitHub Action</a></li>
+<li><a href="/de/docs/integrations/badge/">Status-Badges</a></li>
+<li><a href="/de/docs/integrations/statuspage/">Statusseite</a></li>
+<li><a href="/de/docs/integrations/notify/">Tägliche Zusammenfassung</a></li>
+<li><a href="/de/docs/integrations/hooks/">pre-push-Hook</a></li>
+<li><a href="/de/docs/integrations/mcp/">MCP-Server für KI-Agenten</a></li>
+<li><a href="/de/docs/integrations/claude-code/">Claude-Code-Plugin</a></li>
+<li><a href="/de/docs/integrations/digest/">Agent-Digest und Freigabe</a></li>
+<li><a href="/de/docs/integrations/raycast/">Deploy Center für Raycast</a></li>
+<li><a href="/de/docs/integrations/vscode/">Deploy Center für VS Code, Cursor und Windsurf</a></li>
+<li><a href="/de/docs/integrations/neovim/">Deploy Center für Neovim</a></li>
+<li><a href="/de/docs/integrations/emacs/">Deploy Center für Emacs</a></li>
+<li><a href="/de/docs/integrations/ide/">Deploy Center in JetBrains-IDEs und Zed</a></li>
+<li><a href="/de/docs/integrations/fzf/">Ein Projekt mit fzf auswählen</a></li>
+<li><a href="/de/docs/integrations/rofi/">Deploys in rofi, wofi, fuzzel oder dmenu</a></li>
+<li><a href="/de/docs/integrations/alfred/">Alfred</a></li>
+<li><a href="/de/docs/integrations/swiftbar/">SwiftBar und xbar</a></li>
+<li><a href="/de/docs/integrations/prompt/">Shell-Prompt und tmux</a></li>
+<li><a href="/de/docs/integrations/streamdeck/">Stream Deck</a></li>
+<li><a href="/de/docs/integrations/vercel-shim/">vercel-Shim</a></li>
+<li><a href="/de/docs/integrations/docker/">Docker-Image</a></li>
+<li><a href="/de/docs/integrations/devcontainer/">deploys im Dev-Container oder Codespace</a></li>
+<li><a href="/de/docs/integrations/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/integrations/backstage/">Backstage-Karte</a></li>
+<li><a href="/de/docs/integrations/chat-command/">Slash-Befehl für Slack</a></li>
+<li><a href="/de/docs/integrations/discord-command/">Discord-Slash-Befehl</a></li>
+<li><a href="/de/docs/integrations/gh-extension/">gh deploys</a></li>
+<li><a href="/de/docs/integrations/hammerspoon/">Hammerspoon</a></li>
+<li><a href="/de/docs/integrations/oh-my-zsh/">Plugin für oh-my-zsh</a></li>
+<li><a href="/de/docs/integrations/protection-rule/">Deployment-Protection-Rule</a></li>
+<li><a href="/de/docs/integrations/worker/">Empfänger</a></li>
+</ul>
+</nav></details></aside>
+<main class="main">
+<div class="head">
+<nav aria-label="Brotkrumen"><ol class="crumbs"><li><a href="/de/">Start</a></li> <li><a href="/de/docs/">Doku</a></li> <li aria-current="page">DigitalOcean App Platform</li></ol></nav>
+<h1 id="content" tabindex="-1">DigitalOcean App Platform</h1>
+<p class="meta">Zuletzt geändert <time datetime="2026-12-28">28. Dezember 2026</time></p>
+</div>
+<details class="toc" id="toc" open><summary>Auf dieser Seite</summary><nav aria-label="Auf dieser Seite"><p class="group">Auf dieser Seite</p><ul><li class="l2"><a href="#warum-es-sich-lohnt">Warum es sich lohnt</a></li><li class="l2"><a href="#wie-es-funktioniert">Wie es funktioniert</a></li><li class="l2"><a href="#einrichten">Einrichten</a></li><li class="l2"><a href="#phasen">Phasen</a></li><li class="l2"><a href="#was-geht-und-was-nicht">Was geht und was nicht</a></li><li class="l2"><a href="#variablen-domains-laufzeit-log-und-rollback-vorschau">Variablen, Domains, Laufzeit-Log und Rollback-Vorschau</a></li><li class="l2"><a href="#rückgängig-machen">Rückgängig machen</a></li><li class="l2"><a href="#fehler">Fehler</a></li></ul></nav></details>
+<div class="prose">
+
+<p>DigitalOcean App Platform ist standardmäßig aus. So schaltest du es ein:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: DigitalOcean App Platform"><code class="language-bash">deploys providers enable digitalocean</code></pre></div>
+<h2 id="warum-es-sich-lohnt">Warum es sich lohnt<a class="anchor" href="#warum-es-sich-lohnt" aria-label="Link zum Abschnitt: Warum es sich lohnt">#</a></h2>
+<p>App Platform baut und deployt eine App bei jedem Push auf den Branch, den es beobachtet. Jeder Build
+verbraucht Build-Minuten, und jedes Deploy startet die App neu. Schaltest du das für jede Komponente
+ab und deployst, wann du willst, hast du einen Build je Release statt einen je Push.</p>
+<h2 id="wie-es-funktioniert">Wie es funktioniert<a class="anchor" href="#wie-es-funktioniert" aria-label="Link zum Abschnitt: Wie es funktioniert">#</a></h2>
+<p>Jede Komponente einer App (Service, Static Site, Worker, Job, Function), die aus einem Repo gebaut
+wird, hat ihren eigenen Schalter <strong>Autodeploy</strong>. In der
+<a href="https://docs.digitalocean.com/products/app-platform/reference/app-spec/" rel="noopener">App-Spec</a> ist das
+<code>deploy_on_push</code> an der Quelle <code>github</code>, <code>gitlab</code> oder <code>bitbucket</code> der Komponente. Für DOCR-Images ist
+es <code>image.deploy_on_push.enabled</code>.</p>
+<p>Die API kann keinen einzelnen Schalter ändern. <code>PUT /v2/apps/{id}</code> nimmt die ganze Spec. Deshalb
+macht <code>autodeploy-off</code> Folgendes:</p>
+<ol><li>Es liest die App mit <code>GET /v2/apps/{id}</code>.</li><li>Es setzt <code>deploy_on_push</code> an jeder Komponente auf <code>false</code> und ändert sonst nichts an der Spec. Die
+Tests prüfen das. Image-Quellen werden nur angefasst, wo das Flag schon steht, weil es nur für
+DOCR-Images gültig ist.</li><li>Es speichert die Spec, wie sie war, in <code>~/.config/deploys/do-specs/&lt;app-id&gt;.json</code> (Modus 0600, weil
+die Spec Umgebungswerte im Klartext enthalten kann).</li><li>Es schickt die Spec mit <code>PUT /v2/apps/{id}</code> und <code>update_all_source_versions: false</code> zurück, damit
+das Update keinen neueren Commit holt.</li><li>Es prüft die Spec, die zurückkommt: Deployt eine Komponente noch bei Push, sagt es, welche.</li></ol>
+<p>Deployt keine Komponente bei Push, wird nichts gesendet, und die gespeicherte Spec bleibt, wie sie ist.</p>
+<p>App Platform kann nach einer Änderung der Spec ein Deployment starten, mit dem Commit, den die App
+schon fährt. So behandelt App Platform Spec-Updates; Deploy Center startet das nicht. Beim Schreiben
+dieses Anbieters wurde das nicht an einem echten Konto bestätigt.</p>
+<p><strong>Deployen</strong> ist <code>POST /v2/apps/{id}/deployments</code> mit <code>force_build: false</code>. App Platform nimmt den
+neuesten Commit des Branches jeder Komponente und verwendet einen gecachten Build, wo es geht.</p>
+<h2 id="einrichten">Einrichten<a class="anchor" href="#einrichten" aria-label="Link zum Abschnitt: Einrichten">#</a></h2>
+<ol><li><p>Leg unter cloud.digitalocean.com &gt; API &gt; Tokens ein Personal Access Token an. Gib ihm Lese- und
+Update-Rechte für Apps oder vollen Zugriff. Dann speicher es. Vor dem Speichern wird es mit
+<code>GET /v2/account</code> geprüft:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Einrichten"><code class="language-bash">pbpaste | deploys digitalocean set-key</code></pre></div>
+<p>Für CI oder einen Server kannst du stattdessen <code>DIGITALOCEAN_TOKEN</code> in der Umgebung setzen. Die
+Umgebung gewinnt vor dem Schlüsselbund (Dienst <code>deploy-center-digitalocean</code>).
+<code>DIGITALOCEAN_ACCESS_TOKEN</code> von <code>doctl</code> wird nicht gelesen.</p></li><li>Schalte Auto-Deploy für eine App ab. Die App kannst du über ihren Namen, ihre ID oder ihre Domain
+nennen:
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Einrichten (2)"><code class="language-bash">deploys digitalocean autodeploy-off &lt;app&gt;</code></pre></div></li><li>Deploye, wann du willst:
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Einrichten (3)"><code class="language-bash">deploys digitalocean deploy &lt;app&gt;</code></pre></div></li></ol>
+<h2 id="phasen">Phasen<a class="anchor" href="#phasen" aria-label="Link zum Abschnitt: Phasen">#</a></h2>
+<div class="tablewrap" role="region" aria-label="Tabelle: Phasen" tabindex="0"><table><thead><tr><th scope="col">App Platform</th><th scope="col">Deploy Center</th></tr></thead><tbody><tr><td><code>PENDING_BUILD</code>, <code>PENDING_DEPLOY</code>, <code>QUEUED</code>, <code>UNKNOWN</code></td><td>queued</td></tr><tr><td><code>BUILDING</code>, <code>DEPLOYING</code></td><td>building</td></tr><tr><td><code>ACTIVE</code></td><td>ready</td></tr><tr><td><code>ERROR</code></td><td>failed</td></tr><tr><td><code>CANCELED</code>, <code>SUPERSEDED</code></td><td>canceled</td></tr></tbody></table></div>
+<p><code>QUEUED</code> steht nicht in der aktuellen API-Referenz, <code>UNKNOWN</code> schon: Das zeigt ein Deployment, bevor
+App Platform ihm eine Phase gibt. Beide zählen als wartend.</p>
+<p>Die Liste zeigt das neueste Deployment jeder App (<code>GET /v2/apps/{id}/deployments</code>). Ein
+fehlgeschlagenes erscheint also auch, nicht nur das, das live ist. Commit und Nachricht ("commit
+abc1234 pushed to …", "manual") kommen vom Deployment, das live ist.</p>
+<h2 id="was-geht-und-was-nicht">Was geht und was nicht<a class="anchor" href="#was-geht-und-was-nicht" aria-label="Link zum Abschnitt: Was geht und was nicht">#</a></h2>
+<div class="tablewrap" role="region" aria-label="Tabelle: Was geht und was nicht" tabindex="0"><table><tbody><tr><th scope="row">Deployen</th><td>ja: der neueste Commit des Branches jeder Komponente</td></tr><tr><th scope="row">Einen bestimmten Commit deployen (<code>--sha</code>)</th><td>nein: die Deployments-API kann keinen Commit wählen</td></tr><tr><th scope="row">Vorschau-Deploys</th><td>nein: App Platform hat keine Vorschau-Deploys</td></tr><tr><th scope="row">Ein Deploy abbrechen</th><td>ja: <code>POST /v2/apps/{id}/deployments/{dep}/cancel</code></td></tr><tr><th scope="row">Zurückrollen</th><td>ja, siehe unten</td></tr><tr><th scope="row">Build-Log</th><td>ja, siehe unten</td></tr></tbody></table></div>
+<p><strong>Zurückrollen</strong> geht auf das neueste Deployment, das vor dem aktuellen live war. Fehlgeschlagene und
+abgebrochene werden übersprungen. Jeder Kandidat wird zuerst mit <code>POST /v2/apps/{id}/rollback/validate</code>
+geprüft, und Warnungen wie "missing an image digest" werden angezeigt. Das Zurückrollen wird mit
+<code>skip_pin: true</code> gesendet und damit sofort festgeschrieben. Ein angeheftetes Zurückrollen würde jedes
+neue Deployment blockieren, auch das nächste aus Deploy Center, bis jemand es im Dashboard festschreibt
+oder rückgängig macht. Du kannst ein Deployment nennen:
+<code>deploys digitalocean rollback &lt;app&gt; &lt;deployment-id&gt;</code>.</p>
+<p>Eine App, die noch an ein früheres Zurückrollen angeheftet ist, erscheint als pausiert. <code>deploy</code> lehnt
+sie ab und verweist aufs Dashboard.</p>
+<p><strong>Build-Logs</strong>: Für jede Komponente liefert
+<code>GET .../deployments/{dep}/components/{c}/logs?type=BUILD</code> <code>historic_urls</code>, und Deploy Center lädt sie
+herunter. Das sind vorsignierte Links auf einem anderen Host; das Token wird also nie dorthin gesendet.
+Ein Build, der noch läuft, hat noch kein Archiv: Deploy Center sagt das und verlinkt das Deployment im
+Dashboard. Mit <code>--component &lt;name&gt;</code> nimmst du eine Komponente, mit <code>--id &lt;deployment&gt;</code> ein älteres
+Deployment.</p>
+<h2 id="variablen-domains-laufzeit-log-und-rollback-vorschau">Variablen, Domains, Laufzeit-Log und Rollback-Vorschau<a class="anchor" href="#variablen-domains-laufzeit-log-und-rollback-vorschau" aria-label="Link zum Abschnitt: Variablen, Domains, Laufzeit-Log und Rollback-Vorschau">#</a></h2>
+<p><code>deploys env-check &lt;app&gt;</code> liest die Variablennamen der App-Spec, auf App-Ebene und in jeder Komponente. <code>deploys domains &lt;app&gt;</code> listet die eigenen Domains und ob die App Platform sie aktiv hat. <code>deploys logs &lt;app&gt; --runtime</code> liest das Run-Log des Live-Deployments (archivierte Logs; die neuesten Zeilen können nachhinken). <code>deploys rollback &lt;app&gt; --dry-run</code> nennt das Deployment, zu dem ein Rollback ginge, nach <code>/rollback/validate</code>, das nichts ändert.</p>
+<h2 id="rückgängig-machen">Rückgängig machen<a class="anchor" href="#rückgängig-machen" aria-label="Link zum Abschnitt: Rückgängig machen">#</a></h2>
+<ol><li><p>Schalte Auto-Deploy mit den Flags wieder ein, wie sie waren:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Rückgängig machen"><code class="language-bash">deploys digitalocean autodeploy-on &lt;app&gt;</code></pre></div>
+<p>Das liest die gespeicherte Spec und setzt nur die <code>deploy_on_push</code>-Flags zurück, je Komponente
+zugeordnet. Alles andere, was du seitdem geändert hast (Umgebung, Größen, Domains), bleibt, wie es
+jetzt ist. Ohne gespeicherte Spec schaltest du es je Komponente in den Settings der App im
+Dashboard ein.</p></li><li>Lösch bei Bedarf <code>~/.config/deploys/do-specs/&lt;app-id&gt;.json</code>.</li><li>Das Token entfernen: <code>security delete-generic-password -s deploy-center-digitalocean</code>.</li><li><code>deploys providers disable digitalocean</code> blendet DigitalOcean wieder aus.</li></ol>
+<h2 id="fehler">Fehler<a class="anchor" href="#fehler" aria-label="Link zum Abschnitt: Fehler">#</a></h2>
+<div class="tablewrap" role="region" aria-label="Tabelle: Fehler" tabindex="0"><table><thead><tr><th scope="col">HTTP</th><th scope="col">Was es heißt</th></tr></thead><tbody><tr><td>401</td><td>Das Token ist falsch, abgelaufen oder widerrufen. Führ <code>set-key</code> noch einmal aus oder prüf <code>DIGITALOCEAN_TOKEN</code>.</td></tr><tr><td>403</td><td>Das Token funktioniert, darf das aber nicht: Es braucht Update-Rechte für Apps.</td></tr><tr><td>404</td><td>Die App oder das Deployment ist weg oder wurde umbenannt.</td></tr><tr><td>429</td><td>Ratenlimit. Wird nach kurzer Wartezeit zweimal wiederholt. Ein 429 heißt, dass nichts gestartet wurde; für ein Deploy ist das also auch sicher.</td></tr></tbody></table></div>
+<p>Lesezugriffe, die in eine Zeitüberschreitung laufen oder einen 5xx bekommen, werden zweimal
+wiederholt. Ein <code>POST</code> wird nie wiederholt, weil einer mit Zeitüberschreitung schon ein Deployment
+gestartet haben kann.</p>
+</div>
+</main>
+</div>
+<footer><div class="bar">
+  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> </span>
+  <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
+</div></footer>
+<script src="/docs/assets/docs.js?v=0c0f115a09" defer></script>
+</body>
+</html>

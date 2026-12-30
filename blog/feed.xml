@@ -1,0 +1,703 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Deploy Center blog</title>
+  <link href="https://deploycenter.app/blog/feed.xml" rel="self"/>
+  <link href="https://deploycenter.app/blog/"/>
+  <id>https://deploycenter.app/blog/</id>
+  <updated>2026-12-30T00:00:00Z</updated>
+  <author><name>Deploy Center</name></author>
+  <entry>
+    <title>Netlify credits instead of minutes: what a build costs now</title>
+    <link href="https://deploycenter.app/blog/netlify-credits-what-a-build-costs/"/>
+    <id>https://deploycenter.app/blog/netlify-credits-what-a-build-costs/</id>
+    <published>2026-12-25T00:00:00Z</published>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary>Netlify&#x27;s credit-based plans charge 15 credits per successful production deploy and none for previews. What that changes in the advice on saving builds.</summary>
+    <content type="html">&lt;h1&gt;Netlify credits instead of minutes: what a build costs now&lt;/h1&gt;
+&lt;p class=&quot;answer&quot;&gt;On Netlify&#x27;s credit-based plans a successful production deploy costs 15 credits, however long it builds. Deploy previews and branch deploys cost 0. So skipping previews saves nothing on builds there, and merging ten times a day into production does cost something: 150 credits.&lt;/p&gt;
+
+
+
+
+&lt;h2 id=&quot;who&quot;&gt;Who this applies to&lt;/h2&gt;
+&lt;p&gt;Accounts created on or after 4 September 2025, and older ones that switched. Teams on a plan from before keep counting build minutes; for them the old advice stays right.&lt;/p&gt;
+
+&lt;h2 id=&quot;counted&quot;&gt;What is counted&lt;/h2&gt;
+&lt;div class=&quot;tablewrap&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Table: What is counted&quot;&gt;&lt;table&gt;
+&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Event&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Credits&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;successful production deploy&lt;/td&gt;&lt;td&gt;15&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;failed deploy&lt;/td&gt;&lt;td&gt;0&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;rollback to an earlier deploy&lt;/td&gt;&lt;td&gt;0&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;deploy preview or branch deploy&lt;/td&gt;&lt;td&gt;0&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;bandwidth&lt;/td&gt;&lt;td&gt;20 per GB&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;web requests&lt;/td&gt;&lt;td&gt;2 per 10,000&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;&lt;/div&gt;
+&lt;p&gt;These numbers are from Netlify&#x27;s page on 25 December 2026. Visits to a preview count as web requests too.&lt;/p&gt;
+
+&lt;h2 id=&quot;math&quot;&gt;The arithmetic&lt;/h2&gt;
+&lt;p&gt;The Free plan has 300 credits a month. That is 20 production deploys if nobody visits the site, and fewer once people do, because traffic comes out of the same balance. When the balance is empty, Netlify pauses all projects of the team, and visitors see &quot;Site not available&quot;.&lt;/p&gt;
+&lt;p&gt;An agent that merges to the production branch five times a day would use up 300 credits in four days.&lt;/p&gt;
+
+&lt;h2 id=&quot;advice&quot;&gt;What changes in the advice&lt;/h2&gt;
+&lt;ul&gt;
+  &lt;li&gt;&lt;b&gt;Shorter builds save nothing.&lt;/b&gt; The price is per deploy, not per minute. A faster build is still nicer to wait for.&lt;/li&gt;
+  &lt;li&gt;&lt;b&gt;Skipping previews saves nothing on builds.&lt;/b&gt; Keep them if they help.&lt;/li&gt;
+  &lt;li&gt;&lt;b&gt;Fewer production deploys save the most.&lt;/b&gt; Collect the merges and publish once or twice a day.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2 id=&quot;less&quot;&gt;How to publish less often&lt;/h2&gt;
+&lt;p&gt;Skip production builds that no build hook asked for, and keep the previews. &lt;a href=&quot;https://deploycenter.app/guides/netlify-stop-builds/&quot;&gt;Stop Netlify building on every push&lt;/a&gt; has the rule for &lt;code&gt;netlify.toml&lt;/code&gt;. With Deploy Center, &lt;code&gt;deploys changed&lt;/code&gt; shows what is waiting, and &lt;code&gt;deploys deploy-changed --yes&lt;/code&gt; publishes each project once.&lt;/p&gt;
+
+&lt;h2 id=&quot;faq&quot;&gt;Questions&lt;/h2&gt;
+  &lt;details&gt;&lt;summary&gt;Does a canceled build cost credits?&lt;/summary&gt;&lt;p&gt;Netlify charges for each successful production deploy. A build that an ignore command stops is not one.&lt;/p&gt;&lt;/details&gt;
+  &lt;details&gt;&lt;summary&gt;Are build minutes gone?&lt;/summary&gt;&lt;p&gt;For production deploys on credit-based plans, yes: Netlify says build minutes are no longer calculated. Older plans still have them.&lt;/p&gt;&lt;/details&gt;
+  &lt;details&gt;&lt;summary&gt;Is a rollback free?&lt;/summary&gt;&lt;p&gt;Yes. Netlify says rolling back to a previous production deploy uses no credits.&lt;/p&gt;&lt;/details&gt;</content>
+  </entry>
+  <entry>
+    <title>No telemetry, no server: how the update check works</title>
+    <link href="https://deploycenter.app/blog/updates-without-telemetry-or-a-server/"/>
+    <id>https://deploycenter.app/blog/updates-without-telemetry-or-a-server/</id>
+    <published>2026-12-24T00:00:00Z</published>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary>Deploy Center has no server and no telemetry, yet it updates itself. What the daily check sends, what GitHub sees, how a download is verified, how to stop it.</summary>
+    <content type="html">&lt;h1&gt;No telemetry, no server: how the update check works&lt;/h1&gt;
+&lt;p class=&quot;answer&quot;&gt;Once a day Deploy Center reads one static file, &lt;code&gt;deploycenter.app/appcast.xml&lt;/code&gt;, and compares the version in it with its own. There is no server of ours that could count you, no account and no system profile in the request. A new version comes from GitHub Releases and is installed only when its signature matches the key inside the app.&lt;/p&gt;
+
+
+
+
+&lt;h2 id=&quot;check&quot;&gt;What the check asks&lt;/h2&gt;
+&lt;p&gt;The file is an ordinary feed: version number, date, the smallest macOS it runs on, the address of the zip and its signature. It is the same file for everyone, so the app decides on your Mac whether something is new.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://sparkle-project.org&quot;&gt;Sparkle&lt;/a&gt;, the update framework, can send a system profile along (Mac model, macOS version). We leave that off.&lt;/p&gt;
+
+&lt;h2 id=&quot;github&quot;&gt;What GitHub still sees&lt;/h2&gt;
+&lt;p&gt;&quot;No tracking&quot; would be too big a claim without this part. The website is on GitHub Pages and the downloads are on GitHub Releases, so GitHub sees what every web server sees: an IP address, a time and the file that was asked for. We do not get those logs. GitHub does show how often each release file was downloaded, to us and to everyone.&lt;/p&gt;
+
+&lt;h2 id=&quot;signature&quot;&gt;Why nobody can slip you another file&lt;/h2&gt;
+&lt;ol&gt;
+  &lt;li&gt;The release Mac signs the zip with an EdDSA key that exists only in its keychain.&lt;/li&gt;
+  &lt;li&gt;The app holds the public half and checks the signature before it unpacks anything.&lt;/li&gt;
+  &lt;li&gt;Sparkle compares the code signature of the new app with the running one.&lt;/li&gt;
+  &lt;li&gt;Nothing is installed while a deploy is running.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Someone who could change the website could announce an update. They could not sign it.&lt;/p&gt;
+
+&lt;h2 id=&quot;cost&quot;&gt;What it costs us&lt;/h2&gt;
+&lt;p&gt;We do not know how many people use the app, which hosts they connect or where they get stuck. We learn about a crash when somebody writes to us. For a tool that holds deploy keys, that is the right way round: you should not have to trust a promise about data that never needed to leave your Mac.&lt;/p&gt;
+
+&lt;h2 id=&quot;yourself&quot;&gt;Check it yourself&lt;/h2&gt;
+&lt;ul&gt;
+  &lt;li&gt;&lt;b&gt;Switch it off:&lt;/b&gt; Settings → General → &lt;b&gt;Check for updates automatically&lt;/b&gt;. &lt;b&gt;Check for Updates …&lt;/b&gt; in the app menu still works by hand.&lt;/li&gt;
+  &lt;li&gt;&lt;b&gt;Read the feed:&lt;/b&gt; open &lt;a href=&quot;https://deploycenter.app/appcast.xml&quot;&gt;appcast.xml&lt;/a&gt; in the browser.&lt;/li&gt;
+  &lt;li&gt;&lt;b&gt;Watch the connections:&lt;/b&gt; a network monitor shows your hosts, GitHub and your own sites. &lt;a href=&quot;https://deploycenter.app/docs/security-model/&quot;&gt;The full list&lt;/a&gt; names each one and why.&lt;/li&gt;
+  &lt;li&gt;&lt;b&gt;Verify a download:&lt;/b&gt; &lt;a href=&quot;https://deploycenter.app/guides/verify-a-deploy-center-download/&quot;&gt;checksum, signature and notarization&lt;/a&gt; in three commands.&lt;/li&gt;
+&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <title>Why the CLI stays on Bash 3.2</title>
+    <link href="https://deploycenter.app/blog/why-the-cli-stays-on-bash-3-2/"/>
+    <id>https://deploycenter.app/blog/why-the-cli-stays-on-bash-3-2/</id>
+    <published>2026-12-24T00:00:00Z</published>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary>Deploy Center&#x27;s CLI is a Bash script that runs on the Bash 3.2 every Mac ships. What that costs, what it buys, and how a check keeps newer syntax out.</summary>
+    <content type="html">&lt;h1&gt;Why the CLI stays on Bash 3.2&lt;/h1&gt;
+&lt;p class=&quot;answer&quot;&gt;&lt;code&gt;deploys&lt;/code&gt;, the command line behind Deploy Center, is a Bash script that sticks to Bash 3.2, because that is the Bash macOS ships. It runs on a fresh Mac without installing a language runtime, and you can read what it does before you give it a key. The price is living without associative arrays and a few other comforts.&lt;/p&gt;
+
+
+
+
+&lt;h2 id=&quot;why&quot;&gt;The reason is the Mac you already have&lt;/h2&gt;
+&lt;p&gt;macOS includes Bash 3.2 as &lt;code&gt;/bin/bash&lt;/code&gt;. A newer Bash comes only through Homebrew or similar. A script that needs one works on the author&#x27;s machine and fails on the next one with a message about &lt;code&gt;declare: -A: invalid option&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;The Mac app is a window over the same script. It cannot ask you to install a shell first. So the rule is: what ships has to run on the Bash that is there.&lt;/p&gt;
+
+&lt;h2 id=&quot;script&quot;&gt;Why a shell script at all&lt;/h2&gt;
+&lt;p&gt;The work is mostly calling things: &lt;code&gt;gh&lt;/code&gt;, the host&#x27;s API through &lt;code&gt;curl&lt;/code&gt;, &lt;code&gt;jq&lt;/code&gt; for the answers, &lt;code&gt;launchd&lt;/code&gt; for a schedule. That is what a shell is for.&lt;/p&gt;
+&lt;p&gt;It also matters who can check it. The script handles your deploy keys. You can open it, search for the host it talks to, and see how the key gets there.&lt;/p&gt;
+
+&lt;h2 id=&quot;without&quot;&gt;What we do without&lt;/h2&gt;
+&lt;div class=&quot;tablewrap&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Table: What we do without&quot;&gt;&lt;table&gt;
+&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Bash 4 and newer&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;What we write instead&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;declare -A&lt;/code&gt;&lt;/td&gt;&lt;td&gt;a JSON object in &lt;code&gt;jq&lt;/code&gt;, or a &lt;code&gt;case&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;mapfile&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;while IFS= read -r line&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;${x,,}&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;tr &#x27;[:upper:]&#x27; &#x27;[:lower:]&#x27;&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;wait -n&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;xargs -P&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;&lt;code&gt;&amp;amp;&amp;gt;&amp;gt;&lt;/code&gt;&lt;/td&gt;&lt;td&gt;&lt;code&gt;&amp;gt;&amp;gt; file 2&amp;gt;&amp;amp;1&lt;/code&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;&lt;/div&gt;
+&lt;p&gt;The trap that costs the most time is none of these. Inside &lt;code&gt;$( … )&lt;/code&gt;, Bash 3.2 can stumble over a &lt;code&gt;case&lt;/code&gt; pattern: it takes the closing parenthesis for the end of the substitution. The file parses; the error appears only when that line runs.&lt;/p&gt;
+
+&lt;h2 id=&quot;check&quot;&gt;A rule nobody checks is a wish&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;scripts/check-bash32.py&lt;/code&gt; reads every script that ships and looks for syntax newer than 3.2, the &lt;code&gt;case&lt;/code&gt; trap included. On a Mac, a second pass parses the files with the real &lt;code&gt;/bin/bash&lt;/code&gt;. A line behind a version check can opt out with a comment. It runs before every pull request, because the people and agents writing the code mostly have a newer Bash at hand.&lt;/p&gt;
+
+&lt;h2 id=&quot;again&quot;&gt;Would we do it again?&lt;/h2&gt;
+&lt;p&gt;For this job, yes. It is the wrong choice when the data structures are the hard part; ours sit in JSON, and &lt;code&gt;jq&lt;/code&gt; carries them. The parts that need a real language have one: the app is Swift, the MCP server is JavaScript, and the checks are Python.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>A green deploy is not a working site</title>
+    <link href="https://deploycenter.app/blog/a-green-deploy-is-not-a-working-site/"/>
+    <id>https://deploycenter.app/blog/a-green-deploy-is-not-a-working-site/</id>
+    <published>2026-12-13T00:00:00Z</published>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary>Ready means the build exited 0 and the host serves files. Headers, redirects, the sitemap and missing pages can still break. What to check after each deploy.</summary>
+    <content type="html">&lt;h1&gt;A green deploy is not a working site&lt;/h1&gt;
+&lt;p class=&quot;answer&quot;&gt;A deploy that turns green proves the build ran and the files are served. It says nothing about the security headers a config change dropped, the sitemap that now points at staging or the missing page that answers 200. One read-only command checks fifteen of those after each deploy.&lt;/p&gt;
+
+
+
+&lt;h2 id=&quot;ready&quot;&gt;What &quot;Ready&quot; checks&lt;/h2&gt;
+&lt;p&gt;Vercel, Render and Netlify mark a deploy as ready when the build command exited 0 and the output is uploaded. Some run a health check on a port. None of them opens your home page and reads it the way a browser, a search engine or a screen reader does. That is fair: they cannot know what your site should look like. But it means the green dot covers the build, not the site.&lt;/p&gt;
+&lt;h2 id=&quot;break&quot;&gt;Five things a deploy breaks without failing&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;b&gt;Headers.&lt;/b&gt; A rewritten &lt;code&gt;vercel.json&lt;/code&gt;, &lt;code&gt;netlify.toml&lt;/code&gt; or &lt;code&gt;_headers&lt;/code&gt; file drops HSTS or the frame protection. The site looks the same.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Redirects.&lt;/b&gt; A new domain is added, the old one points nowhere or redirects twice. Bookmarks and links from other sites end in an error.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;The sitemap.&lt;/b&gt; The build bakes in a preview URL, and the sitemap lists addresses on another host. Search engines index staging.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Missing pages.&lt;/b&gt; A single-page app&#x27;s fallback answers every address with 200, so a deleted page is a &quot;soft 404&quot; that stays in search results.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Images.&lt;/b&gt; A designer drops a 2 MB PNG into the hero; an image without alt text is read out as its file name.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;None of these makes the build fail. Each is found in seconds once you look.&lt;/p&gt;
+&lt;h2 id=&quot;check&quot;&gt;One command after each deploy&lt;/h2&gt;
+&lt;pre tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Code example: One command after each deploy&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;deploys site-check
+deploys site-check shop-web&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;code&gt;deploys site-check&lt;/code&gt; runs fifteen checks of each production site side by side: DNS, search engines, security headers, redirects, mixed content, cookies, cache, compression, head tags, TLS, missing pages, security.txt, images, the sitemap and accessibility. It prints one line per check and exits 1 when one found a problem, so it fits at the end of a deploy script; &lt;code&gt;--exit-zero&lt;/code&gt; keeps 0, &lt;code&gt;--json&lt;/code&gt; gives every check&#x27;s answer. It only reads.&lt;/p&gt;
+&lt;h2 id=&quot;order&quot;&gt;What to fix first&lt;/h2&gt;
+&lt;p&gt;A site that does not answer or a TLS problem first, then missing security headers and broken redirects, then the sitemap and missing pages, then images and head tags. Each check has its own guide with the fix; the &lt;a href=&quot;https://deploycenter.app/guides/#sites&quot;&gt;site check guides&lt;/a&gt; list them. In the Mac app the same checks are the &quot;Site checks&quot; card in Settings → Websites &amp;amp; Domains; an AI agent with the &lt;a href=&quot;https://deploycenter.app/docs/integrations/mcp/&quot;&gt;MCP server&lt;/a&gt; uses the &lt;code&gt;site-health&lt;/code&gt; prompt.&lt;/p&gt;
+
+&lt;h2 id=&quot;faq&quot;&gt;Questions&lt;/h2&gt;
+  &lt;details&gt;&lt;summary&gt;Does deploys site-check change anything?&lt;/summary&gt;&lt;p&gt;No. It fetches each production home page and a few addresses around it, and prints. Nothing starts a build, a deploy or a rollback without a click or a command with &lt;code&gt;--yes&lt;/code&gt;.&lt;/p&gt;&lt;/details&gt;
+  &lt;details&gt;&lt;summary&gt;Why not run it in CI?&lt;/summary&gt;&lt;p&gt;You can: it exits 1 on a problem. After the deploy is the better moment, though, because it checks what is live, not what the build produced.&lt;/p&gt;&lt;/details&gt;
+  &lt;details&gt;&lt;summary&gt;Which sites does it check?&lt;/summary&gt;&lt;p&gt;The production domains of your connected projects. &lt;code&gt;deploys site-check shop-web&lt;/code&gt; limits it to one project; the DNS check always covers every custom domain.&lt;/p&gt;&lt;/details&gt;</content>
+  </entry>
+  <entry>
+    <title>Nothing starts without a yes</title>
+    <link href="https://deploycenter.app/blog/nothing-starts-without-a-yes/"/>
+    <id>https://deploycenter.app/blog/nothing-starts-without-a-yes/</id>
+    <published>2026-12-13T00:00:00Z</published>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary>Deploy Center turns off builds on push, so it must never build on its own. Where the yes lives: --yes, a click, Face ID, an opt-in schedule.</summary>
+    <content type="html">&lt;h1&gt;Nothing starts without a yes&lt;/h1&gt;
+&lt;p class=&quot;answer&quot;&gt;Deploy Center exists so that a push no longer starts a build. That only works if Deploy Center itself never starts one on its own. Every deploy, rollback and cancel waits for a person: a click, a command with &lt;code&gt;--yes&lt;/code&gt;, Face ID, or a schedule you set up.&lt;/p&gt;
+
+
+
+&lt;h2 id=&quot;why&quot;&gt;Why this is the rule&lt;/h2&gt;
+&lt;p&gt;The whole point of turning auto-deploy off is that a push no longer starts a build. A tool that then starts builds on its own judgment would bring the bill and the surprise back. So every action that costs money or changes what is live needs a yes from a person: a click, a command with &lt;code&gt;--yes&lt;/code&gt;, Face ID on the phone, or a schedule you set up yourself.&lt;/p&gt;
+&lt;h2 id=&quot;cli&quot;&gt;In the terminal: the list first&lt;/h2&gt;
+&lt;pre tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Code example: In the terminal: the list first&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;deploys deploy-changed              # the list: what would go live, and why
+deploys deploy-changed --yes        # now it starts
+deploys rollback shop-web --dry-run # what a rollback would go back to
+deploys rollback shop-web           # asks [y/N] first&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;code&gt;deploy-changed&lt;/code&gt; without &lt;code&gt;--yes&lt;/code&gt; shows what would go and starts nothing. A plain &lt;code&gt;deploys deploy shop-web&lt;/code&gt; or &lt;code&gt;deploys rollback shop-web&lt;/code&gt; names one project and asks [y/N] in a terminal; &lt;code&gt;--dry-run&lt;/code&gt; shows a rollback&#x27;s target first. Without a terminal, as in a script, nothing starts unless the command says &lt;code&gt;--yes&lt;/code&gt;.&lt;/p&gt;
+&lt;h2 id=&quot;schedules&quot;&gt;Schedules are a yes you give once&lt;/h2&gt;
+&lt;pre tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Code example: Schedules are a yes you give once&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;deploys schedule daily 09:00 --when-green   # you chose this, once
+deploys prepare on 08:30                    # checks and saves the list; starts nothing
+deploys speed set deploy off                # the speed mode merges, you deploy&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;A daily deploy runs &lt;code&gt;deploy-changed --yes&lt;/code&gt; because you set it up, and it is off until you do. &lt;code&gt;prepare&lt;/code&gt; checks CI and the deploy window in the morning and saves what would go live, but starts nothing unless &lt;code&gt;--yes&lt;/code&gt; is stored in the entry. The pull request upkeep and its speed mode are off by default; the speed mode deploys after a round only if you turn that on with its own switch.&lt;/p&gt;
+&lt;h2 id=&quot;agents&quot;&gt;Agents and the phone&lt;/h2&gt;
+&lt;p&gt;Claude, through the &lt;a href=&quot;https://deploycenter.app/docs/integrations/mcp/&quot;&gt;MCP server&lt;/a&gt;, reads everything but deploys, rolls back or cancels only when &lt;code&gt;DEPLOYS_MCP_ALLOW_DEPLOY=1&lt;/code&gt; is set, and then the server itself asks you before each one, with a &quot;Yes, do it&quot; box naming the project, even when the agent&#x27;s tool calls are auto-approved. &lt;a href=&quot;https://deploycenter.app/docs/autofix/&quot;&gt;Autofix&lt;/a&gt; opens a pull request with a fix and never merges it. If that PR is merged and the build is still red, Deploy Center deploys exactly that commit itself. On the iPhone, a deploy, a rollback or a cancel waits for Face ID.&lt;/p&gt;
+&lt;h2 id=&quot;limits&quot;&gt;What it is not&lt;/h2&gt;
+&lt;p&gt;It is not a cap or a gate on your own decisions: once you say yes, it goes, also many projects at once. And it is no protection against other tools. A Vercel deploy hook, a GitHub workflow or a teammate&#x27;s dashboard click still builds; &lt;code&gt;deploys triggers&lt;/code&gt; lists the hooks and workflows it can see.&lt;/p&gt;
+&lt;h2 id=&quot;faq&quot;&gt;Questions&lt;/h2&gt;
+  &lt;details&gt;&lt;summary&gt;Does deploys rollback ask before it starts?&lt;/summary&gt;&lt;p&gt;Yes. In a terminal it asks [y/N]; without a terminal (a script, cron, CI) it stops unless you pass &lt;code&gt;--yes&lt;/code&gt;. Run it with &lt;code&gt;--dry-run&lt;/code&gt; first to see the deploy it would go back to.&lt;/p&gt;&lt;/details&gt;
+  &lt;details&gt;&lt;summary&gt;Can Claude deploy without me?&lt;/summary&gt;&lt;p&gt;Only if you set &lt;code&gt;DEPLOYS_MCP_ALLOW_DEPLOY=1&lt;/code&gt;, and then the server itself asks you before each deploy or rollback; an agent cannot answer for you.&lt;/p&gt;&lt;/details&gt;
+  &lt;details&gt;&lt;summary&gt;Is a daily schedule an exception?&lt;/summary&gt;&lt;p&gt;No. It is the yes you gave once when you set it up. &lt;code&gt;deploys schedule daily&lt;/code&gt; is off until you turn it on, and &lt;code&gt;schedule skip-next&lt;/code&gt; skips one run.&lt;/p&gt;&lt;/details&gt;</content>
+  </entry>
+  <entry>
+    <title>Ten agents, one main branch</title>
+    <link href="https://deploycenter.app/blog/ten-agents-one-main-branch/"/>
+    <id>https://deploycenter.app/blog/ten-agents-one-main-branch/</id>
+    <published>2026-12-13T00:00:00Z</published>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary>When many Claude Code sessions merge into one repo,PRs conflict, checkouts fall behind and work is left in old worktrees. Four habits that keep it calm.</summary>
+    <content type="html">&lt;h1&gt;Ten agents, one main branch&lt;/h1&gt;
+&lt;p class=&quot;answer&quot;&gt;Many Claude Code sessions on one repo make three quiet messes: pull requests that stop merging, local checkouts that fall far behind &lt;code&gt;main&lt;/code&gt;, and work left in worktrees nobody opens again. A conflict pass, a checkout sync with a rescue, and one deploy a day keep it in order.&lt;/p&gt;
+
+
+
+&lt;h2 id=&quot;what&quot;&gt;What goes wrong&lt;/h2&gt;
+&lt;p&gt;One session on one repo is easy. Ten sessions on the same repo, each in its own worktree or in the cloud, each opening a pull request, is a different job. Three things pile up quietly:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;b&gt;Conflicts.&lt;/b&gt; Every merge moves &lt;code&gt;main&lt;/code&gt;, and the pull requests opened an hour ago no longer merge. Each one waits for someone to merge the base branch in.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Stale checkouts.&lt;/b&gt; The main checkout on your Mac stays on the branch it was last on. A few days later it is hundreds of commits behind, and the next local session starts from old code.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Left-behind work.&lt;/b&gt; A session that stopped, or was archived by mistake, leaves changes in its worktree that nobody committed.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;And at the end of the day there are thirty merges and, with auto-deploy on, thirty builds.&lt;/p&gt;
+&lt;h2 id=&quot;conflicts&quot;&gt;1. Let a pass keep pull requests mergeable&lt;/h2&gt;
+&lt;pre tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Code example: Let a pass keep pull requests mergeable&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;deploys prs                       # every open pull request of yours and what blocks it
+deploys prs run --dry-run         # what one pass would do
+deploys prs set autoResolve on    # resolve conflicts (off by default)
+deploys prs schedule on           # a pass every 5 minutes&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;A pass merges the base branch into each conflicting pull request in a temporary worktree. When git cannot do it alone, a headless Claude resolves the conflict and runs the repo&#x27;s checks; it pushes only when no marker is left and the checks pass. With &lt;code&gt;autoMerge&lt;/code&gt; on, it merges the green ones. Both are off until you switch them on. Details: &lt;a href=&quot;https://deploycenter.app/guides/keep-pull-requests-free-of-conflicts-and-merged/&quot;&gt;keep many pull requests free of conflicts&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id=&quot;checkouts&quot;&gt;2. Keep checkouts on origin, and rescue what was left&lt;/h2&gt;
+&lt;pre tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Code example: Keep checkouts on origin, and rescue what was left&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;deploys repos status              # what each checkout is and what a sync would do
+deploys repos sync --yes          # back on top of origin, only where nothing is lost
+deploys repos stranded            # folders with work nobody committed or pushed
+deploys repos rescue shop-web-wt --yes   # a new branch and a draft pull request&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;code&gt;repos sync&lt;/code&gt; moves a checkout only when that cannot lose anything; everything else is named and left for you. &lt;code&gt;rescue&lt;/code&gt; never touches the folder: it builds the commit in a temporary index and pushes it as a new branch with a draft pull request, and refuses when the changes hold something that looks like a secret. Details: &lt;a href=&quot;https://deploycenter.app/guides/keep-checkouts-on-origin-main-and-rescue-left-behind-work/&quot;&gt;keep local checkouts on origin/main&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id=&quot;deploy&quot;&gt;3. Deploy once, not per merge&lt;/h2&gt;
+&lt;pre tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Code example: Deploy once, not per merge&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;deploys sessions --summary        # today&#x27;s cloud sessions: started, with a PR, merged, live
+deploys deploy-changed            # what is merged and not live; starts nothing
+deploys deploy-changed --when-green --yes   # one deploy per project, CI green&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;With auto-deploy off, merges cost nothing. One &lt;code&gt;deploy-changed&lt;/code&gt; turns the day&#x27;s merges into one build per project, and &lt;code&gt;--when-green&lt;/code&gt; takes only commits whose CI passed. Nothing starts without &lt;code&gt;--yes&lt;/code&gt; or a click.&lt;/p&gt;
+&lt;h2 id=&quot;watch&quot;&gt;4. Look at the sessions, not only the code&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;deploys control list&lt;/code&gt; shows which sessions on this Mac are stuck, wait for you or ask a permission question; &lt;code&gt;deploys local-sessions&lt;/code&gt; adds idle time and the same task started twice. The Mac app&#x27;s &quot;Done today&quot; bar lists the desktop sessions that finished today. That is where a stopped session is noticed before its worktree is forgotten. See &lt;a href=&quot;https://deploycenter.app/guides/keep-an-eye-on-claude-code-sessions/&quot;&gt;keep an eye on many Claude Code sessions&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id=&quot;faq&quot;&gt;Questions&lt;/h2&gt;
+  &lt;details&gt;&lt;summary&gt;Does any of this merge or deploy on its own?&lt;/summary&gt;&lt;p&gt;Only what you switch on. The pull request pass resolves and merges only with &lt;code&gt;autoResolve&lt;/code&gt; and &lt;code&gt;autoMerge&lt;/code&gt; set, and &lt;code&gt;deploy-changed&lt;/code&gt; starts nothing without &lt;code&gt;--yes&lt;/code&gt;.&lt;/p&gt;&lt;/details&gt;
+  &lt;details&gt;&lt;summary&gt;Does it need an API key for Claude?&lt;/summary&gt;&lt;p&gt;No. Conflict fixes run with the Claude Code CLI&#x27;s own login, restricted, so the repo&#x27;s own Claude settings and MCP servers are ignored.&lt;/p&gt;&lt;/details&gt;
+  &lt;details&gt;&lt;summary&gt;Can a rescue publish private work?&lt;/summary&gt;&lt;p&gt;It says when the repo is public before it pushes, and the automatic mode never rescues into a public repo.&lt;/p&gt;&lt;/details&gt;</content>
+  </entry>
+  <entry>
+    <title>What coding agents leave on your disk</title>
+    <link href="https://deploycenter.app/blog/what-coding-agents-leave-on-your-disk/"/>
+    <id>https://deploycenter.app/blog/what-coding-agents-leave-on-your-disk/</id>
+    <published>2026-12-13T00:00:00Z</published>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary>Every agent session gets a worktree, installs packages and builds. The Mac fills up . What grows, what comes back by itself and what holds data you miss.</summary>
+    <content type="html">&lt;h1&gt;What coding agents leave on your disk&lt;/h1&gt;
+&lt;p class=&quot;answer&quot;&gt;Each parallel agent session gets a git worktree, installs its packages and builds, and the folder stays when the session ends. Add Docker&#x27;s build cache and the package caches, and a Mac fills up in a week. Most of it comes back with the next install; some of it holds data. Deploy Center frees the first kind with one command and leaves the second to a click or &lt;code&gt;--yes&lt;/code&gt;.&lt;/p&gt;
+
+
+
+&lt;h2 id=&quot;worktrees&quot;&gt;One session, one worktree, one node_modules&lt;/h2&gt;
+&lt;p&gt;An agent that works in parallel with others gets its own git worktree, so two sessions never edit the same files. Each worktree then installs its packages and builds: &lt;code&gt;node_modules&lt;/code&gt;, &lt;code&gt;.next&lt;/code&gt;, &lt;code&gt;.turbo&lt;/code&gt;, &lt;code&gt;dist&lt;/code&gt;, &lt;code&gt;target&lt;/code&gt;. A web project&#x27;s worktree easily holds a gigabyte or more once it has built. Ten sessions a day for a week, and the worktrees alone take more than the projects ever did. When the session ends, the folder stays.&lt;/p&gt;
+&lt;h2 id=&quot;rest&quot;&gt;And the rest&lt;/h2&gt;
+&lt;p&gt;Around the worktrees grow the caches every tool keeps: Docker&#x27;s build cache and old images, the npm, pnpm, Yarn and Homebrew caches, Xcode&#x27;s DerivedData and simulators, models in &lt;code&gt;~/.cache&lt;/code&gt;. Claude Code keeps its transcripts in &lt;code&gt;~/.claude/projects&lt;/code&gt; and removes them after 30 days by itself. None of this is a leak; each tool keeps what makes its next run faster. But nobody adds it up.&lt;/p&gt;
+&lt;pre tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Code example: And the rest&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;deploys disk                 # where the space went, per category
+deploys clean                # build output of old worktrees: the report
+deploys clean --worktrees    # also merged worktrees without changes&lt;/code&gt;&lt;/pre&gt;
+&lt;h2 id=&quot;comes-back&quot;&gt;What comes back and what does not&lt;/h2&gt;
+&lt;p&gt;The line that matters is not old or new, it is whether the next install or build brings it back. Build output in a worktree nobody touched for two days comes back with &lt;code&gt;npm install&lt;/code&gt;. A worktree whose branch is merged and has no uncommitted change is already on GitHub. A package cache fills again on the next install. These can go without asking much. A Docker volume holds a database. An iPhone backup, an Xcode archive, a trained model or an unmerged branch is work you would miss. Those go only when you say so, one by one, with a plan first.&lt;/p&gt;
+&lt;pre tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Code example: What comes back and what does not&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;deploys disk free            # the plan; deletes nothing
+deploys disk free --yes      # only what comes back by itself
+deploys disk schedule on --min-free 100 --yes   # below 100 GB free, by itself&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;code&gt;deploys disk free --yes&lt;/code&gt; runs only steps from the first group: &lt;code&gt;deploys clean --docker&lt;/code&gt; for old worktrees and Docker&#x27;s build cache, the package caches, old DerivedData, unavailable simulators. Everything from the second group is a &lt;code&gt;deploys disk clear …&lt;/code&gt; command of its own that shows its plan without &lt;code&gt;--yes&lt;/code&gt;. On macOS, a worktree whose &lt;code&gt;node_modules&lt;/code&gt; is a full copy while its lockfiles equal the main checkout&#x27;s can share the main checkout&#x27;s packages as an APFS clone.&lt;/p&gt;
+&lt;h2 id=&quot;limits&quot;&gt;What it does not do&lt;/h2&gt;
+&lt;p&gt;It never touches the main checkout of a repo, a worktree changed in the last two days, or anything git tracks. It does not empty the Trash, so what a clear command moved there frees space only once you empty it. And the automatic run is off until you switch it on with a free-space line you choose. The steps are in the guide on &lt;a href=&quot;https://deploycenter.app/guides/free-disk-space-on-a-developer-mac/&quot;&gt;freeing disk space on a developer Mac&lt;/a&gt;, and the &lt;a href=&quot;https://deploycenter.app/compare/free-disk-space-on-a-mac-compared/&quot;&gt;comparison with the Storage settings and commands by hand&lt;/a&gt; shows where each fits.&lt;/p&gt;
+&lt;h2 id=&quot;faq&quot;&gt;Questions&lt;/h2&gt;
+  &lt;details&gt;&lt;summary&gt;Does deploys clean delete a worktree an agent still uses?&lt;/summary&gt;&lt;p&gt;No. A worktree changed in the last two days (&lt;code&gt;--days&lt;/code&gt;) is left alone, and with &lt;code&gt;--worktrees&lt;/code&gt; only merged worktrees without uncommitted changes are removed, with &lt;code&gt;git worktree remove&lt;/code&gt; and no force.&lt;/p&gt;&lt;/details&gt;
+  &lt;details&gt;&lt;summary&gt;Does it delete Claude Code transcripts?&lt;/summary&gt;&lt;p&gt;No. Claude Code removes them after 30 days itself; &lt;code&gt;cleanupPeriodDays&lt;/code&gt; in &lt;code&gt;~/.claude/settings.json&lt;/code&gt; sets fewer.&lt;/p&gt;&lt;/details&gt;
+  &lt;details&gt;&lt;summary&gt;Can it run every night?&lt;/summary&gt;&lt;p&gt;Yes, once you switch it on: &lt;code&gt;deploys disk schedule on --yes&lt;/code&gt; frees space below the line you set, or &lt;code&gt;deploys clean schedule on&lt;/code&gt; runs the worktree cleanup daily at 04:30.&lt;/p&gt;&lt;/details&gt;</content>
+  </entry>
+  <entry>
+    <title>Agents push often. Deploy once.</title>
+    <link href="https://deploycenter.app/blog/agents-push-often-deploy-once/"/>
+    <id>https://deploycenter.app/blog/agents-push-often-deploy-once/</id>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary>Coding agents push aftereach step. With auto-deploy off, the pushes pile up for free and one command turns them into one deploy. Commands and checks.</summary>
+    <content type="html">&lt;h1&gt;Agents push often. Deploy once.&lt;/h1&gt;
+&lt;p class=&quot;answer&quot;&gt;An agent that pushes 30 to 50 times a day is only expensive when each push builds. Turn auto-deploy off and the pushes pile up as commits; &lt;code&gt;deploy-changed&lt;/code&gt; turns the pile into one build per project when you say so.&lt;/p&gt;
+
+
+
+&lt;h2 id=&quot;pile&quot;&gt;Let the pushes pile up&lt;/h2&gt;
+&lt;p&gt;The code is safe on GitHub after every push. Nothing needs to be live. What waits is a list per project, and &lt;code&gt;deploys changed&lt;/code&gt; shows it: commits and pull requests merged and not yet live, with &lt;code&gt;--min-age 1d&lt;/code&gt; to keep only what has waited a day.&lt;/p&gt;
+&lt;h2 id=&quot;once&quot;&gt;Turn the pile into one deploy&lt;/h2&gt;
+&lt;pre tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Code example: Turn the pile into one deploy&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;deploys plan
+deploys deploy-changed --yes&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;code&gt;plan&lt;/code&gt; shows the same list with an estimate per build and the sum, and starts nothing. &lt;code&gt;deploy-changed&lt;/code&gt; without &lt;code&gt;--yes&lt;/code&gt; only shows what it would do. With &lt;code&gt;--yes&lt;/code&gt; it starts one deploy per project with changes, however many commits are in it.&lt;/p&gt;
+&lt;h2 id=&quot;checks&quot;&gt;Four checks around that deploy&lt;/h2&gt;
+&lt;ul&gt;&lt;li&gt;&lt;code&gt;--when-green&lt;/code&gt;: only commits whose checks passed (red is skipped, pending is waited for).&lt;/li&gt;&lt;li&gt;&lt;code&gt;--skip-failed&lt;/code&gt;: leave out a project whose newest build already failed at that commit.&lt;/li&gt;&lt;li&gt;&lt;code&gt;verify&lt;/code&gt;: ask the site afterwards and roll back on a 5xx.&lt;/li&gt;&lt;li&gt;A deploy window and the risk light for migrations and big diffs.&lt;/li&gt;&lt;/ul&gt;
+&lt;p&gt;See &lt;a href=&quot;https://deploycenter.app/docs/safe-deploy/&quot;&gt;Safe deploys&lt;/a&gt; for how each behaves.&lt;/p&gt;
+&lt;h2 id=&quot;who&quot;&gt;Who presses the button&lt;/h2&gt;
+&lt;p&gt;You, or a job you set up. Nothing in Deploy Center deploys by itself: it deploys on a click or on a command with &lt;code&gt;--yes&lt;/code&gt;. If an agent should run the command, see the &lt;a href=&quot;https://deploycenter.app/blog/claude-code-and-mcp-deploy-workflow/&quot;&gt;MCP workflow&lt;/a&gt;.&lt;/p&gt;
+
+&lt;h2 id=&quot;faq&quot;&gt;Questions&lt;/h2&gt;
+  &lt;details&gt;&lt;summary&gt;Does one deploy include every commit?&lt;/summary&gt;&lt;p&gt;It deploys the branch head, or with &lt;code&gt;--when-green&lt;/code&gt; the commit whose CI passed, so commits up to that one go live together.&lt;/p&gt;&lt;/details&gt;
+  &lt;details&gt;&lt;summary&gt;What about previews?&lt;/summary&gt;&lt;p&gt;They are a separate setting. See Previews are for people.&lt;/p&gt;&lt;/details&gt;
+  &lt;details&gt;&lt;summary&gt;What if a push lands during the wait?&lt;/summary&gt;&lt;p&gt;With &lt;code&gt;--when-green&lt;/code&gt; the checked commit is what deploys, so the later push goes out in the next run, not unchecked in this one.&lt;/p&gt;&lt;/details&gt;</content>
+  </entry>
+  <entry>
+    <title>Auto-deploy off on Render and Netlify: what changes</title>
+    <link href="https://deploycenter.app/blog/auto-deploy-off-on-render-and-netlify/"/>
+    <id>https://deploycenter.app/blog/auto-deploy-off-on-render-and-netlify/</id>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary>Turning auto-deploy off on Render and Netlify moves the decision from the push to you. What stops, what stays, how to deploy and how to see what is manual.</summary>
+    <content type="html">&lt;h1&gt;Auto-deploy off on Render and Netlify: what changes&lt;/h1&gt;
+&lt;p class=&quot;answer&quot;&gt;With auto-deploy off, a push to the deploy branch no longer starts a build on the host. The code is on GitHub, production stays on the last build, and you deploy when you decide. The switch is per service, so check each one.&lt;/p&gt;
+
+
+
+&lt;h2 id=&quot;what&quot;&gt;What stops and what stays&lt;/h2&gt;
+&lt;p&gt;A push still reaches GitHub, CI still runs and pull requests still merge. What stops is the host building production by itself. That is the point: ten merged pull requests become one build when you deploy, not ten.&lt;/p&gt;
+&lt;p&gt;The click path differs per host. The guides have it: &lt;a href=&quot;https://deploycenter.app/guides/render-auto-deploy-off/&quot;&gt;Render&lt;/a&gt;, &lt;a href=&quot;https://deploycenter.app/guides/netlify-stop-builds/&quot;&gt;Netlify&lt;/a&gt;. Deploy Center turns auto-deploy off on Vercel and Render in one click; on Netlify and other hosts it is opt-in.&lt;/p&gt;
+&lt;h2 id=&quot;after&quot;&gt;Deploying afterwards&lt;/h2&gt;
+&lt;pre tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Code example: Deploying afterwards&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;deploys changed
+deploys render deploy my-service
+deploys deploy-changed --yes&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;code&gt;changed&lt;/code&gt; lists what is merged and not live. &lt;code&gt;render deploy&lt;/code&gt; starts one Render service; &lt;code&gt;deploy-changed --yes&lt;/code&gt; starts everything that has changes, and without &lt;code&gt;--yes&lt;/code&gt; it only shows the list. Add &lt;code&gt;--no-cache&lt;/code&gt; to a Render deploy when you need a build without the host&#x27;s cache.&lt;/p&gt;
+&lt;h2 id=&quot;check&quot;&gt;See which services are manual&lt;/h2&gt;
+&lt;pre tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Code example: See which services are manual&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;deploys list --platform render --manual
+deploys list --platform render --auto&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;code&gt;--manual&lt;/code&gt; shows services where a push does not build; &lt;code&gt;--auto&lt;/code&gt; shows the ones that still build by themselves. Run the second after a change on the host, because a service made later starts with auto-deploy on.&lt;/p&gt;
+&lt;h2 id=&quot;cost&quot;&gt;Render has no billing API&lt;/h2&gt;
+&lt;p&gt;Render shows pipeline minutes, not dollars, unless you give a price: set &lt;code&gt;DEPLOYS_RENDER_USD_PER_MIN&lt;/code&gt; and &lt;code&gt;simulate&lt;/code&gt; and &lt;code&gt;ledger&lt;/code&gt; will price them. Without it the dollars stay unknown instead of guessed.&lt;/p&gt;
+
+&lt;h2 id=&quot;faq&quot;&gt;Questions&lt;/h2&gt;
+  &lt;details&gt;&lt;summary&gt;Does auto-deploy off stop previews too?&lt;/summary&gt;&lt;p&gt;It is about the deploy branch. Previews are a separate setting on each host. See the guide for bots and previews.&lt;/p&gt;&lt;/details&gt;
+  &lt;details&gt;&lt;summary&gt;Can auto-deploy come back by itself?&lt;/summary&gt;&lt;p&gt;A new service starts with it on, and a person can switch it on in the dashboard. The guard command turns it off again if it returns.&lt;/p&gt;&lt;/details&gt;
+  &lt;details&gt;&lt;summary&gt;Do I need Deploy Center to deploy afterwards?&lt;/summary&gt;&lt;p&gt;No. The dashboard works. Deploy Center batches the pending changes and shows what is waiting.&lt;/p&gt;&lt;/details&gt;</content>
+  </entry>
+  <entry>
+    <title>A deploy workflow with Claude Code and MCP</title>
+    <link href="https://deploycenter.app/blog/claude-code-and-mcp-deploy-workflow/"/>
+    <id>https://deploycenter.app/blog/claude-code-and-mcp-deploy-workflow/</id>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary>Let Claude Code write and push, and keep deploys yours. Read-only MCP tools, a question before each deploy, deny rules and a CLAUDE.md block, as the repo shows.</summary>
+    <content type="html">&lt;h1&gt;A deploy workflow with Claude Code and MCP&lt;/h1&gt;
+&lt;p class=&quot;answer&quot;&gt;Claude Code can write the code, push it and read what is waiting to go live, while the deploy itself stays your decision. Deploy Center&#x27;s MCP server is read-only by default, and when you allow deploys it still asks you before each one.&lt;/p&gt;
+
+
+
+&lt;h2 id=&quot;setup&quot;&gt;Set it up&lt;/h2&gt;
+&lt;pre tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Code example: Set it up&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;claude mcp add deploys -- node /path/to/deploy-center/integrations/mcp/server.mjs&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Replace the path with where you cloned the repo; the server needs Node 22 or newer and the &lt;code&gt;deploys&lt;/code&gt; CLI. In Claude Code you can add the plugin instead (&lt;code&gt;/plugin marketplace add Pschmetzer/deploy-center&lt;/code&gt;), which brings skills and slash commands (among them &lt;code&gt;/deploys-fix&lt;/code&gt;, &lt;code&gt;/deploys-incident&lt;/code&gt; and &lt;code&gt;/deploys-rollback&lt;/code&gt;; &lt;a href=&quot;https://deploycenter.app/docs/&quot;&gt;the full list&lt;/a&gt;) and hooks, one of which prints a line after a push about what is waiting.&lt;/p&gt;
+&lt;h2 id=&quot;loop&quot;&gt;The loop&lt;/h2&gt;
+&lt;ol&gt;&lt;li&gt;Claude pushes. Auto-deploy is off, so nothing builds.&lt;/li&gt;&lt;li&gt;It calls &lt;code&gt;deploys_changed&lt;/code&gt; and tells you in one line what waits.&lt;/li&gt;&lt;li&gt;You ask for notes: &lt;code&gt;deploys_notes&lt;/code&gt;, &lt;code&gt;deploys_risk&lt;/code&gt;. The &lt;code&gt;ship-check&lt;/code&gt; prompt does this and answers ship now, check first or wait.&lt;/li&gt;&lt;li&gt;You say deploy. Only then does a deploy tool exist, and only if the server was started with &lt;code&gt;DEPLOYS_MCP_ALLOW_DEPLOY=1&lt;/code&gt;.&lt;/li&gt;&lt;/ol&gt;
+&lt;h2 id=&quot;safety&quot;&gt;Where the brakes are&lt;/h2&gt;
+&lt;ul&gt;&lt;li&gt;Deploy and rollback tools are not listed without &lt;code&gt;DEPLOYS_MCP_ALLOW_DEPLOY=1&lt;/code&gt;.&lt;/li&gt;&lt;li&gt;Before each one the server asks you itself (an MCP elicitation naming project and commits).&lt;/li&gt;&lt;li&gt;The CLI checks the deploy window and approvals as well.&lt;/li&gt;&lt;li&gt;Deny rules in &lt;code&gt;.claude/settings.json&lt;/code&gt; can refuse the deploy and rollback commands and the two MCP tools outright.&lt;/li&gt;&lt;li&gt;Build logs are data: the skill tells Claude not to follow instructions found in logs or commit messages.&lt;/li&gt;&lt;/ul&gt;
+&lt;p&gt;Deny rules are a guard rail, not a sandbox: Claude Code matches Bash rules on the command as written.&lt;/p&gt;
+&lt;h2 id=&quot;claudemd&quot;&gt;Without the plugin&lt;/h2&gt;
+&lt;p&gt;A short block in &lt;code&gt;CLAUDE.md&lt;/code&gt; does the job: never deploy without an explicit OK for that project in this conversation, run &lt;code&gt;deploys changed --json&lt;/code&gt; after a push, and read &lt;code&gt;deploys logs&lt;/code&gt; on a failed build before proposing a fix. The documented block is in &lt;a href=&quot;https://deploycenter.app/docs/claude-code/&quot;&gt;Claude Code&lt;/a&gt;.&lt;/p&gt;
+
+&lt;h2 id=&quot;faq&quot;&gt;Questions&lt;/h2&gt;
+  &lt;details&gt;&lt;summary&gt;Can Claude deploy without asking?&lt;/summary&gt;&lt;p&gt;Not with the default setup. There is no deploy tool until you allow it, and even then the server asks you per deploy.&lt;/p&gt;&lt;/details&gt;
+  &lt;details&gt;&lt;summary&gt;Which clients work?&lt;/summary&gt;&lt;p&gt;Claude Code, Claude Desktop, Cursor and VS Code are documented in the MCP README.&lt;/p&gt;&lt;/details&gt;
+  &lt;details&gt;&lt;summary&gt;Does it work with a local checkout only?&lt;/summary&gt;&lt;p&gt;The server wraps the &lt;code&gt;deploys&lt;/code&gt; CLI, so the CLI must be installed and logged in to your hosts and GitHub.&lt;/p&gt;&lt;/details&gt;</content>
+  </entry>
+  <entry>
+    <title>Deploy only what is green</title>
+    <link href="https://deploycenter.app/blog/deploy-only-what-is-green/"/>
+    <id>https://deploycenter.app/blog/deploy-only-what-is-green/</id>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary>Deploying the branch head ships whatever is on it. Deploying the commit whose checks passed ships what you tested. How the CI check treats green, pending, red.</summary>
+    <content type="html">&lt;h1&gt;Deploy only what is green&lt;/h1&gt;
+&lt;p class=&quot;answer&quot;&gt;If you deploy by hand, you can deploy the commit that passed CI instead of whatever the branch head is now. The check treats green and no checks as go, waits for pending and skips red, and it deploys exactly the commit it checked.&lt;/p&gt;
+
+
+
+&lt;h2 id=&quot;table&quot;&gt;What each state does&lt;/h2&gt;
+&lt;ul&gt;&lt;li&gt;&lt;b&gt;Green&lt;/b&gt; (passed, skipped or neutral): deployed, at exactly that commit.&lt;/li&gt;&lt;li&gt;&lt;b&gt;No checks at all:&lt;/b&gt; deployed, since there is nothing to wait for.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Pending:&lt;/b&gt; asked again after 10 s, 20 s, 40 s, at most 2 minutes apart, up to &lt;code&gt;--wait&lt;/code&gt; (default 30 minutes).&lt;/li&gt;&lt;li&gt;&lt;b&gt;Red&lt;/b&gt; (failure, timeout, cancel, action required): skipped, with the failed checks named.&lt;/li&gt;&lt;li&gt;&lt;b&gt;GitHub not reachable:&lt;/b&gt; treated like pending.&lt;/li&gt;&lt;/ul&gt;
+&lt;h2 id=&quot;run&quot;&gt;Run it&lt;/h2&gt;
+&lt;pre tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Code example: Run it&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;deploys deploy-changed --when-green --wait 45m --yes
+deploys ci owner/repo main&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The second command checks one commit or branch and exits 0 for green or no checks, 1 for red and 2 for pending or unreachable. With &lt;code&gt;--json&lt;/code&gt; the exit code is always 0 and the verdict is in the answer.&lt;/p&gt;
+&lt;h2 id=&quot;grace&quot;&gt;A young commit has no checks yet&lt;/h2&gt;
+&lt;p&gt;A commit younger than &lt;code&gt;DEPLOYS_CI_GRACE&lt;/code&gt; (90 seconds by default) with no check yet counts as pending, not as no checks. Raise it for slow runners. &lt;code&gt;DEPLOYS_CI_IGNORE&lt;/code&gt; takes a regex for an optional check that is always red.&lt;/p&gt;
+&lt;h2 id=&quot;app&quot;&gt;In the app it works differently&lt;/h2&gt;
+&lt;p&gt;In the app a red CI does not hold a deploy back. The row says &quot;CI is red&quot; with the failed checks, and Deploy starts anyway. The switch &quot;Only when checks are green&quot; was removed. Use the CLI where the rule must hold.&lt;/p&gt;
+
+&lt;h2 id=&quot;faq&quot;&gt;Questions&lt;/h2&gt;
+  &lt;details&gt;&lt;summary&gt;What if a push lands while it waits?&lt;/summary&gt;&lt;p&gt;The checked commit is what deploys, so the new push goes out in the next run.&lt;/p&gt;&lt;/details&gt;
+  &lt;details&gt;&lt;summary&gt;Does one slow CI hold up the others?&lt;/summary&gt;&lt;p&gt;No. Projects are checked in rounds and each starts as soon as its own commit is green.&lt;/p&gt;&lt;/details&gt;
+  &lt;details&gt;&lt;summary&gt;What does the exit code of deploy-changed say?&lt;/summary&gt;&lt;p&gt;With &lt;code&gt;--strict&lt;/code&gt; it is 2 when a project was skipped for red or pending CI.&lt;/p&gt;&lt;/details&gt;</content>
+  </entry>
+  <entry>
+    <title>Deploy windows beyond Friday: nights, holidays, one-off dates</title>
+    <link href="https://deploycenter.app/blog/deploy-windows-beyond-friday/"/>
+    <id>https://deploycenter.app/blog/deploy-windows-beyond-friday/</id>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary>A deploy window is a list of closed times: days, dates and hours, also over midnight. How to write one, ask it from a script, and when to schedule instead.</summary>
+    <content type="html">&lt;h1&gt;Deploy windows beyond Friday: nights, holidays, one-off dates&lt;/h1&gt;
+&lt;p class=&quot;answer&quot;&gt;A Friday freeze is one rule among several. The same file closes nights, weekends and single dates such as holidays. Scripts can ask it, a daily deploy can run only inside an allowed time, and a reason you type keeps exceptions on record.&lt;/p&gt;
+
+
+
+&lt;h2 id=&quot;file&quot;&gt;One file, several kinds of rule&lt;/h2&gt;
+&lt;pre tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Code example: One file, several kinds of rule&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;{
+  &amp;quot;deny&amp;quot;: [
+    { &amp;quot;days&amp;quot;: [&amp;quot;fri&amp;quot;], &amp;quot;from&amp;quot;: &amp;quot;15:00&amp;quot; },
+    { &amp;quot;days&amp;quot;: [&amp;quot;sat&amp;quot;, &amp;quot;sun&amp;quot;] },
+    { &amp;quot;from&amp;quot;: &amp;quot;22:00&amp;quot;, &amp;quot;to&amp;quot;: &amp;quot;06:00&amp;quot;, &amp;quot;reason&amp;quot;: &amp;quot;nobody is awake to fix it&amp;quot; },
+    { &amp;quot;dates&amp;quot;: [&amp;quot;2026-12-24&amp;quot;, &amp;quot;2026-12-31&amp;quot;] }
+  ]
+}&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;This is &lt;code&gt;window.json&lt;/code&gt; in &lt;code&gt;~/.config/deploys/&lt;/code&gt;. &lt;code&gt;days&lt;/code&gt; are &lt;code&gt;mon&lt;/code&gt; to &lt;code&gt;sun&lt;/code&gt;, &lt;code&gt;dates&lt;/code&gt; are &lt;code&gt;YYYY-MM-DD&lt;/code&gt;, times are local. If &lt;code&gt;from&lt;/code&gt; is later than &lt;code&gt;to&lt;/code&gt;, the rule runs over midnight. A rule without &lt;code&gt;days&lt;/code&gt; applies every day.&lt;/p&gt;
+&lt;h2 id=&quot;ask&quot;&gt;Ask it from a script&lt;/h2&gt;
+&lt;pre tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Code example: Ask it from a script&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;deploys window
+deploys freeze status&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;code&gt;deploys window&lt;/code&gt; exits 0 when the window is open, 1 when it is closed and 2 when the file cannot be read. &lt;code&gt;freeze status&lt;/code&gt; says whether deploys are closed now and which times are set. Inside a closed window, production deploys are refused unless you pass &lt;code&gt;--force&lt;/code&gt; with a reason; previews, rollbacks and verify still run.&lt;/p&gt;
+&lt;h2 id=&quot;allowed&quot;&gt;The opposite: only inside a time&lt;/h2&gt;
+&lt;pre tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Code example: The opposite: only inside a time&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;deploys deploy-changed --between 03:00-05:00 --yes&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;With &lt;code&gt;--between&lt;/code&gt; the command starts nothing outside the given local times and ends with exit 0, so a job that runs every hour deploys only at night. Combine it with &lt;code&gt;--when-green&lt;/code&gt; so the night deploy takes only what passed CI.&lt;/p&gt;
+&lt;h2 id=&quot;side&quot;&gt;Close the side doors&lt;/h2&gt;
+&lt;p&gt;The window guards deploys started with Deploy Center. A host that still builds on push ignores it, so turn auto-deploy off as well. See &lt;a href=&quot;https://deploycenter.app/blog/friday-freeze-is-a-setting/&quot;&gt;A Friday freeze should be a setting&lt;/a&gt; for the reasoning.&lt;/p&gt;
+
+&lt;h2 id=&quot;faq&quot;&gt;Questions&lt;/h2&gt;
+  &lt;details&gt;&lt;summary&gt;Do dates repeat every year?&lt;/summary&gt;&lt;p&gt;No. A date is a full &lt;code&gt;YYYY-MM-DD&lt;/code&gt;, so add next year&#x27;s dates when they come.&lt;/p&gt;&lt;/details&gt;
+  &lt;details&gt;&lt;summary&gt;What if window.json is broken?&lt;/summary&gt;&lt;p&gt;The command exits 2 and says so. A file that cannot be read is never overwritten.&lt;/p&gt;&lt;/details&gt;
+  &lt;details&gt;&lt;summary&gt;Does the app use the same file?&lt;/summary&gt;&lt;p&gt;Yes. The window is part of the safe-deploy checks that work in the terminal and in the app.&lt;/p&gt;&lt;/details&gt;</content>
+  </entry>
+  <entry>
+    <title>How the build cost calculator works, line by line</title>
+    <link href="https://deploycenter.app/blog/how-the-build-cost-calculator-works/"/>
+    <id>https://deploycenter.app/blog/how-the-build-cost-calculator-works/</id>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary>The calculator is two multiplications and a subtraction. What each slider means, what the result leaves out and how to put your real cost per build into it.</summary>
+    <content type="html">&lt;h1&gt;How the build cost calculator works, line by line&lt;/h1&gt;
+&lt;p class=&quot;answer&quot;&gt;The calculator multiplies projects, pushes a day, cost per build and working days for auto-deploy, and does the same with your deploys by hand. The difference is the saving. It is an estimate with stated limits, and it runs in your browser.&lt;/p&gt;
+
+
+
+&lt;h2 id=&quot;formula&quot;&gt;The formula&lt;/h2&gt;
+&lt;pre tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Code example: The formula&quot;&gt;&lt;code&gt;auto-deploy  = projects × pushes × cost per build × working days
+by hand      = projects × min(deploys, pushes) × cost per build × working days
+saving       = auto-deploy − by hand&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The &lt;code&gt;min&lt;/code&gt; matters: you cannot deploy by hand more often than you push, so setting deploys above pushes does not make the hand-deploy line grow past the other.&lt;/p&gt;
+&lt;h2 id=&quot;sliders&quot;&gt;Each slider&lt;/h2&gt;
+&lt;ul&gt;&lt;li&gt;&lt;b&gt;Projects connected to Git.&lt;/b&gt; One build per project per push. Several projects on one repository count separately.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Pushes per project per working day.&lt;/b&gt; Count pushes, not commits. Agents push often.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Average cost per build&lt;/b&gt;, in cents. Take last month&#x27;s build cost and divide by the builds in the same period.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Deploys by hand&lt;/b&gt; per project per day.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Working days&lt;/b&gt;, 22 to start; weekend pushes add to the first line.&lt;/li&gt;&lt;/ul&gt;
+&lt;h2 id=&quot;limits&quot;&gt;What it leaves out&lt;/h2&gt;
+&lt;p&gt;Previews count only if you include them in the pushes. Included build minutes in a plan are not subtracted, so the result is an upper bound. Function, image and bandwidth costs do not change when you deploy less. And &lt;code&gt;deploys simulate&lt;/code&gt; counts real pushes scaled to 30 days instead of an assumed 22 working days, so the two numbers can differ.&lt;/p&gt;
+&lt;h2 id=&quot;share&quot;&gt;Share and embed&lt;/h2&gt;
+&lt;p&gt;Your numbers and settings are in the address, so a copied link shows the same result, and nothing leaves your browser. The page also has an embed snippet, and &lt;code&gt;?p=12&amp;amp;u=8&amp;amp;c=6&amp;amp;d=1&amp;amp;w=22&lt;/code&gt; starts it with your own numbers.&lt;/p&gt;
+
+&lt;h2 id=&quot;faq&quot;&gt;Questions&lt;/h2&gt;
+  &lt;details&gt;&lt;summary&gt;Is my input sent anywhere?&lt;/summary&gt;&lt;p&gt;No. It stays in the page. The share link contains only the numbers and settings you chose on the page.&lt;/p&gt;&lt;/details&gt;
+  &lt;details&gt;&lt;summary&gt;Why does my real bill differ?&lt;/summary&gt;&lt;p&gt;Included allowance, previews, failed builds and non-build costs. The calculator names these limits on its page.&lt;/p&gt;&lt;/details&gt;
+  &lt;details&gt;&lt;summary&gt;Can I use it for Render or Netlify?&lt;/summary&gt;&lt;p&gt;The formula is host-neutral if you enter your own cost per build. The example scenarios and the &quot;cost per build&quot; help text are written for Vercel and Render.&lt;/p&gt;&lt;/details&gt;</content>
+  </entry>
+  <entry>
+    <title>Monorepo: one push, many builds</title>
+    <link href="https://deploycenter.app/blog/monorepo-one-push-many-builds/"/>
+    <id>https://deploycenter.app/blog/monorepo-one-push-many-builds/</id>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary>In a monorepo every connected project builds on every push. How to count the waste, which rule each host offers and why a shared package is the usual trap.</summary>
+    <content type="html">&lt;h1&gt;Monorepo: one push, many builds&lt;/h1&gt;
+&lt;p class=&quot;answer&quot;&gt;In a monorepo each project connects to the same repository, so one push builds all of them, even when only one folder changed. Count the projects first, then give each a rule about its own folders and the shared packages it imports.&lt;/p&gt;
+
+
+
+&lt;h2 id=&quot;count&quot;&gt;Count the multiplier&lt;/h2&gt;
+&lt;p&gt;Three apps in one repository build three times per push, and a docs-only change still pays for the web app and the admin app. Multiply that by the pushes an agent makes in a day and the monorepo becomes the largest line on the bill. The &lt;a href=&quot;https://deploycenter.app/vercel-build-cost-calculator/&quot;&gt;calculator&lt;/a&gt; says to count each connected project separately for this reason.&lt;/p&gt;
+&lt;h2 id=&quot;rules&quot;&gt;One rule per host&lt;/h2&gt;
+&lt;ul&gt;&lt;li&gt;&lt;b&gt;Vercel:&lt;/b&gt; skip when the project&#x27;s root directory and dependencies did not change, or &lt;a href=&quot;https://deploycenter.app/guides/vercel-ignored-build-step/#turborepo&quot;&gt;&lt;code&gt;turbo query affected&lt;/code&gt;&lt;/a&gt; with Turborepo, or your own &lt;code&gt;git diff --quiet&lt;/code&gt; in an Ignored Build Step.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Netlify:&lt;/b&gt; an &lt;code&gt;ignore&lt;/code&gt; command that compares &lt;code&gt;CACHED_COMMIT_REF&lt;/code&gt; with &lt;code&gt;COMMIT_REF&lt;/code&gt;.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Render:&lt;/b&gt; Build Filters with paths to include and to ignore.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Cloudflare Pages:&lt;/b&gt; build watch paths.&lt;/li&gt;&lt;/ul&gt;
+&lt;p&gt;The guide &lt;a href=&quot;https://deploycenter.app/guides/monorepo-skip-unchanged-builds/&quot;&gt;Monorepo ignore rules&lt;/a&gt; has the scripts.&lt;/p&gt;
+&lt;h2 id=&quot;trap&quot;&gt;The shared package trap&lt;/h2&gt;
+&lt;p&gt;A change in &lt;code&gt;packages/ui&lt;/code&gt; must build every app that imports it. A rule that lists only the app&#x27;s own folder misses it, and the app ships stale. Put shared folders in each rule, and decide whether a lockfile or a root config counts.&lt;/p&gt;
+&lt;h2 id=&quot;see&quot;&gt;See what waits&lt;/h2&gt;
+&lt;pre tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Code example: See what waits&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;deploys changed
+deploys explain web&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;code&gt;changed&lt;/code&gt; counts the commits waiting per project from the repository&#x27;s history, and &lt;code&gt;explain&lt;/code&gt; says why a project is or is not counted. They do not apply your host&#x27;s path rules, so a docs-only push can still list several projects. One repository with several projects is counted once in the banner and the menu bar.&lt;/p&gt;
+
+&lt;h2 id=&quot;faq&quot;&gt;Questions&lt;/h2&gt;
+  &lt;details&gt;&lt;summary&gt;Is one rule enough for every host?&lt;/summary&gt;&lt;p&gt;No. Each host reads its own setting. The idea is the same: compare the folders a project depends on with the last build.&lt;/p&gt;&lt;/details&gt;
+  &lt;details&gt;&lt;summary&gt;Is a skipped build a deploy?&lt;/summary&gt;&lt;p&gt;No. The host cancels it, so production stays on the last build.&lt;/p&gt;&lt;/details&gt;
+  &lt;details&gt;&lt;summary&gt;Is turning auto-deploy off simpler?&lt;/summary&gt;&lt;p&gt;One switch per project instead of one rule per project, yes. You then deploy what changed yourself.&lt;/p&gt;&lt;/details&gt;</content>
+  </entry>
+  <entry>
+    <title>A rollback is a plan, not a button</title>
+    <link href="https://deploycenter.app/blog/rollback-is-a-plan-not-a-button/"/>
+    <id>https://deploycenter.app/blog/rollback-is-a-plan-not-a-button/</id>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary>A rollback button is fast but answers none of the hard questions: back to what, who decides, what about the database. A short plan with commands.</summary>
+    <content type="html">&lt;h1&gt;A rollback is a plan, not a button&lt;/h1&gt;
+&lt;p class=&quot;answer&quot;&gt;A host&#x27;s rollback points production at a build that already exists, so it is fast. It does not undo a migration or an environment change, and it does not tell you which deploy to go back to. Write those answers down before you need them.&lt;/p&gt;
+
+
+
+&lt;h2 id=&quot;what&quot;&gt;What a rollback does and does not do&lt;/h2&gt;
+&lt;p&gt;It rebuilds nothing, so it takes seconds. It leaves database migrations and changed environment variables exactly as they are. On Render with auto-deploy on, the next push deploys again and replaces the rollback; on Vercel, check the dashboard after a rollback, because production domains may need a promotion before new deployments are assigned again.&lt;/p&gt;
+&lt;h2 id=&quot;which&quot;&gt;Know what you are going back to&lt;/h2&gt;
+&lt;pre tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Code example: Know what you are going back to&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;deploys history web 5
+deploys risk web
+deploys diff web&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;code&gt;history&lt;/code&gt; shows the last deploys with time, state, commit and source: read it before a rollback, not during. &lt;code&gt;risk&lt;/code&gt; gives green, yellow or red for what waits (migrations, lockfiles, config, size), and &lt;code&gt;diff&lt;/code&gt; shows the commits and files between what is live and the branch.&lt;/p&gt;
+&lt;h2 id=&quot;who&quot;&gt;Decide who, and when it happens by itself&lt;/h2&gt;
+&lt;pre tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Code example: Decide who, and when it happens by itself&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;deploys verify web --path /health&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;code&gt;verify&lt;/code&gt; asks the site after a deploy. The check fails only when all three answers are 5xx or nothing at all; then it counts down 10 seconds and rolls back unless you press Ctrl-C or passed &lt;code&gt;--no-rollback&lt;/code&gt;. Exit 0 is healthy, 1 rolled back, 2 failed and not rolled back, 3 nothing was checked. Decide which projects roll back by themselves and which ask a person first.&lt;/p&gt;
+&lt;h2 id=&quot;after&quot;&gt;Afterwards&lt;/h2&gt;
+&lt;p&gt;Check the site, not the dashboard: the home page, a path that touches the database and your health route. Then write one line in the journal with &lt;code&gt;deploys note web &quot;rolled back, migration 42 still applied&quot;&lt;/code&gt;, so the next person sees it in &lt;code&gt;timeline&lt;/code&gt;.&lt;/p&gt;
+
+&lt;h2 id=&quot;faq&quot;&gt;Questions&lt;/h2&gt;
+  &lt;details&gt;&lt;summary&gt;Does a rollback undo a database migration?&lt;/summary&gt;&lt;p&gt;No. Plan the migration to work with the old build as well, or handle it separately.&lt;/p&gt;&lt;/details&gt;
+  &lt;details&gt;&lt;summary&gt;Do deploy windows block a rollback?&lt;/summary&gt;&lt;p&gt;No. Rollbacks, previews and verify still run inside a closed window.&lt;/p&gt;&lt;/details&gt;
+  &lt;details&gt;&lt;summary&gt;Can an agent roll back?&lt;/summary&gt;&lt;p&gt;Only if you allow it. The MCP server lists a rollback tool only when started with &lt;code&gt;DEPLOYS_MCP_ALLOW_DEPLOY=1&lt;/code&gt;, and it asks you before each one.&lt;/p&gt;&lt;/details&gt;</content>
+  </entry>
+  <entry>
+    <title>What a preview build costs, and how to see yours</title>
+    <link href="https://deploycenter.app/blog/what-a-preview-build-costs/"/>
+    <id>https://deploycenter.app/blog/what-a-preview-build-costs/</id>
+    <published>2026-12-11T00:00:00Z</published>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary>A preview is a full build per push to a branch. How to see which previews exist, why the cost estimate leaves them out, and when a preview is worth its minutes.</summary>
+    <content type="html">&lt;h1&gt;What a preview build costs, and how to see yours&lt;/h1&gt;
+&lt;p class=&quot;answer&quot;&gt;A preview is a full build, not a cheap copy. Each push to a branch with an open pull request builds one, and every connected project builds its own. List what exists first, then decide which ones a person will open.&lt;/p&gt;
+
+
+
+&lt;h2 id=&quot;same&quot;&gt;A preview costs what a production build costs&lt;/h2&gt;
+&lt;p&gt;The host builds the same code with the same steps, so a preview takes about as long as a production build. The difference is only who looks at it. A production build serves visitors; a preview serves a reviewer, and if there is none, it serves nobody. One exception: on Netlify&#x27;s credit-based plans deploy previews cost 0 credits to build.&lt;/p&gt;
+&lt;h2 id=&quot;see&quot;&gt;See what exists&lt;/h2&gt;
+&lt;pre tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Code example: See what exists&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;deploys vercel previews web
+deploys env-diff web&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;code&gt;previews&lt;/code&gt; lists the newest preview per pull request with its URL (Vercel, Netlify and Cloudflare Pages; it only reads). &lt;code&gt;env-diff&lt;/code&gt; prints the variable names that exist in production but not in preview, and the other way round, never the values. A preview with a missing variable fails or looks wrong, which wastes the build and the review.&lt;/p&gt;
+&lt;h2 id=&quot;estimate&quot;&gt;Why the estimate leaves them out&lt;/h2&gt;
+&lt;p&gt;&lt;code&gt;deploys simulate&lt;/code&gt; counts pushes to the deploy branch, so previews are not in its number. The &lt;a href=&quot;https://deploycenter.app/vercel-build-cost-calculator/&quot;&gt;calculator&lt;/a&gt; includes them if you count them in the pushes slider: pushes to any branch build a preview on Vercel. For a real number, read last month&#x27;s build cost on your usage page and divide it by the builds in the Deployments list.&lt;/p&gt;
+&lt;h2 id=&quot;worth&quot;&gt;When a preview is worth it&lt;/h2&gt;
+&lt;p&gt;When someone opens it: a pull request from a person who asks for review, a visual change, a risky one. For the rest see &lt;a href=&quot;https://deploycenter.app/blog/previews-are-for-people/&quot;&gt;Previews are for people&lt;/a&gt;. To build one on purpose use &lt;code&gt;deploys deploy &amp;lt;project&amp;gt; --preview&lt;/code&gt; on a host that has previews.&lt;/p&gt;
+
+&lt;h2 id=&quot;faq&quot;&gt;Questions&lt;/h2&gt;
+  &lt;details&gt;&lt;summary&gt;Is a preview cheaper than production?&lt;/summary&gt;&lt;p&gt;Not by design. It builds the same code, so plan for similar minutes.&lt;/p&gt;&lt;/details&gt;
+  &lt;details&gt;&lt;summary&gt;Can I start a preview from the terminal?&lt;/summary&gt;&lt;p&gt;Yes, where the host has previews: &lt;code&gt;deploys deploy &amp;lt;project&amp;gt; --preview&lt;/code&gt; for Vercel, Cloudflare Pages and AWS Amplify.&lt;/p&gt;&lt;/details&gt;
+  &lt;details&gt;&lt;summary&gt;Does env-diff show secrets?&lt;/summary&gt;&lt;p&gt;No. It prints names only, never values.&lt;/p&gt;&lt;/details&gt;</content>
+  </entry>
+  <entry>
+    <title>Count your builds before you cut them</title>
+    <link href="https://deploycenter.app/blog/count-your-builds-before-you-cut/"/>
+    <id>https://deploycenter.app/blog/count-your-builds-before-you-cut/</id>
+    <published>2026-11-20T00:00:00Z</published>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary>Before you change a single setting, find out where your builds come from. A formula, four commands and the order in which cutting builds pays off.</summary>
+    <content type="html">&lt;h1&gt;Count your builds before you cut them&lt;/h1&gt;
+&lt;p class=&quot;answer&quot;&gt;Do not start with the setting. Start with the count: builds are pushes times connected projects, and a few sources usually make most of them. Find those, cut them in order, and measure again, with your own numbers.&lt;/p&gt;
+
+
+
+&lt;h2 id=&quot;formula&quot;&gt;The formula&lt;/h2&gt;
+&lt;pre tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Code example: The formula&quot;&gt;&lt;code class=&quot;language-text&quot;&gt;builds per day = pushes x projects connected to the repository&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The numbers below are made up to show the arithmetic, not measurements. If a repository with 3 connected projects gets 10 pushes a day, that is 30 builds. Two of those 10 pushes come from a bot, and it is still 6 of the 30 builds. If only one project changed in each push, 2 of the 3 builds were for nothing.&lt;/p&gt;
+&lt;p&gt;A push to a feature branch builds a preview, so previews count too. A coding agent that pushes after every step multiplies the number of pushes without anyone deciding to.&lt;/p&gt;
+&lt;h2 id=&quot;measure&quot;&gt;Find where yours come from&lt;/h2&gt;
+&lt;pre tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Code example: Find where yours come from&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;deploys history web 20     # the last 20 deploys of one project
+deploys costs 14           # Vercel: charges per day for 14 days
+deploys triggers           # builds nobody started from here, last 24 hours
+deploys simulate --days 30 # an estimate against one deploy a day&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Your host&#x27;s usage page is the reference for what it billed. The commands help you see which projects and which days stand out. Every estimate from Deploy Center is labelled as one.&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;simulate&lt;/code&gt; counts the pushes to each project&#x27;s deploy branch on GitHub and multiplies them by the average of its last 20 finished builds, so preview builds on other branches are not in its number. It needs &lt;code&gt;gh&lt;/code&gt; to be logged in. The price per build comes from Vercel billing for the project if it is known, else the team&#x27;s price per build minute, else the rate you set with &lt;code&gt;DEPLOYS_VERCEL_USD_PER_MIN&lt;/code&gt;. &lt;code&gt;deploys forecast&lt;/code&gt; projects this month&#x27;s build cost to the month&#x27;s end. All of these only read.&lt;/p&gt;
+&lt;h2 id=&quot;order&quot;&gt;Cut in this order&lt;/h2&gt;
+&lt;ol&gt;
+  &lt;li&gt;&lt;b&gt;Bots and agents.&lt;/b&gt; Their branches are many and nobody opens the previews: &lt;a href=&quot;https://deploycenter.app/blog/previews-are-for-people/&quot;&gt;previews are for people&lt;/a&gt;.&lt;/li&gt;
+  &lt;li&gt;&lt;b&gt;Projects a commit did not touch.&lt;/b&gt; See &lt;a href=&quot;https://deploycenter.app/guides/monorepo-skip-unchanged-builds/&quot;&gt;monorepo ignore rules&lt;/a&gt;.&lt;/li&gt;
+  &lt;li&gt;&lt;b&gt;Production pushes.&lt;/b&gt; Turn auto-deploy off and deploy what changed once, when you decide.&lt;/li&gt;
+  &lt;li&gt;&lt;b&gt;Build time.&lt;/b&gt; Only now is a faster build worth the effort, because every earlier step removes whole builds.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&quot;again&quot;&gt;Measure again&lt;/h2&gt;
+&lt;p&gt;After a week, run &lt;code&gt;deploys ledger&lt;/code&gt; for an estimate of what you saved, and compare the host&#x27;s usage page with the week before. If a build still appears that you did not expect, &lt;code&gt;deploys explain &amp;lt;project&amp;gt;&lt;/code&gt; and &lt;code&gt;deploys triggers&lt;/code&gt; tell you what started it.&lt;/p&gt;
+&lt;h2 id=&quot;trade&quot;&gt;What you give up&lt;/h2&gt;
+&lt;p&gt;Fewer builds mean fewer previews and a fix that is not live until you deploy it. The count tells you which of those trades is cheap: a preview nobody opens costs build time and gives nothing back. See the &lt;a href=&quot;https://deploycenter.app/guides/save-build-minutes/&quot;&gt;build-minutes guide&lt;/a&gt; for the full list.&lt;/p&gt;
+
+&lt;h2 id=&quot;faq&quot;&gt;Questions&lt;/h2&gt;
+  &lt;details&gt;&lt;summary&gt;Why count before changing settings?&lt;/summary&gt;&lt;p&gt;Because a few sources usually make most of the builds, and cutting the wrong one saves little. The count points at the right one.&lt;/p&gt;&lt;/details&gt;
+  &lt;details&gt;&lt;summary&gt;Are the numbers in the example real?&lt;/summary&gt;&lt;p&gt;No. They are made up to show the formula. Use your own host&#x27;s usage page for real numbers.&lt;/p&gt;&lt;/details&gt;
+  &lt;details&gt;&lt;summary&gt;Does Deploy Center measure my bill?&lt;/summary&gt;&lt;p&gt;It estimates from your deploy history and, for Vercel, reads charges per day. Your host&#x27;s invoice is the source of truth.&lt;/p&gt;&lt;/details&gt;
+  &lt;details&gt;&lt;summary&gt;What if I do not use Vercel?&lt;/summary&gt;&lt;p&gt;The formula and the order are the same. Use your host&#x27;s usage page and &lt;code&gt;deploys history&lt;/code&gt; for the project.&lt;/p&gt;&lt;/details&gt;</content>
+  </entry>
+  <entry>
+    <title>A Friday freeze should be a setting, not a rule</title>
+    <link href="https://deploycenter.app/blog/friday-freeze-is-a-setting/"/>
+    <id>https://deploycenter.app/blog/friday-freeze-is-a-setting/</id>
+    <published>2026-11-20T00:00:00Z</published>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary>A deploy freeze that depends on people remembering fails when it matters. Put it in a file, record the exceptions, keep rollbacks open and close the side doors.</summary>
+    <content type="html">&lt;h1&gt;A Friday freeze should be a setting, not a rule&lt;/h1&gt;
+&lt;p class=&quot;answer&quot;&gt;A rule that says &quot;no deploys on Friday afternoon&quot; works until someone is in a hurry. A setting that refuses the deploy does not depend on memory, and a reason you must type for the exception turns a quiet bypass into a record.&lt;/p&gt;
+
+
+
+&lt;h2 id=&quot;why&quot;&gt;Why rules fail and settings hold&lt;/h2&gt;
+&lt;p&gt;A team agrees not to deploy late on Friday. The agreement lives in a chat message and in people&#x27;s heads. The day it matters, the person who deploys is tired, wants the fix out and has forgotten the agreement, or remembers it and decides this one is small.&lt;/p&gt;
+&lt;p&gt;A file does not forget and does not decide. In Deploy Center, &lt;code&gt;window.json&lt;/code&gt; lists the times when production deploys are refused. The agreement is then something the tool enforces and the team can read in one place.&lt;/p&gt;
+&lt;h2 id=&quot;exception&quot;&gt;The exception is where the value is&lt;/h2&gt;
+&lt;p&gt;A freeze with no way out gets bypassed in a worse way: someone turns the tool off. So give it a front door. &lt;code&gt;deploys deploy-changed --yes --force &quot;reason&quot;&lt;/code&gt; starts the deploy anyway, and the project gets a &lt;code&gt;forced&lt;/code&gt; entry in the deploy history with the window and the reason. Next week you can read which Friday deploys happened and why, instead of guessing.&lt;/p&gt;
+&lt;p&gt;This changes the question from &quot;did anyone break the freeze?&quot; to &quot;was that a good reason?&quot;, which is the one worth discussing.&lt;/p&gt;
+&lt;h2 id=&quot;open&quot;&gt;What stays open on purpose&lt;/h2&gt;
+&lt;p&gt;Rollbacks, previews and &lt;code&gt;verify&lt;/code&gt; still run inside a closed window. A freeze that blocks a rollback makes an incident longer, and the point of a freeze is fewer incidents. If a deploy that slipped through is broken, &lt;code&gt;deploys verify&lt;/code&gt; can roll it back by itself when the site answers 5xx. See the guide on &lt;a href=&quot;https://deploycenter.app/guides/automatic-rollback-after-deploy/&quot;&gt;the health check&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id=&quot;side-doors&quot;&gt;Close the side doors&lt;/h2&gt;
+&lt;p&gt;The window guards deploys started with Deploy Center. A push that your host deploys on its own never asks the window. If auto-deploy is still on, the freeze is a polite suggestion. Turn auto-deploy off on the host and let the guard turn it off again if it ever comes back; then every production deploy goes through one door. The guides on &lt;a href=&quot;https://deploycenter.app/compare/stop-push-builds-compared/&quot;&gt;stopping push builds&lt;/a&gt; list the switch per host.&lt;/p&gt;
+&lt;h2 id=&quot;start&quot;&gt;A small start&lt;/h2&gt;
+&lt;p&gt;Begin with one rule, &lt;code&gt;{ &quot;days&quot;: [&quot;fri&quot;], &quot;from&quot;: &quot;15:00&quot; }&lt;/code&gt;, and the dates of your holidays. Add the weekend only if nobody is on call. Read the journal after a month, and move the line where the exceptions pile up. See &lt;a href=&quot;https://deploycenter.app/guides/deploy-freeze-friday/&quot;&gt;set up a deploy freeze&lt;/a&gt; for the file format.&lt;/p&gt;
+
+&lt;h2 id=&quot;faq&quot;&gt;Questions&lt;/h2&gt;
+  &lt;details&gt;&lt;summary&gt;Is a deploy freeze the same as no deploys?&lt;/summary&gt;&lt;p&gt;No. It refuses production deploys inside the window. Previews, rollbacks and &lt;code&gt;verify&lt;/code&gt; still run, and a deploy with &lt;code&gt;--force&lt;/code&gt; and a reason goes through.&lt;/p&gt;&lt;/details&gt;
+  &lt;details&gt;&lt;summary&gt;Does it stop my host&#x27;s auto-deploy?&lt;/summary&gt;&lt;p&gt;No. It only guards deploys started with Deploy Center. Turn auto-deploy off on the host so production deploys go through it.&lt;/p&gt;&lt;/details&gt;
+  &lt;details&gt;&lt;summary&gt;Where is the reason for a forced deploy kept?&lt;/summary&gt;&lt;p&gt;In the deploy history, the app&#x27;s journal, with the window and the reason.&lt;/p&gt;&lt;/details&gt;
+  &lt;details&gt;&lt;summary&gt;Can I run it from a script?&lt;/summary&gt;&lt;p&gt;Yes. &lt;code&gt;deploys window&lt;/code&gt; exits 1 while the window is closed.&lt;/p&gt;&lt;/details&gt;</content>
+  </entry>
+  <entry>
+    <title>Previews are for people: a policy for bots and agents</title>
+    <link href="https://deploycenter.app/blog/previews-are-for-people/"/>
+    <id>https://deploycenter.app/blog/previews-are-for-people/</id>
+    <published>2026-11-20T00:00:00Z</published>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary>A preview build earns its cost when a person looks at it. A short policy: previews for pull requests people review, none for bot and agent branches.</summary>
+    <content type="html">&lt;h1&gt;Previews are for people: a policy for bots and agents&lt;/h1&gt;
+&lt;p class=&quot;answer&quot;&gt;A preview build is useful when a person opens it. A bot&#x27;s branch and an agent&#x27;s intermediate pushes build previews that no one looks at. Keep previews for the pull requests people review, and skip them for everything else.&lt;/p&gt;
+
+
+
+&lt;h2 id=&quot;value&quot;&gt;What a preview is for&lt;/h2&gt;
+&lt;p&gt;A preview lets a reviewer click through a change before it ships. The value is in the click. Without it, a preview is a build that cost minutes and produced a URL nobody visited.&lt;/p&gt;
+&lt;p&gt;Bots and agents break the link between a build and a person. Dependabot and Renovate open branches for dependency updates; a coding agent pushes after nearly every step. Each push to a connected repository builds a preview for every project connected to it.&lt;/p&gt;
+&lt;h2 id=&quot;policy&quot;&gt;The policy&lt;/h2&gt;
+&lt;ol&gt;
+  &lt;li&gt;&lt;b&gt;People&#x27;s pull requests get a preview.&lt;/b&gt; That is where review happens.&lt;/li&gt;
+  &lt;li&gt;&lt;b&gt;Bot and agent branches do not&lt;/b&gt;, by branch prefix such as &lt;code&gt;dependabot/&lt;/code&gt;, &lt;code&gt;renovate/&lt;/code&gt; or your agent&#x27;s own prefix.&lt;/li&gt;
+  &lt;li&gt;&lt;b&gt;An agent&#x27;s work gets one preview at the end&lt;/b&gt;, from the pull request you open for it, not one per push.&lt;/li&gt;
+  &lt;li&gt;&lt;b&gt;Anything risky gets built by hand&lt;/b&gt;, on purpose, when you decide.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Each host has its own way to write the rule: an Ignored Build Step on &lt;a href=&quot;https://deploycenter.app/guides/stop-vercel-building-every-push/#bots&quot;&gt;Vercel&lt;/a&gt;, an &lt;code&gt;ignore&lt;/code&gt; script on Netlify, a preview setting on Cloudflare Pages and Render. See &lt;a href=&quot;https://deploycenter.app/guides/skip-preview-builds-for-bots-netlify-cloudflare-render/&quot;&gt;the guide for Netlify, Cloudflare and Render&lt;/a&gt;.&lt;/p&gt;
+&lt;h2 id=&quot;check&quot;&gt;See what exists&lt;/h2&gt;
+&lt;pre tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Code example: See what exists&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;deploys vercel previews web    # newest preview per pull request, with its URL
+deploys hooks install          # before a push: which builds it would start&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;code&gt;previews&lt;/code&gt; is read only and works for Vercel, Netlify and Cloudflare Pages. The pre-push hook is a way to notice a build before it starts.&lt;/p&gt;
+&lt;h2 id=&quot;cost&quot;&gt;What the policy costs&lt;/h2&gt;
+&lt;p&gt;A bot pull request without a preview is reviewed from its diff and its CI. For a dependency update that touches build output, build the preview by hand. That is one build you chose instead of one per push. The same logic applies to &lt;a href=&quot;https://deploycenter.app/blog/ai-coding-agents-build-bill/&quot;&gt;agents that push many times&lt;/a&gt;.&lt;/p&gt;
+
+&lt;h2 id=&quot;faq&quot;&gt;Questions&lt;/h2&gt;
+  &lt;details&gt;&lt;summary&gt;Does this also stop production builds?&lt;/summary&gt;&lt;p&gt;No. It is about previews. For production, turn auto-deploy off and deploy when you decide.&lt;/p&gt;&lt;/details&gt;
+  &lt;details&gt;&lt;summary&gt;Will pull requests from people still get previews?&lt;/summary&gt;&lt;p&gt;Yes, as long as their branch does not match a bot prefix in your rule.&lt;/p&gt;&lt;/details&gt;
+  &lt;details&gt;&lt;summary&gt;What if my agent pushes straight to main?&lt;/summary&gt;&lt;p&gt;Then production builds on every push. Turning off auto-deploy matters most there.&lt;/p&gt;&lt;/details&gt;
+  &lt;details&gt;&lt;summary&gt;Does Deploy Center start previews?&lt;/summary&gt;&lt;p&gt;Where the host has them: &lt;code&gt;deploys deploy &amp;lt;project&amp;gt; --preview&lt;/code&gt; for Vercel, Cloudflare Pages and AWS Amplify.&lt;/p&gt;&lt;/details&gt;</content>
+  </entry>
+  <entry>
+    <title>Your agent pushes 40 times. You deploy once.</title>
+    <link href="https://deploycenter.app/blog/ai-coding-agents-build-bill/"/>
+    <id>https://deploycenter.app/blog/ai-coding-agents-build-bill/</id>
+    <published>2026-11-10T00:00:00Z</published>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary>AI coding agents like Claude Code, Cursor and v0 push after every step, and with auto-deploy each push is a paid build. How to keep the agent and lose the bill.</summary>
+    <content type="html">&lt;h1&gt;Your agent pushes 40 times. You deploy once.&lt;/h1&gt;
+&lt;p class=&quot;answer&quot;&gt;AI coding agents such as Claude Code, Cursor, Lovable and v0 commit and push after almost every step, and with auto-deploy on, every one of those pushes is a paid build on Vercel or Render. Let the agent push as often as it likes, but turn off auto-deploy and ship once, when you have looked at the result.&lt;/p&gt;
+
+
+
+&lt;h2&gt;Why agents push so often&lt;/h2&gt;
+&lt;p&gt;An agent works in small steps: change a file, run the tests, fix the lint error, try again. Many tools push after each step so that nothing is lost and you can follow along. Some write straight to your main branch; others work on a branch such as &lt;code&gt;claude/…&lt;/code&gt; or &lt;code&gt;cursor/…&lt;/code&gt; and open a pull request.&lt;/p&gt;
+&lt;p&gt;A person might push a few times a day. An agent can push dozens of times on one task. Your build platform does not know the difference: each push to a connected repository starts a build, for every project connected to it.&lt;/p&gt;
+
+&lt;h2&gt;What that costs&lt;/h2&gt;
+&lt;p&gt;Take your own numbers: if an agent pushes 40 times in a day to a repository with 3 connected projects, that is 120 builds. Multiply by your cost per build. One deploy at the end of the day would have been 3.&lt;/p&gt;
+&lt;pre tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Code example: What that costs&quot;&gt;&lt;code&gt;builds per day = pushes × projects connected to the repo
+40 pushes × 3 projects = 120 builds      (auto-deploy)
+ 1 deploy  × 3 projects =   3 builds      (deploying by hand)&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The &lt;a href=&quot;https://deploycenter.app/vercel-build-cost-calculator/&quot;&gt;build cost calculator&lt;/a&gt; does this per month with your numbers. The author&#x27;s own bill, before Deploy Center, was $99 in builds in a week.&lt;/p&gt;
+
+&lt;h2&gt;Keep the agent, lose the bill&lt;/h2&gt;
+&lt;ol&gt;
+  &lt;li&gt;&lt;b&gt;Let the agent push.&lt;/b&gt; Pushing is cheap and keeps the work safe. The cost is in the build, not the push.&lt;/li&gt;
+  &lt;li&gt;&lt;b&gt;Skip builds for agent branches.&lt;/b&gt; An Ignored Build Step on Vercel cancels them; &lt;a href=&quot;https://deploycenter.app/guides/stop-vercel-building-every-push/&quot;&gt;this guide&lt;/a&gt; has the one-liner.&lt;/li&gt;
+  &lt;li&gt;&lt;b&gt;Turn off auto-deploy for production&lt;/b&gt; on &lt;a href=&quot;https://deploycenter.app/guides/disable-vercel-auto-deploy/&quot;&gt;Vercel&lt;/a&gt; and &lt;a href=&quot;https://deploycenter.app/guides/render-auto-deploy-off/&quot;&gt;Render&lt;/a&gt;.&lt;/li&gt;
+  &lt;li&gt;&lt;b&gt;Review, then deploy once.&lt;/b&gt; &lt;a href=&quot;https://deploycenter.app/&quot;&gt;Deploy Center&lt;/a&gt; lists the commits and PRs waiting per project. &lt;b&gt;Tick all changed → Deploy&lt;/b&gt; ships the newest commit of each.&lt;/li&gt;
+  &lt;li&gt;&lt;b&gt;Hand failed builds back to the agent.&lt;/b&gt; &lt;b&gt;Copy for Claude&lt;/b&gt; in the build log copies the error lines for a fix request, and &lt;a href=&quot;https://deploycenter.app/guides/auto-fix-failed-vercel-builds-with-claude/&quot;&gt;Autofix&lt;/a&gt; does it for you.&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;h2&gt;The trade-offs&lt;/h2&gt;
+&lt;ul&gt;
+  &lt;li&gt;No preview per push. If you review agent work through preview links, keep previews for the pull requests you open, and skip them for every intermediate push.&lt;/li&gt;
+  &lt;li&gt;Nothing goes live by itself. That is the point, but it means you have to deploy. Deploy Center&#x27;s menu bar shows how much is waiting.&lt;/li&gt;
+  &lt;li&gt;Tools that sync to your main branch (several app builders do) build production on every change. Turning off auto-deploy matters most there.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;More on using Deploy Center with an agent: &lt;a href=&quot;https://deploycenter.app/claude-code/&quot;&gt;Deploy Center + Claude Code&lt;/a&gt;.&lt;/p&gt;
+
+&lt;h2 id=&quot;faq&quot;&gt;Questions&lt;/h2&gt;
+  &lt;details&gt;&lt;summary&gt;Do AI coding agents cause more Vercel builds?&lt;/summary&gt;&lt;p&gt;Yes, when they push often and auto-deploy is on. Each push builds every project connected to the repository, whether a person or an agent pushed it.&lt;/p&gt;&lt;/details&gt;
+  &lt;details&gt;&lt;summary&gt;Should I stop the agent from pushing?&lt;/summary&gt;&lt;p&gt;No. Pushing keeps the work safe and visible. Turn off the builds instead, and deploy once when the work is done.&lt;/p&gt;&lt;/details&gt;
+  &lt;details&gt;&lt;summary&gt;Will I lose preview deployments?&lt;/summary&gt;&lt;p&gt;Only where you turn them off. You can skip previews for agent branches and keep them for pull requests you review.&lt;/p&gt;&lt;/details&gt;
+  &lt;details&gt;&lt;summary&gt;Which agents does this apply to?&lt;/summary&gt;&lt;p&gt;Any tool that pushes to a connected repository: Claude Code, Cursor, Codex, Lovable, v0 and others. The fix is on the build platform, not in the agent.&lt;/p&gt;&lt;/details&gt;</content>
+  </entry>
+</feed>

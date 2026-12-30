@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YJrc1vPmfvT9VNg2a2pwLmfM4jtl/dF7Vg+tgK970bs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docker-Image · Deploy Center Doku</title>
+<meta name="description" content="Ein Linux-Image mit der CLI deploys, jq, curl, git und gh, für CI, und eine Cron-Variante, die nur lesende Jobs ausführt.">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/de/docs/integrations/docker/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/docs/integrations/docker/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/docs/integrations/docker/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/docs/integrations/docker/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:title" content="Docker-Image">
+<meta property="og:description" content="Ein Linux-Image mit der CLI deploys, jq, curl, git und gh, für CI, und eine Cron-Variante, die nur lesende Jobs ausführt.">
+<meta property="og:url" content="https://deploycenter.app/de/docs/integrations/docker/">
+<meta property="og:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<meta property="og:locale" content="de_DE">
+<meta property="article:published_time" content="2026-12-13">
+<meta property="article:modified_time" content="2026-12-26">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Docker-Image">
+<meta name="twitter:description" content="Ein Linux-Image mit der CLI deploys, jq, curl, git und gh, für CI, und eine Cron-Variante, die nur lesende Jobs ausführt.">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta name="twitter:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.de.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.de.xml">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Docker-Image", "name": "Docker-Image", "description": "Ein Linux-Image mit der CLI deploys, jq, curl, git und gh, für CI, und eine Cron-Variante, die nur lesende Jobs ausführt.", "url": "https://deploycenter.app/de/docs/integrations/docker/", "mainEntityOfPage": "https://deploycenter.app/de/docs/integrations/docker/", "inLanguage": "de", "datePublished": "2026-12-13", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://deploycenter.app/de/"}, {"@type": "ListItem", "position": 2, "name": "Doku", "item": "https://deploycenter.app/de/docs/"}, {"@type": "ListItem", "position": 3, "name": "Integrationen", "item": "https://deploycenter.app/de/docs/integrations/"}, {"@type": "ListItem", "position": 4, "name": "Docker-Image", "item": "https://deploycenter.app/de/docs/integrations/docker/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#content">Zum Inhalt springen</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="/de/"><img src="/img/icon-64.png" alt="" width="26" height="26">Deploy Center</a>
+  <a class="section" href="/de/docs/">Doku</a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Die Doku durchsuchen</label>
+    <input id="q" type="search" placeholder="Doku durchsuchen" autocomplete="off" spellcheck="false" aria-controls="results">
+    <div class="sr" id="rstatus" role="status" aria-live="polite"></div>
+    <kbd>/</kbd>
+    <ul id="results" hidden></ul>
+  </div>
+  <a class="nav" href="/de/anleitungen/">Anleitungen</a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <button class="theme" type="button" aria-label="Zum hellen Modus wechseln" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Herunterladen</a>
+</div></header>
+<div class="layout">
+<aside class="side"><details id="sidenav" open><summary>Doku-Menü</summary>
+<nav aria-label="Doku">
+<p class="group"><a href="/de/docs/">Doku-Start</a></p>
+<p class="group">Start</p><ul>
+<li><a href="/de/docs/getting-started/">Erste Schritte</a></li>
+<li><a href="/de/docs/howto/">Anleitungen nach Aufgabe</a></li>
+<li><a href="/de/docs/safe-start/">Sicher ausprobieren</a></li>
+<li><a href="/de/docs/first-start/">Erster Start</a></li>
+<li><a href="/de/docs/install-cli/">deploys</a></li>
+<li><a href="/de/docs/cli/">Kommandozeile</a></li>
+<li><a href="/de/docs/cheat-sheet/">Spickzettel</a></li>
+<li><a href="/de/docs/migrating/">Von Auto-Deploy auf Deploys per Hand umsteigen</a></li>
+</ul>
+<p class="group">Benutzen</p><ul>
+<li><a href="/de/docs/deploy-from-app/">Aus der App deployen</a></li>
+<li><a href="/de/docs/journal/">Das Deploy-Journal</a></li>
+<li><a href="/de/docs/search/">Suche und gespeicherte Suchen</a></li>
+<li><a href="/de/docs/auto-deploy/">Auto-Deploy ausschalten und wieder einschalten</a></li>
+<li><a href="/de/docs/autofix/">Autofix</a></li>
+<li><a href="/de/docs/state/">Projekt-Gedächtnis</a></li>
+<li><a href="/de/docs/worklog/">Arbeitsprotokoll eines Pull Requests</a></li>
+<li><a href="/de/docs/tasks/">Aufgaben</a></li>
+<li><a href="/de/docs/daily-ideas/">Tägliche Ideen</a></li>
+<li><a href="/de/docs/scan/">Bug-Scan</a></li>
+<li><a href="/de/docs/ads/">Anzeigen</a></li>
+<li><a href="/de/docs/live-errors/">Live-Fehler</a></li>
+<li><a href="/de/docs/iphone/">Die iPhone-App</a></li>
+<li><a href="/de/docs/remote/">Den Mac vom iPhone steuern</a></li>
+<li><a href="/de/docs/widgets-ios/">Widgets und die iOS-App</a></li>
+<li><a href="/de/docs/safe-deploy/">Sichere Deploys</a></li>
+<li><a href="/de/docs/guard/">Der Auto-Deploy-Wächter und Auto-Deploy für eine Weile erlauben</a></li>
+<li><a href="/de/docs/test-logins/">Test-Logins</a></li>
+<li><a href="/de/docs/perf/">Leistungswächter</a></li>
+<li><a href="/de/docs/video-editor/">Video-Editor</a></li>
+<li><a href="/de/docs/local-sessions/">Sitzungszähler</a></li>
+<li><a href="/de/docs/claude-watch/">Claude-Code-Sitzungen im Blick</a></li>
+<li><a href="/de/docs/watchdog/">Wächter</a></li>
+<li><a href="/de/docs/prs/">Pull Requests pflegen</a></li>
+<li><a href="/de/docs/extras/">Zusatzbefehle</a></li>
+<li><a href="/de/docs/repos/">Repo-Pflege</a></li>
+<li><a href="/de/docs/savings/">Ersparnis</a></li>
+<li><a href="/de/docs/team/">Team-Modus</a></li>
+<li><a href="/de/docs/change-management/">Change-Management mit Deploy Center</a></li>
+<li><a href="/de/docs/keys/">Schlüssel und Tokens</a></li>
+<li><a href="/de/docs/enterprise/">Deploy Center im Unternehmen</a></li>
+<li><a href="/de/docs/policy/">Regeln</a></li>
+<li><a href="/de/docs/claude/">Claude in Deploy Center</a></li>
+<li><a href="/de/docs/chat/">Der Chat in der Mac-App</a></li>
+<li><a href="/de/docs/claude-code/">Deploy Center mit Claude Code</a></li>
+<li><a href="/de/docs/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/gitlab/">GitLab als Quelle</a></li>
+<li><a href="/de/docs/ci/">Beispiele</a></li>
+<li><a href="/de/docs/new-mac/">Deploy Center auf einem neuen Mac einrichten</a></li>
+<li><a href="/de/docs/uninstall/">Deinstallieren</a></li>
+<li><a href="/de/docs/upgrading/">Aktualisieren</a></li>
+<li><a href="/de/docs/recipes/">Rezepte</a></li>
+</ul>
+<p class="group">Hosts</p><ul>
+<li><a href="/de/docs/deploy-hooks/">Deploy-Hooks</a></li>
+<li><a href="/de/docs/vercel/">Vercel</a></li>
+<li><a href="/de/docs/render/">Render</a></li>
+<li><a href="/de/docs/netlify/">Netlify</a></li>
+<li><a href="/de/docs/cloudflare-pages/">Cloudflare Pages</a></li>
+<li><a href="/de/docs/argo-cd/">Argo CD in Deploy Center</a></li>
+<li><a href="/de/docs/cloudflare-workers/">Cloudflare Workers in Deploy Center</a></li>
+<li><a href="/de/docs/aws-amplify/">AWS Amplify Hosting</a></li>
+<li><a href="/de/docs/digitalocean/">DigitalOcean App Platform</a></li>
+<li><a href="/de/docs/coolify/">Coolify</a></li>
+<li><a href="/de/docs/hosts/">Hosts und was sie können</a></li>
+<li><a href="/de/docs/fly-io/">Fly.io in Deploy Center</a></li>
+<li><a href="/de/docs/railway/">Railway in Deploy Center</a></li>
+<li><a href="/de/docs/heroku/">Heroku in Deploy Center</a></li>
+<li><a href="/de/docs/firebase-hosting/">Firebase Hosting in Deploy Center</a></li>
+<li><a href="/de/docs/github-pages/">GitHub Pages in Deploy Center</a></li>
+<li><a href="/de/docs/koyeb/">Koyeb in Deploy Center</a></li>
+<li><a href="/de/docs/azureswa/">Azure Static Web Apps in Deploy Center</a></li>
+<li><a href="/de/docs/cloudrun/">Cloud Run in Deploy Center</a></li>
+<li><a href="/de/docs/northflank/">Northflank in Deploy Center</a></li>
+<li><a href="/de/docs/google-cloud-build/">Google Cloud Build in Deploy Center</a></li>
+<li><a href="/de/docs/sevalla/">Sevalla in Deploy Center</a></li>
+<li><a href="/de/docs/dokploy/">Dokploy in Deploy Center</a></li>
+<li><a href="/de/docs/scalingo/">Scalingo in Deploy Center</a></li>
+<li><a href="/de/docs/clevercloud/">Clever Cloud in Deploy Center</a></li>
+<li><a href="/de/docs/platformsh/">Platform.sh in Deploy Center</a></li>
+<li><a href="/de/docs/deno-deploy/">Deno Deploy in Deploy Center</a></li>
+</ul>
+<p class="group">Nachschlagen</p><ul>
+<li><a href="/de/docs/command-versions/">Seit welcher Version</a></li>
+<li><a href="/de/docs/architecture/">Architektur in zehn Minuten</a></li>
+<li><a href="/de/docs/security-model/">Sicherheitsmodell</a></li>
+<li><a href="/de/docs/iphone-data/">Die iPhone-App</a></li>
+<li><a href="/de/docs/privacy-enterprise/">Datenschutz im Unternehmen</a></li>
+<li><a href="/de/docs/compliance/">Compliance</a></li>
+<li><a href="/de/docs/audit/">Das Audit-Log der iPhone-App</a></li>
+<li><a href="/de/docs/security-questionnaire/">Sicherheitsfragebogen</a></li>
+<li><a href="/de/docs/mdm/">Verwaltete iPhones</a></li>
+<li><a href="/de/docs/settings/">Einstellungen, jeweils mit Beispiel</a></li>
+<li><a href="/de/docs/numbers/">Wie die App zählt</a></li>
+<li><a href="/de/docs/glossary/">Glossar</a></li>
+<li><a href="/de/docs/faq/">FAQ</a></li>
+<li><a href="/de/docs/troubleshooting/">Fehlerbehebung</a></li>
+<li><a href="/de/docs/providers/">Provider</a></li>
+<li><a href="/de/docs/git-hosts/">Einen Git-Host hinzufügen</a></li>
+<li><a href="/de/docs/verify/">Ein Release prüfen, bevor du es öffnest</a></li>
+</ul>
+<p class="group">Integrationen</p><ul>
+<li><a href="/de/docs/integrations/">Integrationen</a></li>
+<li><a href="/de/docs/integrations/action/">GitHub Action</a></li>
+<li><a href="/de/docs/integrations/badge/">Status-Badges</a></li>
+<li><a href="/de/docs/integrations/statuspage/">Statusseite</a></li>
+<li><a href="/de/docs/integrations/notify/">Tägliche Zusammenfassung</a></li>
+<li><a href="/de/docs/integrations/hooks/">pre-push-Hook</a></li>
+<li><a href="/de/docs/integrations/mcp/">MCP-Server für KI-Agenten</a></li>
+<li><a href="/de/docs/integrations/claude-code/">Claude-Code-Plugin</a></li>
+<li><a href="/de/docs/integrations/digest/">Agent-Digest und Freigabe</a></li>
+<li><a href="/de/docs/integrations/raycast/">Deploy Center für Raycast</a></li>
+<li><a href="/de/docs/integrations/vscode/">Deploy Center für VS Code, Cursor und Windsurf</a></li>
+<li><a href="/de/docs/integrations/neovim/">Deploy Center für Neovim</a></li>
+<li><a href="/de/docs/integrations/emacs/">Deploy Center für Emacs</a></li>
+<li><a href="/de/docs/integrations/ide/">Deploy Center in JetBrains-IDEs und Zed</a></li>
+<li><a href="/de/docs/integrations/fzf/">Ein Projekt mit fzf auswählen</a></li>
+<li><a href="/de/docs/integrations/rofi/">Deploys in rofi, wofi, fuzzel oder dmenu</a></li>
+<li><a href="/de/docs/integrations/alfred/">Alfred</a></li>
+<li><a href="/de/docs/integrations/swiftbar/">SwiftBar und xbar</a></li>
+<li><a href="/de/docs/integrations/prompt/">Shell-Prompt und tmux</a></li>
+<li><a href="/de/docs/integrations/streamdeck/">Stream Deck</a></li>
+<li><a href="/de/docs/integrations/vercel-shim/">vercel-Shim</a></li>
+<li><a href="/de/docs/integrations/docker/" aria-current="page">Docker-Image</a></li>
+<li><a href="/de/docs/integrations/devcontainer/">deploys im Dev-Container oder Codespace</a></li>
+<li><a href="/de/docs/integrations/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/integrations/backstage/">Backstage-Karte</a></li>
+<li><a href="/de/docs/integrations/chat-command/">Slash-Befehl für Slack</a></li>
+<li><a href="/de/docs/integrations/discord-command/">Discord-Slash-Befehl</a></li>
+<li><a href="/de/docs/integrations/gh-extension/">gh deploys</a></li>
+<li><a href="/de/docs/integrations/hammerspoon/">Hammerspoon</a></li>
+<li><a href="/de/docs/integrations/oh-my-zsh/">Plugin für oh-my-zsh</a></li>
+<li><a href="/de/docs/integrations/protection-rule/">Deployment-Protection-Rule</a></li>
+<li><a href="/de/docs/integrations/worker/">Empfänger</a></li>
+</ul>
+</nav></details></aside>
+<main class="main">
+<div class="head">
+<nav aria-label="Brotkrumen"><ol class="crumbs"><li><a href="/de/">Start</a></li> <li><a href="/de/docs/">Doku</a></li> <li><a href="/de/docs/integrations/">Integrationen</a></li> <li aria-current="page">Docker-Image</li></ol></nav>
+<h1 id="content" tabindex="-1">Docker-Image</h1>
+<p class="meta">Zuletzt geändert <time datetime="2026-12-26">26. Dezember 2026</time></p>
+</div>
+<details class="toc" id="toc" open><summary>Auf dieser Seite</summary><nav aria-label="Auf dieser Seite"><p class="group">Auf dieser Seite</p><ul><li class="l2"><a href="#healthcheck">Healthcheck</a></li><li class="l2"><a href="#cron-variante">Cron-Variante</a></li></ul></nav></details>
+<div class="prose">
+
+<p>Die deutsche Fassung von <a href="/docs/integrations/docker/">Docker image</a>.</p>
+<p>Eine Anleitung mit Beispielen: <a href="https://deploycenter.app/de/anleitungen/deploy-berichte-mit-docker-auf-einem-server/">Deploy-Berichte mit Docker auf einem Server</a>.</p>
+<p>Das Image enthält die CLI <code>deploys</code> und was sie unter Linux braucht: bash, jq, curl, git, gh, <code>column</code> und eine fest
+eingestellte Version der Vercel-CLI.</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Docker-Image"><code class="language-bash">docker build -f integrations/docker/Dockerfile -t deploys .          # aus dem Stammordner des Repos
+docker run --rm -e VERCEL_TOKEN -e RENDER_API_KEY -e GH_TOKEN \
+  -v "$PWD/deploys-config:/config" deploys changed --json</code></pre></div>
+<ul><li>Schlüssel kommen aus der Umgebung. Keiner wird ins Image geschrieben.</li><li><code>/config</code> ist der Einstellungsordner (<code>DEPLOYS_CONFIG</code>). Leg deine <code>vercel-repos.json</code> dorthin, kopiert aus
+<code>~/.config/deploys/</code>.</li><li>Das Image läuft als der Benutzer <code>node</code> ohne besondere Rechte. Ohne Argumente führt es <code>deploys doctor</code> aus.
+Ein auf <code>/config</code> eingehängter Ordner behält seinen Besitzer vom Host, also darf <code>node</code> vielleicht nicht hineinschreiben
+(<code>deploys ignore</code>, ein gemerktes Team). Dann lauf als dein eigener Benutzer:
+<code>docker run --rm --user &quot;$(id -u):$(id -g)&quot; -v &quot;$PWD/deploys-config:/config&quot; …</code>.</li><li>Nur <code>deploys</code>, <code>providers/</code>, <code>lib/</code> und das Healthcheck-Skript gehen in den Build (<code>Dockerfile.dockerignore</code>), nicht das
+ganze Repository.</li><li>Eine andere Version der Vercel-CLI: <code>--build-arg VERCEL_CLI_VERSION=…</code>.</li><li><strong>Ein kleineres Image</strong>, wenn du Vercel nicht nutzt: <code>--build-arg WITH_VERCEL=0</code> lässt die Vercel-CLI und Node weg;
+die Basis ist dann schlichtes Debian. Das ist etwa die halbe Größe. Render, Netlify und die anderen Hosts brauchen nur curl; ein Vercel-Befehl sagt dann, dass <code>vercel</code>
+fehlt.</li></ul>
+<h2 id="healthcheck">Healthcheck<a class="anchor" href="#healthcheck" aria-label="Link zum Abschnitt: Healthcheck">#</a></h2>
+<p>Das Image hat einen <code>HEALTHCHECK</code> (alle 60 s). <a href="/docs/"><code>healthcheck.sh</code></a> prüft, dass <code>deploys --version</code> antwortet,
+dass <code>jq</code> und <code>curl</code> da sind und dass der Ordner <code>providers</code> die Hosts enthält. Es fragt nie das Netz: Ein Host, der ausfällt,
+darf den Container nicht in einer Schleife neu starten lassen. <code>docker inspect --format &#x27;{{json .State.Health}}&#x27; &lt;container&gt;</code>
+zeigt die letzte Antwort, zum Beispiel <code>unhealthy: the scheduler&#x27;s last heartbeat is 600 s old (more than 300)</code>. Ein einmaliges
+<code>docker run</code> ist vorbei, bevor das zählt; die Prüfung ist für einen Container, der läuft.</p>
+<h2 id="cron-variante">Cron-Variante<a class="anchor" href="#cron-variante" aria-label="Link zum Abschnitt: Cron-Variante">#</a></h2>
+<p><a href="/docs/"><code>Dockerfile.cron</code></a> ist das CLI-Image plus ein kleiner Zeitplaner (<a href="/docs/"><code>scheduler.sh</code></a>) und die
+Skripte für Statusseite, Badges, Bericht und Benachrichtigung. Es führt nur lesende Jobs aus <code>/config/jobs.conf</code> aus und
+<strong>kann nicht deployen</strong>: Ein Job ist einer von
+<code>deploys &lt;changed|status|plan|list|digest|notes|history|risk|doctor|explain|ledger|simulate|metrics|costs|window|freeze&gt;</code>,
+<code>statuspage</code>, <code>badges</code>, <code>badge-stats</code>, <code>report</code> oder <code>notify</code> (schickt die tägliche Zusammenfassung, <code>--digest</code> oder <code>--ask</code> an
+<code>DEPLOYS_NOTIFY_URL</code>; eine Nachricht, nie ein Deploy). Eine Zeile mit <code>--yes</code>, oder <code>deploys deploy</code>, <code>rollback</code> oder etwas
+anderes, wird beim Lesen der Datei abgelehnt, bevor irgendein Job läuft.</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Cron-Variante"><code class="language-bash">docker build -f integrations/docker/Dockerfile -t deploys .            # aus dem Stammordner des Repos
+docker build -f integrations/docker/Dockerfile.cron -t deploys-cron .
+cp integrations/docker/jobs.example.conf deploys-config/jobs.conf     # dann anpassen
+docker run -d --name deploys-cron -e VERCEL_TOKEN -e RENDER_API_KEY -e GH_TOKEN \
+  -v "$PWD/deploys-config:/config" -v "$PWD/deploys-data:/data" deploys-cron</code></pre></div>
+<div class="code"><pre tabindex="0" role="region" aria-label="Codebeispiel: Cron-Variante (2)"><code class="language-text">every 30m out=/data/changed.json deploys changed --json
+every 6h  statuspage --config /config/statuspage.json --out /data/status
+daily 06:10 badge-stats /data/badges --days 30
+weekly mon 07:30 report --out /data/reports --period week</code></pre></div>
+<p>Jobs mit <code>daily</code> und <code>weekly</code> merken sich den Tag ihres letzten Laufs in <code>scheduler-last</code> im Einstellungsordner
+(<code>DEPLOYS_SCHEDULER_STATE</code> für eine andere Datei), also führt ein Neustart nach ihrer Zeit sie nicht noch einmal aus.</p>
+<p>Ein Job beginnt mit <code>every 30m|6h|1d</code>, <code>daily HH:MM</code> oder <code>weekly mon HH:MM</code> (UTC oder die Zone in <code>DEPLOYS_TZ</code>, z. B. <code>Europe/Berlin</code>), dann optional <code>out=DATEI</code> (die Ausgabe wird
+dorthin geschrieben, atomar), dann der Job. Wörter werden an Leerzeichen getrennt: keine Anführungszeichen, Pipes oder
+Umleitungen. Jobs mit <code>every</code> laufen beim Start und danach jeweils nach dieser Zeit; Jobs mit <code>daily</code> und <code>weekly</code> laufen
+einmal ab ihrer Minute. Ein fehlgeschlagener Job wird protokolliert und zu seiner nächsten Zeit wieder versucht; ein Job, der
+länger als <code>DEPLOYS_JOB_TIMEOUT</code> Sekunden (600) läuft, wird gestoppt. Das Protokoll geht an <code>docker logs</code>, ohne einen Schlüssel
+darin. <code>docker run … deploys-cron --check</code> liest die Datei und gibt den Plan aus; <code>--once</code> führt jeden Job jetzt aus und endet.</p>
+<p>Jobs lesen nur: Jeder läuft mit <code>DEPLOYS_READONLY=1</code>, und ein Schalter oder Unterbefehl, der etwas ändert, wird beim Lesen der
+Datei abgelehnt (<code>freeze clear</code>, <code>doctor --fix</code>, <code>digest --post</code>). <code>docker stop</code> beendet den Zeitplaner sofort (Exit 143) und
+nimmt den laufenden Job und seine halb geschriebene Ausgabe mit. Der Herzschlag kommt von einem eigenen Taktgeber, also macht
+ein Job, der Minuten läuft, den Container nicht „unhealthy“.</p>
+<div class="tablewrap" role="region" aria-label="Tabelle: Cron-Variante" tabindex="0"><table><thead><tr><th scope="col">Variable</th><th scope="col">Bedeutung</th></tr></thead><tbody><tr><td><code>DEPLOYS_JOBS</code></td><td>die Zeitplan-Datei (Standard <code>/config/jobs.conf</code>)</td></tr><tr><td><code>DEPLOYS_JOB_TIMEOUT</code></td><td>Sekunden, die ein Job laufen darf (Standard 600)</td></tr><tr><td><code>DEPLOYS_INTEGRATIONS</code></td><td>wo die Integrationen liegen (Standard <code>/opt/deploy-center/integrations</code>)</td></tr><tr><td><code>DEPLOYS_DIR</code></td><td>der Ordner mit <code>providers/</code> (setzt das Image)</td></tr><tr><td><code>DEPLOYS_HEARTBEAT_FILE</code></td><td>die Herzschlag-Datei (Standard <code>/tmp/scheduler.heartbeat</code>)</td></tr><tr><td><code>DEPLOYS_HEARTBEAT_MAX</code></td><td>wie alt der Herzschlag für den Healthcheck sein darf, in Sekunden (Standard 300)</td></tr><tr><td><code>DEPLOYS_JOB_STATE</code></td><td>wie jeder Job zuletzt lief (<code>rc</code>, <code>at</code>, Fehlschläge in Folge), als JSON; Standard: die Herzschlag-Datei plus <code>.jobs.json</code></td></tr><tr><td><code>DEPLOYS_JOB_MAX_FAILS</code></td><td>ein Job, der so oft in Folge scheiterte, macht den Healthcheck „unhealthy“ (Standard 3)</td></tr><tr><td><code>DEPLOYS_SCHEDULER_PARALLEL</code></td><td>Wie viele Jobs gleichzeitig laufen dürfen (Standard 2), damit eine lange Prüfung der Statusseite die anderen nicht aufhält; <code>1</code>: einer nach dem anderen</td></tr><tr><td><code>DEPLOYS_SCHEDULER_STAGGER</code></td><td>Sekunden zwischen den ersten Läufen der <code>every</code>-Jobs nach einem Start, damit nicht alle zugleich GitHub fragen (Standard 60)</td></tr><tr><td><code>DEPLOYS_PING_URL</code></td><td>eine <code>https://</code>-Adresse, die nach jedem erfolgreichen Job aufgerufen wird (healthchecks.io, Uptime Kuma push): ein Totmannschalter. Nach einem fehlgeschlagenen Job wird <code>&lt;url&gt;/fail</code> aufgerufen (wie bei Healthchecks.io)</td></tr></tbody></table></div>
+<p>Der Zeitplaner schreibt bei jedem Blick einen Herzschlag (<code>/tmp/scheduler.heartbeat</code>), und der Healthcheck sagt „unhealthy“,
+wenn er älter als 5 Minuten ist. <a href="/docs/"><code>compose.example.yml</code></a> führt ihn als Dienst mit schreibgeschütztem
+Wurzel-Dateisystem aus, ohne Capabilities, mit den Schlüsseln aller Hoster, <code>DEPLOYS_NOTIFY_URL</code>, <code>DEPLOYS_PING_URL</code> und <code>DEPLOYS_TZ</code>, per Namen aus deiner Shell übergeben, und demselben
+Healthcheck; sein Dienst <code>once</code> (<code>docker compose run --rm once</code>) führt jeden Job einmal aus, genauso abgesichert (beide nehmen den
+Block <code>x-hardened</code>).</p>
+<p>Hier ohne Docker getestet: Den Zeitplaner (Uhr, fällige Zeiten, abgelehnte Jobs), den Healthcheck und die Compose-Datei führt
+<code>integrations/tests/ops.sh</code> gegen Stellvertreter aus. Hier nicht getestet: das Bauen der beiden Images (CI baut nur
+<code>Dockerfile</code>; für <code>Dockerfile.cron</code> gibt es noch keinen Schritt) und ein Lauf gegen echte Konten.</p>
+<p>Lokal getestet: Das Image baut, <code>doctor</code> läuft, und die Vercel-CLI liest <code>VERCEL_TOKEN</code>: Ein falsches Token bekommt von Vercel
+ein 403 statt „not logged in“. Die Integrationstests bestehen auch im Image. Nicht getestet: ein Lauf gegen echte Konten.</p>
+</div>
+</main>
+</div>
+<footer><div class="bar">
+  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> </span>
+  <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
+</div></footer>
+<script src="/docs/assets/docs.js?v=0c0f115a09" defer></script>
+</body>
+</html>

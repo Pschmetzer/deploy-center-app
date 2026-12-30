@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YJrc1vPmfvT9VNg2a2pwLmfM4jtl/dF7Vg+tgK970bs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deploy Center in a company</title>
+<meta name="description" content="For teams and companies: every page in one place, roles, a 30-minute rollout, a checklist before production, known limits.">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/docs/enterprise/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/docs/enterprise/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/docs/enterprise/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/docs/enterprise/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:title" content="Deploy Center in a company">
+<meta property="og:description" content="For teams and companies: every page in one place, roles, a 30-minute rollout, a checklist before production, known limits.">
+<meta property="og:url" content="https://deploycenter.app/docs/enterprise/">
+<meta property="og:image" content="https://deploycenter.app/img/og-docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center docs: the app, the CLI and every host.">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-19">
+<meta property="article:modified_time" content="2026-12-28">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Deploy Center in a company">
+<meta name="twitter:description" content="For teams and companies: every page in one place, roles, a 30-minute rollout, a checklist before production, known limits.">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-docs.png">
+<meta name="twitter:image:alt" content="Deploy Center docs: the app, the CLI and every host.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.xml">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Deploy Center in a company", "name": "Deploy Center in a company", "description": "For teams and companies: every page in one place, roles, a 30-minute rollout, a checklist before production, known limits.", "url": "https://deploycenter.app/docs/enterprise/", "mainEntityOfPage": "https://deploycenter.app/docs/enterprise/", "inLanguage": "en", "datePublished": "2026-12-19", "dateModified": "2026-12-28", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://deploycenter.app/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://deploycenter.app/docs/"}, {"@type": "ListItem", "position": 3, "name": "Deploy Center in a company", "item": "https://deploycenter.app/docs/enterprise/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="/"><img src="/img/icon-64.png" alt="" width="26" height="26">Deploy Center</a>
+  <a class="section" href="/docs/">Docs</a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Search the docs</label>
+    <input id="q" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-controls="results">
+    <div class="sr" id="rstatus" role="status" aria-live="polite"></div>
+    <kbd>/</kbd>
+    <ul id="results" hidden></ul>
+  </div>
+  <a class="nav" href="/guides/">Guides</a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <button class="theme" type="button" aria-label="Switch to light mode" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Download</a>
+</div></header>
+<div class="layout">
+<aside class="side"><details id="sidenav" open><summary>Docs menu</summary>
+<nav aria-label="Docs">
+<p class="group"><a href="/docs/">Docs home</a></p>
+<p class="group">Start</p><ul>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/howto/">How to, by task</a></li>
+<li><a href="/docs/safe-start/">Try it safely</a></li>
+<li><a href="/docs/first-start/">First start</a></li>
+<li><a href="/docs/install-cli/">Install the CLI</a></li>
+<li><a href="/docs/cli/">CLI reference</a></li>
+<li><a href="/docs/cheat-sheet/">Cheat sheet</a></li>
+<li><a href="/docs/migrating/">Moving from auto-deploy</a></li>
+</ul>
+<p class="group">Using it</p><ul>
+<li><a href="/docs/deploy-from-app/">Deploying from the app</a></li>
+<li><a href="/docs/journal/">The deploy journal</a></li>
+<li><a href="/docs/search/">Search and saved searches</a></li>
+<li><a href="/docs/auto-deploy/">Auto-deploy off and on</a></li>
+<li><a href="/docs/autofix/">Autofix</a></li>
+<li><a href="/docs/state/">Project memory</a></li>
+<li><a href="/docs/worklog/">Worklog of a pull request</a></li>
+<li><a href="/docs/tasks/">Tasks</a></li>
+<li><a href="/docs/daily-ideas/">Daily ideas</a></li>
+<li><a href="/docs/scan/">Bug scan and security check</a></li>
+<li><a href="/docs/ads/">Ads</a></li>
+<li><a href="/docs/live-errors/">Live errors</a></li>
+<li><a href="/docs/iphone/">The iPhone app</a></li>
+<li><a href="/docs/remote/">Control the Mac from the iPhone</a></li>
+<li><a href="/docs/widgets-ios/">Widgets and iPhone app</a></li>
+<li><a href="/docs/safe-deploy/">Safe deploys</a></li>
+<li><a href="/docs/guard/">Auto-deploy guard</a></li>
+<li><a href="/docs/test-logins/">Test logins</a></li>
+<li><a href="/docs/perf/">Performance guard</a></li>
+<li><a href="/docs/video-editor/">Video editor</a></li>
+<li><a href="/docs/local-sessions/">Local session counter</a></li>
+<li><a href="/docs/claude-watch/">Watching Claude Code sessions</a></li>
+<li><a href="/docs/watchdog/">Watchdog</a></li>
+<li><a href="/docs/prs/">Pull request upkeep</a></li>
+<li><a href="/docs/extras/">Extra commands</a></li>
+<li><a href="/docs/repos/">Repo upkeep</a></li>
+<li><a href="/docs/savings/">Savings: simulate and ledger</a></li>
+<li><a href="/docs/team/">Team mode</a></li>
+<li><a href="/docs/change-management/">Change management</a></li>
+<li><a href="/docs/keys/">Keys and tokens</a></li>
+<li><a href="/docs/enterprise/" aria-current="page">Deploy Center in a company</a></li>
+<li><a href="/docs/policy/">Policy: why a deploy goes ahead</a></li>
+<li><a href="/docs/claude/">Claude in the app</a></li>
+<li><a href="/docs/chat/">Chat in the app</a></li>
+<li><a href="/docs/claude-code/">Claude Code</a></li>
+<li><a href="/docs/agent-rules/">Rules for coding agents</a></li>
+<li><a href="/docs/gitlab/">GitLab as a source</a></li>
+<li><a href="/docs/ci/">Deploy from CI</a></li>
+<li><a href="/docs/new-mac/">Set up a new Mac</a></li>
+<li><a href="/docs/uninstall/">Uninstall</a></li>
+<li><a href="/docs/upgrading/">Upgrading</a></li>
+<li><a href="/docs/recipes/">Recipes</a></li>
+<li><a href="/docs/answers/">Answers for forums</a></li>
+<li><a href="/docs/missing-guides/">Guides that are missing</a></li>
+</ul>
+<p class="group">Hosts</p><ul>
+<li><a href="/docs/deploy-hooks/">Deploy hooks (any host)</a></li>
+<li><a href="/docs/vercel/">Vercel</a></li>
+<li><a href="/docs/render/">Render</a></li>
+<li><a href="/docs/netlify/">Netlify</a></li>
+<li><a href="/docs/cloudflare-pages/">Cloudflare Pages</a></li>
+<li><a href="/docs/argo-cd/">Argo CD</a></li>
+<li><a href="/docs/cloudflare-workers/">Cloudflare Workers</a></li>
+<li><a href="/docs/aws-amplify/">AWS Amplify</a></li>
+<li><a href="/docs/digitalocean/">DigitalOcean App Platform</a></li>
+<li><a href="/docs/coolify/">Coolify</a></li>
+<li><a href="/docs/hosts/">Hosts and what they can do</a></li>
+<li><a href="/docs/fly-io/">Fly.io</a></li>
+<li><a href="/docs/railway/">Railway</a></li>
+<li><a href="/docs/heroku/">Heroku</a></li>
+<li><a href="/docs/firebase-hosting/">Firebase Hosting</a></li>
+<li><a href="/docs/github-pages/">GitHub Pages</a></li>
+<li><a href="/docs/koyeb/">Koyeb</a></li>
+<li><a href="/docs/azureswa/">Azure Static Web Apps</a></li>
+<li><a href="/docs/cloudrun/">Cloud Run</a></li>
+<li><a href="/docs/northflank/">Northflank</a></li>
+<li><a href="/docs/google-cloud-build/">Google Cloud Build</a></li>
+<li><a href="/docs/sevalla/">Sevalla</a></li>
+<li><a href="/docs/dokploy/">Dokploy</a></li>
+<li><a href="/docs/scalingo/">Scalingo</a></li>
+<li><a href="/docs/clevercloud/">Clever Cloud</a></li>
+<li><a href="/docs/platformsh/">Platform.sh</a></li>
+<li><a href="/docs/deno-deploy/">Deno Deploy</a></li>
+</ul>
+<p class="group">Reference</p><ul>
+<li><a href="/docs/command-versions/">Since which version</a></li>
+<li><a href="/docs/architecture/">Architecture in ten minutes</a></li>
+<li><a href="/docs/security-model/">Security model</a></li>
+<li><a href="/docs/iphone-data/">iPhone app: data and network</a></li>
+<li><a href="/docs/privacy-enterprise/">Data protection in a company</a></li>
+<li><a href="/docs/compliance/">Compliance (SOC 2, ISO 27001)</a></li>
+<li><a href="/docs/audit/">iPhone audit log</a></li>
+<li><a href="/docs/security-questionnaire/">Security questionnaire</a></li>
+<li><a href="/docs/mdm/">Managed iPhones (MDM)</a></li>
+<li><a href="/docs/settings/">Settings with examples</a></li>
+<li><a href="/docs/numbers/">Numbers explained</a></li>
+<li><a href="/docs/glossary/">Glossary</a></li>
+<li><a href="/docs/changelog/">Changelog</a></li>
+<li><a href="/docs/faq/">FAQ</a></li>
+<li><a href="/docs/troubleshooting/">Troubleshooting</a></li>
+<li><a href="/docs/providers/">Adding a host</a></li>
+<li><a href="/docs/git-hosts/">Adding a git host</a></li>
+<li><a href="/docs/verify/">Verify a release</a></li>
+</ul>
+<p class="group">Integrations</p><ul>
+<li><a href="/docs/integrations/">Overview</a></li>
+<li><a href="/docs/integrations/action/">GitHub Action</a></li>
+<li><a href="/docs/integrations/badge/">Status badges</a></li>
+<li><a href="/docs/integrations/statuspage/">Status page</a></li>
+<li><a href="/docs/integrations/notify/">Daily summary</a></li>
+<li><a href="/docs/integrations/hooks/">pre-push hook</a></li>
+<li><a href="/docs/integrations/mcp/">MCP server</a></li>
+<li><a href="/docs/integrations/claude-code/">Claude Code plugin</a></li>
+<li><a href="/docs/integrations/digest/">Agent digest</a></li>
+<li><a href="/docs/integrations/raycast/">Raycast extension</a></li>
+<li><a href="/docs/integrations/vscode/">VS Code extension</a></li>
+<li><a href="/docs/integrations/neovim/">Neovim plugin</a></li>
+<li><a href="/docs/integrations/emacs/">Emacs package</a></li>
+<li><a href="/docs/integrations/ide/">JetBrains IDEs and Zed</a></li>
+<li><a href="/docs/integrations/fzf/">fzf picker</a></li>
+<li><a href="/docs/integrations/rofi/">rofi, wofi and dmenu</a></li>
+<li><a href="/docs/integrations/alfred/">Alfred workflow</a></li>
+<li><a href="/docs/integrations/swiftbar/">SwiftBar and xbar</a></li>
+<li><a href="/docs/integrations/prompt/">Shell prompt and tmux</a></li>
+<li><a href="/docs/integrations/streamdeck/">Stream Deck</a></li>
+<li><a href="/docs/integrations/vercel-shim/">vercel shim</a></li>
+<li><a href="/docs/integrations/docker/">Docker image</a></li>
+<li><a href="/docs/integrations/devcontainer/">Dev container feature</a></li>
+<li><a href="/docs/integrations/agent-rules/">agent-rules</a></li>
+<li><a href="/docs/integrations/backstage/">backstage</a></li>
+<li><a href="/docs/integrations/chat-command/">chat-command</a></li>
+<li><a href="/docs/integrations/discord-command/">discord-command</a></li>
+<li><a href="/docs/integrations/gh-extension/">gh-extension</a></li>
+<li><a href="/docs/integrations/hammerspoon/">hammerspoon</a></li>
+<li><a href="/docs/integrations/oh-my-zsh/">oh-my-zsh</a></li>
+<li><a href="/docs/integrations/protection-rule/">protection-rule</a></li>
+<li><a href="/docs/integrations/worker/">worker</a></li>
+</ul>
+</nav></details></aside>
+<main class="main">
+<div class="head">
+<nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li> <li><a href="/docs/">Docs</a></li> <li aria-current="page">Deploy Center in a company</li></ol></nav>
+<h1 id="content" tabindex="-1">Deploy Center in a company</h1>
+<p class="meta">Last updated <time datetime="2026-12-28">December 28, 2026</time></p>
+</div>
+<details class="toc" id="toc" open><summary>On this page</summary><nav aria-label="On this page"><p class="group">On this page</p><ul><li class="l2"><a href="#what-there-is">What there is</a></li><li class="l2"><a href="#roles">Roles</a></li><li class="l2"><a href="#rolling-it-out-in-30-minutes">Rolling it out in 30 minutes</a></li><li class="l2"><a href="#before-production">Before production</a></li><li class="l2"><a href="#own-ca-and-proxy">Own CA and proxy</a></li><li class="l2"><a href="#known-limits">Known limits</a></li><li class="l2"><a href="#what-comes-next">What comes next</a></li></ul></nav></details>
+<div class="prose">
+
+<p>What Deploy Center offers a team or a company, what it does not, and where each part is described. German:
+<a href="/de/docs/enterprise/">Deploy Center in a company</a>.</p>
+<p>Deploy Center has no server and no accounts of its own. The Mac app, the <code>deploys</code> CLI and the iPhone app each talk to
+the hosts (Vercel, Render, GitHub …) with keys that stay on the device. Team rules live in a file in your repos,
+<code>deploy-center.json</code>, which every Mac and iPhone reads for itself.</p>
+<h2 id="what-there-is">What there is<a class="anchor" href="#what-there-is" aria-label="Link to section: What there is">#</a></h2>
+<div class="tablewrap" role="region" aria-label="Table: What there is" tabindex="0"><table><thead><tr><th scope="col">Page</th><th scope="col">What it covers</th></tr></thead><tbody><tr><td><a href="/docs/team/">Team mode</a></td><td>The shared team file: approvals, windows, freezes, observers, roles, the iPhone's limits, <code>deploys team</code></td></tr><tr><td><a href="/docs/policy/">Policy: why a deploy goes ahead</a></td><td>One decision on the iPhone and the Mac: the order of the checks, the reason codes, exceptions with an end</td></tr><tr><td><a href="/docs/change-management/">Change management</a></td><td>Change classes, the change log, approvals and the four-eyes rule in daily work</td></tr><tr><td><a href="/docs/team/#set-by-your-organization-managed-file">TEAM.md › Set by your organization</a></td><td>A root-owned file your MDM puts on each Mac: team repos, observers, a floor for approvals; it only tightens</td></tr><tr><td><a href="/docs/mdm/">Managed iPhones (MDM)</a></td><td>Managed iPhones: the AppConfig keys, the setup link, distribution, when a phone leaves</td></tr><tr><td><a href="/docs/keys/">Keys and tokens</a></td><td>Which permissions the host keys need, one key per device, end dates, rotation, single sign-on</td></tr><tr><td><a href="/docs/compliance/">Compliance (SOC 2, ISO 27001)</a></td><td>SOC 2, ISO 27001, NIS2 and DORA; logs for a SIEM; the iPhone's audit log on the Mac</td></tr><tr><td><a href="/docs/privacy-enterprise/">Data protection in a company</a></td><td>Personal data, the data processing questions, what a works council asks</td></tr><tr><td><a href="/docs/iphone-data/">iPhone app: data and network</a></td><td>The iPhone app's data flow: every API call, what stays on the device, team data from the Mac</td></tr><tr><td><a href="/docs/security-model/">Security model</a></td><td>What the app reads, stores and sends, and where</td></tr><tr><td><a href="/docs/security-questionnaire/">Security questionnaire</a></td><td>Answers for a purchasing team's security questionnaire</td></tr><tr><td><a href="/docs/architecture/">Architecture in ten minutes</a></td><td>How the parts fit together, with a diagram of iPhone, hosts and Mac</td></tr></tbody></table></div>
+<p>The threat model is in <a href="/docs/">SECURITY.md</a>, which also says how to report a vulnerability. The
+website has a short page for teams: <a href="https://deploycenter.app/teams/">/teams/</a>.</p>
+<h2 id="roles">Roles<a class="anchor" href="#roles" aria-label="Link to section: Roles">#</a></h2>
+<p>Roles come from your GitHub teams (<code>roles</code> in the team file); there are three: viewer, deployer and admin. The full
+table of who may do what is in <a href="/docs/team/#who-may-do-what">TEAM.md › Who may do what</a>; a check keeps it in step with the
+iPhone app. In short: a viewer looks, a deployer deploys, rolls back and cancels, an admin may also break glass (deploy
+in a freeze or without approvals) and change the team file. Observers are viewers whatever their role.</p>
+<h2 id="rolling-it-out-in-30-minutes">Rolling it out in 30 minutes<a class="anchor" href="#rolling-it-out-in-30-minutes" aria-label="Link to section: Rolling it out in 30 minutes">#</a></h2>
+<ol><li><strong>Team file (10 minutes).</strong> <code>deploys team init --template small owner/repo</code> prints a starting file (<code>--template regulated</code> for stricter rules). Shorten it, commit it as <code>deploy-center.json</code> on the default branch, and check it
+with <code>deploys team validate deploy-center.json</code>.</li><li><strong>Protect the file (5 minutes).</strong> Branch protection on the default branch and a <code>CODEOWNERS</code> line for
+<code>deploy-center.json</code>, so a change to the rules needs an admin's review (<a href="/docs/team/">Team mode</a>).</li><li><strong>Check it (5 minutes).</strong> <code>deploys team doctor</code> shows your login, where each file is read from, the protection and
+the code owners. <code>deploys policy explain &lt;project&gt;</code> says what a deploy would need right now and why.</li><li><strong>iPhones (10 minutes).</strong> Push the app and its configuration with your MDM (<a href="/docs/mdm/">Managed iPhones (MDM)</a>); send the setup link
+to the people without one. Each person makes their own keys with the permissions in <a href="/docs/keys/">Keys and tokens</a>.</li></ol>
+<h2 id="before-production">Before production<a class="anchor" href="#before-production" aria-label="Link to section: Before production">#</a></h2>
+<ul><li>[ ] <code>deploy-center.json</code> on the default branch of each production repo, valid (<code>deploys team validate</code>)</li><li>[ ] Branch protection and <code>CODEOWNERS</code> for the file (<code>deploys team doctor</code> shows both)</li><li>[ ] <code>approvals</code> set for production, and <code>roles</code> mapped to your GitHub teams</li><li>[ ] A deploy window and the freezes you know of (holidays, release days)</li><li>[ ] Auto-deploy of production branches off at the host, so deploys go through the rules</li><li>[ ] iPhones: MDM configuration pushed, app lock on (<code>requireAppLock</code>), phone deploys only for <code>phoneUsers</code></li><li>[ ] Keys: one per person and device, least permissions, an end date (<a href="/docs/keys/">Keys and tokens</a>)</li><li>[ ] Audit: the journal kept at least 12 months; iPhone audit logs imported (<code>deploys audit import</code>), or sent to the
+SIEM (<a href="/docs/compliance/">Compliance (SOC 2, ISO 27001)</a>)</li><li>[ ] A break-glass team named, and who looks at its use afterwards</li></ul>
+<h2 id="own-ca-and-proxy">Own CA and proxy<a class="anchor" href="#own-ca-and-proxy" aria-label="Link to section: Own CA and proxy">#</a></h2>
+<p>The CLI talks to the platforms with <code>curl</code>, so curl's variables work:</p>
+<div class="tablewrap" role="region" aria-label="Table: Own CA and proxy" tabindex="0"><table><thead><tr><th scope="col">What</th><th scope="col">Set</th></tr></thead><tbody><tr><td>A TLS inspection proxy or an internal CA</td><td><code>CURL_CA_BUNDLE=/path/ca.pem</code> (or <code>SSL_CERT_FILE</code>). The file replaces curl's own list, so it needs the public roots as well</td></tr><tr><td>Git clones of <code>scan</code> and <code>check</code></td><td><code>GIT_SSL_CAINFO=/path/ca.pem</code></td></tr><tr><td>A proxy</td><td><code>HTTPS_PROXY=http://proxy.example.com:8080</code>, and <code>NO_PROXY</code> for hosts to reach directly</td></tr><tr><td>One Coolify instance with its own CA</td><td><code>deploys coolify set-url https://coolify.example.com --cacert /path/ca.pem</code></td></tr></tbody></table></div>
+<p>A scheduled job (launchd) does not see the variables of your shell; <code>--cacert</code> is kept in the settings and works there too. <code>gh</code> and the <code>vercel</code> CLI are programs of their own with their own settings (Node: <code>NODE_EXTRA_CA_CERTS</code>).</p>
+<h2 id="known-limits">Known limits<a class="anchor" href="#known-limits" aria-label="Link to section: Known limits">#</a></h2>
+<ul><li><strong>No server, no central admin console.</strong> Rules are files in your repos; there is nothing to log in to. The only
+things pushed to devices come from your MDM: the app settings on iPhones and the
+<a href="/docs/team/#set-by-your-organization-managed-file">managed file</a> on Macs.</li><li><strong>No central audit log.</strong> Each Mac keeps its journal and each iPhone its audit log. Collect them yourself:
+<code>deploys audit import</code> on a Mac, or JSON lines into your SIEM.</li><li><strong>No SAML or SCIM in the app.</strong> Sign-in is the hosts' own (GitHub, Vercel, Render). Single sign-on and directory sync
+work through them: GitHub teams synced from your directory give the roles.</li><li><strong>Rules are only as strong as the hosts' own rights.</strong> Someone with a Vercel login can deploy past Deploy Center;
+turn off auto-deploy and limit who has host access.</li><li><strong>The iPhone app reads the team file itself.</strong> The Mac's copy is a supplement and counts only when under an hour
+old (<a href="/docs/iphone-data/">iPhone app: data and network</a>).</li></ul>
+<h2 id="what-comes-next">What comes next<a class="anchor" href="#what-comes-next" aria-label="Link to section: What comes next">#</a></h2>
+<p>The open ideas for teams and companies, with what is built and what was left out and why, are in
+<a href="/docs/">ROADMAP.md</a> (mostly German). Release notes for admins: lines that start
+with <code>Admin:</code> or <code>Security:</code> in the <a href="/docs/changelog/">changelog</a>; the website's changelog page can show only those.</p>
+</div>
+</main>
+</div>
+<footer><div class="bar">
+  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/privacy.html">Privacy</a> </span>
+  <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
+</div></footer>
+<script src="/docs/assets/docs.js?v=0c0f115a09" defer></script>
+</body>
+</html>

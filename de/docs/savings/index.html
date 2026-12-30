@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YJrc1vPmfvT9VNg2a2pwLmfM4jtl/dF7Vg+tgK970bs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ersparnis: simulate und ledger · Deploy Center Doku</title>
+<meta name="description" content="Mit deploys simulate die Kosten von Auto-Deploy schätzen und mit deploys ledger anzeigen, was bisher gespart wurde.">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/de/docs/savings/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/docs/savings/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/docs/savings/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/docs/savings/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:title" content="Ersparnis: simulate und ledger">
+<meta property="og:description" content="Mit deploys simulate die Kosten von Auto-Deploy schätzen und mit deploys ledger anzeigen, was bisher gespart wurde.">
+<meta property="og:url" content="https://deploycenter.app/de/docs/savings/">
+<meta property="og:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<meta property="og:locale" content="de_DE">
+<meta property="article:published_time" content="2026-11-10">
+<meta property="article:modified_time" content="2026-12-29">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ersparnis: simulate und ledger">
+<meta name="twitter:description" content="Mit deploys simulate die Kosten von Auto-Deploy schätzen und mit deploys ledger anzeigen, was bisher gespart wurde.">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta name="twitter:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.de.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.de.xml">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Ersparnis: simulate und ledger", "name": "Ersparnis: simulate und ledger", "description": "Mit deploys simulate die Kosten von Auto-Deploy schätzen und mit deploys ledger anzeigen, was bisher gespart wurde.", "url": "https://deploycenter.app/de/docs/savings/", "mainEntityOfPage": "https://deploycenter.app/de/docs/savings/", "inLanguage": "de", "datePublished": "2026-11-10", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://deploycenter.app/de/"}, {"@type": "ListItem", "position": 2, "name": "Doku", "item": "https://deploycenter.app/de/docs/"}, {"@type": "ListItem", "position": 3, "name": "Ersparnis", "item": "https://deploycenter.app/de/docs/savings/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#content">Zum Inhalt springen</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="/de/"><img src="/img/icon-64.png" alt="" width="26" height="26">Deploy Center</a>
+  <a class="section" href="/de/docs/">Doku</a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Die Doku durchsuchen</label>
+    <input id="q" type="search" placeholder="Doku durchsuchen" autocomplete="off" spellcheck="false" aria-controls="results">
+    <div class="sr" id="rstatus" role="status" aria-live="polite"></div>
+    <kbd>/</kbd>
+    <ul id="results" hidden></ul>
+  </div>
+  <a class="nav" href="/de/anleitungen/">Anleitungen</a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <button class="theme" type="button" aria-label="Zum hellen Modus wechseln" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Herunterladen</a>
+</div></header>
+<div class="layout">
+<aside class="side"><details id="sidenav" open><summary>Doku-Menü</summary>
+<nav aria-label="Doku">
+<p class="group"><a href="/de/docs/">Doku-Start</a></p>
+<p class="group">Start</p><ul>
+<li><a href="/de/docs/getting-started/">Erste Schritte</a></li>
+<li><a href="/de/docs/howto/">Anleitungen nach Aufgabe</a></li>
+<li><a href="/de/docs/safe-start/">Sicher ausprobieren</a></li>
+<li><a href="/de/docs/first-start/">Erster Start</a></li>
+<li><a href="/de/docs/install-cli/">deploys</a></li>
+<li><a href="/de/docs/cli/">Kommandozeile</a></li>
+<li><a href="/de/docs/cheat-sheet/">Spickzettel</a></li>
+<li><a href="/de/docs/migrating/">Von Auto-Deploy auf Deploys per Hand umsteigen</a></li>
+</ul>
+<p class="group">Benutzen</p><ul>
+<li><a href="/de/docs/deploy-from-app/">Aus der App deployen</a></li>
+<li><a href="/de/docs/journal/">Das Deploy-Journal</a></li>
+<li><a href="/de/docs/search/">Suche und gespeicherte Suchen</a></li>
+<li><a href="/de/docs/auto-deploy/">Auto-Deploy ausschalten und wieder einschalten</a></li>
+<li><a href="/de/docs/autofix/">Autofix</a></li>
+<li><a href="/de/docs/state/">Projekt-Gedächtnis</a></li>
+<li><a href="/de/docs/worklog/">Arbeitsprotokoll eines Pull Requests</a></li>
+<li><a href="/de/docs/tasks/">Aufgaben</a></li>
+<li><a href="/de/docs/daily-ideas/">Tägliche Ideen</a></li>
+<li><a href="/de/docs/scan/">Bug-Scan</a></li>
+<li><a href="/de/docs/ads/">Anzeigen</a></li>
+<li><a href="/de/docs/live-errors/">Live-Fehler</a></li>
+<li><a href="/de/docs/iphone/">Die iPhone-App</a></li>
+<li><a href="/de/docs/remote/">Den Mac vom iPhone steuern</a></li>
+<li><a href="/de/docs/widgets-ios/">Widgets und die iOS-App</a></li>
+<li><a href="/de/docs/safe-deploy/">Sichere Deploys</a></li>
+<li><a href="/de/docs/guard/">Der Auto-Deploy-Wächter und Auto-Deploy für eine Weile erlauben</a></li>
+<li><a href="/de/docs/test-logins/">Test-Logins</a></li>
+<li><a href="/de/docs/perf/">Leistungswächter</a></li>
+<li><a href="/de/docs/video-editor/">Video-Editor</a></li>
+<li><a href="/de/docs/local-sessions/">Sitzungszähler</a></li>
+<li><a href="/de/docs/claude-watch/">Claude-Code-Sitzungen im Blick</a></li>
+<li><a href="/de/docs/watchdog/">Wächter</a></li>
+<li><a href="/de/docs/prs/">Pull Requests pflegen</a></li>
+<li><a href="/de/docs/extras/">Zusatzbefehle</a></li>
+<li><a href="/de/docs/repos/">Repo-Pflege</a></li>
+<li><a href="/de/docs/savings/" aria-current="page">Ersparnis</a></li>
+<li><a href="/de/docs/team/">Team-Modus</a></li>
+<li><a href="/de/docs/change-management/">Change-Management mit Deploy Center</a></li>
+<li><a href="/de/docs/keys/">Schlüssel und Tokens</a></li>
+<li><a href="/de/docs/enterprise/">Deploy Center im Unternehmen</a></li>
+<li><a href="/de/docs/policy/">Regeln</a></li>
+<li><a href="/de/docs/claude/">Claude in Deploy Center</a></li>
+<li><a href="/de/docs/chat/">Der Chat in der Mac-App</a></li>
+<li><a href="/de/docs/claude-code/">Deploy Center mit Claude Code</a></li>
+<li><a href="/de/docs/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/gitlab/">GitLab als Quelle</a></li>
+<li><a href="/de/docs/ci/">Beispiele</a></li>
+<li><a href="/de/docs/new-mac/">Deploy Center auf einem neuen Mac einrichten</a></li>
+<li><a href="/de/docs/uninstall/">Deinstallieren</a></li>
+<li><a href="/de/docs/upgrading/">Aktualisieren</a></li>
+<li><a href="/de/docs/recipes/">Rezepte</a></li>
+</ul>
+<p class="group">Hosts</p><ul>
+<li><a href="/de/docs/deploy-hooks/">Deploy-Hooks</a></li>
+<li><a href="/de/docs/vercel/">Vercel</a></li>
+<li><a href="/de/docs/render/">Render</a></li>
+<li><a href="/de/docs/netlify/">Netlify</a></li>
+<li><a href="/de/docs/cloudflare-pages/">Cloudflare Pages</a></li>
+<li><a href="/de/docs/argo-cd/">Argo CD in Deploy Center</a></li>
+<li><a href="/de/docs/cloudflare-workers/">Cloudflare Workers in Deploy Center</a></li>
+<li><a href="/de/docs/aws-amplify/">AWS Amplify Hosting</a></li>
+<li><a href="/de/docs/digitalocean/">DigitalOcean App Platform</a></li>
+<li><a href="/de/docs/coolify/">Coolify</a></li>
+<li><a href="/de/docs/hosts/">Hosts und was sie können</a></li>
+<li><a href="/de/docs/fly-io/">Fly.io in Deploy Center</a></li>
+<li><a href="/de/docs/railway/">Railway in Deploy Center</a></li>
+<li><a href="/de/docs/heroku/">Heroku in Deploy Center</a></li>
+<li><a href="/de/docs/firebase-hosting/">Firebase Hosting in Deploy Center</a></li>
+<li><a href="/de/docs/github-pages/">GitHub Pages in Deploy Center</a></li>
+<li><a href="/de/docs/koyeb/">Koyeb in Deploy Center</a></li>
+<li><a href="/de/docs/azureswa/">Azure Static Web Apps in Deploy Center</a></li>
+<li><a href="/de/docs/cloudrun/">Cloud Run in Deploy Center</a></li>
+<li><a href="/de/docs/northflank/">Northflank in Deploy Center</a></li>
+<li><a href="/de/docs/google-cloud-build/">Google Cloud Build in Deploy Center</a></li>
+<li><a href="/de/docs/sevalla/">Sevalla in Deploy Center</a></li>
+<li><a href="/de/docs/dokploy/">Dokploy in Deploy Center</a></li>
+<li><a href="/de/docs/scalingo/">Scalingo in Deploy Center</a></li>
+<li><a href="/de/docs/clevercloud/">Clever Cloud in Deploy Center</a></li>
+<li><a href="/de/docs/platformsh/">Platform.sh in Deploy Center</a></li>
+<li><a href="/de/docs/deno-deploy/">Deno Deploy in Deploy Center</a></li>
+</ul>
+<p class="group">Nachschlagen</p><ul>
+<li><a href="/de/docs/command-versions/">Seit welcher Version</a></li>
+<li><a href="/de/docs/architecture/">Architektur in zehn Minuten</a></li>
+<li><a href="/de/docs/security-model/">Sicherheitsmodell</a></li>
+<li><a href="/de/docs/iphone-data/">Die iPhone-App</a></li>
+<li><a href="/de/docs/privacy-enterprise/">Datenschutz im Unternehmen</a></li>
+<li><a href="/de/docs/compliance/">Compliance</a></li>
+<li><a href="/de/docs/audit/">Das Audit-Log der iPhone-App</a></li>
+<li><a href="/de/docs/security-questionnaire/">Sicherheitsfragebogen</a></li>
+<li><a href="/de/docs/mdm/">Verwaltete iPhones</a></li>
+<li><a href="/de/docs/settings/">Einstellungen, jeweils mit Beispiel</a></li>
+<li><a href="/de/docs/numbers/">Wie die App zählt</a></li>
+<li><a href="/de/docs/glossary/">Glossar</a></li>
+<li><a href="/de/docs/faq/">FAQ</a></li>
+<li><a href="/de/docs/troubleshooting/">Fehlerbehebung</a></li>
+<li><a href="/de/docs/providers/">Provider</a></li>
+<li><a href="/de/docs/git-hosts/">Einen Git-Host hinzufügen</a></li>
+<li><a href="/de/docs/verify/">Ein Release prüfen, bevor du es öffnest</a></li>
+</ul>
+<p class="group">Integrationen</p><ul>
+<li><a href="/de/docs/integrations/">Integrationen</a></li>
+<li><a href="/de/docs/integrations/action/">GitHub Action</a></li>
+<li><a href="/de/docs/integrations/badge/">Status-Badges</a></li>
+<li><a href="/de/docs/integrations/statuspage/">Statusseite</a></li>
+<li><a href="/de/docs/integrations/notify/">Tägliche Zusammenfassung</a></li>
+<li><a href="/de/docs/integrations/hooks/">pre-push-Hook</a></li>
+<li><a href="/de/docs/integrations/mcp/">MCP-Server für KI-Agenten</a></li>
+<li><a href="/de/docs/integrations/claude-code/">Claude-Code-Plugin</a></li>
+<li><a href="/de/docs/integrations/digest/">Agent-Digest und Freigabe</a></li>
+<li><a href="/de/docs/integrations/raycast/">Deploy Center für Raycast</a></li>
+<li><a href="/de/docs/integrations/vscode/">Deploy Center für VS Code, Cursor und Windsurf</a></li>
+<li><a href="/de/docs/integrations/neovim/">Deploy Center für Neovim</a></li>
+<li><a href="/de/docs/integrations/emacs/">Deploy Center für Emacs</a></li>
+<li><a href="/de/docs/integrations/ide/">Deploy Center in JetBrains-IDEs und Zed</a></li>
+<li><a href="/de/docs/integrations/fzf/">Ein Projekt mit fzf auswählen</a></li>
+<li><a href="/de/docs/integrations/rofi/">Deploys in rofi, wofi, fuzzel oder dmenu</a></li>
+<li><a href="/de/docs/integrations/alfred/">Alfred</a></li>
+<li><a href="/de/docs/integrations/swiftbar/">SwiftBar und xbar</a></li>
+<li><a href="/de/docs/integrations/prompt/">Shell-Prompt und tmux</a></li>
+<li><a href="/de/docs/integrations/streamdeck/">Stream Deck</a></li>
+<li><a href="/de/docs/integrations/vercel-shim/">vercel-Shim</a></li>
+<li><a href="/de/docs/integrations/docker/">Docker-Image</a></li>
+<li><a href="/de/docs/integrations/devcontainer/">deploys im Dev-Container oder Codespace</a></li>
+<li><a href="/de/docs/integrations/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/integrations/backstage/">Backstage-Karte</a></li>
+<li><a href="/de/docs/integrations/chat-command/">Slash-Befehl für Slack</a></li>
+<li><a href="/de/docs/integrations/discord-command/">Discord-Slash-Befehl</a></li>
+<li><a href="/de/docs/integrations/gh-extension/">gh deploys</a></li>
+<li><a href="/de/docs/integrations/hammerspoon/">Hammerspoon</a></li>
+<li><a href="/de/docs/integrations/oh-my-zsh/">Plugin für oh-my-zsh</a></li>
+<li><a href="/de/docs/integrations/protection-rule/">Deployment-Protection-Rule</a></li>
+<li><a href="/de/docs/integrations/worker/">Empfänger</a></li>
+</ul>
+</nav></details></aside>
+<main class="main">
+<div class="head">
+<nav aria-label="Brotkrumen"><ol class="crumbs"><li><a href="/de/">Start</a></li> <li><a href="/de/docs/">Doku</a></li> <li aria-current="page">Ersparnis</li></ol></nav>
+<h1 id="content" tabindex="-1">Ersparnis: simulate und ledger</h1>
+<p class="meta">Zuletzt geändert <time datetime="2026-12-29">29. Dezember 2026</time></p>
+</div>
+<details class="toc" id="toc" open><summary>Auf dieser Seite</summary><nav aria-label="Auf dieser Seite"><p class="group">Auf dieser Seite</p><ul><li class="l2"><a href="#so-wird-geschätzt">So wird geschätzt</a></li><li class="l2"><a href="#beispiele">Beispiele</a></li><li class="l2"><a href="#json">JSON</a></li><li class="l2"><a href="#grenzen">Grenzen</a></li><li class="l2"><a href="#warum-steht-da--0-">Warum steht da ≈ 0 $?</a></li><li class="l2"><a href="#der-rechenweg-hinter-einer-zahl">Der Rechenweg hinter einer Zahl</a></li><li class="l2"><a href="#kostenstellen-budgets-und-das-iphone">Kostenstellen, Budgets und das iPhone</a></li><li class="l2"><a href="#kunden-einer-agentur">Kunden einer Agentur</a></li></ul></nav></details>
+<div class="prose">
+
+<p>Deutsche Fassung von <a href="/docs/savings/">Savings: simulate and ledger</a>.</p>
+<p>Zwei Befehle, zwei Fragen:</p>
+<ul><li><code>deploys simulate [--days 30]</code>: <em>Was kostet Auto-Deploy im Monat, verglichen mit einem Deploy pro Tag?</em> Geht, bevor du etwas abschaltest.</li><li><code>deploys ledger</code>: <em>Was hat das Abschalten bisher gespart?</em> Zählt ab dem Tag, an dem Auto-Deploy aus ging.</li></ul>
+<p>Beide brauchen <code>gh</code> (angemeldet), weil sie Pushes auf GitHub zählen. Mit <code>--json</code> kommt die Antwort für Maschinen. In der App: der Simulator (ein Banner, solange nichts abgeschaltet ist, und Einstellungen → Kosten &amp; Guthaben → Ersparnis) und das Ledger („≈ $X gespart seit …“, pro Projekt; mit einem eigenen Ziel in USD und wie weit die Ersparnis ist).</p>
+<p>Jede Zahl ist eine Schätzung und trägt „≈“. Das JSON sagt, wie sie entstand (<code>method</code>).</p>
+<h2 id="so-wird-geschätzt">So wird geschätzt<a class="anchor" href="#so-wird-geschätzt" aria-label="Link zum Abschnitt: So wird geschätzt">#</a></h2>
+<p><strong>Pushes auf den Deploy-Branch × durchschnittlicher Build des Projekts</strong></p>
+<ol><li><strong>Pushes</strong>: aus GitHubs Aktivitätsliste des Deploy-Branches (<code>repos/{repo}/activity</code>: <code>push</code>, <code>force_push</code>, <code>pr_merge</code>, <code>merge_queue_merge</code>). Ist die nicht lesbar, stehen die Commits auf dem Branch dafür. Ein Push kann mehrere Commits tragen, die Zahl ist dann eine obere Grenze. <code>basis</code> sagt, was genommen wurde.</li><li><strong>Durchschnittlicher Build</strong>: die mittlere Dauer der letzten 20 fertigen Builds (Vercel: <code>READY</code>; Render: <code>live</code> oder <code>deactivated</code>). Fehlgeschlagene und abgebrochene Builds werden nicht gemessen.</li><li><p><strong>Preis pro Build</strong>, der erste bekannte:</p>
+<ol><li>Vercel-Abrechnung (<code>deploys costs</code>, letzte 7 Tage): abgerechnete Build-Dollar / Builds des Projekts (<code>vercel-billing</code>).</li><li>Der Preis pro Build-Minute im Team (abgerechnete Build-Dollar / abgerechnete Build-Minuten über alle Vercel-Projekte mit Abrechnung) × durchschnittlicher Build (<code>vercel-team-rate</code>).</li><li>Ein selbst gesetzter Preis (<code>rate-setting</code>): <code>DEPLOYS_VERCEL_USD_PER_MIN</code> für eine Vercel-Build-Minute, <code>DEPLOYS_RENDER_USD_PER_MIN</code> für eine Render-Pipeline-Minute.</li></ol>
+<p>Render hat keine Abrechnungs-API. Ohne <code>DEPLOYS_RENDER_USD_PER_MIN</code> zeigt Render nur Pipeline-Minuten, die Dollar bleiben <code>null</code> („?“).</p></li></ol>
+<p><strong>simulate</strong>: jeder Push im Zeitraum zählt als ein Build („Auto-Deploy“). „Einmal am Tag“ zählt einen Build an jedem Tag mit Push. Beides wird vom Zeitraum (<code>--days</code>, 1 bis 90) auf 30 Tage hochgerechnet.</p>
+<p><strong>Weitere Regeln</strong> (<code>scenarios</code> im JSON, im Simulator der App zu sehen): „Nur Merges“ zählt die Pushes, die ein Pull-Request-Merge waren oder aus der Merge-Queue kamen; „gesammelt um 17 Uhr“ zählt einen Build für alles, was seit dem Vortag bis 17 Uhr gepusht wurde; „nur Projekte mit Commit in src/“ behält jeden Push eines Projekts, dessen oberster Ordner <code>src/</code> im Zeitraum einen Commit hatte, und keinen der anderen (ein GitHub-Aufruf mehr je Projekt mit Pushes). Wo sich das nicht sagen lässt (Commits statt Pushes, GitLab, GitHub antwortet nicht), zählt jeder Push des Projekts, und <code>known</code> ist <code>false</code>.</p>
+<p><strong>ledger</strong>: ab dem Tag, an dem Auto-Deploy aus ging (pro Projekt), zählt jeder Push, dessen Commit nie gebaut wurde, als gesparter Build. Projekte, deren Auto-Deploy hier nie abgeschaltet wurde, fehlen.</p>
+<p><strong>Was nicht lesbar ist</strong>, steht in <code>problem</code> beim Projekt. Ohne die Build-Historie eines Projekts zählt keiner seiner Pushes als übersprungen. GitHub liefert die Aktivität nur für das letzte Jahr, einem älteren Ledger können also Pushes fehlen. Lässt sich gar kein Projekt lesen, scheitert der Befehl, statt null zu melden.</p>
+<p><strong>GitLab-Projekte</strong>: Als Pushes zählen die Push-Ereignisse des Projekts auf dem Deploy-Branch (ein gemergter Merge Request ist eines); das Token braucht <code>read_api</code>.</p>
+<p><strong>Ein Projekt oder eine Plattform</strong>: <code>--project NAME</code> und <code>--platform vercel</code> (beide Befehle) zeigen nur diese; die Pushes der anderen werden nicht gelesen.</p>
+<p><strong>Frisch oder aus dem Zwischenspeicher</strong>: Pushes und Builds werden eine Stunde behalten, ein erneuter Lauf (die App fragt oft) kostet GitHub nichts. <code>deploys plan</code> nimmt seine Build-Minuten aus demselben Zwischenspeicher. <code>DEPLOYS_SAVINGS_TTL=0</code> liest alles neu.</p>
+<h2 id="beispiele">Beispiele<a class="anchor" href="#beispiele" aria-label="Link zum Abschnitt: Beispiele">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Beispiele"><code class="language-bash">deploys simulate</code></pre></div>
+<div class="code"><pre tabindex="0" role="region" aria-label="Codebeispiel: Beispiele (2)"><code>Estimate over the last 30 days, per month:
+  web (vercel): 6 pushes; auto-deploy ≈ $1.2, 18 build minutes; once a day ≈ $0.4
+  api (render): 4 pushes; auto-deploy ≈ ?, 20 pipeline minutes; once a day ≈ ?
+Auto-deploy would cost ≈ $1.2 a month; deploying once a day ≈ $0.4.</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Beispiele (3)"><code class="language-bash">DEPLOYS_RENDER_USD_PER_MIN=0.01 deploys simulate --days 14
+deploys ledger</code></pre></div>
+<div class="code"><pre tabindex="0" role="region" aria-label="Codebeispiel: Beispiele (4)"><code>Since 2026-01-20: ≈ $0.8 saved, 6 builds skipped (12 Vercel build minutes, 10 Render pipeline minutes).
+  web (vercel), off since 2026-01-20: 4 of 5 pushes not built, ≈ $0.8, 12 build minutes
+  api (render), off since 2026-01-25: 2 of 3 pushes not built, ≈ ?, 10 pipeline minutes</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Beispiele (5)"><code class="language-bash">deploys ledger --json | jq '.total.usd'</code></pre></div>
+<p>Die CLI antwortet auf Englisch.</p>
+<h2 id="json">JSON<a class="anchor" href="#json" aria-label="Link zum Abschnitt: JSON">#</a></h2>
+<p>Beide: <code>estimate</code> (immer <code>true</code>), <code>kind</code> (<code>simulate</code> oder <code>ledger</code>), <code>currency</code> (<code>USD</code>), <code>generatedAt</code>, <code>method</code>, <code>projects</code>, <code>total</code>. Nur wenn es zutrifft: <code>costBasisDays</code> (Tage der Vercel-Abrechnung für den Preis eines Builds, 7, unabhängig von <code>--days</code>), <code>cachedAt</code> (die älteste wiederverwendete Antwort) und <code>filter</code>.</p>
+<p>Pro Projekt, beide:</p>
+<div class="tablewrap" role="region" aria-label="Tabelle: JSON" tabindex="0"><table><thead><tr><th scope="col">Feld</th><th scope="col">Bedeutung</th></tr></thead><tbody><tr><td><code>platform</code>, <code>name</code></td><td><code>vercel</code> oder <code>render</code>, und das Projekt</td></tr><tr><td><code>unit</code></td><td><code>build minutes</code> (Vercel) oder <code>pipeline minutes</code> (Render)</td></tr><tr><td><code>basis</code></td><td><code>pushes</code> oder <code>commits</code> (obere Grenze); <code>null</code>, wenn GitHub nicht lesbar war</td></tr><tr><td><code>problem</code></td><td>warum eine Zahl fehlt, sonst <code>null</code></td></tr><tr><td><code>pushes</code></td><td>gezählte Pushes im Zeitraum</td></tr><tr><td><code>avgBuildMinutes</code>, <code>buildsMeasured</code></td><td>der durchschnittliche Build und aus wie vielen Builds (höchstens 20)</td></tr><tr><td><code>usdPerBuild</code>, <code>priceSource</code></td><td>Preis eines Builds, und <code>vercel-billing</code>, <code>vercel-team-rate</code>, <code>rate-setting</code> oder <code>null</code></td></tr><tr><td><code>unread</code></td><td><code>true</code>, wenn Pushes oder Builds dieses Projekts nicht gelesen werden konnten</td></tr></tbody></table></div>
+<p>simulate (oben <code>days</code>, <code>teamUsdPerBuildMinute</code>):</p>
+<div class="tablewrap" role="region" aria-label="Tabelle: JSON (2)" tabindex="0"><table><thead><tr><th scope="col">Feld</th><th scope="col">Bedeutung</th></tr></thead><tbody><tr><td><code>auto</code></td><td>Auto-Deploy ist jetzt an</td></tr><tr><td><code>activeDays</code>, <code>pushesPerDay</code></td><td>Tage mit Push, Pushes pro Tag</td></tr><tr><td><code>autoMonth</code>, <code>dailyMonth</code>, <code>savingMonth</code></td><td><code>{builds, minutes, usd}</code> pro Monat: Auto-Deploy, einmal am Tag, die Differenz</td></tr><tr><td><code>scenarios.merges</code>, <code>.at17</code>, <code>.src</code></td><td><code>{builds, minutes, usd, known}</code> pro Monat nach den weiteren Regeln oben</td></tr><tr><td><code>total.scenarios.*</code></td><td><code>{usd, vercelMinutes, renderMinutes, builds, unknown}</code>; <code>unknown</code> ist die Zahl der Projekte, bei denen jeder Push zählt</td></tr><tr><td><code>total.*Month</code></td><td><code>{usd, vercelMinutes, renderMinutes, builds}</code> über alle Projekte</td></tr><tr><td><code>total.usdComplete</code></td><td><code>false</code>, wenn ein Projekt mit Pushes keinen Preis hat oder Pushes oder Builds nicht gelesen werden konnten; <code>usd</code> ist dann zu niedrig</td></tr><tr><td><code>total.unread</code></td><td>Projekte, deren Pushes oder Builds nicht gelesen werden konnten</td></tr></tbody></table></div>
+<p>ledger (oben <code>since</code>, <code>days</code> seit dem ersten abgeschalteten Projekt):</p>
+<div class="tablewrap" role="region" aria-label="Tabelle: JSON (3)" tabindex="0"><table><thead><tr><th scope="col">Feld</th><th scope="col">Bedeutung</th></tr></thead><tbody><tr><td><code>offAt</code>, <code>offDay</code></td><td>wann Auto-Deploy aus ging</td></tr><tr><td><code>builds</code>, <code>skipped</code></td><td>Builds seitdem, und Pushes, die nie gebaut wurden</td></tr><tr><td><code>savedMinutes</code>, <code>savedUsd</code>, <code>builtUsd</code></td><td>die gesparten Builds in Minuten und Dollar, und was die gelaufenen Builds kosteten</td></tr><tr><td><code>skippedPushes</code></td><td>die letzten 20 gesparten Pushes, <code>{day, sha}</code></td></tr><tr><td><code>total</code></td><td><code>skipped</code>, <code>pushes</code>, <code>builds</code>, <code>usd</code>, <code>builtUsd</code>, <code>vercelMinutes</code>, <code>renderMinutes</code>, <code>usdComplete</code></td></tr></tbody></table></div>
+<h2 id="grenzen">Grenzen<a class="anchor" href="#grenzen" aria-label="Link zum Abschnitt: Grenzen">#</a></h2>
+<ul><li>Eine Schätzung, keine Rechnung. Es zählt die Rechnung von Vercel oder Render.</li><li>Nur Vercel und Render. Die Zahlen kommen aus der Liste vergangener Deploys je Host und einem Preis pro Build-Minute, und angebunden sind bisher nur diese beiden. Die Opt-in-Hosts (Netlify, Cloudflare Pages, AWS Amplify, DigitalOcean, Coolify, Deploy-Hooks) erscheinen in <code>simulate</code> und <code>ledger</code> nicht, auch nicht als Anzahl; einen Termin dafür gibt es noch nicht. Bis dahin zeigen ihre eigenen Dashboards die Build-Minuten.</li><li>Jeder Build kostet den Durchschnitt. Build-Caches, größere Maschinen und Inklusiv-Minuten fehlen.</li><li>Die Vercel-Abrechnung deckt nur die letzten 7 Tage ab. Ein Projekt ohne abgerechnete Builds dort nimmt den Team-Preis.</li><li>Die Commit-Ersatzzählung zählt zu viel, wenn ein Push mehrere Commits trägt.</li><li>Ein Deploy, das ein Hook oder Workflow startet, zählt als gebaut; das Ledger zählt diesen Push dann nicht als gespart.</li><li>Ohne <code>gh</code>, oder ohne bekanntes Repo und Branch, hat ein Projekt keine Zahlen (<code>problem</code> sagt warum).</li></ul>
+<h2 id="warum-steht-da--0-">Warum steht da ≈ 0 $?<a class="anchor" href="#warum-steht-da--0-" aria-label="Link zum Abschnitt: Warum steht da ≈ 0 $?">#</a></h2>
+<ul><li><strong>Nichts wurde übersprungen.</strong> Das Ledger zählt einen Push nur dann als gespart, wenn sein Commit nach dem Abschalten von Auto-Deploy nie gebaut wurde. Hast du jeden Push deployt, oder hat ein Hook oder Workflow ihn gebaut, ist nichts gespart.</li><li><strong>Der Commit wurde als Preview gebaut.</strong> Bei Vercel zählt jedes Deployment des Projekts, auch Previews. Bei einem Fast-Forward-Merge ist der Commit auf dem Deploy-Branch derselbe, den schon eine Preview gebaut hat; der Push zählt dann als gebaut.</li><li><strong>Keine Pushes im Zeitraum.</strong> <code>simulate</code> zählt die letzten <code>--days</code> (Vorgabe 30), <code>ledger</code> erst ab dem Tag, an dem Auto-Deploy hier abgeschaltet wurde. Projekte, deren Auto-Deploy nie mit Deploy Center abgeschaltet wurde, fehlen im Ledger ganz.</li><li><strong>Billige Builds.</strong> Dollar werden auf Cent gerundet. Zeigt die Vercel-Abrechnung der letzten 7 Tage 0 $ für die Builds des Projekts, kostet ein Build 0 $.</li><li><strong>„?“ ist nicht 0.</strong> Ohne bekannten Durchschnitts-Build (kein fertiger Build unter den letzten 100) oder ohne Preis (Render ohne <code>DEPLOYS_RENDER_USD_PER_MIN</code>) ist die Zahl unbekannt und zeigt „?“. Die Summe hat dann <code>usdComplete: false</code>.</li></ul>
+<p>Umgekehrt: Gelesen werden nur die letzten 100 Deployments eines Projekts. Bei einem Projekt mit vielen Deploys kann ein älterer, gebauter Push ungebaut aussehen und zählt dann als gespart.</p>
+<h2 id="der-rechenweg-hinter-einer-zahl">Der Rechenweg hinter einer Zahl<a class="anchor" href="#der-rechenweg-hinter-einer-zahl" aria-label="Link zum Abschnitt: Der Rechenweg hinter einer Zahl">#</a></h2>
+<p>Ein Klick auf eine Kostenzahl im Blatt <strong>Kosten</strong> der App öffnet ihren Rechenweg; <code>deploys deploy-costs --calc</code> gibt dasselbe aus.</p>
+<ul><li><strong>Formel:</strong> Summe über die Builds aus abgerechneten Minuten × Minutenpreis der Maschinengröße. Vercel rundet jeden Build auf die volle Minute auf (<a href="https://vercel.com/docs/pricing" rel="noopener">Preise</a>).</li><li><strong>Preis:</strong> der von dir eingetragene (<code>deploys price set vercel &lt;usd&gt;</code>, mit Datum gespeichert), sonst Vercels Listenpreis je CPU-Minute × Kerne des neuesten Builds des Projekts. Wurde die Maschine im Zeitraum gewechselt, rechnen ältere Builds mit der neuen. Ein Preis, der älter als 90 Tage ist, heißt „Preis veraltet“.</li><li><strong>Erfassung:</strong> Builds mit Dauer ÷ alle Builds. Unter 95 % steht „unvollständig“ dabei. Builds ohne Dauer oder Preis werden gezählt und genannt und stecken nicht in der Summe. Ein Deployment, das nie anfing (übersprungen, in der Warteschlange abgebrochen), ist kein Build.</li><li><strong>Zeitraum:</strong> ganze Tage in UTC, wie die Abrechnungsdaten. Gelesen werden höchstens die neuesten 3000 Deployments.</li><li><strong>Rechnung:</strong> Trag den Betrag für dieselben Tage und Projekte ein (<code>--invoice 88</code>). Die Abweichung ist (Schätzung − Rechnung) ÷ Rechnung; ab 10 % werden mögliche Gründe genannt. Ohne Abgleich bleibt die Summe eine Schätzung.</li><li><strong>CSV:</strong> „Als CSV sichern …“ oder <code>--csv</code>, in US-Dollar: <code>projekt, build_id, commit, start, dauer_s, minuten_abgerechnet, preis_minute, kosten, status</code>. Im Demomodus ersetzt die App die Projektnamen und lässt die Commits weg.</li></ul>
+<p>Die 95 %, 90 Tage und 10 % lassen sich im Blatt der App ändern.</p>
+<h2 id="kostenstellen-budgets-und-das-iphone">Kostenstellen, Budgets und das iPhone<a class="anchor" href="#kostenstellen-budgets-und-das-iphone" aria-label="Link zum Abschnitt: Kostenstellen, Budgets und das iPhone">#</a></h2>
+<ul><li><code>deploys cost-centers set &#x27;shop-*&#x27; marketing</code> ordnet Projekte einer Kostenstelle zu (ein Team, ein Kunde). <code>deploys cost-centers</code>
+teilt die Build-Kosten von Vercel nach Stellen auf, mit dem Anteil jeder Stelle in Prozent (<code>--csv</code> für eine Tabelle; eine Stelle je
+Kunde dient als Export je Kunde für eine Agentur). <code>--by deploys</code> teilt stattdessen nach den Deploys im Journal auf, für
+Render oder überall ohne Preis.</li><li><code>deploys budget</code>, <code>deploys project-budget</code> und <code>deploys team-budget</code> setzen monatliche Grenzen; <code>deploys forecast</code> rechnet bis
+zum Monatsende hoch. Die iPhone-App nutzt dieselbe Formel, geprüft an denselben Fällen
+(<code>ios/Tests/fixtures/cost-forecast</code>).</li><li>Das iPhone bekommt die Kosten über den Phone-Feed des Macs (<code>deploys phone-feed</code>): 7 und 30 Tage Build-Minuten und ihr
+Preis, ein Preis pro Tag für 14 Tage, der Anteil der fehlgeschlagenen Builds, die fünf teuersten Projekte mit ihrer Kostenstelle und die
+Projekt- und Team-Grenzen nahe oder über dem Budget. Auf dem Telefon werden daraus die Kosten der Woche mit dem Trend
+zur Vorwoche, der teuerste Fehlschlag, <code>center:</code> in der Suche, ein Hinweis bei 50, 80 und 100 % des Budgets (jeder einmal im
+Monat), ein Hinweis an einem Tag, der das Dreifache des Medians der Vortage kostet, und die Kosten von gestern in der
+Morgenmeldung. Admins werden am letzten Tag des Monats erinnert, die Rechnungen zu prüfen.</li><li>Alles ist eine Schätzung aus Build-Minuten und dem Preis pro Minute, den du setzt (<code>deploys price</code>). Eine Summe über eine Plattform
+ohne Preis ist unbekannt, nie 0 $. Eine Firma kann all das auf ihren Telefonen mit dem MDM-Schlüssel <code>showCosts = false</code> ausblenden.</li></ul>
+<h2 id="kunden-einer-agentur">Kunden einer Agentur<a class="anchor" href="#kunden-einer-agentur" aria-label="Link zum Abschnitt: Kunden einer Agentur">#</a></h2>
+<p>Ein Kunde ist eine Kostenstelle. <code>deploys clients</code> ergänzt, was du mit jedem vereinbart hast, und macht aus dem Journal
+und Vercels Abrechnung das, was du weitergibst:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Kunden einer Agentur"><code class="language-bash">deploys cost-centers set 'shop-*' acme
+deploys clients set acme --markup 20 --included 10 --contact it@acme.example --lang de
+deploys clients invoice --month 2026-11 --csv        # ohne --month der letzte Monat; --decimal comma für eine deutsche Tabelle
+deploys clients quota                                # Deploys in diesem Monat gegen die vereinbarte Zahl, Exit 1 bei mehr
+deploys clients report acme --month 2026-11          # Markdown: Deploys, Fehler, Zeit bis zur Behebung, was sich geändert hat
+deploys clients report acme --pictures acme-nov      # dasselbe als acme-nov/report.md, mit Vorher-Nachher-Bildern
+deploys clients time --format toggl                  # oder harvest: Builds und Behebungen als Zeiteinträge zum Korrigieren
+deploys clients mail acme --open                     # ein Entwurf in deinem Mailprogramm; du liest und sendest ihn
+deploys clients notes acme                           # Release-Notes von Claude in der Sprache des Kunden (dein API-Schlüssel)</code></pre></div>
+<ul><li>Die Kosten sind, was Vercel für volle Tage berechnet hat: Builds und die Laufzeitdienste, bei denen es ein Projekt nennt.
+Posten ohne Projekt (etwa Plätze) stehen getrennt und in keinem Kundenbetrag. Render bietet keine Abrechnung zum Lesen.</li><li>Ein Deploy zählt einmal. Ein Fehler gilt mit dem nächsten Deploy des Projekts als behoben; sein Zeiteintrag ist gedeckelt
+(<code>--fix-cap</code>, 120 Minuten). Der Bericht sagt, wie lange kein fehlgeschlagener Deploy offen war; ob die Seiten geantwortet
+haben, misst er nicht.</li><li>Die CSV hat eine Position je Kunde (Kunde, Beschreibung, Monat, Menge, Einzelpreis, Währung), zum Importieren oder
+Übernehmen in dein Rechnungsprogramm. Sie ist auf kein bestimmtes Programm zugeschnitten.</li><li><code>--pictures &lt;Ordner&gt;</code> legt die zwei neuesten Bilder dazu, die <a href="/de/docs/cli/"><code>deploys shot-diff &lt;Projekt&gt;</code></a> von jeder
+Live-Seite behalten hat, wenn das neuere aus diesem Monat ist: vor und nach einem Deploy ausführen (braucht einen Mac).
+Schick den Ordner, nicht nur den Text, und sieh dir die Bilder vorher an: sie zeigen, was die Seite zeigte.</li><li>Die Vereinbarungen stehen in <code>clients.json</code> im Konfigurationsordner. Nichts wird gesendet, nichts wird abgebucht.</li></ul>
+</div>
+</main>
+</div>
+<footer><div class="bar">
+  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> </span>
+  <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
+</div></footer>
+<script src="/docs/assets/docs.js?v=0c0f115a09" defer></script>
+</body>
+</html>

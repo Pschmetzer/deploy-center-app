@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YJrc1vPmfvT9VNg2a2pwLmfM4jtl/dF7Vg+tgK970bs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beispiele · Deploy Center Doku</title>
+<meta name="description" content="Deployen ohne Mac: GitHub-Workflows für den täglichen Deploy, fertige Konfigurationsdateien und Vorlagen für vier Arbeitsweisen.">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/de/docs/ci/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/docs/ci/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/docs/ci/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/docs/ci/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:title" content="Beispiele">
+<meta property="og:description" content="Deployen ohne Mac: GitHub-Workflows für den täglichen Deploy, fertige Konfigurationsdateien und Vorlagen für vier Arbeitsweisen.">
+<meta property="og:url" content="https://deploycenter.app/de/docs/ci/">
+<meta property="og:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<meta property="og:locale" content="de_DE">
+<meta property="article:published_time" content="2026-12-13">
+<meta property="article:modified_time" content="2026-12-29">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Beispiele">
+<meta name="twitter:description" content="Deployen ohne Mac: GitHub-Workflows für den täglichen Deploy, fertige Konfigurationsdateien und Vorlagen für vier Arbeitsweisen.">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta name="twitter:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.de.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.de.xml">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Beispiele", "name": "Beispiele", "description": "Deployen ohne Mac: GitHub-Workflows für den täglichen Deploy, fertige Konfigurationsdateien und Vorlagen für vier Arbeitsweisen.", "url": "https://deploycenter.app/de/docs/ci/", "mainEntityOfPage": "https://deploycenter.app/de/docs/ci/", "inLanguage": "de", "datePublished": "2026-12-13", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://deploycenter.app/de/"}, {"@type": "ListItem", "position": 2, "name": "Doku", "item": "https://deploycenter.app/de/docs/"}, {"@type": "ListItem", "position": 3, "name": "Beispiele", "item": "https://deploycenter.app/de/docs/ci/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#content">Zum Inhalt springen</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="/de/"><img src="/img/icon-64.png" alt="" width="26" height="26">Deploy Center</a>
+  <a class="section" href="/de/docs/">Doku</a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Die Doku durchsuchen</label>
+    <input id="q" type="search" placeholder="Doku durchsuchen" autocomplete="off" spellcheck="false" aria-controls="results">
+    <div class="sr" id="rstatus" role="status" aria-live="polite"></div>
+    <kbd>/</kbd>
+    <ul id="results" hidden></ul>
+  </div>
+  <a class="nav" href="/de/anleitungen/">Anleitungen</a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <button class="theme" type="button" aria-label="Zum hellen Modus wechseln" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Herunterladen</a>
+</div></header>
+<div class="layout">
+<aside class="side"><details id="sidenav" open><summary>Doku-Menü</summary>
+<nav aria-label="Doku">
+<p class="group"><a href="/de/docs/">Doku-Start</a></p>
+<p class="group">Start</p><ul>
+<li><a href="/de/docs/getting-started/">Erste Schritte</a></li>
+<li><a href="/de/docs/howto/">Anleitungen nach Aufgabe</a></li>
+<li><a href="/de/docs/safe-start/">Sicher ausprobieren</a></li>
+<li><a href="/de/docs/first-start/">Erster Start</a></li>
+<li><a href="/de/docs/install-cli/">deploys</a></li>
+<li><a href="/de/docs/cli/">Kommandozeile</a></li>
+<li><a href="/de/docs/cheat-sheet/">Spickzettel</a></li>
+<li><a href="/de/docs/migrating/">Von Auto-Deploy auf Deploys per Hand umsteigen</a></li>
+</ul>
+<p class="group">Benutzen</p><ul>
+<li><a href="/de/docs/deploy-from-app/">Aus der App deployen</a></li>
+<li><a href="/de/docs/journal/">Das Deploy-Journal</a></li>
+<li><a href="/de/docs/search/">Suche und gespeicherte Suchen</a></li>
+<li><a href="/de/docs/auto-deploy/">Auto-Deploy ausschalten und wieder einschalten</a></li>
+<li><a href="/de/docs/autofix/">Autofix</a></li>
+<li><a href="/de/docs/state/">Projekt-Gedächtnis</a></li>
+<li><a href="/de/docs/worklog/">Arbeitsprotokoll eines Pull Requests</a></li>
+<li><a href="/de/docs/tasks/">Aufgaben</a></li>
+<li><a href="/de/docs/daily-ideas/">Tägliche Ideen</a></li>
+<li><a href="/de/docs/scan/">Bug-Scan</a></li>
+<li><a href="/de/docs/ads/">Anzeigen</a></li>
+<li><a href="/de/docs/live-errors/">Live-Fehler</a></li>
+<li><a href="/de/docs/iphone/">Die iPhone-App</a></li>
+<li><a href="/de/docs/remote/">Den Mac vom iPhone steuern</a></li>
+<li><a href="/de/docs/widgets-ios/">Widgets und die iOS-App</a></li>
+<li><a href="/de/docs/safe-deploy/">Sichere Deploys</a></li>
+<li><a href="/de/docs/guard/">Der Auto-Deploy-Wächter und Auto-Deploy für eine Weile erlauben</a></li>
+<li><a href="/de/docs/test-logins/">Test-Logins</a></li>
+<li><a href="/de/docs/perf/">Leistungswächter</a></li>
+<li><a href="/de/docs/video-editor/">Video-Editor</a></li>
+<li><a href="/de/docs/local-sessions/">Sitzungszähler</a></li>
+<li><a href="/de/docs/claude-watch/">Claude-Code-Sitzungen im Blick</a></li>
+<li><a href="/de/docs/watchdog/">Wächter</a></li>
+<li><a href="/de/docs/prs/">Pull Requests pflegen</a></li>
+<li><a href="/de/docs/extras/">Zusatzbefehle</a></li>
+<li><a href="/de/docs/repos/">Repo-Pflege</a></li>
+<li><a href="/de/docs/savings/">Ersparnis</a></li>
+<li><a href="/de/docs/team/">Team-Modus</a></li>
+<li><a href="/de/docs/change-management/">Change-Management mit Deploy Center</a></li>
+<li><a href="/de/docs/keys/">Schlüssel und Tokens</a></li>
+<li><a href="/de/docs/enterprise/">Deploy Center im Unternehmen</a></li>
+<li><a href="/de/docs/policy/">Regeln</a></li>
+<li><a href="/de/docs/claude/">Claude in Deploy Center</a></li>
+<li><a href="/de/docs/chat/">Der Chat in der Mac-App</a></li>
+<li><a href="/de/docs/claude-code/">Deploy Center mit Claude Code</a></li>
+<li><a href="/de/docs/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/gitlab/">GitLab als Quelle</a></li>
+<li><a href="/de/docs/ci/" aria-current="page">Beispiele</a></li>
+<li><a href="/de/docs/new-mac/">Deploy Center auf einem neuen Mac einrichten</a></li>
+<li><a href="/de/docs/uninstall/">Deinstallieren</a></li>
+<li><a href="/de/docs/upgrading/">Aktualisieren</a></li>
+<li><a href="/de/docs/recipes/">Rezepte</a></li>
+</ul>
+<p class="group">Hosts</p><ul>
+<li><a href="/de/docs/deploy-hooks/">Deploy-Hooks</a></li>
+<li><a href="/de/docs/vercel/">Vercel</a></li>
+<li><a href="/de/docs/render/">Render</a></li>
+<li><a href="/de/docs/netlify/">Netlify</a></li>
+<li><a href="/de/docs/cloudflare-pages/">Cloudflare Pages</a></li>
+<li><a href="/de/docs/argo-cd/">Argo CD in Deploy Center</a></li>
+<li><a href="/de/docs/cloudflare-workers/">Cloudflare Workers in Deploy Center</a></li>
+<li><a href="/de/docs/aws-amplify/">AWS Amplify Hosting</a></li>
+<li><a href="/de/docs/digitalocean/">DigitalOcean App Platform</a></li>
+<li><a href="/de/docs/coolify/">Coolify</a></li>
+<li><a href="/de/docs/hosts/">Hosts und was sie können</a></li>
+<li><a href="/de/docs/fly-io/">Fly.io in Deploy Center</a></li>
+<li><a href="/de/docs/railway/">Railway in Deploy Center</a></li>
+<li><a href="/de/docs/heroku/">Heroku in Deploy Center</a></li>
+<li><a href="/de/docs/firebase-hosting/">Firebase Hosting in Deploy Center</a></li>
+<li><a href="/de/docs/github-pages/">GitHub Pages in Deploy Center</a></li>
+<li><a href="/de/docs/koyeb/">Koyeb in Deploy Center</a></li>
+<li><a href="/de/docs/azureswa/">Azure Static Web Apps in Deploy Center</a></li>
+<li><a href="/de/docs/cloudrun/">Cloud Run in Deploy Center</a></li>
+<li><a href="/de/docs/northflank/">Northflank in Deploy Center</a></li>
+<li><a href="/de/docs/google-cloud-build/">Google Cloud Build in Deploy Center</a></li>
+<li><a href="/de/docs/sevalla/">Sevalla in Deploy Center</a></li>
+<li><a href="/de/docs/dokploy/">Dokploy in Deploy Center</a></li>
+<li><a href="/de/docs/scalingo/">Scalingo in Deploy Center</a></li>
+<li><a href="/de/docs/clevercloud/">Clever Cloud in Deploy Center</a></li>
+<li><a href="/de/docs/platformsh/">Platform.sh in Deploy Center</a></li>
+<li><a href="/de/docs/deno-deploy/">Deno Deploy in Deploy Center</a></li>
+</ul>
+<p class="group">Nachschlagen</p><ul>
+<li><a href="/de/docs/command-versions/">Seit welcher Version</a></li>
+<li><a href="/de/docs/architecture/">Architektur in zehn Minuten</a></li>
+<li><a href="/de/docs/security-model/">Sicherheitsmodell</a></li>
+<li><a href="/de/docs/iphone-data/">Die iPhone-App</a></li>
+<li><a href="/de/docs/privacy-enterprise/">Datenschutz im Unternehmen</a></li>
+<li><a href="/de/docs/compliance/">Compliance</a></li>
+<li><a href="/de/docs/audit/">Das Audit-Log der iPhone-App</a></li>
+<li><a href="/de/docs/security-questionnaire/">Sicherheitsfragebogen</a></li>
+<li><a href="/de/docs/mdm/">Verwaltete iPhones</a></li>
+<li><a href="/de/docs/settings/">Einstellungen, jeweils mit Beispiel</a></li>
+<li><a href="/de/docs/numbers/">Wie die App zählt</a></li>
+<li><a href="/de/docs/glossary/">Glossar</a></li>
+<li><a href="/de/docs/faq/">FAQ</a></li>
+<li><a href="/de/docs/troubleshooting/">Fehlerbehebung</a></li>
+<li><a href="/de/docs/providers/">Provider</a></li>
+<li><a href="/de/docs/git-hosts/">Einen Git-Host hinzufügen</a></li>
+<li><a href="/de/docs/verify/">Ein Release prüfen, bevor du es öffnest</a></li>
+</ul>
+<p class="group">Integrationen</p><ul>
+<li><a href="/de/docs/integrations/">Integrationen</a></li>
+<li><a href="/de/docs/integrations/action/">GitHub Action</a></li>
+<li><a href="/de/docs/integrations/badge/">Status-Badges</a></li>
+<li><a href="/de/docs/integrations/statuspage/">Statusseite</a></li>
+<li><a href="/de/docs/integrations/notify/">Tägliche Zusammenfassung</a></li>
+<li><a href="/de/docs/integrations/hooks/">pre-push-Hook</a></li>
+<li><a href="/de/docs/integrations/mcp/">MCP-Server für KI-Agenten</a></li>
+<li><a href="/de/docs/integrations/claude-code/">Claude-Code-Plugin</a></li>
+<li><a href="/de/docs/integrations/digest/">Agent-Digest und Freigabe</a></li>
+<li><a href="/de/docs/integrations/raycast/">Deploy Center für Raycast</a></li>
+<li><a href="/de/docs/integrations/vscode/">Deploy Center für VS Code, Cursor und Windsurf</a></li>
+<li><a href="/de/docs/integrations/neovim/">Deploy Center für Neovim</a></li>
+<li><a href="/de/docs/integrations/emacs/">Deploy Center für Emacs</a></li>
+<li><a href="/de/docs/integrations/ide/">Deploy Center in JetBrains-IDEs und Zed</a></li>
+<li><a href="/de/docs/integrations/fzf/">Ein Projekt mit fzf auswählen</a></li>
+<li><a href="/de/docs/integrations/rofi/">Deploys in rofi, wofi, fuzzel oder dmenu</a></li>
+<li><a href="/de/docs/integrations/alfred/">Alfred</a></li>
+<li><a href="/de/docs/integrations/swiftbar/">SwiftBar und xbar</a></li>
+<li><a href="/de/docs/integrations/prompt/">Shell-Prompt und tmux</a></li>
+<li><a href="/de/docs/integrations/streamdeck/">Stream Deck</a></li>
+<li><a href="/de/docs/integrations/vercel-shim/">vercel-Shim</a></li>
+<li><a href="/de/docs/integrations/docker/">Docker-Image</a></li>
+<li><a href="/de/docs/integrations/devcontainer/">deploys im Dev-Container oder Codespace</a></li>
+<li><a href="/de/docs/integrations/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/integrations/backstage/">Backstage-Karte</a></li>
+<li><a href="/de/docs/integrations/chat-command/">Slash-Befehl für Slack</a></li>
+<li><a href="/de/docs/integrations/discord-command/">Discord-Slash-Befehl</a></li>
+<li><a href="/de/docs/integrations/gh-extension/">gh deploys</a></li>
+<li><a href="/de/docs/integrations/hammerspoon/">Hammerspoon</a></li>
+<li><a href="/de/docs/integrations/oh-my-zsh/">Plugin für oh-my-zsh</a></li>
+<li><a href="/de/docs/integrations/protection-rule/">Deployment-Protection-Rule</a></li>
+<li><a href="/de/docs/integrations/worker/">Empfänger</a></li>
+</ul>
+</nav></details></aside>
+<main class="main">
+<div class="head">
+<nav aria-label="Brotkrumen"><ol class="crumbs"><li><a href="/de/">Start</a></li> <li><a href="/de/docs/">Doku</a></li> <li aria-current="page">Beispiele</li></ol></nav>
+<h1 id="content" tabindex="-1">Beispiele</h1>
+<p class="meta">Zuletzt geändert <time datetime="2026-12-29">29. Dezember 2026</time></p>
+</div>
+<details class="toc" id="toc" open><summary>Auf dieser Seite</summary><nav aria-label="Auf dieser Seite"><p class="group">Auf dieser Seite</p><ul><li class="l2"><a href="#fertige-konfigurationsdateien">Fertige Konfigurationsdateien</a></li><li class="l2"><a href="#vorlagen-für-vier-arbeitsweisen">Vorlagen für vier Arbeitsweisen</a></li><li class="l2"><a href="#was-deploys-außerhalb-eines-macs-braucht">Was deploys außerhalb eines Macs braucht</a></li></ul></nav></details>
+<div class="prose">
+
+<p>Die deutsche Fassung von <a href="/docs/ci/">Deploy from CI</a>.</p>
+<p>Deployen ohne Mac: Das Skript <code>deploys</code> ist bash und läuft auch auf Linux, zum Beispiel in CI. Was getestet ist: Die
+Skripte, die diese Workflows aufrufen (<code>deploys</code>, die Schritte der Action), laufen in den Tests dieses Repos mit einer
+Ersatz-CLI. Was nicht: ein Lauf dieser Workflows auf GitHub gegen echte Konten. Führe jeden einmal von Hand aus und lies
+das Log; melde bitte in einem Issue, was du findest.</p>
+<div class="tablewrap" role="region" aria-label="Tabelle: Beispiele" tabindex="0"><table><thead><tr><th scope="col">Datei</th><th scope="col">Was sie tut</th></tr></thead><tbody><tr><td><a href="/docs/">starter/</a></td><td>Der Anfang für ein eigenes Repo: <code>deploy-center.json</code>, der tägliche Deploy, „What this ships“ und gebündelte Abhängigkeits-Updates in einem Ordner zum Kopieren. Die Workflows bleiben aus, bis du sie einschaltest.</td></tr><tr><td><a href="/docs/">daily-deploy.yml</a></td><td>GitHub Actions: an jedem Werktag alles deployen, was Commits hat, die nicht live sind (<code>deploys deploy-changed --yes</code>). Von Hand gestartet zeigt es nur die Liste. Es lädt das CLI-Tarball eines festgelegten Releases und prüft es gegen <code>checksums.txt</code>.</td></tr><tr><td><a href="/docs/">daily-deploy-action.yml</a></td><td>GitHub Actions: derselbe tägliche Deploy mit der <a href="/de/docs/integrations/action/">Action von Deploy Center</a>, in weniger Zeilen: Sie folgt den Builds und kann deinem Chat Bescheid geben.</td></tr><tr><td><a href="/docs/">gitlab/daily-deploy.gitlab-ci.yml</a></td><td>GitLab CI: derselbe tägliche Deploy als Pipeline-Zeitplan. Ohne die Variable <code>DEPLOY=yes</code> zeigt er nur die Liste.</td></tr><tr><td><a href="/docs/">jenkins/Jenkinsfile</a></td><td>Jenkins: dasselbe, mit dem Build-Parameter <code>DEPLOY</code>.</td></tr><tr><td><a href="/docs/">circleci/daily-deploy.yml</a></td><td>CircleCI: dasselbe, mit dem Pipeline-Parameter <code>deploy</code>.</td></tr><tr><td><a href="/docs/">guard-hourly.yml</a></td><td>GitHub Actions: <code>deploys guard</code> einmal pro Stunde, wo kein Mac ihn ausführt: Auto-Deploy geht wieder aus, wo es zurückkam. Es startet keinen Build.</td></tr><tr><td><a href="/docs/">autofix-hourly.yml</a></td><td>GitHub Actions: <code>deploys autofix</code> einmal pro Stunde mit der Cloud-Routine, für rote Builds, während kein Mac wach ist. Der Actions-Cache merkt sich, was übergeben wurde. Bis die Variable <code>AUTOFIX_ON</code> auf <code>true</code> steht, zeigt der Zeitplan nur, was er täte; danach kann ein von dir gemergter Fix live gehen, wie auf dem Mac.</td></tr><tr><td><a href="/docs/">click-path.cjs</a></td><td>Ein Klickpfad für <code>deploys verify &lt;Projekt&gt; --script</code>: Seite öffnen, etwas in den Warenkorb legen, prüfen, ob es ankam. Ein Fehlschlag ist eine fehlgeschlagene Prüfung nach dem Deploy, mit Countdown und Rollback.</td></tr><tr><td><a href="/docs/">post-deploy-github-deployment.sh</a></td><td>Ein <code>hooks.d</code>-Skript: nach einem Start aus deploys ein GitHub-Deployment für diesen Commit, damit Repo und Pull Requests „Deployed“ zeigen. Er verfolgt den Build im Hintergrund und meldet am Ende Erfolg oder Fehlschlag. Repos je Projekt in <code>github-deployments.json</code>.</td></tr><tr><td><a href="/docs/">post-deploy-grafana-annotation.sh</a></td><td>Ein <code>hooks.d</code>-Skript: nach einem Start eine Annotation in Grafana (<code>GRAFANA_URL</code>, <code>GRAFANA_TOKEN</code>), damit ein Deploy in jedem Dashboard-Diagramm als Linie erscheint (optional <code>GRAFANA_DASHBOARD_UID</code>, und <code>GRAFANA_REGION_SECONDS</code> für eine Region statt eines Punkts). Es meldet nur.</td></tr><tr><td><a href="/docs/">on-build-failed-statuspage.sh</a></td><td>Ein <code>hooks.d</code>-Skript: Ein fehlgeschlagener Build setzt eine Komponente bei Atlassian Statuspage auf „beeinträchtigt“. Zurücksetzen bleibt deine Entscheidung.</td></tr><tr><td><a href="/docs/">post-deploy-sentry-release.sh</a></td><td>Ein <code>hooks.d</code>-Skript: nach einem Start ein Deploy am Sentry-Release des Commits (<code>sentry-cli releases deploys &lt;sha&gt; new</code>). Es legt kein Release an und meldet nur; <code>SENTRY_SET_COMMITS=1</code> setzt auch die Commits (Suspect Commits), <code>SENTRY_FINALIZE=1</code> schließt das Release ab.</td></tr><tr><td><a href="/docs/">post-deploy-sentry-new-issues.sh</a></td><td>Ein <code>hooks.d</code>-Skript: sobald der Deploy live ist (es wartet im Hintergrund mit <code>deploys watch</code>) und Fehler Zeit hatten anzukommen, die ungelösten Sentry-Fehlergruppen zählen, die zuerst im Release des Commits auftauchten (<code>SENTRY_AUTH_TOKEN</code>, <code>SENTRY_ORG</code>, <code>SENTRY_PROJECT</code>), und ab <code>SENTRY_ROLLBACK_AT</code> Gruppen (Standard 5) <code>deploys rollback</code> vorschlagen. Es rollt nie selbst zurück und meldet nur.</td></tr><tr><td><a href="/docs/">post-deploy-datadog-event.sh</a></td><td>Ein <code>hooks.d</code>-Skript: nach einem Start ein Event in Datadog (<code>DD_API_KEY</code>, <code>DD_SITE</code>), mit Projekt und Umgebung als Tags. Es meldet nur.</td></tr><tr><td><a href="/docs/">post-deploy-honeycomb-marker.sh</a></td><td>Ein <code>hooks.d</code>-Skript: nach einem Start ein Deploy-Marker in Honeycomb (<code>HONEYCOMB_API_KEY</code>, <code>HONEYCOMB_DATASET</code>). Es meldet nur.</td></tr><tr><td><a href="/docs/">post-deploy-diary.sh</a></td><td>Ein <code>hooks.d</code>-Skript: nach einem Start eine Zeile in der Tagesnotiz in <code>DIARY_DIR</code> (ein Obsidian-Ordner für Tagesnotizen oder jeder Markdown-Ordner)</td></tr><tr><td><a href="/docs/">post-deploy-notion.sh</a></td><td>Ein <code>hooks.d</code>-Skript: nach einem Production-Start eine Seite in einer Notion-Datenbank (<code>NOTION_TOKEN</code>, <code>NOTION_DATABASE</code>) mit den Änderungen aus <code>deploys notes</code>. Es meldet nur.</td></tr><tr><td><a href="/docs/">post-deploy-confluence.sh</a></td><td>Dasselbe als Seite in Confluence Cloud (<code>CONFLUENCE_URL</code>, <code>CONFLUENCE_USER</code>, <code>CONFLUENCE_TOKEN</code>, <code>CONFLUENCE_SPACE</code>, optional <code>CONFLUENCE_PARENT</code>). Es meldet nur.</td></tr><tr><td><a href="/docs/">post-deploy-cdn-purge.sh</a></td><td>Ein <code>hooks.d</code>-Skript: nach einem Produktions-Start den Cloudflare-Cache einer Zone leeren (alles oder die URLs in <code>CDN_PURGE_URLS</code>). Es meldet nur.</td></tr><tr><td><a href="/docs/">post-deploy-indexnow.sh</a></td><td>Ein <code>hooks.d</code>-Skript: nach einem Produktions-Start einer statischen Seite IndexNow anpingen (<code>INDEXNOW_HOST</code>, <code>INDEXNOW_KEY</code>), damit Suchmaschinen früher wiederkommen. Es meldet nur.</td></tr><tr><td><a href="/docs/">dependency-updates-weekly.yml</a> + <a href="/docs/">bot-only.sh</a></td><td>GitHub Actions: Projekte, die nur auf Bot-Commits warten (Dependabot, Renovate), gehen jeden Montag live. Setze <code>examples/bot-only.sh --hold</code> als Schritt vor den Deploy in <code>daily-deploy.yml</code>, mit den Tokens des Deploy-Schritts in seinem <code>env</code> (siehe Kopf des Workflows), dann lässt der tägliche Lauf sie aus. Ein Projekt mit irgendeinem menschlichen Commit geht weiter täglich live.</td></tr><tr><td><a href="/docs/">telegram-waiting-bot.sh</a></td><td>Ein nur lesender Telegram-Bot: <code>/waiting</code> und <code>/failed</code> in den Chats, die du angibst (<code>DEPLOYS_BOT_CHATS</code>). Long Polling, kein Webhook und kein offener Port; er hat keinen Befehl, der deployt.</td></tr><tr><td><a href="/docs/">slack-home/</a></td><td>Der Home-Tab einer Slack-App zeigt, was fehlschlägt und was wartet, den Mitgliedern, die du einträgst. Nur lesend: kein Knopf, kein Befehl, der deployt.</td></tr><tr><td><a href="/docs/">claude-session-start.sh</a></td><td>Ein <code>SessionStart</code>-Hook für Claude Code, den du selbst einrichtest (er ändert keine Einstellung): der Branch und wie weit er hinter <code>origin/main</code> liegt, <code>deploys perf status</code> und mit <code>DEPLOYS_SESSION_CONFLICTS=1</code> die Pull Requests mit Konflikten, als wenige Zeilen Kontext. Nur lesend.</td></tr><tr><td><a href="/docs/">scheduled/</a></td><td>Ein nächtlicher Prüflauf, ein wöchentlicher Aufräum-Vorschlag und ein Tagesbericht als launchd-Dateien (alle <code>Disabled</code>) und als Prompts für eine geplante Claude-Aufgabe, mit der Anleitung zum Einschalten. Sie schauen, schreiben einen Bericht und senden eine Mitteilung; sie löschen und deployen nichts.</td></tr><tr><td><a href="/docs/">plan-pr-comment.yml</a> + <a href="/docs/">plan-comment.sh</a></td><td>GitHub Actions im Repo deiner App: Wird ein PR gemergt, kommentiert es, was der nächste Deploy starten und was er kosten würde (<code>deploys plan --json</code>, eine Schätzung), und aktualisiert diesen Kommentar bei späteren Merges. Nur lesend. <code>plan-comment.sh</code> macht aus dem Plan-JSON Markdown und maskiert Projektnamen.</td></tr><tr><td><a href="/docs/">claude-pr-ship-check.yml</a></td><td>GitHub Actions im Repo deiner App: Bei jedem PR kommentiert Claude „What this ships“ (betroffene Projekte, Risiko, Auto-Deploy aus). Siehe <a href="/de/docs/claude/">Claude in the app</a>.</td></tr><tr><td><a href="/docs/">terraform/</a></td><td>Terraform oder OpenTofu: eine <code>data &quot;external&quot;</code>-Quelle über <code>deploys changed --json</code>; ein Apply hält an, solange noch Commits nicht live sind. Nur lesend</td></tr><tr><td><a href="/docs/">warp/</a></td><td>Warp-Workflows für <code>changed</code>, <code>notes</code> und eine <code>deploy-changed</code>-Vorschau: die YAML-Dateien nach <code>.warp/workflows/</code> kopieren</td></tr><tr><td><a href="/docs/">renovate.json</a></td><td>Renovate wartet bis zum Wochenende und fasst Minor- und Patch-Updates zusammen, damit Bot-Commits nicht täglich einen Build verlangen</td></tr><tr><td><a href="/docs/">pre-deploy-db-backup.sh</a></td><td>Ein Pre-Deploy-Hook für <code>~/.config/deploys/hooks.d</code>: <code>pg_dump</code> vor einem Produktions-Deploy der Projekte, die du nennst; eine fehlgeschlagene Sicherung stoppt diesen Start.</td></tr><tr><td><a href="/docs/">pre-deploy-migration-check.sh</a></td><td>Ein Pre-Deploy-Hook: Ein Produktions-Start wird abgelehnt, solange Prisma- oder Rails-Migrationen offen sind (<code>prisma migrate status</code>, <code>rails db:migrate:status</code>). Liest nur den Status. Braucht <code>MIGRATION_DIR</code>, bei mehreren Projekten <code>MIGRATION_DIR_&lt;projekt&gt;</code>; ohne Ordner lehnt er den Start ab.</td></tr><tr><td><a href="/docs/">pre-deploy-perf-budget.sh</a></td><td>Ein Pre-Deploy-Hook: Ein Produktions-Start wird abgelehnt, wenn der Lighthouse-Wert für Performance oder Barrierefreiheit der Vorschau-Adresse (<code>PERF_URL</code>) unter deinem Mindestwert liegt oder nichts gemessen werden konnte.</td></tr><tr><td><a href="/docs/">../docs/deploy-on-label.yml</a></td><td>GitHub Actions im Repo deiner App: Ein gemergter PR mit dem Label <code>deploy</code> ruft einen Render-Deploy-Hook auf.</td></tr><tr><td><a href="/docs/">../scripts/daily-deploy.plist.example</a></td><td>macOS-LaunchAgent: der tägliche Deploy auf deinem eigenen Mac um 18:00.</td></tr></tbody></table></div>
+<p><strong>Jobs mit einem Deploy-Token</strong> können zusätzlich begrenzen, wohin sie verbinden dürfen, zum Beispiel mit
+<code>step-security/harden-runner</code> (auf einen Commit festgelegt) oder der Firewall deines Läufers. Zum Deployen braucht es
+<code>api.github.com</code>, <code>api.vercel.com</code> und <code>api.render.com</code> (oder die API deiner Plattform) sowie <code>registry.npmjs.org</code>, wo die
+Vercel-CLI installiert wird. Probiere die Liste erst im Audit-Modus aus: Dein Aufbau kann mehr Hosts brauchen.</p>
+<h2 id="fertige-konfigurationsdateien">Fertige Konfigurationsdateien<a class="anchor" href="#fertige-konfigurationsdateien" aria-label="Link zum Abschnitt: Fertige Konfigurationsdateien">#</a></h2>
+<p><a href="/docs/">config/</a> enthält Dateien für deinen Konfigurationsordner (<code>~/.config/deploys</code>, angezeigt von <code>deploys where</code>,
+oder der Ordner, den <code>DEPLOYS_CONFIG</code> nennt), eine gemeinsame Konfiguration für ein Repo und eine Vercel-Einstellung.
+Kopiere eine, ändere die erfundenen Namen (<code>example-web</code>, <code>example-api</code>) in deine und lies sie mit dem Befehl in der
+letzten Spalte zurück. Keine davon startet einen Build.</p>
+<div class="tablewrap" role="region" aria-label="Tabelle: Fertige Konfigurationsdateien" tabindex="0"><table><thead><tr><th scope="col">Datei</th><th scope="col">Was sie tut</th><th scope="col">Prüfen mit</th></tr></thead><tbody><tr><td><a href="/docs/">config/window-friday-freeze.json</a></td><td><code>window.json</code>: freitags ab 15:00 und am Wochenende zu, in Berliner Zeit.</td><td><code>deploys window</code>, <code>deploys freeze</code></td></tr><tr><td><a href="/docs/">config/window-holiday-freeze.json</a></td><td><code>window.json</code>: an den Tagen zum Jahresende 2027 (und am 31. Dezember 2026) zu und jede Nacht von 22:00 bis 06:00. Die Daten sind fest: Passe sie jedes Jahr an oder übernimm sie mit <code>deploys freeze import holidays.ics</code> aus einem Kalender.</td><td><code>deploys window</code></td></tr><tr><td><a href="/docs/">config/rules-docs-ship.json</a></td><td><code>rules.json</code>: Ein Vercel-Projekt, dessen Name auf <code>-docs</code> endet, geht von selbst live, wenn sich nur <code>docs/**</code> oder <code>*.md</code> geändert hat und CI grün ist.</td><td><code>deploys rules check</code></td></tr><tr><td><a href="/docs/">config/rules-api-waits.json</a></td><td><code>rules.json</code>: Ein API-Dienst wartet, bis sein ältester Commit einen Tag alt ist; ein Web-Projekt geht live, wenn CI grün ist.</td><td><code>deploys rules check</code></td></tr><tr><td><a href="/docs/">config/rules-collect-then-ship.json</a></td><td><code>rules.json</code>: Ein Label <code>ship</code> geht sofort, fünf wartende Commits oder drei Tage gehen auch, der Rest wird nur genannt.</td><td><code>deploys rules check</code></td></tr><tr><td><a href="/docs/">config/budget.json</a></td><td><code>budget.json</code>: 50 $ im Monat für Vercel-Build-Kosten, ohne <code>strict</code>. Dasselbe wie <code>deploys budget set 50</code>.</td><td><code>deploys budget</code></td></tr><tr><td><a href="/docs/">config/deploy-center-monorepo.json</a></td><td><code>deploy-center.json</code> in der Wurzel eines Monorepos: drei Projekte, eines ignoriert, eine Gruppe, die die API vor dem Web-Projekt deployt und jedes prüft.</td><td><code>deploys config</code>, <a href="/docs/">das Schema</a></td></tr><tr><td><a href="/docs/">config/vercel-ignored-build-step.sh</a></td><td>Vercels Ignored Build Step für ein Monorepo: den Build auslassen, wenn sich unter dem Ordner des Projekts und in den gemeinsamen Paketen nichts geändert hat.</td><td><code>sh examples/config/validate.sh</code></td></tr><tr><td><a href="/docs/">config/hooks.d/pre-deploy-friday</a></td><td><code>hooks.d</code>: lehnt einen Start ab Freitag 15:00 und am Wochenende ab.</td><td><code>sh examples/config/validate.sh</code></td></tr><tr><td><a href="/docs/">config/hooks.d/pre-deploy-require-sha</a></td><td><code>hooks.d</code>: lehnt einen Start ab, der keinen Commit nennt.</td><td><code>sh examples/config/validate.sh</code></td></tr><tr><td><a href="/docs/">config/hooks.d/post-deploy-notify</a></td><td><code>hooks.d</code>: sagt einem Klartext-Webhook (etwa ntfy), was gestartet wurde; tut ohne <code>DEPLOY_NOTIFY_URL</code> nichts.</td><td><code>sh examples/config/validate.sh</code></td></tr><tr><td><a href="/docs/">config/hooks.d/pre-deploy-backup</a></td><td><code>hooks.d</code>: sichert vor einem Start <code>window.json</code>, <code>rules.json</code>, <code>budget.json</code>, <code>ignored.json</code> und das Journal als privates tar (die neuesten 20 bleiben); kein Netzwerk.</td><td><code>bash tests/examples-tests.sh</code></td></tr><tr><td><a href="/docs/">config/hooks.d/post-deploy-smoke</a></td><td><code>hooks.d</code>: wartet im Hintergrund, bis der Deploy live ist, und fragt dann <code>DEPLOY_SMOKE_URL</code> ab (<code>%s</code> ist das Projekt), bis sie antwortet, mit <code>DEPLOY_SMOKE_SHA=1</code> mit dem richtigen Commit; das Ergebnis steht in einem Log im Konfigurationsordner. Kann einen Deploy nicht rückgängig machen.</td><td><code>bash tests/examples-tests.sh</code></td></tr></tbody></table></div>
+<h2 id="vorlagen-für-vier-arbeitsweisen">Vorlagen für vier Arbeitsweisen<a class="anchor" href="#vorlagen-für-vier-arbeitsweisen" aria-label="Link zum Abschnitt: Vorlagen für vier Arbeitsweisen">#</a></h2>
+<p><a href="/docs/">presets/</a> hat einen Ordner je Arbeitsweise. Jeder enthält die Dateien für deinen Konfigurationsordner (und
+eine gemeinsame <code>deploy-center.json</code>, wo sie hilft); kopiere die, die du willst, und ändere die erfundenen Namen
+(<code>example-*</code>). Keine davon startet einen Build.</p>
+<div class="tablewrap" role="region" aria-label="Tabelle: Vorlagen für vier Arbeitsweisen" tabindex="0"><table><thead><tr><th scope="col">Ordner</th><th scope="col">Für</th><th scope="col">Was drin ist</th></tr></thead><tbody><tr><td><a href="/docs/">presets/solo/</a></td><td>eine Entwicklerin oder ein Entwickler, wenige Projekte</td><td>zu von 22:00 bis 07:00; ein Label <code>ship</code> geht sofort, grün und einen Tag alt geht auch, der Rest wird genannt; 20 $ im Monat, nicht strikt</td></tr><tr><td><a href="/docs/">presets/agency/</a></td><td>eine Agentur mit 20 Kundenseiten</td><td><code>deploy-center.json</code> mit 20 Seiten (eine auf Render), offen Montag bis Donnerstag 09:00 bis 16:00; eine Seite geht live, wenn CI grün und ein Commit 4 Stunden alt ist, die Render-Seite nach einem Tag; 150 $ im Monat, strikt</td></tr><tr><td><a href="/docs/">presets/monorepo-previews/</a></td><td>ein Monorepo auf Hosts, wo du Vorschauen willst, keine Produktion</td><td>Produktion die ganze Woche zu, jede Regel sagt <code>hold</code>, ein Projekt braucht eine Freigabe</td></tr><tr><td><a href="/docs/">presets/student/</a></td><td>ein kleines Budget</td><td>zu von 23:00 bis 07:00; drei wartende Commits gehen zusammen live; 5 $ im Monat, strikt</td></tr></tbody></table></div>
+<p><code>bash tests/examples-tests.sh</code> prüft das alles (die Dateien oben, die Vorlagen, die Hooks) in einem Wegwerf-Ordner.</p>
+<p><code>sh examples/config/validate.sh</code> führt sie alle in einem Wegwerf-Ordner und -Repo aus: die Fenster zu festen Zeiten,
+die Regeln und das Budget über ihre Form, die gemeinsame Konfiguration gegen das Schema (wenn Python <code>jsonschema</code> hat),
+die Hooks mit den Variablen, die <code>deploys</code> setzt, und das Vercel-Skript an ein paar Commits. Es braucht kein Konto und
+kein Netzwerk. Ein Hook kommt mit <code>chmod 700</code> nach <code>hooks.d</code>
+(<a href="/docs/cli/#hooks-scripts-around-a-start-hooksd">CLI reference</a>).</p>
+<h2 id="was-deploys-außerhalb-eines-macs-braucht">Was <code>deploys</code> außerhalb eines Macs braucht<a class="anchor" href="#was-deploys-außerhalb-eines-macs-braucht" aria-label="Link zum Abschnitt: Was deploys außerhalb eines Macs braucht">#</a></h2>
+<ul><li>Das CLI-Tarball eines Releases (<code>deploys</code>, <code>VERSION</code>, <code>providers/</code>), nicht die Datei <code>deploys</code> allein; siehe
+<a href="/de/docs/verify/">Verify a release</a>.</li><li><code>bash</code>, <code>curl</code>, <code>jq</code> und die Vercel-CLI (<code>npm i -g vercel@&lt;version&gt;</code>, braucht Node). Die Ubuntu-Runner von GitHub
+haben <code>jq</code>, <code>curl</code> und <code>gh</code>.</li><li><code>gh</code>, angemeldet über <code>GH_TOKEN</code>. Ohne das ist kein Branch-Stand bekannt, und nichts zählt als geändert.</li><li><code>VERCEL_TOKEN</code>: von der Vercel-CLI statt <code>vercel login</code> gelesen.</li><li><code>RENDER_API_KEY</code>: tritt an die Stelle des macOS-Schlüsselbunds.</li><li><code>DEPLOYS_CONFIG</code>: ein Ordner mit deiner <code>vercel-repos.json</code> (kopiert aus <code>~/.config/deploys/</code>). Ohne ihn haben
+Vercel-Projekte kein gemerktes Repo und können nicht deployt werden.</li><li><code>DEPLOYS_VERCEL_TEAM</code>: die Team-ID, wenn das Token mehrere Teams sieht.</li></ul>
+<p><strong>Geplante Workflows hören nach 60 Tagen auf.</strong> GitHub schaltet einen <code>schedule:</code>-Workflow ab, wenn das Repo 60 Tage
+lang keine Aktivität hatte, und ein privates „Ops“-Repo, in das niemand pusht, ist genau das: Der tägliche Deploy hört
+dann ohne Fehler auf. Schau ab und zu in den Actions-Tab, oder halte es mit einem kleinen eigenen Workflow am Leben, der
+alle paar Wochen <code>gh workflow enable daily-deploy.yml</code> ausführt (dafür braucht es ein Token, das Workflows verwalten
+darf; das eigene <code>GITHUB_TOKEN</code> des Workflows kann es nicht). Das tägliche Beispiel endet mit einem Schritt, der an
+<code>NOTIFY_URL</code> (ein Secret; ntfy oder ein Slack-Webhook) postet, wenn ein Lauf fehlschlägt, damit ein fehlgeschlagener
+Deploy nicht nur eine Zeile im Actions-Log ist.</p>
+<p>Die Befehle, die Auto-Deploy abschalten, führst du am besten einmal von einem Mac oder Terminal aus, wo du zusehen kannst.</p>
+</div>
+</main>
+</div>
+<footer><div class="bar">
+  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> </span>
+  <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
+</div></footer>
+<script src="/docs/assets/docs.js?v=0c0f115a09" defer></script>
+</body>
+</html>

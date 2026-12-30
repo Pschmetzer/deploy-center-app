@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wBdtWdXsHnAU2DdByySW4LlXFAScrBvmBgkXtydwJdg='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Umgebungsvariablen im Terminal ändern</title>
+<meta name="description" content="Umgebungsvariablen bei Vercel, Render, Netlify und Coolify mit deploys env setzen und entfernen: mit Rückfrage, ohne Werte zu zeigen, ohne Deploy.">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/de/anleitungen/umgebungsvariablen-im-terminal-aendern/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/guides/change-environment-variables-from-the-terminal/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/anleitungen/umgebungsvariablen-im-terminal-aendern/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/guides/change-environment-variables-from-the-terminal/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:locale" content="de_DE">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta property="article:modified_time" content="2026-12-30">
+<meta property="article:published_time" content="2026-12-26">
+<meta property="og:title" content="Umgebungsvariablen im Terminal ändern">
+<meta property="og:description" content="Umgebungsvariablen bei Vercel, Render, Netlify und Coolify mit deploys env setzen und entfernen: mit Rückfrage, ohne Werte zu zeigen, ohne Deploy.">
+<meta property="og:url" content="https://deploycenter.app/de/anleitungen/umgebungsvariablen-im-terminal-aendern/">
+<meta property="og:image" content="https://deploycenter.app/img/og-guides-de.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center Anleitungen: Builds stoppen, die keiner wollte. Vercel, Render, Netlify, Cloudflare und mehr.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Umgebungsvariablen im Terminal ändern">
+<meta name="twitter:description" content="Umgebungsvariablen bei Vercel, Render, Netlify und Coolify mit deploys env setzen und entfernen: mit Rückfrage, ohne Werte zu zeigen, ohne Deploy.">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-guides-de.png">
+<meta name="twitter:image:alt" content="Deploy Center Anleitungen: Builds stoppen, die keiner wollte. Vercel, Render, Netlify, Cloudflare und mehr.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/img/icon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="alternate" type="text/markdown" href="/de/anleitungen/umgebungsvariablen-im-terminal-aendern/index.md">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.de.xml">
+<link rel="manifest" href="/site.de.webmanifest">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/site.css">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Umgebungsvariablen der Produktion im Terminal ändern",
+  "description": "Umgebungsvariablen bei Vercel, Render, Netlify und Coolify mit deploys env setzen und entfernen: mit Rückfrage, ohne Werte zu zeigen, ohne Deploy.",
+  "url": "https://deploycenter.app/de/anleitungen/umgebungsvariablen-im-terminal-aendern/",
+  "mainEntityOfPage": "https://deploycenter.app/de/anleitungen/umgebungsvariablen-im-terminal-aendern/",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-30",
+  "inLanguage": "de",
+  "image": "https://deploycenter.app/img/og-guides-de.png",
+  "author": {
+   "@type": "Person",
+   "name": "Patrick Schmetzer",
+   "url": "https://github.com/Pschmetzer/deploy-center-app"
+  },
+  "publisher": {
+   "@type": "Organization",
+   "name": "Deploy Center",
+   "url": "https://deploycenter.app/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://deploycenter.app/img/icon-512.png"
+   }
+  },
+  "about": {
+   "@type": "SoftwareApplication",
+   "name": "Deploy Center",
+   "url": "https://deploycenter.app/"
+  },
+  "isPartOf": {
+   "@type": "CollectionPage",
+   "name": "Deploy Center: Anleitungen",
+   "url": "https://deploycenter.app/de/anleitungen/"
+  },
+  "speakable": {
+   "@type": "SpeakableSpecification",
+   "cssSelector": [
+    "h1",
+    ".answer"
+   ]
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Deployt das Ändern einer Variable etwas?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Nein. Sie gilt ab dem nächsten Deploy, den du selbst startest."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Wo wird die Änderung festgehalten?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Die Namen der Variablen stehen im Deploy-Journal, nie die Werte."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Wie nehme ich es zurück?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Setz den alten Wert wieder. Deploy Center behält keine Kopie der Werte, also sichere selbst, was sich nicht neu erzeugen lässt."
+    }
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Startseite",
+    "item": "https://deploycenter.app/de/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Anleitungen",
+    "item": "https://deploycenter.app/de/anleitungen/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Umgebungsvariablen ändern",
+    "item": "https://deploycenter.app/de/anleitungen/umgebungsvariablen-im-terminal-aendern/"
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Umgebungsvariablen der Produktion im Terminal ändern",
+  "description": "Umgebungsvariablen bei Vercel, Render, Netlify und Coolify mit deploys env setzen und entfernen: mit Rückfrage, ohne Werte zu zeigen, ohne Deploy.",
+  "step": [
+   {
+    "@type": "HowToStep",
+    "position": 1,
+    "name": "Vor dem Ändern hinsehen",
+    "url": "https://deploycenter.app/de/anleitungen/umgebungsvariablen-im-terminal-aendern/#list"
+   },
+   {
+    "@type": "HowToStep",
+    "position": 2,
+    "name": "Eine Variable setzen oder entfernen",
+    "url": "https://deploycenter.app/de/anleitungen/umgebungsvariablen-im-terminal-aendern/#set"
+   },
+   {
+    "@type": "HowToStep",
+    "position": 3,
+    "name": "Eine ganze .env-Datei (holen: Vercel und Render, schicken: Vercel)",
+    "url": "https://deploycenter.app/de/anleitungen/umgebungsvariablen-im-terminal-aendern/#file"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<nav class="top" aria-label="Hauptmenü"><div class="wrap">
+  <a class="brand" href="/de/"><img src="/img/icon-64.png" width="24" height="24" alt=""><span>Deploy Center</span></a>
+  <div class="links"><a href="/de/docs/">Doku</a><a href="/de/anleitungen/">Anleitungen</a><a href="/de/vercel-build-kosten-rechner/">Rechner</a><a class="opt" href="https://github.com/Pschmetzer/deploy-center-app">GitHub</a><a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Download</a></div>
+</div></nav>
+
+<main id="main" class="wrap narrow"><article>
+<p class="crumbs"><a href="/de/">Startseite</a> › <a href="/de/anleitungen/">Anleitungen</a></p>
+<h1>Umgebungsvariablen der Produktion im Terminal ändern</h1>
+<p class="answer">Eine falsche Variable bricht den nächsten Build, und bei jedem Anbieter sieht das Dashboard anders aus. <code>deploys env</code> ändert Variablen im Terminal, fragt vorher, zeigt nie einen Wert und startet keinen Deploy.</p>
+<p class="meta">Zuletzt aktualisiert am <time datetime="2026-12-30">30. Dezember 2026</time> · von Patrick Schmetzer, Autor von Deploy Center</p>
+<p class="langnote"><a href="/guides/change-environment-variables-from-the-terminal/" hreflang="en" lang="en">English version</a></p>
+
+<p>Eine Änderung gilt ab dem <b>nächsten</b> Deploy. Was live ist, behält den alten Wert, bis du deployst.</p>
+
+<h2 id="list">1. Vor dem Ändern hinsehen</h2>
+<pre tabindex="0" role="region" aria-label="Codebeispiel: Vor dem Ändern hinsehen"><code class="language-bash">deploys env example-web list                    # Namen und wo sie gelten, nie ein Wert
+deploys env example-web diff                    # Namen in Produktion, aber nicht in Preview
+deploys env example-web diff .env.production    # Namen aus deiner Datei, die dem Anbieter fehlen</code></pre>
+<p><code>list</code> und <code>diff</code> mit einer Datei gehen bei Vercel, Render, Netlify, Coolify und DigitalOcean. <code>diff</code> ohne Datei, Produktion gegen Preview, geht nur bei Vercel.</p>
+
+<h2 id="set">2. Eine Variable setzen oder entfernen</h2>
+<pre tabindex="0" role="region" aria-label="Codebeispiel: Eine Variable setzen oder entfernen"><code class="language-bash">deploys env example-web set API_URL             # fragt nach dem Wert, verdeckt
+printf %s "$VALUE" | deploys env example-web set API_URL --target preview --yes
+deploys env example-web rm OLD_FLAG</code></pre>
+<p>Der Wert kommt von stdin oder aus einer verdeckten Eingabe, nie aus der Befehlszeile, und landet so nicht in der Shell-History. <code>set</code> ohne <code>--target</code> meint die Produktion. Einen entfernten Wert kann niemand zurücklesen: Sichere ihn vorher, wenn du ihn noch brauchen könntest.</p>
+<p>So ändern lassen sich Vercel, Render, Netlify und Coolify. DigitalOcean startet ein Deployment, sobald eine Variable über die API geändert wird, deshalb lehnt <code>deploys env</code> ab, und du änderst sie im Dashboard.</p>
+
+<h2 id="file">3. Eine ganze .env-Datei (holen: Vercel und Render, schicken: Vercel)</h2>
+<pre tabindex="0" role="region" aria-label="Codebeispiel: Eine ganze .env-Datei (holen: Vercel und Render, schicken: Vercel)"><code class="language-bash">deploys env pull example-web --target preview   # Vercel: schreibt .env.example-web.preview
+deploys env push example-web .env.example-web.preview --target preview          # zeigt den Plan, ändert nichts
+deploys env push example-web .env.example-web.preview --target preview --yes</code></pre>
+<p>Render hat eine Umgebung je Service, hole dort also mit <code>--target production</code>: <code>deploys env pull my-service --target production</code>. Eine Datei schicken geht nur bei Vercel.</p>
+<p>Push schickt nur Werte, die abweichen, und liest sie danach zur Kontrolle zurück. Ein leerer Wert in der Datei löscht keinen Wert beim Anbieter, außer du gibst <code>--allow-empty</code> an. Für einen Rückweg gib <code>--backup alt.env</code> an: Die Werte, die ersetzt werden, stehen dann vorher in dieser Datei (nur für dich lesbar); schickst du sie, ist der alte Stand wieder da. Sensible Variablen gibt der Anbieter nicht zurück, für sie gibt es keine Sicherung.</p>
+<p><code>deploys env example-web diff .env.example --target preview</code> nennt, was dieser Umgebung fehlt.</p>
+<p>Die geholte Datei enthält Geheimnisse. Committe sie nicht; der Befehl warnt, wenn git es täte.</p>
+
+<h2 id="faq">Fragen</h2>
+  <details><summary>Deployt das Ändern einer Variable etwas?</summary><p>Nein. Sie gilt ab dem nächsten Deploy, den du selbst startest.</p></details>
+  <details><summary>Wo wird die Änderung festgehalten?</summary><p>Die Namen der Variablen stehen im Deploy-Journal, nie die Werte.</p></details>
+  <details><summary>Wie nehme ich es zurück?</summary><p>Setz den alten Wert wieder. Deploy Center behält keine Kopie der Werte, also sichere selbst, was sich nicht neu erzeugen lässt.</p></details>
+
+<div class="ctabox">
+  <h2>Mach es für jedes Projekt mit einem Klick.</h2>
+  <p>Deploy Center ist eine kostenlose Open-Source-App für den Mac. Sie schaltet Auto-Deploy bei Vercel, Render, Netlify, Cloudflare Pages und weiteren ab, zeigt die Commits und PRs, die darauf warten, live zu gehen, und deployt, was sich geändert hat, wenn du es entscheidest.</p>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Deploy Center für Mac laden</a>
+    <a class="btn" href="https://github.com/Pschmetzer/deploy-center-app">Quellcode ansehen</a>
+  </div>
+  <p class="cli">Linux, WSL oder CI? <a href="/de/docs/install-cli/">CLI installieren</a></p>
+</div>
+
+<p class="reference"><b>Nachschlagen:</b> <a href="/de/docs/cli/">Alle Befehle</a></p>
+
+<div class="related"><h2>Verwandt</h2><ul>
+  <li><a href="/de/anleitungen/variablen-produktion-vorschau-vergleichen/">Variablen von Produktion und Vorschau vergleichen</a></li>
+  <li><a href="/de/anleitungen/alte-schluessel-tauschen-secrets-und-variablen/">Alte Schlüssel tauschen: GitHub-Actions-Secrets und Host-Variablen</a></li>
+  <li><a href="/de/anleitungen/notfallschalter-wartungsmodus-attack-mode-cache-promote/">Notfallschalter: Wartungsmodus, Attack-Mode, Cache leeren und Promote</a></li>
+</ul></div>
+</article></main>
+
+<footer class="site"><div class="wrap">
+  <div class="cols">
+    <div><h2>Anleitungen</h2><ul>
+      <li><a href="/de/anleitungen/vercel-auto-deploy-abschalten/">Vercel-Auto-Deploy abschalten</a></li>
+      <li><a href="/de/anleitungen/vercel-bei-jedem-push-nicht-bauen/">Vercel nicht bei jedem Push bauen</a></li>
+      <li><a href="/de/anleitungen/vercel-ignored-build-step/">Vercel Ignored Build Step</a></li>
+      <li><a href="/de/anleitungen/render-auto-deploy-abschalten/">Render-Auto-Deploy abschalten</a></li>
+      <li><a href="/de/anleitungen/netlify-builds-stoppen/">Netlify-Builds stoppen</a></li>
+      <li><a href="/de/anleitungen/build-minuten-sparen/">Build-Minuten sparen</a></li>
+      <li><a href="/de/anleitungen/vercel-aus-github-actions-deployen/">Aus GitHub Actions auf Vercel deployen</a></li>
+      <li><a href="/de/anleitungen/ignored-build-step-oder-auto-deploy-aus/">Ignored Build Step oder Auto-Deploy aus</a></li>
+      <li><a href="/de/anleitungen/cloudflare-pages-builds-stoppen/">Cloudflare-Pages-Builds stoppen</a></li>
+      <li><a href="/de/anleitungen/aws-amplify-auto-build-abschalten/">AWS Amplify Auto-Build abschalten</a></li>
+      <li><a href="/de/anleitungen/digitalocean-app-platform-builds-stoppen/">DigitalOcean-App-Platform-Builds stoppen</a></li>
+      <li><a href="/de/anleitungen/coolify-auto-deploy-aus/">Coolify: Auto Deploy aus</a></li>
+      <li><a href="/de/anleitungen/deploy-zurueckrollen-vercel-render/">Deploy bei Vercel oder Render zurückrollen</a></li>
+      <li><a href="/de/anleitungen/vercel-kosten-senken/">Vercel-Kosten senken</a></li>
+      <li><a href="/de/anleitungen/fehlgeschlagene-builds-mit-claude-autofix/">Fehlgeschlagene Builds mit Claude fixen</a></li>
+      <li><a href="/de/anleitungen/deploy-hooks-fuer-jeden-hoster/">Deploy-Hooks für jeden Anbieter</a></li>
+      <li><a href="/de/claude-code/">Deploy Center + Claude Code</a></li>
+      <li><a href="/de/vercel-build-kosten-rechner/">Build-Kosten-Rechner</a></li>
+      <li><a href="/de/blog/ki-agenten-und-die-build-rechnung/">KI-Agenten und die Build-Rechnung</a></li>
+      <li><a href="/de/anleitungen/">Alle Anleitungen</a></li>
+    </ul></div>
+    <div><h2>Deploy Center</h2><ul>
+      <li><a href="/de/">Startseite</a></li>
+      <li><a href="/de/blog/">Blog</a></li>
+      <li><a href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Download für den Mac</a></li>
+      <li><a href="https://github.com/Pschmetzer/deploy-center-app">GitHub</a></li>
+      <li><a href="https://deploycenter.app/docs/" lang="en">Changelog</a></li>
+      <li><a href="/llms.txt">llms.txt</a></li>
+    </ul></div>
+    <div><h2>Rechtliches</h2><ul>
+      <li><a href="/impressum.html">Impressum</a></li>
+      <li><a href="/datenschutz.html">Datenschutz</a></li>
+    </ul></div>
+  </div>
+  <p class="fine">Deploy Center · kostenlos und Open Source (MIT) · nicht verbunden mit Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab oder Anthropic. Claude ist eine Marke von Anthropic.</p>
+</div></footer>
+<script src="/js/site.js" defer></script>
+</body>
+</html>

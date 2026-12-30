@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YJrc1vPmfvT9VNg2a2pwLmfM4jtl/dF7Vg+tgK970bs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wächter · Deploy Center Doku</title>
+<meta name="description" content="Deploy Center merkt selbst, wenn das Bauen stillsteht, repariert es und meldet sich nur, wenn es das nicht kann.">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/de/docs/watchdog/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/docs/watchdog/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/docs/watchdog/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/docs/watchdog/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:title" content="Wächter">
+<meta property="og:description" content="Deploy Center merkt selbst, wenn das Bauen stillsteht, repariert es und meldet sich nur, wenn es das nicht kann.">
+<meta property="og:url" content="https://deploycenter.app/de/docs/watchdog/">
+<meta property="og:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<meta property="og:locale" content="de_DE">
+<meta property="article:published_time" content="2026-12-29">
+<meta property="article:modified_time" content="2026-12-30">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Wächter">
+<meta name="twitter:description" content="Deploy Center merkt selbst, wenn das Bauen stillsteht, repariert es und meldet sich nur, wenn es das nicht kann.">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta name="twitter:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.de.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.de.xml">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Wächter", "name": "Wächter", "description": "Deploy Center merkt selbst, wenn das Bauen stillsteht, repariert es und meldet sich nur, wenn es das nicht kann.", "url": "https://deploycenter.app/de/docs/watchdog/", "mainEntityOfPage": "https://deploycenter.app/de/docs/watchdog/", "inLanguage": "de", "datePublished": "2026-12-29", "dateModified": "2026-12-30", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://deploycenter.app/de/"}, {"@type": "ListItem", "position": 2, "name": "Doku", "item": "https://deploycenter.app/de/docs/"}, {"@type": "ListItem", "position": 3, "name": "Wächter", "item": "https://deploycenter.app/de/docs/watchdog/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#content">Zum Inhalt springen</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="/de/"><img src="/img/icon-64.png" alt="" width="26" height="26">Deploy Center</a>
+  <a class="section" href="/de/docs/">Doku</a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Die Doku durchsuchen</label>
+    <input id="q" type="search" placeholder="Doku durchsuchen" autocomplete="off" spellcheck="false" aria-controls="results">
+    <div class="sr" id="rstatus" role="status" aria-live="polite"></div>
+    <kbd>/</kbd>
+    <ul id="results" hidden></ul>
+  </div>
+  <a class="nav" href="/de/anleitungen/">Anleitungen</a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <button class="theme" type="button" aria-label="Zum hellen Modus wechseln" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Herunterladen</a>
+</div></header>
+<div class="layout">
+<aside class="side"><details id="sidenav" open><summary>Doku-Menü</summary>
+<nav aria-label="Doku">
+<p class="group"><a href="/de/docs/">Doku-Start</a></p>
+<p class="group">Start</p><ul>
+<li><a href="/de/docs/getting-started/">Erste Schritte</a></li>
+<li><a href="/de/docs/howto/">Anleitungen nach Aufgabe</a></li>
+<li><a href="/de/docs/safe-start/">Sicher ausprobieren</a></li>
+<li><a href="/de/docs/first-start/">Erster Start</a></li>
+<li><a href="/de/docs/install-cli/">deploys</a></li>
+<li><a href="/de/docs/cli/">Kommandozeile</a></li>
+<li><a href="/de/docs/cheat-sheet/">Spickzettel</a></li>
+<li><a href="/de/docs/migrating/">Von Auto-Deploy auf Deploys per Hand umsteigen</a></li>
+</ul>
+<p class="group">Benutzen</p><ul>
+<li><a href="/de/docs/deploy-from-app/">Aus der App deployen</a></li>
+<li><a href="/de/docs/journal/">Das Deploy-Journal</a></li>
+<li><a href="/de/docs/search/">Suche und gespeicherte Suchen</a></li>
+<li><a href="/de/docs/auto-deploy/">Auto-Deploy ausschalten und wieder einschalten</a></li>
+<li><a href="/de/docs/autofix/">Autofix</a></li>
+<li><a href="/de/docs/state/">Projekt-Gedächtnis</a></li>
+<li><a href="/de/docs/worklog/">Arbeitsprotokoll eines Pull Requests</a></li>
+<li><a href="/de/docs/tasks/">Aufgaben</a></li>
+<li><a href="/de/docs/daily-ideas/">Tägliche Ideen</a></li>
+<li><a href="/de/docs/scan/">Bug-Scan</a></li>
+<li><a href="/de/docs/ads/">Anzeigen</a></li>
+<li><a href="/de/docs/live-errors/">Live-Fehler</a></li>
+<li><a href="/de/docs/iphone/">Die iPhone-App</a></li>
+<li><a href="/de/docs/remote/">Den Mac vom iPhone steuern</a></li>
+<li><a href="/de/docs/widgets-ios/">Widgets und die iOS-App</a></li>
+<li><a href="/de/docs/safe-deploy/">Sichere Deploys</a></li>
+<li><a href="/de/docs/guard/">Der Auto-Deploy-Wächter und Auto-Deploy für eine Weile erlauben</a></li>
+<li><a href="/de/docs/test-logins/">Test-Logins</a></li>
+<li><a href="/de/docs/perf/">Leistungswächter</a></li>
+<li><a href="/de/docs/video-editor/">Video-Editor</a></li>
+<li><a href="/de/docs/local-sessions/">Sitzungszähler</a></li>
+<li><a href="/de/docs/claude-watch/">Claude-Code-Sitzungen im Blick</a></li>
+<li><a href="/de/docs/watchdog/" aria-current="page">Wächter</a></li>
+<li><a href="/de/docs/prs/">Pull Requests pflegen</a></li>
+<li><a href="/de/docs/extras/">Zusatzbefehle</a></li>
+<li><a href="/de/docs/repos/">Repo-Pflege</a></li>
+<li><a href="/de/docs/savings/">Ersparnis</a></li>
+<li><a href="/de/docs/team/">Team-Modus</a></li>
+<li><a href="/de/docs/change-management/">Change-Management mit Deploy Center</a></li>
+<li><a href="/de/docs/keys/">Schlüssel und Tokens</a></li>
+<li><a href="/de/docs/enterprise/">Deploy Center im Unternehmen</a></li>
+<li><a href="/de/docs/policy/">Regeln</a></li>
+<li><a href="/de/docs/claude/">Claude in Deploy Center</a></li>
+<li><a href="/de/docs/chat/">Der Chat in der Mac-App</a></li>
+<li><a href="/de/docs/claude-code/">Deploy Center mit Claude Code</a></li>
+<li><a href="/de/docs/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/gitlab/">GitLab als Quelle</a></li>
+<li><a href="/de/docs/ci/">Beispiele</a></li>
+<li><a href="/de/docs/new-mac/">Deploy Center auf einem neuen Mac einrichten</a></li>
+<li><a href="/de/docs/uninstall/">Deinstallieren</a></li>
+<li><a href="/de/docs/upgrading/">Aktualisieren</a></li>
+<li><a href="/de/docs/recipes/">Rezepte</a></li>
+</ul>
+<p class="group">Hosts</p><ul>
+<li><a href="/de/docs/deploy-hooks/">Deploy-Hooks</a></li>
+<li><a href="/de/docs/vercel/">Vercel</a></li>
+<li><a href="/de/docs/render/">Render</a></li>
+<li><a href="/de/docs/netlify/">Netlify</a></li>
+<li><a href="/de/docs/cloudflare-pages/">Cloudflare Pages</a></li>
+<li><a href="/de/docs/argo-cd/">Argo CD in Deploy Center</a></li>
+<li><a href="/de/docs/cloudflare-workers/">Cloudflare Workers in Deploy Center</a></li>
+<li><a href="/de/docs/aws-amplify/">AWS Amplify Hosting</a></li>
+<li><a href="/de/docs/digitalocean/">DigitalOcean App Platform</a></li>
+<li><a href="/de/docs/coolify/">Coolify</a></li>
+<li><a href="/de/docs/hosts/">Hosts und was sie können</a></li>
+<li><a href="/de/docs/fly-io/">Fly.io in Deploy Center</a></li>
+<li><a href="/de/docs/railway/">Railway in Deploy Center</a></li>
+<li><a href="/de/docs/heroku/">Heroku in Deploy Center</a></li>
+<li><a href="/de/docs/firebase-hosting/">Firebase Hosting in Deploy Center</a></li>
+<li><a href="/de/docs/github-pages/">GitHub Pages in Deploy Center</a></li>
+<li><a href="/de/docs/koyeb/">Koyeb in Deploy Center</a></li>
+<li><a href="/de/docs/azureswa/">Azure Static Web Apps in Deploy Center</a></li>
+<li><a href="/de/docs/cloudrun/">Cloud Run in Deploy Center</a></li>
+<li><a href="/de/docs/northflank/">Northflank in Deploy Center</a></li>
+<li><a href="/de/docs/google-cloud-build/">Google Cloud Build in Deploy Center</a></li>
+<li><a href="/de/docs/sevalla/">Sevalla in Deploy Center</a></li>
+<li><a href="/de/docs/dokploy/">Dokploy in Deploy Center</a></li>
+<li><a href="/de/docs/scalingo/">Scalingo in Deploy Center</a></li>
+<li><a href="/de/docs/clevercloud/">Clever Cloud in Deploy Center</a></li>
+<li><a href="/de/docs/platformsh/">Platform.sh in Deploy Center</a></li>
+<li><a href="/de/docs/deno-deploy/">Deno Deploy in Deploy Center</a></li>
+</ul>
+<p class="group">Nachschlagen</p><ul>
+<li><a href="/de/docs/command-versions/">Seit welcher Version</a></li>
+<li><a href="/de/docs/architecture/">Architektur in zehn Minuten</a></li>
+<li><a href="/de/docs/security-model/">Sicherheitsmodell</a></li>
+<li><a href="/de/docs/iphone-data/">Die iPhone-App</a></li>
+<li><a href="/de/docs/privacy-enterprise/">Datenschutz im Unternehmen</a></li>
+<li><a href="/de/docs/compliance/">Compliance</a></li>
+<li><a href="/de/docs/audit/">Das Audit-Log der iPhone-App</a></li>
+<li><a href="/de/docs/security-questionnaire/">Sicherheitsfragebogen</a></li>
+<li><a href="/de/docs/mdm/">Verwaltete iPhones</a></li>
+<li><a href="/de/docs/settings/">Einstellungen, jeweils mit Beispiel</a></li>
+<li><a href="/de/docs/numbers/">Wie die App zählt</a></li>
+<li><a href="/de/docs/glossary/">Glossar</a></li>
+<li><a href="/de/docs/faq/">FAQ</a></li>
+<li><a href="/de/docs/troubleshooting/">Fehlerbehebung</a></li>
+<li><a href="/de/docs/providers/">Provider</a></li>
+<li><a href="/de/docs/git-hosts/">Einen Git-Host hinzufügen</a></li>
+<li><a href="/de/docs/verify/">Ein Release prüfen, bevor du es öffnest</a></li>
+</ul>
+<p class="group">Integrationen</p><ul>
+<li><a href="/de/docs/integrations/">Integrationen</a></li>
+<li><a href="/de/docs/integrations/action/">GitHub Action</a></li>
+<li><a href="/de/docs/integrations/badge/">Status-Badges</a></li>
+<li><a href="/de/docs/integrations/statuspage/">Statusseite</a></li>
+<li><a href="/de/docs/integrations/notify/">Tägliche Zusammenfassung</a></li>
+<li><a href="/de/docs/integrations/hooks/">pre-push-Hook</a></li>
+<li><a href="/de/docs/integrations/mcp/">MCP-Server für KI-Agenten</a></li>
+<li><a href="/de/docs/integrations/claude-code/">Claude-Code-Plugin</a></li>
+<li><a href="/de/docs/integrations/digest/">Agent-Digest und Freigabe</a></li>
+<li><a href="/de/docs/integrations/raycast/">Deploy Center für Raycast</a></li>
+<li><a href="/de/docs/integrations/vscode/">Deploy Center für VS Code, Cursor und Windsurf</a></li>
+<li><a href="/de/docs/integrations/neovim/">Deploy Center für Neovim</a></li>
+<li><a href="/de/docs/integrations/emacs/">Deploy Center für Emacs</a></li>
+<li><a href="/de/docs/integrations/ide/">Deploy Center in JetBrains-IDEs und Zed</a></li>
+<li><a href="/de/docs/integrations/fzf/">Ein Projekt mit fzf auswählen</a></li>
+<li><a href="/de/docs/integrations/rofi/">Deploys in rofi, wofi, fuzzel oder dmenu</a></li>
+<li><a href="/de/docs/integrations/alfred/">Alfred</a></li>
+<li><a href="/de/docs/integrations/swiftbar/">SwiftBar und xbar</a></li>
+<li><a href="/de/docs/integrations/prompt/">Shell-Prompt und tmux</a></li>
+<li><a href="/de/docs/integrations/streamdeck/">Stream Deck</a></li>
+<li><a href="/de/docs/integrations/vercel-shim/">vercel-Shim</a></li>
+<li><a href="/de/docs/integrations/docker/">Docker-Image</a></li>
+<li><a href="/de/docs/integrations/devcontainer/">deploys im Dev-Container oder Codespace</a></li>
+<li><a href="/de/docs/integrations/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/integrations/backstage/">Backstage-Karte</a></li>
+<li><a href="/de/docs/integrations/chat-command/">Slash-Befehl für Slack</a></li>
+<li><a href="/de/docs/integrations/discord-command/">Discord-Slash-Befehl</a></li>
+<li><a href="/de/docs/integrations/gh-extension/">gh deploys</a></li>
+<li><a href="/de/docs/integrations/hammerspoon/">Hammerspoon</a></li>
+<li><a href="/de/docs/integrations/oh-my-zsh/">Plugin für oh-my-zsh</a></li>
+<li><a href="/de/docs/integrations/protection-rule/">Deployment-Protection-Rule</a></li>
+<li><a href="/de/docs/integrations/worker/">Empfänger</a></li>
+</ul>
+</nav></details></aside>
+<main class="main">
+<div class="head">
+<nav aria-label="Brotkrumen"><ol class="crumbs"><li><a href="/de/">Start</a></li> <li><a href="/de/docs/">Doku</a></li> <li aria-current="page">Wächter</li></ol></nav>
+<h1 id="content" tabindex="-1">Wächter</h1>
+<p class="meta">Zuletzt geändert <time datetime="2026-12-30">30. Dezember 2026</time></p>
+</div>
+<details class="toc" id="toc" open><summary>Auf dieser Seite</summary><nav aria-label="Auf dieser Seite"><p class="group">Auf dieser Seite</p><ul><li class="l2"><a href="#was-er-prüft">Was er prüft</a></li><li class="l2"><a href="#erst-reparieren-dann-melden">Erst reparieren, dann melden</a></li><li class="l2"><a href="#die-karte-bauen">Die Karte „Bauen“</a></li><li class="l2"><a href="#eine-neue-prüfung">Eine neue Prüfung</a></li></ul></nav></details>
+<div class="prose">
+
+<p>Deploy Center merkt selbst, wenn das Bauen stillsteht, repariert es und meldet sich nur, wenn es das nicht kann. Es
+wird nichts begrenzt, gesperrt, beendet oder geschlossen. Die eine Ausnahme: eine eigene Merge-Runde, die über ihr
+Zeitlimit hängt, wird durch eine neue ersetzt.</p>
+<p>English: <a href="/docs/watchdog/">Watchdog</a></p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Wächter"><code class="language-bash">deploys watchdog              # was gefunden wurde, was getan wurde, was dich noch braucht
+deploys watchdog --json       # dasselbe für Skripte und die Apps
+deploys watchdog run          # ein Blick; sagt nur, was er tun würde
+deploys watchdog run --yes    # ein Blick, der repariert
+deploys watchdog on | off</code></pre></div>
+<p>Der Job läuft alle 5 Minuten und steht in <code>deploys jobs</code>. Er ist von selbst an, sobald <code>dispatch schedule on</code> oder
+<code>speed on</code> eingerichtet ist (eine bestehende Einrichtung bekommt ihn vom Perf-Agenten). <code>off</code> bleibt aus. Nach einem
+Neustart des Macs wartet er 3 Minuten und läuft dann einmal durch alle Prüfungen.</p>
+<h2 id="was-er-prüft">Was er prüft<a class="anchor" href="#was-er-prüft" aria-label="Link zum Abschnitt: Was er prüft">#</a></h2>
+<div class="tablewrap" role="region" aria-label="Tabelle: Was er prüft" tabindex="0"><table><thead><tr><th scope="col">Prüfung</th><th scope="col">Stillstand</th><th scope="col">Der eine Schritt</th></tr></thead><tbody><tr><td>dispatch</td><td>Aufgaben warten, ein Konto hat Platz, seit 15 Minuten nichts gestartet (braucht <code>dispatch schedule on</code>)</td><td><code>dispatch tick --yes</code></td></tr><tr><td>jobs</td><td>ein eingeschalteter Job ist nicht geladen oder seit dem Dreifachen seines Takts nicht gelaufen</td><td>neu laden oder einmal starten. Ein Job, der deployen kann, wird nie außer der Reihe gestartet</td></tr><tr><td>merges</td><td>bereite Pull Requests warten, die letzte Merge-Runde endete vor über 40 Minuten oder eine hängt</td><td><code>speed kick</code> im Speed-Modus, sonst den prs-Job starten</td></tr><tr><td>checkout</td><td>der eigene Checkout von Deploy Center liegt über 20 Minuten hinter dem Hauptzweig (braucht <code>repos schedule on</code>)</td><td><code>repos sync --yes</code></td></tr><tr><td>stalled</td><td>eine Cloud-Session gab ein Zeichen, dann 60 Minuten nichts, Aufgaben nicht fertig</td><td>eine Nachricht an sie, nach 2 Stunden noch eine, dann keine mehr</td></tr><tr><td>silent</td><td>eine Cloud-Session ohne jedes Zeichen nach allen Weckrufen</td><td>nur gemeldet</td></tr><tr><td>quota</td><td>das Claude-Konto der Desktop-App ist vor Ende seiner Woche aufgebraucht (<code>deploys quota-forecast</code>) und ein anderes gespeichertes Konto hat Platz</td><td>nur gemeldet: wann es aufgebraucht ist und das Konto mit den meisten Reserven</td></tr><tr><td>signin</td><td>es ist keine Claude-Anmeldung mehr da (weder die der CLI noch ein gespeichertes Profil), ein gespeichertes Profil ist abgemeldet (mit Namen und dem Anteil seiner Woche, der nicht genutzt werden kann), oder GitHub meldet die Anmeldung als ungültig</td><td>nur gemeldet</td></tr><tr><td>disk</td><td>unter 5 GB frei</td><td>nur gemeldet</td></tr><tr><td>brakes</td><td>ein Bremsschalter wurde ohne App oder CLI verstellt (<code>perf</code> pauseChecks und tests, <code>speed</code> loadGuard, <code>nightly</code> fix und review, die Autofix-Grenzen, <code>prs</code> perRun, perDay, mergesPerRun, ignoreChecks)</td><td>zurückgestellt; der Verlauf sagt, von was auf was</td></tr><tr><td>brakes</td><td>ein Claude-Hook ohne Zeitlimit oder mit mehr als 130 Sekunden</td><td>er bekommt 130 (atomar, Sicherung <code>settings.json.deploys-backup</code>, sonst unverändert)</td></tr><tr><td>brakes</td><td>einmal am Tag: ein Git-Hook (<code>.githooks</code>, <code>.husky</code>) auf dem Hauptzweig eines lokalen Repos, der Tests, Typprüfung oder Lint ausführt und weder <code>TESTS_LOKAL_AUS</code> noch <code>git config hooks.testsOff</code> beachtet</td><td>ein Auftrag an den Dispatcher je Repo, höchstens einmal in 7 Tagen; der Geheimnis-Scan bleibt</td></tr><tr><td>brakes</td><td>Tests sind auf diesem Mac aus, Git weiß es nicht</td><td><code>git config --global hooks.testsOff true</code></td></tr><tr><td>tokens</td><td>eine Spar-Einstellung von Claude Code weicht in einem gesicherten Konto ab (<code>deploys tokens settings</code>)</td><td>sie wird zurückgestellt, andere Schlüssel bleiben</td></tr><tr><td>tokens</td><td>einmal am Tag: eine Ursache für Token-Verschwendung ist deutlich gewachsen (<code>deploys tokens</code>)</td><td>nur gesagt</td></tr></tbody></table></div>
+<p><code>deploys watchdog --dry-run</code> nennt die Prüfungen und was sie tun würden, und ändert nichts. <code>status</code> und die Karte nennen
+die längste Wartezeit der Lastbremse heute und ihre Ursache.</p>
+<p>Eine Nachricht an eine Session geht über den Weckruf von <code>deploys dispatch</code>, mit der gespeicherten Anmeldung ihres
+Kontos. Ohne sie wird die Session sofort genannt.</p>
+<h2 id="erst-reparieren-dann-melden">Erst reparieren, dann melden<a class="anchor" href="#erst-reparieren-dann-melden" aria-label="Link zum Abschnitt: Erst reparieren, dann melden">#</a></h2>
+<p>Ein Schritt passiert höchstens zweimal aus demselben Grund, mit Zeit dazwischen (10 Minuten, bei einer Session 2
+Stunden). Dann ist der Fund offen: eine Mitteilung, einmal pro Ursache. Über Repariertes wird nichts gemeldet;
+<code>deploys watchdog</code> listet es für heute und sagt, ob es geholfen hat. Stand und Verlauf: <code>watchdog.json</code> im
+Konfigurationsordner.</p>
+<h2 id="die-karte-bauen">Die Karte „Bauen“<a class="anchor" href="#die-karte-bauen" aria-label="Link zum Abschnitt: Die Karte „Bauen“">#</a></h2>
+<p>Ganz oben in „Alle Sitzungen“ auf dem Mac und in der Übersicht am iPhone steht eine Karte aus
+<code>deploys watchdog status --json</code>:</p>
+<ul><li><strong>Alles läuft</strong>, <strong>Von selbst repariert</strong> (was und wann; „Liste von heute“ auf Klick) oder <strong>Braucht dich</strong> (ein Satz und
+ein Knopf, der an die Stelle führt). Davor: die Überwachung ist aus (am Mac mit „Einschalten“) oder die erste Prüfung
+kommt noch; nach 30 Minuten ohne Prüfung steht da, seit wann.</li><li>Die Zahlen der letzten Stunde: gestartete Sessions (dieser Mac und Cloud-Aufträge), geöffnete und gemergte Pull
+Requests (deine, aus der GitHub-Suche), wartende Aufgaben. Eine Zahl, die sich nicht lesen lässt, ist „–“. Der Job liest
+sie alle 5 Minuten.</li><li>Das iPhone bekommt die Karte mit dem Autopilot-Stand über die iPhone-Verbindung; was dich braucht, geschieht am Mac.</li><li>Eine Mac-Mitteilung kommt nur bei „Braucht dich“, einmal je Ursache, nie für Repariertes. Der Demo-Modus blendet die
+Karte aus.</li></ul>
+<h2 id="eine-neue-prüfung">Eine neue Prüfung<a class="anchor" href="#eine-neue-prüfung" aria-label="Link zum Abschnitt: Eine neue Prüfung">#</a></h2>
+<p>Eine Datei <code>lib/watch.d/&lt;id&gt;.sh</code> mit <code>watch_&lt;id&gt;_name</code>, <code>watch_&lt;id&gt;_look</code>, <code>watch_&lt;id&gt;_heal</code> (weglassen: nur melden)
+und <code>watch_&lt;id&gt;_say</code>, dazu ihr Test. Der Vertrag steht oben in <code>lib/x-watchdog.sh</code>.</p>
+</div>
+</main>
+</div>
+<footer><div class="bar">
+  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> </span>
+  <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
+</div></footer>
+<script src="/docs/assets/docs.js?v=0c0f115a09" defer></script>
+</body>
+</html>

@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YJrc1vPmfvT9VNg2a2pwLmfM4jtl/dF7Vg+tgK970bs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die iPhone-App: Datenfluss, Netzwerk und was auf dem Gerät…</title>
+<meta name="description" content="Für Datenschutzbeauftragte, die IT-Abteilung oder eine Sicherheitsprüfung: was die iPhone- und iPad-App von Deploy Center sendet, an wen, was sie auf dem Gerät…">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/de/docs/iphone-data/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/docs/iphone-data/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/docs/iphone-data/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/docs/iphone-data/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:title" content="Die iPhone-App: Datenfluss, Netzwerk und was auf dem Gerät bleibt">
+<meta property="og:description" content="Für Datenschutzbeauftragte, die IT-Abteilung oder eine Sicherheitsprüfung: was die iPhone- und iPad-App von Deploy Center sendet, an wen, was sie auf dem Gerät…">
+<meta property="og:url" content="https://deploycenter.app/de/docs/iphone-data/">
+<meta property="og:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<meta property="og:locale" content="de_DE">
+<meta property="article:published_time" content="2026-12-19">
+<meta property="article:modified_time" content="2026-12-30">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Die iPhone-App: Datenfluss, Netzwerk und was auf dem Gerät bleibt">
+<meta name="twitter:description" content="Für Datenschutzbeauftragte, die IT-Abteilung oder eine Sicherheitsprüfung: was die iPhone- und iPad-App von Deploy Center sendet, an wen, was sie auf dem Gerät…">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta name="twitter:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.de.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.de.xml">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Die iPhone-App: Datenfluss, Netzwerk und was auf dem Gerät bleibt", "name": "Die iPhone-App: Datenfluss, Netzwerk und was auf dem Gerät bleibt", "description": "Für Datenschutzbeauftragte, die IT-Abteilung oder eine Sicherheitsprüfung: was die iPhone- und iPad-App von Deploy Center sendet, an wen, was sie auf dem Gerät…", "url": "https://deploycenter.app/de/docs/iphone-data/", "mainEntityOfPage": "https://deploycenter.app/de/docs/iphone-data/", "inLanguage": "de", "datePublished": "2026-12-19", "dateModified": "2026-12-30", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://deploycenter.app/de/"}, {"@type": "ListItem", "position": 2, "name": "Doku", "item": "https://deploycenter.app/de/docs/"}, {"@type": "ListItem", "position": 3, "name": "Die iPhone-App", "item": "https://deploycenter.app/de/docs/iphone-data/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#content">Zum Inhalt springen</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="/de/"><img src="/img/icon-64.png" alt="" width="26" height="26">Deploy Center</a>
+  <a class="section" href="/de/docs/">Doku</a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Die Doku durchsuchen</label>
+    <input id="q" type="search" placeholder="Doku durchsuchen" autocomplete="off" spellcheck="false" aria-controls="results">
+    <div class="sr" id="rstatus" role="status" aria-live="polite"></div>
+    <kbd>/</kbd>
+    <ul id="results" hidden></ul>
+  </div>
+  <a class="nav" href="/de/anleitungen/">Anleitungen</a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <button class="theme" type="button" aria-label="Zum hellen Modus wechseln" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Herunterladen</a>
+</div></header>
+<div class="layout">
+<aside class="side"><details id="sidenav" open><summary>Doku-Menü</summary>
+<nav aria-label="Doku">
+<p class="group"><a href="/de/docs/">Doku-Start</a></p>
+<p class="group">Start</p><ul>
+<li><a href="/de/docs/getting-started/">Erste Schritte</a></li>
+<li><a href="/de/docs/howto/">Anleitungen nach Aufgabe</a></li>
+<li><a href="/de/docs/safe-start/">Sicher ausprobieren</a></li>
+<li><a href="/de/docs/first-start/">Erster Start</a></li>
+<li><a href="/de/docs/install-cli/">deploys</a></li>
+<li><a href="/de/docs/cli/">Kommandozeile</a></li>
+<li><a href="/de/docs/cheat-sheet/">Spickzettel</a></li>
+<li><a href="/de/docs/migrating/">Von Auto-Deploy auf Deploys per Hand umsteigen</a></li>
+</ul>
+<p class="group">Benutzen</p><ul>
+<li><a href="/de/docs/deploy-from-app/">Aus der App deployen</a></li>
+<li><a href="/de/docs/journal/">Das Deploy-Journal</a></li>
+<li><a href="/de/docs/search/">Suche und gespeicherte Suchen</a></li>
+<li><a href="/de/docs/auto-deploy/">Auto-Deploy ausschalten und wieder einschalten</a></li>
+<li><a href="/de/docs/autofix/">Autofix</a></li>
+<li><a href="/de/docs/state/">Projekt-Gedächtnis</a></li>
+<li><a href="/de/docs/worklog/">Arbeitsprotokoll eines Pull Requests</a></li>
+<li><a href="/de/docs/tasks/">Aufgaben</a></li>
+<li><a href="/de/docs/daily-ideas/">Tägliche Ideen</a></li>
+<li><a href="/de/docs/scan/">Bug-Scan</a></li>
+<li><a href="/de/docs/ads/">Anzeigen</a></li>
+<li><a href="/de/docs/live-errors/">Live-Fehler</a></li>
+<li><a href="/de/docs/iphone/">Die iPhone-App</a></li>
+<li><a href="/de/docs/remote/">Den Mac vom iPhone steuern</a></li>
+<li><a href="/de/docs/widgets-ios/">Widgets und die iOS-App</a></li>
+<li><a href="/de/docs/safe-deploy/">Sichere Deploys</a></li>
+<li><a href="/de/docs/guard/">Der Auto-Deploy-Wächter und Auto-Deploy für eine Weile erlauben</a></li>
+<li><a href="/de/docs/test-logins/">Test-Logins</a></li>
+<li><a href="/de/docs/perf/">Leistungswächter</a></li>
+<li><a href="/de/docs/video-editor/">Video-Editor</a></li>
+<li><a href="/de/docs/local-sessions/">Sitzungszähler</a></li>
+<li><a href="/de/docs/claude-watch/">Claude-Code-Sitzungen im Blick</a></li>
+<li><a href="/de/docs/watchdog/">Wächter</a></li>
+<li><a href="/de/docs/prs/">Pull Requests pflegen</a></li>
+<li><a href="/de/docs/extras/">Zusatzbefehle</a></li>
+<li><a href="/de/docs/repos/">Repo-Pflege</a></li>
+<li><a href="/de/docs/savings/">Ersparnis</a></li>
+<li><a href="/de/docs/team/">Team-Modus</a></li>
+<li><a href="/de/docs/change-management/">Change-Management mit Deploy Center</a></li>
+<li><a href="/de/docs/keys/">Schlüssel und Tokens</a></li>
+<li><a href="/de/docs/enterprise/">Deploy Center im Unternehmen</a></li>
+<li><a href="/de/docs/policy/">Regeln</a></li>
+<li><a href="/de/docs/claude/">Claude in Deploy Center</a></li>
+<li><a href="/de/docs/chat/">Der Chat in der Mac-App</a></li>
+<li><a href="/de/docs/claude-code/">Deploy Center mit Claude Code</a></li>
+<li><a href="/de/docs/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/gitlab/">GitLab als Quelle</a></li>
+<li><a href="/de/docs/ci/">Beispiele</a></li>
+<li><a href="/de/docs/new-mac/">Deploy Center auf einem neuen Mac einrichten</a></li>
+<li><a href="/de/docs/uninstall/">Deinstallieren</a></li>
+<li><a href="/de/docs/upgrading/">Aktualisieren</a></li>
+<li><a href="/de/docs/recipes/">Rezepte</a></li>
+</ul>
+<p class="group">Hosts</p><ul>
+<li><a href="/de/docs/deploy-hooks/">Deploy-Hooks</a></li>
+<li><a href="/de/docs/vercel/">Vercel</a></li>
+<li><a href="/de/docs/render/">Render</a></li>
+<li><a href="/de/docs/netlify/">Netlify</a></li>
+<li><a href="/de/docs/cloudflare-pages/">Cloudflare Pages</a></li>
+<li><a href="/de/docs/argo-cd/">Argo CD in Deploy Center</a></li>
+<li><a href="/de/docs/cloudflare-workers/">Cloudflare Workers in Deploy Center</a></li>
+<li><a href="/de/docs/aws-amplify/">AWS Amplify Hosting</a></li>
+<li><a href="/de/docs/digitalocean/">DigitalOcean App Platform</a></li>
+<li><a href="/de/docs/coolify/">Coolify</a></li>
+<li><a href="/de/docs/hosts/">Hosts und was sie können</a></li>
+<li><a href="/de/docs/fly-io/">Fly.io in Deploy Center</a></li>
+<li><a href="/de/docs/railway/">Railway in Deploy Center</a></li>
+<li><a href="/de/docs/heroku/">Heroku in Deploy Center</a></li>
+<li><a href="/de/docs/firebase-hosting/">Firebase Hosting in Deploy Center</a></li>
+<li><a href="/de/docs/github-pages/">GitHub Pages in Deploy Center</a></li>
+<li><a href="/de/docs/koyeb/">Koyeb in Deploy Center</a></li>
+<li><a href="/de/docs/azureswa/">Azure Static Web Apps in Deploy Center</a></li>
+<li><a href="/de/docs/cloudrun/">Cloud Run in Deploy Center</a></li>
+<li><a href="/de/docs/northflank/">Northflank in Deploy Center</a></li>
+<li><a href="/de/docs/google-cloud-build/">Google Cloud Build in Deploy Center</a></li>
+<li><a href="/de/docs/sevalla/">Sevalla in Deploy Center</a></li>
+<li><a href="/de/docs/dokploy/">Dokploy in Deploy Center</a></li>
+<li><a href="/de/docs/scalingo/">Scalingo in Deploy Center</a></li>
+<li><a href="/de/docs/clevercloud/">Clever Cloud in Deploy Center</a></li>
+<li><a href="/de/docs/platformsh/">Platform.sh in Deploy Center</a></li>
+<li><a href="/de/docs/deno-deploy/">Deno Deploy in Deploy Center</a></li>
+</ul>
+<p class="group">Nachschlagen</p><ul>
+<li><a href="/de/docs/command-versions/">Seit welcher Version</a></li>
+<li><a href="/de/docs/architecture/">Architektur in zehn Minuten</a></li>
+<li><a href="/de/docs/security-model/">Sicherheitsmodell</a></li>
+<li><a href="/de/docs/iphone-data/" aria-current="page">Die iPhone-App</a></li>
+<li><a href="/de/docs/privacy-enterprise/">Datenschutz im Unternehmen</a></li>
+<li><a href="/de/docs/compliance/">Compliance</a></li>
+<li><a href="/de/docs/audit/">Das Audit-Log der iPhone-App</a></li>
+<li><a href="/de/docs/security-questionnaire/">Sicherheitsfragebogen</a></li>
+<li><a href="/de/docs/mdm/">Verwaltete iPhones</a></li>
+<li><a href="/de/docs/settings/">Einstellungen, jeweils mit Beispiel</a></li>
+<li><a href="/de/docs/numbers/">Wie die App zählt</a></li>
+<li><a href="/de/docs/glossary/">Glossar</a></li>
+<li><a href="/de/docs/faq/">FAQ</a></li>
+<li><a href="/de/docs/troubleshooting/">Fehlerbehebung</a></li>
+<li><a href="/de/docs/providers/">Provider</a></li>
+<li><a href="/de/docs/git-hosts/">Einen Git-Host hinzufügen</a></li>
+<li><a href="/de/docs/verify/">Ein Release prüfen, bevor du es öffnest</a></li>
+</ul>
+<p class="group">Integrationen</p><ul>
+<li><a href="/de/docs/integrations/">Integrationen</a></li>
+<li><a href="/de/docs/integrations/action/">GitHub Action</a></li>
+<li><a href="/de/docs/integrations/badge/">Status-Badges</a></li>
+<li><a href="/de/docs/integrations/statuspage/">Statusseite</a></li>
+<li><a href="/de/docs/integrations/notify/">Tägliche Zusammenfassung</a></li>
+<li><a href="/de/docs/integrations/hooks/">pre-push-Hook</a></li>
+<li><a href="/de/docs/integrations/mcp/">MCP-Server für KI-Agenten</a></li>
+<li><a href="/de/docs/integrations/claude-code/">Claude-Code-Plugin</a></li>
+<li><a href="/de/docs/integrations/digest/">Agent-Digest und Freigabe</a></li>
+<li><a href="/de/docs/integrations/raycast/">Deploy Center für Raycast</a></li>
+<li><a href="/de/docs/integrations/vscode/">Deploy Center für VS Code, Cursor und Windsurf</a></li>
+<li><a href="/de/docs/integrations/neovim/">Deploy Center für Neovim</a></li>
+<li><a href="/de/docs/integrations/emacs/">Deploy Center für Emacs</a></li>
+<li><a href="/de/docs/integrations/ide/">Deploy Center in JetBrains-IDEs und Zed</a></li>
+<li><a href="/de/docs/integrations/fzf/">Ein Projekt mit fzf auswählen</a></li>
+<li><a href="/de/docs/integrations/rofi/">Deploys in rofi, wofi, fuzzel oder dmenu</a></li>
+<li><a href="/de/docs/integrations/alfred/">Alfred</a></li>
+<li><a href="/de/docs/integrations/swiftbar/">SwiftBar und xbar</a></li>
+<li><a href="/de/docs/integrations/prompt/">Shell-Prompt und tmux</a></li>
+<li><a href="/de/docs/integrations/streamdeck/">Stream Deck</a></li>
+<li><a href="/de/docs/integrations/vercel-shim/">vercel-Shim</a></li>
+<li><a href="/de/docs/integrations/docker/">Docker-Image</a></li>
+<li><a href="/de/docs/integrations/devcontainer/">deploys im Dev-Container oder Codespace</a></li>
+<li><a href="/de/docs/integrations/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/integrations/backstage/">Backstage-Karte</a></li>
+<li><a href="/de/docs/integrations/chat-command/">Slash-Befehl für Slack</a></li>
+<li><a href="/de/docs/integrations/discord-command/">Discord-Slash-Befehl</a></li>
+<li><a href="/de/docs/integrations/gh-extension/">gh deploys</a></li>
+<li><a href="/de/docs/integrations/hammerspoon/">Hammerspoon</a></li>
+<li><a href="/de/docs/integrations/oh-my-zsh/">Plugin für oh-my-zsh</a></li>
+<li><a href="/de/docs/integrations/protection-rule/">Deployment-Protection-Rule</a></li>
+<li><a href="/de/docs/integrations/worker/">Empfänger</a></li>
+</ul>
+</nav></details></aside>
+<main class="main">
+<div class="head">
+<nav aria-label="Brotkrumen"><ol class="crumbs"><li><a href="/de/">Start</a></li> <li><a href="/de/docs/">Doku</a></li> <li aria-current="page">Die iPhone-App</li></ol></nav>
+<h1 id="content" tabindex="-1">Die iPhone-App: Datenfluss, Netzwerk und was auf dem Gerät bleibt</h1>
+<p class="meta">Zuletzt geändert <time datetime="2026-12-30">30. Dezember 2026</time></p>
+</div>
+<details class="toc" id="toc" open><summary>Auf dieser Seite</summary><nav aria-label="Auf dieser Seite"><p class="group">Auf dieser Seite</p><ul><li class="l2"><a href="#datenfluss">Datenfluss</a></li><li class="l2"><a href="#api-aufrufe">API-Aufrufe</a></li><li class="l2"><a href="#daten-auf-dem-iphone">Daten auf dem iPhone</a></li><li class="l3"><a href="#backups-und-ein-neues-iphone">Backups und ein neues iPhone</a></li><li class="l3"><a href="#teamdaten-vom-mac-snapshot-version-2">Teamdaten vom Mac (Snapshot-Version 2)</a></li><li class="l2"><a href="#lokale-funktionen-mitteilungen-live-activities-siri-spotlight-handoff">Lokale Funktionen: Mitteilungen, Live Activities, Siri, Spotlight, Handoff</a></li><li class="l2"><a href="#für-die-it-netze-vpn-und-geräteverwaltung">Für die IT: Netze, VPN und Geräteverwaltung</a></li></ul></nav></details>
+<div class="prose">
+
+<p>Für Datenschutzbeauftragte, die IT-Abteilung oder eine Sicherheitsprüfung: was die iPhone- und iPad-App von Deploy
+Center sendet, an wen, was sie auf dem Gerät behält, wie lange, und was ein Firmennetz erlauben muss. Das Modell des
+ganzen Produkts in einfacher Sprache steht in <a href="/de/docs/security-model/">Security model</a>; eine Vorlage für die
+DSGVO-Unterlagen in <a href="/de/docs/privacy-enterprise/">Data protection in a company</a>.</p>
+<p>Kurz: Die App spricht mit drei API-Hosts, mit den Schlüsseln, die du eingetragen hast, und, nur mit der optionalen
+<a href="/de/docs/remote/">Mac-Fernsteuerung</a>, mit deinem eigenen Mac (iCloud-Schlüsselbund und eigenes Netz oder Tailscale). Es gibt
+keinen Server von uns, kein Konto, keine Analyse, keinen Dienst für Absturzberichte und keinen Push-Dienst. <code>ios/Tests/check-hosts.py</code>
+und <code>ios/Tests/check-gates.py</code> halten das im Code fest: ein neuer Host oder ein API-Aufruf, der in den Tabellen unten
+fehlt, lässt die Prüfungen scheitern.</p>
+<h2 id="datenfluss">Datenfluss<a class="anchor" href="#datenfluss" aria-label="Link zum Abschnitt: Datenfluss">#</a></h2>
+<div class="tablewrap" role="region" aria-label="Tabelle: Datenfluss" tabindex="0"><table><thead><tr><th scope="col">Quelle</th><th scope="col">Ziel</th><th scope="col">Daten</th><th scope="col">Zweck</th><th scope="col">Schutz</th></tr></thead><tbody><tr><td>iPhone-App</td><td>Vercel-API (<code>api.vercel.com</code>)</td><td>dein Vercel-Schlüssel; Abfragen zu Projekten, Deployments und Namen von Umgebungsvariablen</td><td>Liste, Verlauf, Build-Logs, Deploy, Abbruch, Rollback</td><td>TLS (App Transport Security ohne Ausnahmen), Schlüssel nur im <code>Authorization</code>-Header</td></tr><tr><td>iPhone-App</td><td>Render-API (<code>api.render.com</code>)</td><td>dein Render-Schlüssel; Abfragen zu Diensten und Deploys</td><td>dasselbe für Render</td><td>wie oben</td></tr><tr><td>iPhone-App</td><td>GitHub-API (<code>api.github.com</code>)</td><td>dein GitHub-Token; Abfragen zu Commits, Vergleichen, Pull Requests und Checks</td><td>was wartet, CI-Stand</td><td>wie oben</td></tr><tr><td>Mac (Deploy Center)</td><td>iPhone, über den iCloud-Schlüsselbund oder einen QR-Code</td><td>die Schlüssel, die du übergeben willst</td><td>Einrichtung des iPhones</td><td>Ende-zu-Ende-Verschlüsselung des iCloud-Schlüsselbunds; der QR-Code ist nicht verschlüsselt (<a href="/docs/">SECURITY.md</a>)</td></tr><tr><td>Mac</td><td>iPhone, über den iCloud-Schlüsselbund (Kopplungs-Eintrag)</td><td>ein kleiner Stand: Projekte, Zustände, Team-Regeln, wie ausgelastet der Mac ist (Stufe und Zahl der wartenden Checks)</td><td>die Sicht des Macs auf dem iPhone</td><td>wie oben; nur bekannte Felder werden gelesen (<code>shared/PhoneLink.swift</code>)</td></tr><tr><td>iPhone-App</td><td>dein Mac, über den iCloud-Schlüsselbund (Fernsteuerung)</td><td>vom Geräteschlüssel des iPhones signierte Befehle und die Antworten des Macs</td><td><a href="/de/docs/remote/">Fernsteuerung</a>, optional</td><td>Ende-zu-Ende-Verschlüsselung des iCloud-Schlüsselbunds; signiert</td></tr><tr><td>iPhone-App</td><td>dein Mac, über das eigene Netz oder Tailscale</td><td>der Mac-Bildschirm als Bilder, zurück Tippen und Text; das Wake-on-LAN-Paket (UDP 9 und 7)</td><td>den Mac-Bildschirm sehen, den Mac wecken</td><td>Bildschirm: TLS 1.3 nur mit genau dem Zertifikat des Macs; das Weckpaket trägt keinen Befehl</td></tr><tr><td>iPhone-App</td><td>Widgets, Live Activities (App Group)</td><td>ein Stand mit Projektnamen und Zuständen und wie ausgelastet der Mac ist</td><td>Home- und Sperrbildschirm</td><td>nur auf dem Gerät, <code>snapshot.json</code> in der App Group, nicht im Backup</td></tr><tr><td>iPhone-App</td><td>iOS (lokale Mitteilungen, Spotlight, Siri, Handoff)</td><td>Projektnamen, Zustände, der Projektschlüssel</td><td>Mitteilungen, Suche, Kurzbefehle</td><td>auf dem Gerät; siehe unten</td></tr><tr><td>iPhone-App</td><td>Safari / dein Browser oder eine Safari-Ansicht in der App (Vorschauen, Pull Requests)</td><td>ein Link, den du angetippt hast (Dashboard, Domain, Vorschau, Statusseite, Hilfe)</td><td>Seite öffnen</td><td>die App ruft diese Seiten nicht selbst ab; die Safari-Ansicht hat eigene Daten, getrennt von denen der App</td></tr></tbody></table></div>
+<p>Vom iPhone geht nichts an Deploy Center, an Anthropic oder an sonst jemanden.</p>
+<h2 id="api-aufrufe">API-Aufrufe<a class="anchor" href="#api-aufrufe" aria-label="Link zum Abschnitt: API-Aufrufe">#</a></h2>
+<p>Jeder Aufruf der App. <code>{}</code> steht für eine ID, ein Repo oder einen Commit. Aufrufe, die etwas ändern (POST, PATCH), laufen
+nur nach einem Tipp und Face ID (oder dem Gerätecode); <code>ios/Tests/check-security.py</code> prüft, dass jeder davon hinter
+<code>authenticate(</code> liegt, und <code>ios/Tests/check-gates.py</code>, dass diese Tabelle und der Code übereinstimmen.</p>
+<div class="tablewrap" role="region" aria-label="Tabelle: API-Aufrufe" tabindex="0"><table><thead><tr><th scope="col">Methode</th><th scope="col">Host</th><th scope="col">Pfad</th><th scope="col">Was</th><th scope="col">Fragt vorher</th></tr></thead><tbody><tr><td><code>GET</code></td><td>api.vercel.com</td><td><code>/v2/user</code></td><td>wem der Schlüssel gehört</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.vercel.com</td><td><code>/v2/teams</code></td><td>welche Teams gelistet werden, wenn keins gesetzt ist, und deine Rolle im gewählten Team</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.vercel.com</td><td><code>/v2/teams/{}</code></td><td>der Name des Teams</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.vercel.com</td><td><code>/v10/projects</code></td><td>die Projekte</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.vercel.com</td><td><code>/v9/projects/{}</code></td><td>das Live-Deployment der Produktion; das Projekt erneut, wenn seine Seite neu gelesen wird</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.vercel.com</td><td><code>/v1/projects/{}/rolling-release</code></td><td>ob ein Rolling Release läuft, und sein Prozentsatz</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.vercel.com</td><td><code>/v10/projects/{}/env</code></td><td>Namen der Umgebungsvariablen (<code>decrypt=false</code>, nie Werte)</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.vercel.com</td><td><code>/v6/deployments</code></td><td>Deployments und Verlauf</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.vercel.com</td><td><code>/v13/deployments/{}</code></td><td>Zustand eines Deployments</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.vercel.com</td><td><code>/v3/deployments/{}/events</code></td><td>das Build-Log (maskiert, bevor es gezeigt oder behalten wird)</td><td>-</td></tr><tr><td><code>POST</code></td><td>api.vercel.com</td><td><code>/v13/deployments</code></td><td>Produktions-Deploy starten</td><td>Tipp, Bestätigung und Face ID</td></tr><tr><td><code>PATCH</code></td><td>api.vercel.com</td><td><code>/v12/deployments/{}/cancel</code></td><td>laufenden Build abbrechen</td><td>Tipp, Bestätigung und Face ID</td></tr><tr><td><code>POST</code></td><td>api.vercel.com</td><td><code>/v1/projects/{}/rollback/{}</code></td><td>auf ein früheres Deployment zurückrollen</td><td>Tipp, Bestätigung und Face ID</td></tr><tr><td><code>POST</code></td><td>api.vercel.com</td><td><code>/v1/projects/{}/rolling-release/approve-stage</code></td><td>die nächste Stufe eines Rolling Release freigeben</td><td>Tipp, Bestätigung und Face ID</td></tr><tr><td><code>GET</code></td><td>api.render.com</td><td><code>/owners</code></td><td>die Namen der Workspaces</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.render.com</td><td><code>/services</code></td><td>die Dienste</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.render.com</td><td><code>/services/{}</code></td><td>ein Dienst</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.render.com</td><td><code>/services/{}/env-vars</code></td><td>Namen der Umgebungsvariablen (Werte werden weder gezeigt noch behalten)</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.render.com</td><td><code>/services/{}/deploys</code></td><td>Deploys und Verlauf</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.render.com</td><td><code>/services/{}/deploys/{}</code></td><td>Zustand eines Deploys</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.render.com</td><td><code>/logs</code></td><td>Build- und App-Log eines Deploys</td><td>-</td></tr><tr><td><code>POST</code></td><td>api.render.com</td><td><code>/services/{}/deploys</code></td><td>Deploy starten</td><td>Tipp, Bestätigung und Face ID</td></tr><tr><td><code>POST</code></td><td>api.render.com</td><td><code>/services/{}/deploys/{}/cancel</code></td><td>laufenden Deploy abbrechen</td><td>Tipp, Bestätigung und Face ID</td></tr><tr><td><code>POST</code></td><td>api.render.com</td><td><code>/services/{}/rollback</code></td><td>zurückrollen</td><td>Tipp, Bestätigung und Face ID</td></tr><tr><td><code>POST</code></td><td>api.render.com</td><td><code>/services/{}/{}</code></td><td>Dienst pausieren, fortsetzen oder neu starten</td><td>Tipp, Bestätigung und Face ID</td></tr><tr><td><code>PATCH</code></td><td>api.render.com</td><td><code>/services/{}</code></td><td>Auto-Deploy aus- oder einschalten</td><td>Tipp und Face ID</td></tr><tr><td><code>GET</code></td><td>api.github.com</td><td><code>/user</code></td><td>wem das Token gehört</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.github.com</td><td><code>/rate_limit</code></td><td>wie viel vom Stundenlimit übrig ist</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.github.com</td><td><code>/user/teams</code></td><td>deine Teams, für die Freigabe-Liste</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.github.com</td><td><code>/repos/{}/pulls/{}/files</code></td><td>die Dateien eines Pull Requests, der auf dich wartet, für seine Änderungsklasse</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.github.com</td><td><code>/user/orgs</code></td><td>die Organisationen, die das Token sieht, um die zu nennen, die ein Repository braucht</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.github.com</td><td><code>/repos/{}/commits/{}</code></td><td>der neueste Commit des Branches</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.github.com</td><td><code>/repos/{}/compare/{}...{}</code></td><td>die Commits, die seit dem Live-Stand warten</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.github.com</td><td><code>/repos/{}/commits/{}/pulls</code></td><td>der Pull Request eines Commits</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.github.com</td><td><code>/repos/{}/pulls</code></td><td>offene Pull Requests des Branches</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.github.com</td><td><code>/repos/{}/dependabot/alerts</code></td><td>wie viele kritische und hohe Warnungen offen sind (nur gezählt), solange die Suche <code>is:vulnerable</code> enthält</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.github.com</td><td><code>/repos/{}/tags</code></td><td>welche Tags auf dem neuesten Commit liegen, wenn ein Projekt geöffnet wird</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.github.com</td><td><code>/repos/{}/git/ref/tags/{}</code></td><td>ob so ein Tag annotiert oder leichtgewichtig ist</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.github.com</td><td><code>/repos/{}/git/tags/{}</code></td><td>ob GitHub die Signatur des Tags bestätigt</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.github.com</td><td><code>/repos/{}/secret-scanning/alerts</code></td><td>wie viele Secret-Scanning-Warnungen offen sind (nur gezählt, die Secrets selbst werden verdeckt angefragt), solange die Suche <code>is:vulnerable</code> enthält</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.github.com</td><td><code>/repos/{}/code-scanning/alerts</code></td><td>wie viele Code-Scanning-Warnungen offen sind (nur gezählt), solange die Suche <code>is:vulnerable</code> enthält</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.github.com</td><td><code>/repos/{}/releases/tags/{}</code></td><td>die Prüfsummen der Dateien dieses Releases</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.github.com</td><td><code>/repos/{}/attestations/{}</code></td><td>ob für so eine Datei eine Attestation vorliegt</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.github.com</td><td><code>/repos/{}</code></td><td>ob das Repo lesbar ist, wenn es keine Teamdatei zeigt; welche Merge-Methoden es erlaubt, vor einem Merge</td><td>-</td></tr><tr><td><code>POST</code></td><td>api.github.com</td><td><code>/repos/{}/pulls/{}/reviews</code></td><td>gibt einen Pull Request nach Tipp und Face ID frei (braucht ein Token, das Pull Requests schreiben darf)</td><td>das Wort APPROVE, der Commit</td></tr><tr><td><code>PUT</code></td><td>api.github.com</td><td><code>/repos/{}/pulls/{}/merge</code></td><td>mergt einen Pull Request nach den Team-Regeln und Face ID (braucht ein Token, das Inhalte schreiben darf)</td><td>der Commit, die Methode</td></tr><tr><td><code>GET</code></td><td>api.github.com</td><td><code>/repos/{}/contents/{}</code></td><td>die deploy-center.json des Repos (im Ordner des Projekts, sonst in der Wurzel): Teamregeln, vor einem Deploy geprüft, Runbook-, Monitoring- und Vorfall-Links, Schweregrade</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.github.com</td><td><code>/repos/{}/commits/{}/check-runs</code></td><td>CI-Checks</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.github.com</td><td><code>/repos/{}/environments</code></td><td>Environments und ihre Schutzregeln, unter „Geltende Regeln“</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.github.com</td><td><code>/repos/{}/deployments</code></td><td>die neuesten Deployments, um wartende Reviews zu finden; der Staging-Stand eines wartenden Commits</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.github.com</td><td><code>/repos/{}/deployments/{}/statuses</code></td><td>ob so ein Deployment auf ein Review wartet; der Staging-Stand eines wartenden Commits</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.github.com</td><td><code>/repos/{}/commits</code></td><td>der neueste Commit von deploy-center.json, um eine Änderung der letzten 24 Stunden zu nennen</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.github.com</td><td><code>/repos/{}/commits/{}/status</code></td><td>Commit-Status</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.github.com</td><td><code>/repos/{}/pulls/{}/reviews</code></td><td>die Reviews der Pull Requests des Commits, vor einem Produktions-Deploy (Freigaben, verlangte Änderungen)</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.github.com</td><td><code>/repos/{}/issues</code></td><td>offene Issues, die den Commit nennen, wegen ihrer deploy-approved-by:-Labels</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.github.com</td><td><code>/repos/{}/issues/{}/events</code></td><td>wer ein deploy-approved-by:-Label gesetzt hat</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.github.com</td><td><code>/repos/{}/collaborators/{}/permission</code></td><td>ob jemand, der freigibt, pushen darf (nur dann zählt es)</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.github.com</td><td><code>/orgs/{}/members/{}</code></td><td>ob die Person eines Labels Mitglied ist (nur mit membersOnly)</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.github.com</td><td><code>/orgs/{}</code></td><td>2FA-Pflicht und Basisrechte, unter „Org-Hygiene“</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.github.com</td><td><code>/orgs/{}/members</code></td><td>Zahl der Mitglieder, Inhaber und Mitglieder ohne 2FA; wer der wartenden Autoren Mitglied ist</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.github.com</td><td><code>/orgs/{}/teams/{}/members</code></td><td>wer in einem GitHub-Team ist, für die Freigabeliste</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.github.com</td><td><code>/orgs/{}/outside_collaborators</code></td><td>Zahl der externen Mitarbeiter</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.github.com</td><td><code>/orgs/{}/installations</code></td><td>Zahl der installierten GitHub-Apps und derer mit allen Repositories</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.github.com</td><td><code>/repos/{}/branches/{}</code></td><td>ob der Produktionszweig geschützt ist, unter „Repository-Schutz“</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.github.com</td><td><code>/repos/{}/branches/{}/protection</code></td><td>die klassischen Schutzregeln</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.github.com</td><td><code>/repos/{}/rules/branches/{}</code></td><td>die geltenden Rulesets</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.github.com</td><td><code>/repos/{}/keys</code></td><td>Zahl der Deploy-Schlüssel, Alter und Schreibrecht</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.github.com</td><td><code>/repos/{}/hooks</code></td><td>die Hostnamen der Webhooks (Adressen werden nicht behalten)</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.vercel.com</td><td><code>/v5/user/tokens/current</code></td><td>ob der Schlüssel einem Team oder dem Konto gehört und wann er endet (Schlüssel-Test)</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.vercel.com</td><td><code>/v3/events</code></td><td>die neuesten Konto- oder Team-Ereignisse, mit maskierten Geheimnissen</td><td>-</td></tr><tr><td><code>GET</code></td><td>api.vercel.com</td><td><code>/v3/teams/{}/members</code></td><td>Mitglieder des Teams, je Rolle gezählt (keine Namen)</td><td>-</td></tr></tbody></table></div>
+<p>Die Org- und Repository-Abfragen brauchen mehr, als der empfohlene Nur-Lese-Schlüssel haben mag; dann steht dort
+„mit diesem Schlüssel nicht lesbar“. Nach einem weiteren Schlüssel wird nie gefragt.</p>
+<p>Die vollständige Antwort auf „was kann die App bei den Hostern ändern“: einen Deploy starten, abbrechen und zurückrollen, einen
+Render-Dienst pausieren, fortsetzen und neu starten, und Renders Auto-Deploy schalten. Sie kann keine Projekte anlegen
+oder löschen, keine Umgebungsvariablen, Domains, Mitglieder oder Schlüssel ändern, und sie erzeugt nie einen
+Vercel-Share-Link oder einen Protection-Bypass.</p>
+<p>Wie die App mit ihnen spricht:</p>
+<ul><li>Eine Sitzung mit <code>URLSessionConfiguration.ephemeral</code>: kein Cookie-Speicher, kein URL-Cache auf der Platte. Keine
+Hintergrund-URLSession (die gäbe die Daten an einen System-Dienst); der Abruf im Hintergrund nutzt <code>BGTaskScheduler</code>
+und dieselbe Sitzung.</li><li>User-Agent <code>DeployCenter-iOS/&lt;Version&gt;</code>, kein Gerätemodell, keine Systemversion.</li><li>Ein Lese-Aufruf (GET), der an einer Zeitüberschreitung oder einer verlorenen Verbindung scheitert, wird bis zu dreimal
+wiederholt; ein schreibender Aufruf nie automatisch (er hat vielleicht schon einen Build gestartet). <code>Retry-After</code> und
+GitHubs <code>x-ratelimit-reset</code> werden beachtet.</li><li>GitHub-Antworten mit ETag werden nur im Arbeitsspeicher gehalten, damit eine wiederholte Abfrage kein Limit kostet.</li><li>Abfragen beginnen erst, wenn der erste Schlüssel gespeichert ist: ohne Schlüssel stellt die App keine einzige Anfrage.</li><li>Keine IP-Literale, die App funktioniert also in reinen IPv6-Netzen. Kein Zertifikats-Pinning: die Hosts wechseln
+Zertifikate ohne Ankündigung, und eine App mit Pinning würde dann ausfallen.</li></ul>
+<h2 id="daten-auf-dem-iphone">Daten auf dem iPhone<a class="anchor" href="#daten-auf-dem-iphone" aria-label="Link zum Abschnitt: Daten auf dem iPhone">#</a></h2>
+<div class="tablewrap" role="region" aria-label="Tabelle: Daten auf dem iPhone" tabindex="0"><table><thead><tr><th scope="col">Was</th><th scope="col">Wo</th><th scope="col">Schutz</th><th scope="col">Gelöscht</th></tr></thead><tbody><tr><td>Deine API-Schlüssel</td><td>Schlüsselbund, Dienst <code>app.deploycenter.ios</code></td><td><code>…ThisDeviceOnly</code> (nicht in iCloud, nicht im Backup); mit <code>strictKeys</code> nur lesbar, solange das Gerät entsperrt ist</td><td>Einstellungen → „Alle Schlüssel von diesem Gerät entfernen“, App löschen</td></tr><tr><td>Die Admin-PIN (nur ein gesalzener Hash) und ihre Fehlversuche</td><td>Schlüsselbund, <code>adminPin</code>, <code>adminPinTries</code></td><td><code>…ThisDeviceOnly</code></td><td>Einstellungen → Schutz, „Gerät zurückgeben“</td></tr><tr><td>Die Kopplung mit dem Mac (übergebene Schlüssel und Stand)</td><td>Eintrag des Macs im iCloud-Schlüsselbund</td><td>Ende-zu-Ende-verschlüsselt durch Apple</td><td>am Mac (iPhone-Kopplung ausschalten)</td></tr><tr><td>Letzte Projektliste für einen Start ohne Netz, und die davor, bis eine Hintergrundprüfung ihre Mitteilungen geschickt hat</td><td><code>last-projects.json</code>, <code>untold-projects.json</code> (Application Support)</td><td>bis zur ersten Entsperrung, nicht im Backup</td><td>bei jedem Abruf ersetzt; „Alle Schlüssel entfernen“</td></tr><tr><td>Letztes fehlgeschlagenes Build-Log von bis zu 8 Projekten, maskiert</td><td><code>failed-logs.json</code> (Application Support)</td><td>bis zur ersten Entsperrung, nicht im Backup</td><td>ältestes fällt weg; „Alle Schlüssel entfernen“</td></tr><tr><td>Sprechmodus: Sprache, ob Musik weiterläuft, ob das Headset-Mikrofon genutzt wird</td><td><code>talkLanguage</code>, <code>talkMusic</code>, <code>talkHeadsetMic</code> (Einstellungen)</td><td>mit den Einstellungen der App</td><td>bis die App gelöscht wird oder „Gerät zurückgeben“</td></tr><tr><td>Absturz- und Hänger-Berichte, die iOS der App gibt (Art, Versionen, Stack; kein Freitext), höchstens 10</td><td><code>crash-reports.json</code> (Application Support)</td><td>bis zur ersten Entsperrung, nicht im Backup</td><td>nach 30 Tagen; „Alle Schlüssel entfernen“; verlassen das iPhone nur mit „Berichte teilen“</td></tr><tr><td>App-Protokoll: die letzten 50 Zeilen zu Hintergrundläufen und Schlüsselbund-Fehlern (feste Wörter und Zahlen, keine Namen oder Schlüssel); auch im Systemprotokoll, als privat markiert</td><td><code>appLog</code></td><td>App-Einstellungen</td><td>älteste fallen weg; „Zwischenspeicher leeren“, „Gerät zurückgeben“</td></tr><tr><td>Stand für die Widgets</td><td><code>snapshot.json</code> (App Group)</td><td>bis zur ersten Entsperrung, nicht im Backup</td><td>bei jedem Abruf ersetzt</td></tr><tr><td>Im Widget als gelesen markierte Fehler (Projekt-IDs und Zeiten)</td><td><code>read-failures.json</code> (App Group)</td><td>bis zur ersten Entsperrung</td><td>die neuesten 200 bleiben; „Alle Schlüssel entfernen“</td></tr><tr><td>Zahl der Pull Requests, die auf deine Freigabe warten, und wann sie gelesen wurde (keine Namen)</td><td><code>approvals.json</code> (App Group)</td><td>bis zur ersten Entsperrung</td><td>beim nächsten Lesen ersetzt; ohne GitHub-Token; „Alle Schlüssel entfernen“</td></tr><tr><td>Freigabe-Liste: der Filter „nur meine“ und die gewählten Kunden</td><td><code>approvalsOnlyMine</code>, <code>approvalsMyClients</code></td><td>App-Einstellungen</td><td>durch dich; „Gerät zurückgeben“</td></tr><tr><td>Der Deploy-Bericht, den du teilst</td><td><code>deploy-report.pdf</code></td><td>temporärer Ordner, nicht in Backups</td><td>der nächste Bericht ersetzt ihn; iOS leert den Ordner</td></tr><tr><td>Deploy-Verlauf (Metadaten wie wer den Deploy gestartet hat, kein Log-Text), bis zu 300 Projekte</td><td><code>history-cache.json</code> (früher: <code>historyCache.v1</code>)</td><td>Datei in Application Support, nicht im Backup</td><td>ältestes fällt weg; nach 30 Tagen (7/30/90 in den Einstellungen, MDM retentionDays); „Alle Schlüssel entfernen“</td></tr><tr><td>Namen der Umgebungsvariablen je Projekt (nie ein Wert), für offline</td><td><code>envNameCache.v1</code></td><td>App-Einstellungen</td><td>ersetzt beim nächsten Lesen; „Alle Schlüssel entfernen“</td></tr><tr><td>Profilpunkte je Projekt und Monat (nur Zahlen), höchstens 24 Monate</td><td><code>profileHistory</code></td><td>App-Einstellungen</td><td>älteste Monate fallen weg; „Gerät zurückgeben“</td></tr><tr><td>Mitteilungsverlauf, höchstens 100 Einträge</td><td><code>noteInbox</code></td><td>App-Einstellungen</td><td>nach 30 Tagen; „Alle Schlüssel entfernen“</td></tr><tr><td>Vorfälle (Zeitachse, Notizen, Auswirkung, Ursache; maskiert), höchstens 50</td><td><code>incidents</code></td><td>App-Einstellungen</td><td>die ältesten beendeten zuerst; „Gerät zurückgeben“</td></tr><tr><td>Welche Vorfälle heute erinnert wurden</td><td><code>incidentsReminded</code></td><td>App-Einstellungen</td><td>letzte 100</td></tr><tr><td>Wann ein Projekt zuletzt von diesem iPhone zurückgerollt wurde und auf welchen Commit (eine Woche lang gibt es dafür die Postmortem-Vorlage)</td><td><code>lastRollbacks</code></td><td>App-Einstellungen</td><td>eine Woche, beim nächsten Rollback</td></tr><tr><td>„Ich habe Bereitschaft“ bis</td><td><code>onCallUntil</code></td><td>App-Einstellungen</td><td>endet von selbst</td></tr><tr><td>Kunden-Etikett je Projekt (nur auf diesem iPhone)</td><td><code>clientLabels</code></td><td>App-Einstellungen</td><td>durch dich; „Gerät zurückgeben“</td></tr><tr><td>Etikett, Farbe und Reihenfolge je Konto, Teamnamen wie Vercel sie nennt, das gezeigte Konto der Liste</td><td><code>accountLabels</code>, <code>accountColors</code>, <code>accountOrder</code>, <code>accountNames</code>, <code>shownAccount</code></td><td>App-Einstellungen</td><td>durch dich; „Gerät zurückgeben“</td></tr><tr><td>Konten, die erst nach Face ID erscheinen</td><td><code>accountsFaceID</code></td><td>App-Einstellungen</td><td>durch dich; „Gerät zurückgeben“</td></tr><tr><td>Beendete Konten, mit dem Tag</td><td><code>accountsEnded</code></td><td>App-Einstellungen</td><td>„Wieder abrufen“; „Gerät zurückgeben“</td></tr><tr><td>Projekte dieser Konten (ihre Schlüssel)</td><td><code>accountsFaceIDProjects</code></td><td>App-Einstellungen</td><td>mit der Kontenliste; „Gerät zurückgeben“</td></tr><tr><td>Firmenkonten, die nur in der Arbeitszeit erscheinen, und diese Zeiten</td><td><code>accountsOfficeHours</code>, <code>officeFrom</code>, <code>officeTo</code></td><td>App-Einstellungen</td><td>durch dich; „Gerät zurückgeben“</td></tr><tr><td>Kunden, die erst nach Face ID erscheinen</td><td><code>clientsFaceID</code></td><td>App-Einstellungen</td><td>durch dich; „Gerät zurückgeben“</td></tr><tr><td>Firmen-Mitteilungen: Sammelmeldung, abgeschaltete Kategorien, beendete Kunden</td><td><code>enterpriseNotesDaily</code>, <code>enterpriseNotesOff</code>, <code>enterpriseEndedClients</code></td><td>App-Einstellungen</td><td>durch dich; „Gerät zurückgeben“</td></tr><tr><td>Firmen-Mitteilungen: Fingerabdruck der zuletzt gesehenen MDM-Vorgaben, Meldungen für die Sammelmeldung</td><td><code>enterpriseFingerprint</code>, <code>enterpriseDigest</code></td><td>App-Einstellungen</td><td>überschrieben; die wartenden Meldungen auch mit „Alle Schlüssel entfernen“</td></tr><tr><td>Projekte dieser Kunden (ihre Schlüssel)</td><td><code>clientsFaceIDProjects</code></td><td>App-Einstellungen</td><td>mit der Kundenliste; „Gerät zurückgeben“</td></tr><tr><td>Wandanzeige: Bildschirm bleibt an, und ob das Angebot beantwortet ist</td><td><code>wallMode</code>, <code>wallModeOffered</code></td><td>App-Einstellungen</td><td>bis geändert</td></tr><tr><td>Audit-Log dieses iPhones (was hier getan wurde, Vorfälle), mit Hash-Kette, maskiert</td><td><code>audit-YYYY-MM.jsonl</code> (ältere Versionen: <code>audit.jsonl</code>); kurz <code>audit.probe</code>, nur Leerzeichen, um zu sehen, ob sich das Log schreiben lässt</td><td>Application Support, nicht im Backup</td><td>bleibt; bei gewählten 90 oder 365 Tagen (oder per MDM) gehen ältere Monatsdateien</td></tr><tr><td>Notizen je Projekt und ihre Daten</td><td><code>projectNotes</code>, <code>projectNotesAt</code></td><td>App-Einstellungen</td><td>durch dich; „Gerät zurückgeben“</td></tr><tr><td>Mac-Fernsteuerung: Ausgang, ausgeführte Befehle, Favoriten</td><td><code>remoteLog</code>, <code>remoteShellHistory</code>, <code>remoteFavs</code></td><td>App-Einstellungen</td><td>„Verlauf löschen“, „Leeren“ bei den Daten der App, „Alle Schlüssel entfernen“ (Favoriten: App löschen)</td></tr><tr><td>In den Einstellungen pausierte Anbieter (ihre Namen, keine Schlüssel)</td><td><code>pausedHosts</code></td><td>App-Einstellungen</td><td>Schalter aus, „Alle Schlüssel entfernen“</td></tr><tr><td>Verfolgte Builds</td><td><code>followedRuns</code></td><td>App-Einstellungen</td><td>wenn der Build endet</td></tr><tr><td>Letzte Suchen</td><td><code>recentSearches</code></td><td>App-Einstellungen</td><td>durch dich</td></tr><tr><td>Das Ende einer Schicht auf einem geteilten iPhone</td><td><code>shiftUntil</code></td><td>App-Einstellungen</td><td>„Schicht beenden“ oder beim ersten Lauf der App nach dem Ende</td></tr><tr><td>Sperre und Datenschutz</td><td><code>lockGraceMinutes</code>, <code>authLockout</code> (Face-ID-Fehlversuche und die Pause danach), <code>lockOnOpen</code>, <code>biometricsOnly</code>, <code>strictKeys</code>, <code>typeToConfirm</code>, <code>holdToConfirm</code>, <code>lastSeenRole</code> (um einen Rollenwechsel zu melden), <code>observerProjects</code> (je Projekt, ob die Teamdatei dich beim letzten Lesen zum Beobachter machte; um eine Änderung zu melden), <code>roleLocal</code> (der Schalter „Nur ansehen“), <code>approvalNoteAt</code> (wann zuletzt für eine Mitteilung nach wartenden Freigaben gefragt wurde), <code>keyStrict.*</code> (ob ein Schlüssel mit strengem Schutz geschrieben wurde), <code>keyTestAttempts.*</code> (abgelehnte Schlüssel-Tests), <code>keyHealth.expiry.*</code> und <code>keyExpiryNoted.*</code> (wann ein Token endet und was gemeldet wurde), <code>maskNames</code>, <code>noSpotlight</code>, <code>maskIPs</code>, <code>historyRetentionDays</code>, <code>hideAuthors</code>, <code>noCommitCache</code> (Commit-Texte werden nicht auf dem Gerät gespeichert), <code>alwaysCover</code>, <code>roleLocal</code>, <code>undoSeconds</code>, <code>idleLockMinutes</code>, <code>biometryStateHash</code>, <code>managedWorkHoursZone</code> (die Zeitzone der MDM-Arbeitszeiten, wenn das Profil keine nennt), <code>auditLogCommitTitles</code>, <code>auditRetentionDays</code>, <code>auditInstallID</code> (eine Zufalls-Kennung; ihr Hash benennt dieses Gerät in einem Audit-Export), <code>screenshotHintAt</code>, <code>securityCheckLast</code> (Ampeln des Sicherheits-Checks beim letzten App-Update)</td><td>App-Einstellungen</td><td>App löschen</td></tr><tr><td>Mitteilungen</td><td><code>notify</code>, <code>backgroundWifiOnly</code>, <code>notifyFailuresOnly</code>, <code>soundFailure</code>, <code>soundInfo</code>, <code>noteUrgentFailures</code>, <code>notifyMutedProjects</code>, <code>focusFailuresOnlySince</code>, <code>focusMuteAllSince</code>, <code>focusPinnedOnlySince</code>, <code>focusClient</code>, <code>focusClientSince</code>, <code>noteFailureTimes</code>, <code>notesMutedUntil</code>, <code>quietOn</code>, <code>quietFrom</code>, <code>quietTo</code>, <code>quietWeekend</code>, <code>summaryOn</code>, <code>summaryTime</code>, <code>eveningOn</code>, <code>eveningTime</code>, <code>focusFailuresOnlySince</code>, <code>liveForForeignBuilds</code>, <code>badgeFailed</code>, <code>badgeApprovals</code>, <code>notesAskDeclined</code>, <code>enterpriseNotesOff</code>, <code>questionNotesTold</code> (die Sessions, deren Frage schon gemeldet ist, als Kennung und Prüfsumme), <code>sessionPhotoFolder</code> (der freigegebene Ordner am Mac, in den Fotos für eine Session gehen)</td><td>App-Einstellungen</td><td>App löschen</td></tr><tr><td>Was schon gemeldet wurde (damit nichts doppelt kommt)</td><td><code>failureReminded</code>, <code>staleNoted</code>, <code>queueNoted</code>, <code>feedNoted</code>, <code>causeMemo</code>, <code>lastChangeAt</code>, <code>lastSeenAt</code>, <code>healthSeenOutages</code>, <code>healthTrend</code></td><td>App-Einstellungen</td><td>überschrieben; „Alle Schlüssel entfernen“</td></tr><tr><td>Listen-Einstellungen</td><td><code>costLine</code>, <code>listSort</code>, <code>swipeOff</code>, <code>recentDays</code>, <code>linksInApp</code>, <code>envSort</code>, <code>envGrouping</code>, <code>logWrap</code>, <code>logLineNumbers</code>, <code>logFontStep</code>, <code>logJumpToError</code>, <code>hintFeedback</code>, <code>badgeOff</code>, <code>resetTipsOnLaunch</code>, <code>groupByRepo</code>, <code>onlyChanged</code>, <code>collapsedRepos</code>, <code>rowDensity</code>, <code>pinnedProjects</code>, <code>snoozedProjects</code>, <code>macMarks</code> (welche am Mac angehefteten und ausgeblendeten Projekte übernommen wurden), <code>todayCardDark</code>, <code>hapticsOff</code>, <code>showTips</code>, <code>showHealthCard</code>, <code>liveSectionCollapsed</code>, <code>autopilotCollapsed</code>, <code>insightsTipHidden</code>, <code>pullsHideBots</code>, <code>pullsOrder</code>, <code>autoHintDismissedCount</code>, <code>holidayCalendar</code></td><td>App-Einstellungen</td><td>App löschen</td></tr><tr><td>Zustand von Schlüsseln und Limits</td><td><code>keyHealth.limits</code>, <code>accessReview.confirmedAt</code>, <code>keySavedAt.&lt;host&gt;</code>, <code>githubLimitUntil</code>, <code>keyRefusedNotedOn</code>, <code>leakedKeys</code> (Host und Fingerabdruck von Schlüsseln, die du als bekannt gemeldet hast, nie ein Schlüssel), <code>providerLoadedAt</code>, <code>keyHealth.reminderAt</code>, <code>keyHealth.expiry.</code> + host (wann ein Token endet), <code>keyExpiryNoted.</code> + host (welche Erinnerung kam), <code>keyStrict.</code> + key (ob ein Schlüssel unter strengem Schutz gesichert wurde), <code>keys.handIn.ticked</code> (die abgehakten Schritte in „Dieses Gerät abgeben“, bis alle erledigt sind)</td><td>App-Einstellungen</td><td>mit dem Schlüssel; „Alle Schlüssel entfernen“</td></tr><tr><td>Einrichtung und Rundgang</td><td><code>setupPending</code>, <code>setupLaterNoted</code>, <code>demo</code>, <code>demoTourDone</code>, <code>demoTourOpened</code>, <code>demoTourLog</code>, <code>adminCardClosed</code>, <code>whatsNewSeen</code>, <code>ignoreLink</code>, <code>ignoreMacLink</code>, <code>linkedMac</code> (welche Mac-Schlüssel, ein kurzer Hash), <code>linkSeen</code> (dass dieser Schlüsselsatz dem Mac bestätigt wurde), <code>usedQRCodes</code> (IDs der letzten 20 QR-Codes, keine Schlüssel), <code>developerView</code> (die Entwickleransicht ist eingeschaltet)</td><td>App-Einstellungen</td><td>App löschen</td></tr><tr><td>Zeitpunkte für Hintergrund und Widgets</td><td><code>backgroundLastRun</code>, <code>widgetReloadAt</code></td><td>App-Einstellungen</td><td>überschrieben</td></tr><tr><td>Einstellungen fürs Sprechen über Kopfhörer</td><td><code>talkLanguage</code>, <code>talkMusic</code>, <code>talkHeadsetMic</code> (Wahl von Sprache, Musik und Mikrofon; kein Ton, kein Text)</td><td>App-Einstellungen</td><td>App löschen</td></tr><tr><td>Vorgaben deiner Firma (MDM)</td><td><code>com.apple.configuration.managed</code> (gelesen), <code>com.apple.feedback.managed</code> (geschrieben: Probleme mit diesen Vorgaben und das Ergebnis des Sicherheits-Checks)</td><td>App-Einstellungen, von iOS gesetzt</td><td>mit dem MDM-Profil</td></tr></tbody></table></div>
+<p>„Alle Schlüssel entfernen“ ist Einstellungen → „Alle Schlüssel von diesem Gerät entfernen“: das leert auch die Liste, die
+Caches, den Widget-Stand und die Mitteilungen. Was du selbst getippt oder gewählt hast (Notizen, angeheftete Projekte,
+Kunden-Etiketten, Vorfälle) und die Einstellungen bleiben bis „Gerät zurückgeben“ oder bis die App gelöscht wird.
+„App-Einstellungen“ ist die eigene UserDefaults-Datei der App. iOS schützt sie mit der Standard-Schutzklasse der App
+(lesbar nach der ersten Entsperrung seit dem Start des iPhones). <code>scripts/check-device-data.py</code> prüft, dass jeder
+Schlüssel und jede Datei aus dem Code eine Zeile dieser Tabelle hat.</p>
+<p>Was in der App Group liegt: nur <code>snapshot.json</code> (Projektnamen, Zustände, die nächsten Schritte einiger Builds),
+<code>approvals.json</code> (eine Zahl und ihre Zeit) die als gelesen markierten Fehler und der Filter der Widgets. Widgets und Live Activities lesen ihn; sie haben keine Schlüssel und stellen keine Anfragen.</p>
+<h3 id="backups-und-ein-neues-iphone">Backups und ein neues iPhone<a class="anchor" href="#backups-und-ein-neues-iphone" aria-label="Link zum Abschnitt: Backups und ein neues iPhone">#</a></h3>
+<p>Ein iCloud- oder Finder-Backup enthält die App-Einstellungen. Es enthält keinen Schlüssel (<code>ThisDeviceOnly</code>), keine
+zwischengespeicherte Liste, kein Build-Log und keinen Widget-Stand (alles vom Backup ausgenommen). Auf einem neuen iPhone
+aus einem Backup kommen Einstellungen, Notizen und Mitteilungsverlauf zurück; die Schlüssel trägst du neu ein oder
+übergibst sie neu (iPhone-Kopplung des Macs, QR-Code oder Tippen).</p>
+<p>Der Feed des Macs (über den iCloud-Schlüsselbund, bei eingeschalteter iPhone-Verbindung) enthält auch die Liste seiner
+<code>owners.json</code>: welche Person oder welches Team sich um welches Projekt kümmert. Die Projektdetails und die Suche
+<code>owner:</code> lesen sie.</p>
+<h3 id="teamdaten-vom-mac-snapshot-version-2">Teamdaten vom Mac (Snapshot-Version 2)<a class="anchor" href="#teamdaten-vom-mac-snapshot-version-2" aria-label="Link zum Abschnitt: Teamdaten vom Mac (Snapshot-Version 2)">#</a></h3>
+<p>Die Mac-App schreibt für ihre Widgets eine kleine Snapshot-Datei. Version 2 kann einen optionalen Block <code>team</code> tragen
+(Rolle, Freeze, Änderungsfenster, Bereitschaft, Budgets, Freigaben je wartendem Projekt, Besitzer und Kostenstellen,
+Ersparnis, Hygiene-Punktzahl) und eine <code>widgetPolicy</code> (Namen, Commits oder Kosten ausblenden). Leser der Version 1
+überspringen beide Blöcke; eine Datei der Version 1 liest sich als <code>team == nil</code>. Die Datei bleibt unter 64 KB:
+gekappt werden Projekte, der Teamblock bleibt.</p>
+<ul><li>Das iPhone ruft die Teamdatei selbst ab (<code>deploy-center.json</code> im Ordner des Projekts, sonst im Wurzelordner des Repos); das ist der Hauptweg. Das Kopplungs-Item im
+Schlüsselbund trägt nur Schlüssel, nie Teamdaten, und für den Snapshot gibt es keinen iCloud-Container; der
+Teamblock des Macs ist nur eine Ergänzung.</li><li>Ein Teamblock, der älter als eine Stunde ist, wird nicht verwendet. Ohne frische Quelle lehnt die App ab (fail
+closed), mit Grund.</li><li>Weichen die Regeln des Macs und des iPhones ab (unterschiedliche Abrufzeiten), zeigt die App den Unterschied je
+Projekt.</li><li><code>deploys policy rules &lt;Datei&gt;</code> gibt die Regeln aus, die eine Teamdatei jedem Projekt gibt; ein Test prüft, dass die
+iPhone-App dieselbe Datei zu denselben Regeln liest.</li></ul>
+<h2 id="lokale-funktionen-mitteilungen-live-activities-siri-spotlight-handoff">Lokale Funktionen: Mitteilungen, Live Activities, Siri, Spotlight, Handoff<a class="anchor" href="#lokale-funktionen-mitteilungen-live-activities-siri-spotlight-handoff" aria-label="Link zum Abschnitt: Lokale Funktionen: Mitteilungen, Live Activities, Siri, Spotlight, Handoff">#</a></h2>
+<ul><li><strong>Mitteilungen</strong> sind lokal: die App plant sie selbst nach einem Abruf im Hintergrund. Es gibt keinen Push-Dienst und
+kein Geräte-Token; <code>registerForRemoteNotifications</code> steht nicht im Code (<code>check-gates.py</code>). Mit „Beim Öffnen
+entsperren“ oder verborgenen Namen tragen sie keinen Projektnamen.</li><li><strong>Live Activities</strong> werden mit <code>pushType: nil</code> gestartet und von der App aktualisiert; kein Push-Token verlässt das
+Gerät.</li><li><strong>Siri und Kurzbefehle</strong> antworten auf dem Gerät aus den Daten der App. iOS verarbeitet womöglich, was du zu Siri
+sagst; die App gibt dafür nichts weiter.</li><li><strong>Spotlight</strong>: der Index liegt auf dem Gerät (nicht in iCloud) und enthält Projektname, Plattform, Domain und ein von dir
+gesetztes Kunden-Etikett (keines, das Face ID verlangt), keinen
+Commit-Text. Abschalten unter Einstellungen → Datenschutz (<code>noSpotlight</code>) oder per MDM; verborgene Namen entfernen ihn.</li><li><strong>Handoff</strong> und das Antippen einer Mitteilung tragen nur den Projektschlüssel (<code>userInfo</code> = <code>project</code>), geprüft von
+<code>check-gates.py</code>.</li></ul>
+<h2 id="für-die-it-netze-vpn-und-geräteverwaltung">Für die IT: Netze, VPN und Geräteverwaltung<a class="anchor" href="#für-die-it-netze-vpn-und-geräteverwaltung" aria-label="Link zum Abschnitt: Für die IT: Netze, VPN und Geräteverwaltung">#</a></h2>
+<ul><li><strong>Firewall und Proxy</strong>: <code>api.vercel.com</code>, <code>api.render.com</code> und <code>api.github.com</code> über HTTPS (443) erlauben. Links, die
+jemand antippt, öffnen im Browser (<code>vercel.com</code>, <code>dashboard.render.com</code>, <code>github.com</code>, Statusseiten,
+<code>deploycenter.app</code>). Die Mac-Seite braucht mehr Hosts (CLI, Update-Prüfung, zusätzliche Anbieter): siehe
+<a href="/docs/">SECURITY.md</a>; die Regeln getrennt halten.</li><li><strong>TLS-Inspektion</strong>: ein Firmen-Proxy, der TLS neu signiert, braucht sein Stammzertifikat installiert und als
+vertrauenswürdig markiert (per MDM). Ohne das zeigt die App einen Zertifikatsfehler; eine Ausnahme dafür hat sie nicht.</li><li><strong>Per-App-VPN</strong>: die App nutzt das normale URL-Ladesystem von iOS, ein Per-App-VPN oder ein Always-on-VPN greift also
+ohne Sonderbehandlung.</li><li><strong>DNS über HTTPS / TLS-Profile</strong> per MDM greifen ebenso; die App macht nirgends eigenes DNS.</li><li><strong>WLAN und Mobilfunk</strong>: dieselben Anfragen über beide. Den Abruf im Hintergrund steuert iOS (Hintergrundaktualisierung,
+Datensparmodus); ein typischer Abruf von 20 Projekten sind einige Dutzend Anfragen und einige hundert Kilobyte, ein Tag
+Hintergrundabrufe deutlich unter 10 MB. Build-Logs sind die großen Antworten (bis einige MB) und laden nur beim Öffnen.</li><li><strong>Managed Open In</strong>: Teilen nutzt das normale Teilen-Blatt; eine „Managed Open In“-Regel deines MDM gilt also für
+exportierte Dateien und geteilte Logs.</li><li><strong>iCloud-Schlüsselbund</strong>: die iPhone-Kopplung des Macs nutzt einen Eintrag im iCloud-Schlüsselbund, Ende-zu-Ende
+verschlüsselt durch Apple. Eine Firma, die den iCloud-Schlüsselbund auf verwalteten Geräten verbietet, übergibt
+Schlüssel per QR-Code oder lässt sie eintippen.</li><li><strong>Datenresidenz</strong>: die App speichert nichts außerhalb des Geräts. Wo Vercel, Render und GitHub deine Projektdaten
+halten, stellst du in deinen Konten dort ein; die App ändert daran nichts.</li><li><strong>Statusseiten und Dashboards</strong> öffnen nur im Browser, wenn du sie antippst; die App ruft sie nie ab.</li><li><strong>Captive Portals und offline</strong>: ohne Netz zeigt die App ihre letzte Liste mit deren Alter und einen Offline-Hinweis,
+nicht einen Fehler je Projekt. Eine WLAN-Anmeldeseite, die statt der API antwortet, wird als solche benannt („im WLAN
+anmelden“).</li><li><strong>Schutz bei jedem Aufruf</strong>: eine Weiterleitung wird nur auf denselben Host über HTTPS verfolgt (der Schlüssel geht nie
+woandershin), eine Antwort über 8 MB wird nicht gelesen, nur Lese-Aufrufe werden wiederholt (mit Backoff und Jitter,
+<code>Retry-After</code> wird beachtet), ein schreibender nie.</li><li><strong>Netzwerk-Protokoll</strong>: die letzten 200 Aufrufe (Host, Methode, Pfad mit ersetzten IDs, Status, Dauer, Bytes; kein
+Header, keine Query, kein Body) bleiben nur im Speicher und gehen mit Aufrufen je Abruf und Fehlern nach Art (DNS, TLS,
+Zeitüberschreitung, HTTP) in den Diagnose-Text. „Alle Schlüssel entfernen“ leert es.</li><li><strong>MDM-Grenzen</strong>: <code>requestTimeoutSeconds</code> (10–120, für langsame Proxys), <code>minRefreshMinutes</code> (kürzester automatischer
+Abruf, schont das API-Limit des Teams), <code>retentionDays</code> (wie lange der Deploy-Verlauf bleibt) und <code>maskIPs</code>.</li></ul>
+<p>Die Vorgaben, die ein MDM für die App setzen kann (Rolle, Sperre, verborgene Namen, was vom iPhone aus erlaubt ist),
+beschreibt <code>ios/Config/managed-app-config.xml</code>. Netzprobleme im Firmennetz:
+<a href="/de/docs/troubleshooting/#iphone-im-firmennetz">Troubleshooting</a>.</p>
+</div>
+</main>
+</div>
+<footer><div class="bar">
+  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> </span>
+  <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
+</div></footer>
+<script src="/docs/assets/docs.js?v=0c0f115a09" defer></script>
+</body>
+</html>

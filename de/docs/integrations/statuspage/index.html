@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YJrc1vPmfvT9VNg2a2pwLmfM4jtl/dF7Vg+tgK970bs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statusseite · Deploy Center Doku</title>
+<meta name="description" content="Eine statische Seite „Was wurde wann ausgeliefert“ mit Atom- und JSON-Feed und status.json, für jeden statischen Host.">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/de/docs/integrations/statuspage/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/docs/integrations/statuspage/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/docs/integrations/statuspage/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/docs/integrations/statuspage/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:title" content="Statusseite">
+<meta property="og:description" content="Eine statische Seite „Was wurde wann ausgeliefert“ mit Atom- und JSON-Feed und status.json, für jeden statischen Host.">
+<meta property="og:url" content="https://deploycenter.app/de/docs/integrations/statuspage/">
+<meta property="og:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<meta property="og:locale" content="de_DE">
+<meta property="article:published_time" content="2026-12-13">
+<meta property="article:modified_time" content="2026-12-26">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Statusseite">
+<meta name="twitter:description" content="Eine statische Seite „Was wurde wann ausgeliefert“ mit Atom- und JSON-Feed und status.json, für jeden statischen Host.">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta name="twitter:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.de.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.de.xml">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Statusseite", "name": "Statusseite", "description": "Eine statische Seite „Was wurde wann ausgeliefert“ mit Atom- und JSON-Feed und status.json, für jeden statischen Host.", "url": "https://deploycenter.app/de/docs/integrations/statuspage/", "mainEntityOfPage": "https://deploycenter.app/de/docs/integrations/statuspage/", "inLanguage": "de", "datePublished": "2026-12-13", "dateModified": "2026-12-26", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://deploycenter.app/de/"}, {"@type": "ListItem", "position": 2, "name": "Doku", "item": "https://deploycenter.app/de/docs/"}, {"@type": "ListItem", "position": 3, "name": "Integrationen", "item": "https://deploycenter.app/de/docs/integrations/"}, {"@type": "ListItem", "position": 4, "name": "Statusseite", "item": "https://deploycenter.app/de/docs/integrations/statuspage/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#content">Zum Inhalt springen</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="/de/"><img src="/img/icon-64.png" alt="" width="26" height="26">Deploy Center</a>
+  <a class="section" href="/de/docs/">Doku</a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Die Doku durchsuchen</label>
+    <input id="q" type="search" placeholder="Doku durchsuchen" autocomplete="off" spellcheck="false" aria-controls="results">
+    <div class="sr" id="rstatus" role="status" aria-live="polite"></div>
+    <kbd>/</kbd>
+    <ul id="results" hidden></ul>
+  </div>
+  <a class="nav" href="/de/anleitungen/">Anleitungen</a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <button class="theme" type="button" aria-label="Zum hellen Modus wechseln" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Herunterladen</a>
+</div></header>
+<div class="layout">
+<aside class="side"><details id="sidenav" open><summary>Doku-Menü</summary>
+<nav aria-label="Doku">
+<p class="group"><a href="/de/docs/">Doku-Start</a></p>
+<p class="group">Start</p><ul>
+<li><a href="/de/docs/getting-started/">Erste Schritte</a></li>
+<li><a href="/de/docs/howto/">Anleitungen nach Aufgabe</a></li>
+<li><a href="/de/docs/safe-start/">Sicher ausprobieren</a></li>
+<li><a href="/de/docs/first-start/">Erster Start</a></li>
+<li><a href="/de/docs/install-cli/">deploys</a></li>
+<li><a href="/de/docs/cli/">Kommandozeile</a></li>
+<li><a href="/de/docs/cheat-sheet/">Spickzettel</a></li>
+<li><a href="/de/docs/migrating/">Von Auto-Deploy auf Deploys per Hand umsteigen</a></li>
+</ul>
+<p class="group">Benutzen</p><ul>
+<li><a href="/de/docs/deploy-from-app/">Aus der App deployen</a></li>
+<li><a href="/de/docs/journal/">Das Deploy-Journal</a></li>
+<li><a href="/de/docs/search/">Suche und gespeicherte Suchen</a></li>
+<li><a href="/de/docs/auto-deploy/">Auto-Deploy ausschalten und wieder einschalten</a></li>
+<li><a href="/de/docs/autofix/">Autofix</a></li>
+<li><a href="/de/docs/state/">Projekt-Gedächtnis</a></li>
+<li><a href="/de/docs/worklog/">Arbeitsprotokoll eines Pull Requests</a></li>
+<li><a href="/de/docs/tasks/">Aufgaben</a></li>
+<li><a href="/de/docs/daily-ideas/">Tägliche Ideen</a></li>
+<li><a href="/de/docs/scan/">Bug-Scan</a></li>
+<li><a href="/de/docs/ads/">Anzeigen</a></li>
+<li><a href="/de/docs/live-errors/">Live-Fehler</a></li>
+<li><a href="/de/docs/iphone/">Die iPhone-App</a></li>
+<li><a href="/de/docs/remote/">Den Mac vom iPhone steuern</a></li>
+<li><a href="/de/docs/widgets-ios/">Widgets und die iOS-App</a></li>
+<li><a href="/de/docs/safe-deploy/">Sichere Deploys</a></li>
+<li><a href="/de/docs/guard/">Der Auto-Deploy-Wächter und Auto-Deploy für eine Weile erlauben</a></li>
+<li><a href="/de/docs/test-logins/">Test-Logins</a></li>
+<li><a href="/de/docs/perf/">Leistungswächter</a></li>
+<li><a href="/de/docs/video-editor/">Video-Editor</a></li>
+<li><a href="/de/docs/local-sessions/">Sitzungszähler</a></li>
+<li><a href="/de/docs/claude-watch/">Claude-Code-Sitzungen im Blick</a></li>
+<li><a href="/de/docs/watchdog/">Wächter</a></li>
+<li><a href="/de/docs/prs/">Pull Requests pflegen</a></li>
+<li><a href="/de/docs/extras/">Zusatzbefehle</a></li>
+<li><a href="/de/docs/repos/">Repo-Pflege</a></li>
+<li><a href="/de/docs/savings/">Ersparnis</a></li>
+<li><a href="/de/docs/team/">Team-Modus</a></li>
+<li><a href="/de/docs/change-management/">Change-Management mit Deploy Center</a></li>
+<li><a href="/de/docs/keys/">Schlüssel und Tokens</a></li>
+<li><a href="/de/docs/enterprise/">Deploy Center im Unternehmen</a></li>
+<li><a href="/de/docs/policy/">Regeln</a></li>
+<li><a href="/de/docs/claude/">Claude in Deploy Center</a></li>
+<li><a href="/de/docs/chat/">Der Chat in der Mac-App</a></li>
+<li><a href="/de/docs/claude-code/">Deploy Center mit Claude Code</a></li>
+<li><a href="/de/docs/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/gitlab/">GitLab als Quelle</a></li>
+<li><a href="/de/docs/ci/">Beispiele</a></li>
+<li><a href="/de/docs/new-mac/">Deploy Center auf einem neuen Mac einrichten</a></li>
+<li><a href="/de/docs/uninstall/">Deinstallieren</a></li>
+<li><a href="/de/docs/upgrading/">Aktualisieren</a></li>
+<li><a href="/de/docs/recipes/">Rezepte</a></li>
+</ul>
+<p class="group">Hosts</p><ul>
+<li><a href="/de/docs/deploy-hooks/">Deploy-Hooks</a></li>
+<li><a href="/de/docs/vercel/">Vercel</a></li>
+<li><a href="/de/docs/render/">Render</a></li>
+<li><a href="/de/docs/netlify/">Netlify</a></li>
+<li><a href="/de/docs/cloudflare-pages/">Cloudflare Pages</a></li>
+<li><a href="/de/docs/argo-cd/">Argo CD in Deploy Center</a></li>
+<li><a href="/de/docs/cloudflare-workers/">Cloudflare Workers in Deploy Center</a></li>
+<li><a href="/de/docs/aws-amplify/">AWS Amplify Hosting</a></li>
+<li><a href="/de/docs/digitalocean/">DigitalOcean App Platform</a></li>
+<li><a href="/de/docs/coolify/">Coolify</a></li>
+<li><a href="/de/docs/hosts/">Hosts und was sie können</a></li>
+<li><a href="/de/docs/fly-io/">Fly.io in Deploy Center</a></li>
+<li><a href="/de/docs/railway/">Railway in Deploy Center</a></li>
+<li><a href="/de/docs/heroku/">Heroku in Deploy Center</a></li>
+<li><a href="/de/docs/firebase-hosting/">Firebase Hosting in Deploy Center</a></li>
+<li><a href="/de/docs/github-pages/">GitHub Pages in Deploy Center</a></li>
+<li><a href="/de/docs/koyeb/">Koyeb in Deploy Center</a></li>
+<li><a href="/de/docs/azureswa/">Azure Static Web Apps in Deploy Center</a></li>
+<li><a href="/de/docs/cloudrun/">Cloud Run in Deploy Center</a></li>
+<li><a href="/de/docs/northflank/">Northflank in Deploy Center</a></li>
+<li><a href="/de/docs/google-cloud-build/">Google Cloud Build in Deploy Center</a></li>
+<li><a href="/de/docs/sevalla/">Sevalla in Deploy Center</a></li>
+<li><a href="/de/docs/dokploy/">Dokploy in Deploy Center</a></li>
+<li><a href="/de/docs/scalingo/">Scalingo in Deploy Center</a></li>
+<li><a href="/de/docs/clevercloud/">Clever Cloud in Deploy Center</a></li>
+<li><a href="/de/docs/platformsh/">Platform.sh in Deploy Center</a></li>
+<li><a href="/de/docs/deno-deploy/">Deno Deploy in Deploy Center</a></li>
+</ul>
+<p class="group">Nachschlagen</p><ul>
+<li><a href="/de/docs/command-versions/">Seit welcher Version</a></li>
+<li><a href="/de/docs/architecture/">Architektur in zehn Minuten</a></li>
+<li><a href="/de/docs/security-model/">Sicherheitsmodell</a></li>
+<li><a href="/de/docs/iphone-data/">Die iPhone-App</a></li>
+<li><a href="/de/docs/privacy-enterprise/">Datenschutz im Unternehmen</a></li>
+<li><a href="/de/docs/compliance/">Compliance</a></li>
+<li><a href="/de/docs/audit/">Das Audit-Log der iPhone-App</a></li>
+<li><a href="/de/docs/security-questionnaire/">Sicherheitsfragebogen</a></li>
+<li><a href="/de/docs/mdm/">Verwaltete iPhones</a></li>
+<li><a href="/de/docs/settings/">Einstellungen, jeweils mit Beispiel</a></li>
+<li><a href="/de/docs/numbers/">Wie die App zählt</a></li>
+<li><a href="/de/docs/glossary/">Glossar</a></li>
+<li><a href="/de/docs/faq/">FAQ</a></li>
+<li><a href="/de/docs/troubleshooting/">Fehlerbehebung</a></li>
+<li><a href="/de/docs/providers/">Provider</a></li>
+<li><a href="/de/docs/git-hosts/">Einen Git-Host hinzufügen</a></li>
+<li><a href="/de/docs/verify/">Ein Release prüfen, bevor du es öffnest</a></li>
+</ul>
+<p class="group">Integrationen</p><ul>
+<li><a href="/de/docs/integrations/">Integrationen</a></li>
+<li><a href="/de/docs/integrations/action/">GitHub Action</a></li>
+<li><a href="/de/docs/integrations/badge/">Status-Badges</a></li>
+<li><a href="/de/docs/integrations/statuspage/" aria-current="page">Statusseite</a></li>
+<li><a href="/de/docs/integrations/notify/">Tägliche Zusammenfassung</a></li>
+<li><a href="/de/docs/integrations/hooks/">pre-push-Hook</a></li>
+<li><a href="/de/docs/integrations/mcp/">MCP-Server für KI-Agenten</a></li>
+<li><a href="/de/docs/integrations/claude-code/">Claude-Code-Plugin</a></li>
+<li><a href="/de/docs/integrations/digest/">Agent-Digest und Freigabe</a></li>
+<li><a href="/de/docs/integrations/raycast/">Deploy Center für Raycast</a></li>
+<li><a href="/de/docs/integrations/vscode/">Deploy Center für VS Code, Cursor und Windsurf</a></li>
+<li><a href="/de/docs/integrations/neovim/">Deploy Center für Neovim</a></li>
+<li><a href="/de/docs/integrations/emacs/">Deploy Center für Emacs</a></li>
+<li><a href="/de/docs/integrations/ide/">Deploy Center in JetBrains-IDEs und Zed</a></li>
+<li><a href="/de/docs/integrations/fzf/">Ein Projekt mit fzf auswählen</a></li>
+<li><a href="/de/docs/integrations/rofi/">Deploys in rofi, wofi, fuzzel oder dmenu</a></li>
+<li><a href="/de/docs/integrations/alfred/">Alfred</a></li>
+<li><a href="/de/docs/integrations/swiftbar/">SwiftBar und xbar</a></li>
+<li><a href="/de/docs/integrations/prompt/">Shell-Prompt und tmux</a></li>
+<li><a href="/de/docs/integrations/streamdeck/">Stream Deck</a></li>
+<li><a href="/de/docs/integrations/vercel-shim/">vercel-Shim</a></li>
+<li><a href="/de/docs/integrations/docker/">Docker-Image</a></li>
+<li><a href="/de/docs/integrations/devcontainer/">deploys im Dev-Container oder Codespace</a></li>
+<li><a href="/de/docs/integrations/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/integrations/backstage/">Backstage-Karte</a></li>
+<li><a href="/de/docs/integrations/chat-command/">Slash-Befehl für Slack</a></li>
+<li><a href="/de/docs/integrations/discord-command/">Discord-Slash-Befehl</a></li>
+<li><a href="/de/docs/integrations/gh-extension/">gh deploys</a></li>
+<li><a href="/de/docs/integrations/hammerspoon/">Hammerspoon</a></li>
+<li><a href="/de/docs/integrations/oh-my-zsh/">Plugin für oh-my-zsh</a></li>
+<li><a href="/de/docs/integrations/protection-rule/">Deployment-Protection-Rule</a></li>
+<li><a href="/de/docs/integrations/worker/">Empfänger</a></li>
+</ul>
+</nav></details></aside>
+<main class="main">
+<div class="head">
+<nav aria-label="Brotkrumen"><ol class="crumbs"><li><a href="/de/">Start</a></li> <li><a href="/de/docs/">Doku</a></li> <li><a href="/de/docs/integrations/">Integrationen</a></li> <li aria-current="page">Statusseite</li></ol></nav>
+<h1 id="content" tabindex="-1">Statusseite</h1>
+<p class="meta">Zuletzt geändert <time datetime="2026-12-26">26. Dezember 2026</time></p>
+</div>
+<details class="toc" id="toc" open><summary>Auf dieser Seite</summary><nav aria-label="Auf dieser Seite"><p class="group">Auf dieser Seite</p><ul><li class="l2"><a href="#was-die-seite-zeigt">Was die Seite zeigt</a></li><li class="l2"><a href="#komponenten-und-wartungsfenster">Komponenten und Wartungsfenster</a></li><li class="l2"><a href="#die-feeds-und-ihre-ids">Die Feeds und ihre IDs</a></li><li class="l2"><a href="#die-konfiguration-statuspagejson">Die Konfiguration: statuspage.json</a></li><li class="l2"><a href="#das-journal">Das Journal</a></li><li class="l2"><a href="#veröffentlichen">Veröffentlichen</a></li><li class="l2"><a href="#statusjson-in-anderen-tools-lesen">status.json in anderen Tools lesen</a></li><li class="l2"><a href="#an-eine-gehostete-statusseite-senden">An eine gehostete Statusseite senden</a></li><li class="l2"><a href="#tests">Tests</a></li><li class="l2"><a href="#einstellungen">Einstellungen</a></li></ul></nav></details>
+<div class="prose">
+
+<p>Die deutsche Fassung von <a href="/docs/integrations/statuspage/">Status page</a>.</p>
+<p>Eine statische Seite „Was wurde wann ausgeliefert“ für Kunden und Teams. Das Skript schreibt vier Dateien und deployt nichts:</p>
+<div class="tablewrap" role="region" aria-label="Tabelle: Statusseite" tabindex="0"><table><thead><tr><th scope="col">Datei</th><th scope="col">Was darin steht</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>Eine Datei, ohne fremde Dateien. Hell und dunkel, auf dem Handy lesbar.</td></tr><tr><td><code>feed.xml</code></td><td>Ein Atom-Feed: ein Eintrag je Deploy in der Zeitleiste, je Ausfall und je Wartungsfenster.</td></tr><tr><td><code>feed.json</code></td><td>Dieselben Einträge als <a href="https://jsonfeed.org/version/1.1" rel="noopener">JSON Feed</a> 1.1, mit denselben IDs.</td></tr><tr><td><code>status.json</code></td><td>Dieselben Daten, für andere Werkzeuge. Seite und Feed werden daraus gemacht. Es hat <code>schema: 1</code>; ein Werkzeug, das es liest, erkennt, wenn sich das Format ändert.</td></tr></tbody></table></div>
+<p>Eine <a href="https://deploycenter.app/demo/statuspage/">Muster-Seite</a> mit erfundenen Projekten zeigt, was herauskommt
+(<code>scripts/statuspage-sample.sh</code> schreibt sie nach einer Änderung an der Seite neu).</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Statusseite"><code class="language-bash">cp integrations/statuspage/statuspage.example.json statuspage.json   # dann anpassen
+integrations/statuspage/statuspage.sh                  # liest ./statuspage.json, schreibt ./public/
+integrations/statuspage/statuspage.sh --config statuspage.json --out public --no-check --no-notes</code></pre></div>
+<h2 id="was-die-seite-zeigt">Was die Seite zeigt<a class="anchor" href="#was-die-seite-zeigt" aria-label="Link zum Abschnitt: Was die Seite zeigt">#</a></h2>
+<p>Für jedes Projekt aus der Konfiguration:</p>
+<ul><li><strong>Zustand und Zeit</strong> des Live-Deploys: Live, Deploying, Failed, oder „Live · last deploy failed“ (Render: Der neueste Versuch ist
+fehlgeschlagen, und der davor ist noch live). Mit <code>&quot;lang&quot;: &quot;de&quot;</code> stehen diese Texte auf Deutsch.</li><li><strong>Die Nachricht des Live-Commits</strong>, oder nur „Updated“ (siehe <code>hideMessages</code>).</li><li><strong>Als Nächstes</strong>: was gemergt, aber noch nicht live ist, aus <code>deploys notes &lt;project&gt;</code>. Wird nur für Projekte mit Änderungen
+gelesen. Autoren werden weggelassen, solange <code>showAuthors</code> nicht an ist.</li><li><strong>Prüfung der Website</strong> (optional): Mit einer <code>url</code> wird die Adresse einmal abgerufen, während die Seite entsteht. 2xx und 3xx
+zählen als erreichbar, 401/403 auch (eine Anmeldeseite antwortet). Höchstens 5 Weiterleitungen, nur http(s); eine Weiterleitung in ein privates Netz wird nicht befolgt, auch nicht über einen Namen, der dorthin zeigt (ein Name, der sich nicht auflösen lässt, auch nicht; eine Seite, die selbst im Netz liegt, darf auf Namen dort weiterleiten, eine als Zahlen geschriebene private Adresse wird immer abgelehnt). Es ist das Ergebnis
+in diesem Moment, keine Verfügbarkeit über die Zeit.</li><li><strong>Die letzten 30 Tage</strong> als Balken: ein Block je Tag (UTC), grün mit einem Deploy, der live ging, rot mit einem
+fehlgeschlagenen, grau ohne, und eine Zeile wie „2 of 30 days with a failed deploy“. Fahr über einen Block für die Zahlen.
+<code>historyDays</code> setzt die Länge (0 lässt den Balken weg). <code>status.json</code> hat ihn als <code>projects[].history</code>.</li></ul>
+<p>Darunter <strong>Letzte Deploys</strong>: die letzten 30, die live gingen oder fehlschlugen, das Neueste zuerst, aus dem Journal der App.
+Übersprungene und abgebrochene Deploys bleiben weg. Der Fehlertext aus dem Journal wird nie veröffentlicht.</p>
+<h2 id="komponenten-und-wartungsfenster">Komponenten und Wartungsfenster<a class="anchor" href="#komponenten-und-wartungsfenster" aria-label="Link zum Abschnitt: Komponenten und Wartungsfenster">#</a></h2>
+<p>Ein Projekt kann <strong>Komponenten</strong> auflisten: Teile, die einzeln geprüft werden, jedes mit eigener Adresse.</p>
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Codebeispiel: Komponenten und Wartungsfenster"><code class="language-json">{ "name": "app-web", "label": "Website", "components": [
+    { "name": "Pages", "url": "https://www.example.com/" },
+    { "name": "Login", "url": "https://login.example.com/health" } ] }</code></pre></div>
+<p>Die Karte zeigt jede Komponente mit „Site up · HTTP 200“ oder „Site not reachable“. Die <code>url</code> des Projekts selbst funktioniert
+daneben weiter. Die Komponenten teilen sich das Zeitbudget (<code>STATUSPAGE_CHECK_BUDGET</code>) der Prüfungen.</p>
+<p><strong>Was „erreichbar“ heißt</strong>, lässt sich für die <code>url</code> eines Projekts mit <code>expect</code> eingrenzen: <code>status</code> (genau dieser
+HTTP-Code, z. B. 418 für einen Health-Check, der so antwortet), <code>contains</code> (ein Text, den die Seite enthalten muss;
+eine Fehlerseite mit 200 zählt dann als nicht erreichbar: „Seite antwortet, aber nicht mit der erwarteten Seite“) und
+<code>maxMs</code> (langsamer ist weiter erreichbar, die Karte sagt aber „Seite langsam“).</p>
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Codebeispiel: Komponenten und Wartungsfenster (2)"><code class="language-json">{ "name": "api", "url": "https://api.example.com/health", "expect": { "contains": "\"ok\":true", "maxMs": 1500 } }</code></pre></div>
+<p><strong>Verfügbarkeit:</strong> Jeder Lauf hängt seine Prüfungen an <code>checks.jsonl</code> neben der Seite und behält <code>uptimeDays</code> davon
+(Vorgabe 90). Jede Karte sagt „99,8 % erreichbar in 30 Tagen“, den 90-Tage-Wert, wenn er abweicht, und wann die Seite
+zuletzt nicht erreichbar war; <code>status.json</code> hat es als <code>projects[].uptime</code> (<code>d30</code>, <code>d90</code>, <code>checks</code>, <code>lastDown</code>).
+Behalte <code>checks.jsonl</code> zwischen den Läufen (das Docker-Cron-Image schreibt jedes Mal in denselben Ordner); ein neuer
+Ordner fängt die Zählung neu an.</p>
+<p><strong>Schemas:</strong> <code>statuspage.schema.json</code> (die Konfiguration; <code>&quot;$schema&quot;: &quot;https://deploycenter.app/schema/statuspage.schema.json&quot;</code>
+gibt Editoren Vervollständigung und Fehler, die VS-Code-Erweiterung richtet es für <code>statuspage.json</code> ein) und
+<code>status.schema.json</code> (was <code>status.json</code> enthält, unter <code>https://deploycenter.app/schema/statuspage-status.schema.json</code>).</p>
+<p><strong>Wartungsfenster</strong> sind geplant, also ist eine fehlgeschlagene Prüfung darin kein Ausfall:</p>
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Codebeispiel: Komponenten und Wartungsfenster (3)"><code class="language-json">"maintenance": [
+  { "id": "db-upgrade", "title": "Database upgrade", "start": "2027-01-10T22:00:00Z", "end": "2027-01-11T00:00:00Z",
+    "note": "Read-only for a short while.", "projects": ["API"] }
+]</code></pre></div>
+<p><code>start</code> und <code>end</code> sind UTC-Zeiten wie <code>2027-01-10T22:00:00Z</code>; das Ende muss nach dem Anfang liegen. <code>projects</code> nennt die Namen oder
+Beschriftungen, die es betrifft (leer: alle). <code>id</code> darf Buchstaben, Ziffern und <code>. _ -</code> enthalten; ohne wird sie aus Titel und
+Starttag gebildet, also gib eine an, wenn du den Titel vielleicht änderst. Ein Fenster ist <strong>geplant</strong>, bis es beginnt, <strong>aktiv</strong>, bis
+es endet, dann <strong>abgeschlossen</strong> und bleibt eine Woche auf der Seite. Solange eines aktiv ist, sagen die betroffenen Projekte
+„Maintenance“, und eine Website, die nicht antwortet, sagt „Not reachable during planned maintenance“; sie ist kein Feed-Eintrag
+als Ausfall. Die Seite entsteht, wenn der Job läuft, also lass ihn zu Beginn und am Ende eines Fensters (oder stündlich) laufen,
+damit sich der Zustand pünktlich ändert. <code>status.json</code> hat <code>maintenance</code> (die Fenster) und je Projekt <code>maintenance</code> (wahr, solange
+ein Fenster es betrifft) und <code>components</code>; <code>schema</code> bleibt 1, da das Ergänzungen sind.</p>
+<p><strong>Einen geplanten Deploy ankündigen.</strong> <code>maintenance.sh</code> bearbeitet diese Fenster, du musst das JSON nicht von Hand schreiben:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Komponenten und Wartungsfenster (4)"><code class="language-bash">integrations/statuspage/maintenance.sh planned --config statuspage.json --for 15m
+integrations/statuspage/maintenance.sh add --title "Datenbank-Update" --start 2027-01-10T22:00:00Z --for 2h --project API
+integrations/statuspage/maintenance.sh end window-20270110-2200</code></pre></div>
+<p><code>planned</code> legt ein Fenster für jeden Deploy an, den du mit <code>deploys deploy-at</code> geplant hast, nur für Projekte auf dieser
+Seite. Führ es vor jedem <code>statuspage.sh</code> aus: Ein neuer Plan erscheint, ein abgesagter verschwindet, und das Fenster endet
+von selbst. Deine eigenen Fenster fasst es nie an, es deployt nichts und veröffentlicht nichts, bis die Seite neu gebaut
+wird. <code>end</code> beendet ein laufendes Fenster oder entfernt eins, das noch nicht begonnen hat; <code>list</code> zeigt alle.</p>
+<h2 id="die-feeds-und-ihre-ids">Die Feeds und ihre IDs<a class="anchor" href="#die-feeds-und-ihre-ids" aria-label="Link zum Abschnitt: Die Feeds und ihre IDs">#</a></h2>
+<p><code>feed.xml</code> und <code>feed.json</code> entstehen aus einer Liste, also sieht ein Leser jeden Eintrag einmal, egal in welchem Format:</p>
+<div class="tablewrap" role="region" aria-label="Tabelle: Die Feeds und ihre IDs" tabindex="0"><table><thead><tr><th scope="col">Eintrag</th><th scope="col">ID</th></tr></thead><tbody><tr><td>Ein Deploy</td><td><code>urn:deploy-center:&lt;platform&gt;:&lt;name&gt;:&lt;time&gt;</code></td></tr><tr><td>Eine Website, die ausgefallen ist</td><td><code>urn:deploy-center:check:&lt;platform&gt;:&lt;name&gt;</code>, und <code>…:&lt;component&gt;</code> für eine Komponente. Ohne Datum: Ein Ausfall, der andauert, ist ein Eintrag, nicht ein neuer bei jedem täglichen Lauf.</td></tr><tr><td>Ein Wartungsfenster</td><td><code>urn:deploy-center:maintenance:&lt;id&gt;</code>. Es behält seine ID, wenn es von geplant zu aktiv zu abgeschlossen wechselt; seine Zeit <code>updated</code> ändert sich.</td></tr></tbody></table></div>
+<p>Der Name in einer ID ist die <code>label</code> des Projekts, wenn du eine setzt: Eine geänderte Beschriftung ändert ihre IDs einmal. Die Feeds
+verlinken auf <code>baseUrl</code> (die <code>feed_url</code> des JSON-Feeds ist <code>&lt;baseUrl&gt;feed.json</code>) und tragen keinen Commit-Text.</p>
+<h2 id="die-konfiguration-statuspagejson">Die Konfiguration: <code>statuspage.json</code><a class="anchor" href="#die-konfiguration-statuspagejson" aria-label="Link zum Abschnitt: Die Konfiguration: statuspage.json">#</a></h2>
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Codebeispiel: Die Konfiguration: statuspage.json"><code class="language-json">{
+  "title": "Acme deploys",
+  "description": "What shipped when.",
+  "baseUrl": "https://status.example.com/",
+  "projects": [
+    "app-web",
+    "render/worker",
+    { "name": "api", "platform": "render", "label": "API", "url": "https://api.example.com/health" }
+  ],
+  "hideMessages": true,
+  "showAuthors": false,
+  "timeline": 30
+}</code></pre></div>
+<div class="tablewrap" role="region" aria-label="Tabelle: Die Konfiguration: statuspage.json" tabindex="0"><table><thead><tr><th scope="col">Schlüssel</th><th scope="col">Standard</th><td></td></tr></thead><tbody><tr><td><code>projects</code></td><td>keiner</td><td><strong>Die Erlaubnisliste.</strong> Nur diese werden gezeigt, in dieser Reihenfolge. Ein Name, <code>platform/name</code> oder ein Objekt mit <code>name</code>, <code>platform</code>, <code>label</code> (wird statt des Namens gezeigt) und <code>url</code> (die Prüfung der Website). Ohne sie hört das Skript auf und schreibt nichts.</td></tr><tr><td><code>maintenance</code></td><td>keiner</td><td>Geplante Fenster (siehe oben): <code>title</code>, <code>start</code>, <code>end</code> und optional <code>id</code>, <code>note</code>, <code>projects</code>.</td></tr><tr><td><code>title</code></td><td><code>Deploys</code></td><td>Titel von Seite und Feed.</td></tr><tr><td><code>description</code></td><td>leer</td><td>Eine Zeile unter dem Titel.</td></tr><tr><td><code>baseUrl</code></td><td>leer</td><td>Wo die Seite liegen wird. Für die Links und IDs des Feeds. Muss eine <code>http(s)://</code>-Adresse sein.</td></tr><tr><td><code>strict</code></td><td><code>false</code></td><td><code>true</code> ist die Einstellung für eine Seite, die jeder sehen darf: Es schließt <code>hideMessages</code> ein, verlegt das Skript der Seite in <code>status.js</code> (kein Inline-Skript, also hält eine Richtlinie <code>script-src &#x27;self&#x27;</code>; die Seite trägt eine als Meta-Tag) und ergänzt <code>noindex</code>. Standardmäßig aus, damit bestehende Seiten sich nicht ändern.</td></tr><tr><td><code>texts</code></td><td>keiner</td><td>Eigene Worte für jeden Text der Seite: <code>{&quot;recent&quot;: &quot;History&quot;, &quot;noDeploys&quot;: &quot;Nothing yet.&quot;}</code> ersetzt den Text der gewählten <code>lang</code> unter diesem Schlüssel. Nur einfache Zeichenketten.</td></tr><tr><td><code>hideMessages</code></td><td><code>false</code></td><td><code>true</code> zeigt „Updated“ statt jeder Commit-Nachricht, auf der Seite, im Feed und in <code>status.json</code>. Die Beispielkonfiguration setzt es auf <code>true</code>: Commit-Nachrichten und die Titel wartender Commits („Als Nächstes“) sind oft nicht für die Öffentlichkeit gedacht. Setz es nur für eine Seite, die du jedem zeigen würdest, auf <code>false</code>.</td></tr><tr><td><code>shipped</code></td><td><code>false</code></td><td>Je Projekt „Zuletzt ausgeliefert“: die Titel der neuesten Pull Requests, die live gingen (aus dem Journal). Aus mit <code>hideMessages</code> oder <code>strict</code>.</td></tr><tr><td><code>showAuthors</code></td><td><code>false</code></td><td>Die Autorennamen behalten, die <code>deploys notes</code> hinzufügt.</td></tr><tr><td><code>timeline</code></td><td><code>30</code></td><td>Wie viele Deploys die Zeitleiste behält.</td></tr><tr><td><code>timelinePerProject</code></td><td><code>10</code></td><td>Höchstens so viele davon je Projekt, damit ein geschäftiges Projekt die anderen nicht aus der Liste drängt.</td></tr><tr><td><code>historyDays</code></td><td><code>30</code></td><td>Tage im Balken jedes Projekts (0 bis 90; 0: kein Balken). Aus demselben Journal, oder ohne eines aus dem Verlauf der Plattformen.</td></tr><tr><td><code>certs</code></td><td><code>false</code></td><td><code>true</code>: Jede Karte mit <code>url</code> zeigt, wie viele Tage das TLS-Zertifikat dieser Adresse noch gilt (<code>deploys certs</code>; nur der Host der <code>url</code>, nie andere Adressen der Plattform). Mit <code>--no-check</code> nicht gelesen.</td></tr><tr><td><code>uptimeDays</code></td><td><code>90</code></td><td>Tage an Seitenprüfungen, die <code>checks.jsonl</code> für die Verfügbarkeit je Karte behält (0 bis 365; 0: keine).</td></tr><tr><td><code>lang</code></td><td><code>en</code></td><td><code>en</code> oder <code>de</code>: die Texte der Seite, die Titel des Feeds und „Updated“ in <code>status.json</code>. Eine Liste, <code>[&quot;en&quot;, &quot;de&quot;]</code>, erzeugt beide aus denselben Prüfungen: die erste wie oben, jede weitere mit eigener Seite, eigenen Feeds und eigener <code>status.json</code> in einem Ordner mit ihrem Namen (<code>de/index.html</code>); die Seiten verlinken sich gegenseitig. Deine eigenen Worte (<code>title</code>, <code>description</code>, <code>texts</code>, Notizen, Wartungstitel) sind auf beiden gleich. Nimmst du eine Sprache wieder heraus, bleibt ihr alter Ordner liegen: lösch ihn.</td></tr><tr><td><code>staleHours</code></td><td><code>48</code></td><td>Ist die Seite älter als das (der Job, der sie macht, hat vielleicht aufgehört), sagt eine rote Zeile auf der Seite, wie alt sie ist. Braucht Skripte im Browser.</td></tr><tr><td><code>journal</code></td><td>das der App</td><td>Pfad zu einer <code>journal.jsonl</code>. <code>DEPLOYS_JOURNAL</code> geht vor. Ohne Journal (in CI, auf einem anderen Rechner) kommt die Zeitleiste aus dem Verlauf jeder Plattform, wenn die CLI <code>deploys history --json</code> hat.</td></tr></tbody></table></div>
+<p>Was das Skript nie verlässt: Projekte, die nicht in der Liste stehen, Repos, Commit-SHAs, Fehlertexte, die Adressen der Prüfungen.
+Ein Projekt aus der Liste, das sich nicht lesen lässt, erscheint als „Unknown“.</p>
+<h2 id="das-journal">Das Journal<a class="anchor" href="#das-journal" aria-label="Link zum Abschnitt: Das Journal">#</a></h2>
+<p>Die Mac-App schreibt jeden Deploy, der endete, nach <code>~/Library/Application Support/app.deploycenter.mac/journal.jsonl</code> (ein
+JSON-Objekt je Zeile; siehe <code>app/Journal.swift</code>). Die CLI <code>deploys</code> allein schreibt keins. Ohne Journal sagt die Zeitleiste „No
+deploys recorded yet.“, und der Rest der Seite funktioniert trotzdem.</p>
+<h2 id="veröffentlichen">Veröffentlichen<a class="anchor" href="#veröffentlichen" aria-label="Link zum Abschnitt: Veröffentlichen">#</a></h2>
+<p>Die Ausgabe sind einfache Dateien, also passt jeder statische Host. Erzeuge sie auf dem Mac (wo das Journal liegt) oder in CI.</p>
+<p><strong>GitHub Pages.</strong> Kopiere <a href="/docs/">examples/statuspage-daily.yml</a> nach <code>.github/workflows/</code> in einem Repo mit
+deiner <code>statuspage.json</code> und setze Settings &gt; Pages &gt; Source auf „GitHub Actions“. Es erneuert die Seite jeden Tag und auf Abruf. Es
+braucht dieselben Secrets wie die <a href="/de/docs/integrations/action/">Action</a>: <code>VERCEL_TOKEN</code>, <code>RENDER_API_KEY</code>, und die Variablen <code>DEPLOYS_VERCEL_TEAM</code>
+und <code>DEPLOYS_REPOS_JSON</code> (der Inhalt von <code>~/.config/deploys/vercel-repos.json</code>). Für „Als Nächstes“ aus privaten Repos ergänze ein
+<code>DEPLOYS_GH_TOKEN</code>, das sie lesen darf. Mit einem Secret <code>DEPLOYS_NOTIFY_URL</code> (ein Webhook für Slack, Discord, ntfy oder Telegram,
+wie bei <a href="/de/docs/integrations/notify/">notify</a>) sagt ein Lauf, dessen Seite sich nicht bauen ließ, das noch am selben Tag in deinem Chat; die alte
+Seite bleibt so lange stehen. CI hat kein Journal: Um dort die Zeitleiste zu bekommen, committe eine Kopie als
+<code>status/journal.jsonl</code>. Vom Mac aus kannst du die Ausgabe auch in einen Branch <code>gh-pages</code> pushen:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Veröffentlichen"><code class="language-bash">integrations/statuspage/statuspage.sh --out /tmp/status
+cd /tmp/status &amp;&amp; git init -q &amp;&amp; git add . &amp;&amp; git commit -qm status &amp;&amp; git push -f git@github.com:you/status.git HEAD:gh-pages</code></pre></div>
+<p><strong>Netlify Drop.</strong> Führe das Skript aus und zieh dann den Ordner <code>public/</code> auf <a href="https://app.netlify.com/drop" rel="noopener">https://app.netlify.com/drop</a>. Zum Aktualisieren zieh
+den Ordner wieder auf die Seite Deploys der Site.</p>
+<p><strong>Jeder statische Host.</strong> Lade die Dateien hoch: S3, Cloudflare Pages, ein Webserver (<code>rsync -a public/ host:/var/www/status/</code>). Auf
+dem Server läuft nichts.</p>
+<p>Um sie täglich vom Mac aus zu erneuern, führe das Skript per launchd oder cron aus und lade danach hoch.</p>
+<h2 id="statusjson-in-anderen-tools-lesen"><code>status.json</code> in anderen Tools lesen<a class="anchor" href="#statusjson-in-anderen-tools-lesen" aria-label="Link zum Abschnitt: status.json in anderen Tools lesen">#</a></h2>
+<p><code>status.json</code> liegt als einfache Datei auf demselben Host wie die Seite, ein Dashboard oder ein Monitor liest sie
+ohne Konto. Jedes Projekt in <code>projects</code> hat einen <code>state</code>: <code>live</code>, <code>building</code>, <code>failed</code>, <code>live-failed</code> (der neueste
+Versuch schlug fehl, der davor ist noch live), <code>never</code> oder <code>unknown</code>, und <code>waiting</code> (<code>true</code>, wenn Commits gemergt,
+aber nicht live sind). Die Beispiele nutzen <code>https://status.example.com/</code>; setz die Adresse deiner Seite ein.</p>
+<p><strong>Home Assistant</strong>: ein <a href="https://www.home-assistant.io/integrations/rest/" rel="noopener">RESTful-Sensor</a> in <code>configuration.yaml</code>.
+Er liest die Datei alle 5 Minuten und gibt zwei Zahlen und die Namen dessen, was fehlschlug:</p>
+<div class="code" data-lang="yaml"><pre tabindex="0" role="region" aria-label="Codebeispiel: status.json in anderen Tools lesen"><code class="language-yaml">rest:
+  - resource: https://status.example.com/status.json
+    scan_interval: 300
+    sensor:
+      - name: "Deploys failed"
+        value_template: "{{ value_json.projects | selectattr('state', 'in', ['failed', 'live-failed']) | list | count }}"
+      - name: "Deploys waiting"
+        value_template: "{{ value_json.projects | selectattr('waiting') | list | count }}"
+      - name: "Deploys failed names"
+        value_template: "{{ value_json.projects | selectattr('state', 'in', ['failed', 'live-failed']) | map(attribute='name') | join(', ') }}"</code></pre></div>
+<p><strong>Uptime Kuma</strong>: ein Monitor vom Typ „HTTP(s) - Json Query“ auf <code>https://status.example.com/status.json</code>, mit diesem
+Ausdruck und dem erwarteten Wert <code>0</code>. Er geht auf „down“, wenn der neueste Deploy eines Projekts fehlschlug:</p>
+<div class="code"><pre tabindex="0" role="region" aria-label="Codebeispiel: status.json in anderen Tools lesen (2)"><code class="language-text">$count(projects[state in ["failed", "live-failed"]])</code></pre></div>
+<p>Beide lesen nur die Datei. Die Seite ist so frisch wie ihr letzter Lauf (<code>staleHours</code>, <code>generatedAt</code>); ein Monitor,
+der jede Minute prüft, sieht trotzdem den Stand des letzten Laufs.</p>
+<h2 id="an-eine-gehostete-statusseite-senden">An eine gehostete Statusseite senden<a class="anchor" href="#an-eine-gehostete-statusseite-senden" aria-label="Link zum Abschnitt: An eine gehostete Statusseite senden">#</a></h2>
+<p><code>push.sh</code> geht den umgekehrten Weg: Es setzt den Komponentenstatus bei <a href="https://www.atlassian.com/software/statuspage" rel="noopener">Atlassian Statuspage</a>
+oder <a href="https://instatus.com" rel="noopener">Instatus</a> aus den neuesten Builds. Ein Projekt mit fehlgeschlagenem neuestem Build setzt seine
+Komponente auf Teilausfall (<code>failed</code> in der Konfiguration kann <code>major_outage</code> oder <code>degraded_performance</code> nennen), ein
+laufendes setzt sie auf „operational“ zurück; Projekte im Build oder ohne klaren Stand und alle, die nicht in der
+Konfiguration stehen, bleiben unberührt.</p>
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Codebeispiel: An eine gehostete Statusseite senden"><code class="language-json">{ "provider": "statuspage", "page": "abc123", "components": { "app-web": "cmp1", "api": "cmp2" } }</code></pre></div>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: An eine gehostete Statusseite senden (2)"><code class="language-bash">integrations/statuspage/push.sh --config push.json          # zeigt, was gesetzt würde, sendet nichts
+STATUSPAGE_PUSH_KEY=… integrations/statuspage/push.sh --config push.json --yes</code></pre></div>
+<p>Ein Schlüssel in <code>components</code> ist ein Projektname oder <code>plattform/name</code> (<code>render/app</code>) für einen Namen, den es auf zwei Plattformen gibt; ein bloßer Name auf zwei Plattformen setzt den schlechteren der beiden Stände und warnt. Der Schlüssel kommt aus <code>STATUSPAGE_PUSH_KEY</code> und geht über stdin an curl. <code>STATUSPAGE_PUSH_API</code> ersetzt die API-Adresse für einen Testserver (nur https). Bei 429 oder 5xx wird bis zu dreimal wiederholt. Mit <code>&quot;failAfter&quot;: 2</code> in der Config setzt es einen Ausfall erst, wenn zwei Läufe hintereinander den neuesten Build als fehlgeschlagen sahen (gegen Flattern; die Zähler stehen in <code>statuspage-push-state.json</code> im Config-Ordner, <code>STATUSPAGE_PUSH_STATE</code> verlegt sie). Die letzte Zeile nennt, wie viele Komponenten gesetzt, nicht gesetzt und zurückgehalten wurden. Das Skript setzt einen Status und deployt nie.
+Better Stack wird noch nicht unterstützt (andere API).</p>
+<h2 id="tests">Tests<a class="anchor" href="#tests" aria-label="Link zum Abschnitt: Tests">#</a></h2>
+<p><code>integrations/tests/run.sh</code> führt das Skript gegen ein Stellvertreter-<code>deploys</code>, ein Stellvertreter-<code>curl</code> und ein Journal aus
+Testdaten aus, ohne Netz. <code>integrations/tests/ops.sh</code> ergänzt die Komponenten, die Fenster (geplant, aktiv, abgeschlossen, ungültige
+Konfigurationen), die IDs beider Feeds und die deutschen Texte, mit fester Uhr (<code>STATUSPAGE_NOW</code>). Es prüft die Erlaubnisliste
+(nichts anderes sickert durch), <code>hideMessages</code> (nirgends Commit-Text), Grenze und Reihenfolge der Zeitleiste, das Escaping und dass
+kein Detail aus dem Journal, kein SHA und kein Repo veröffentlicht wird. Noch nicht getestet: ein Lauf gegen echte Konten und der
+Beispiel-Workflow auf GitHub.
+Alle Zusätze auf einen Blick: <a href="/de/docs/integrations/#was-getestet-wird-und-was-nicht">was getestet ist</a>.</p>
+<h2 id="einstellungen">Einstellungen<a class="anchor" href="#einstellungen" aria-label="Link zum Abschnitt: Einstellungen">#</a></h2>
+<p><code>STATUSPAGE_RETRY_WAIT</code> (Sekunden, Standard 2) ist die Pause vor dem zweiten Versuch einer Prüfung. Die Prüfungen schicken den User
+Agent <code>deploy-center-statuspage</code>, damit der Betreiber einer Website sie erkennen und zulassen kann. Das Journal wird aus
+<code>DEPLOYS_JOURNAL</code> gelesen, sonst auf einem Mac aus dem Ordner der App und anderswo aus <code>$DEPLOYS_CONFIG/journal.jsonl</code> (wie die CLI
+es schreibt).</p>
+</div>
+</main>
+</div>
+<footer><div class="bar">
+  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> </span>
+  <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
+</div></footer>
+<script src="/docs/assets/docs.js?v=0c0f115a09" defer></script>
+</body>
+</html>

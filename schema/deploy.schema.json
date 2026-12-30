@@ -1,0 +1,183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://deploycenter.app/schema/deploy.schema.json",
+  "title": "deploys deploy <project> --yes --json",
+  "description": "The deploy that was started. A group answers with an array of these. Fields may be added; ignore the ones you do not know.",
+  "type": "object",
+  "required": [
+    "platform",
+    "id",
+    "url",
+    "state",
+    "phase"
+  ],
+  "properties": {
+    "platform": {
+      "type": "string",
+      "description": "The host's id: vercel, render, netlify …"
+    },
+    "id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The deploy's id, for watch, logs and cancel."
+    },
+    "confirmed": {
+      "type": "boolean",
+      "description": "Whether the host named an id for the new deploy. false: unsure whether the start was accepted; look at history before starting again."
+    },
+    "deployMeans": {
+      "enum": [
+        "build",
+        "rebuild",
+        "restart",
+        "release"
+      ],
+      "description": "What a deploy does on this host: build the newest commit, rebuild what is there, restart or release. Missing where the host does not say."
+    },
+    "serviceId": {
+      "type": "string",
+      "description": "Render: the service."
+    },
+    "url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Its address, where the host gives one at once."
+    },
+    "state": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The host's own word."
+    },
+    "phase": {
+      "enum": [
+        "queued",
+        "building",
+        "ready",
+        "failed",
+        "canceled",
+        null
+      ],
+      "description": "Where the newest deploy stands. null: no deploy yet, or a state the host's file does not know."
+    },
+    "regression": {
+      "type": "object",
+      "description": "Does the commit to deploy hold everything that is live? A note only, the deploy starts either way. Missing where there is nothing to compare (no repo, a first deploy, a preview).",
+      "required": [
+        "status",
+        "count",
+        "commits",
+        "files",
+        "overlap",
+        "maybeContained",
+        "text"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "identical",
+            "ahead",
+            "behind",
+            "diverged",
+            "unknown"
+          ],
+          "description": "The new commit against the live one. behind: an older commit goes live. diverged: commits of another branch go off the site. unknown: not checkable, see reason."
+        },
+        "count": {
+          "type": "integer",
+          "description": "Commits that are live but missing from the new state."
+        },
+        "live": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The live commit."
+        },
+        "new": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The commit or branch to deploy."
+        },
+        "commits": {
+          "type": "array",
+          "description": "The missing commits, newest first.",
+          "items": {
+            "type": "object",
+            "required": [
+              "sha",
+              "title"
+            ],
+            "properties": {
+              "sha": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "author": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "files": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": "string"
+                },
+                "description": "null: not read (only the ten newest are)."
+              }
+            }
+          }
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The files of the missing commits; those in overlap come first."
+        },
+        "overlap": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Files that the new commits change as well."
+        },
+        "maybeContained": {
+          "type": "boolean",
+          "description": "Every one of these files is the same on both sides: probably a squash merge."
+        },
+        "partial": {
+          "type": "boolean",
+          "description": "GitHub did not list everything."
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Why it is not checkable."
+        },
+        "text": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The sentence for people; null when nothing is missing."
+        }
+      }
+    }
+  }
+}

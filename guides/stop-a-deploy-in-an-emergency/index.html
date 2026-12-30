@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wBdtWdXsHnAU2DdByySW4LlXFAScrBvmBgkXtydwJdg='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to stop a deploy in an emergency</title>
+<meta name="description" content="Stop a running deploy from the terminal: cancel the build, lock the project, roll back to the last good deploy and print a page for your stand-in.">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/guides/stop-a-deploy-in-an-emergency/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/guides/stop-a-deploy-in-an-emergency/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/anleitungen/deploy-im-notfall-stoppen/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/guides/stop-a-deploy-in-an-emergency/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:locale" content="en_US">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta property="article:modified_time" content="2026-12-30">
+<meta property="article:published_time" content="2026-12-29">
+<meta property="og:title" content="How to stop a deploy in an emergency">
+<meta property="og:description" content="Stop a running deploy from the terminal: cancel the build, lock the project, roll back to the last good deploy and print a page for your stand-in.">
+<meta property="og:url" content="https://deploycenter.app/guides/stop-a-deploy-in-an-emergency/">
+<meta property="og:image" content="https://deploycenter.app/img/og-guides.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center guides: stop builds nobody asked for. Vercel, Render, Netlify, Cloudflare and more.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to stop a deploy in an emergency">
+<meta name="twitter:description" content="Stop a running deploy from the terminal: cancel the build, lock the project, roll back to the last good deploy and print a page for your stand-in.">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-guides.png">
+<meta name="twitter:image:alt" content="Deploy Center guides: stop builds nobody asked for. Vercel, Render, Netlify, Cloudflare and more.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/img/icon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="alternate" type="text/markdown" href="/guides/render-auto-deploy-off/index.md">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.xml">
+<link rel="alternate" type="text/markdown" href="/guides/stop-a-deploy-in-an-emergency/index.md">
+<link rel="manifest" href="/site.webmanifest">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/site.css">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to stop a deploy in an emergency",
+  "description": "Stop a running deploy from the terminal: cancel the build, lock the project, roll back to the last good deploy and print a page for your stand-in.",
+  "url": "https://deploycenter.app/guides/stop-a-deploy-in-an-emergency/",
+  "mainEntityOfPage": "https://deploycenter.app/guides/stop-a-deploy-in-an-emergency/",
+  "datePublished": "2026-12-29",
+  "dateModified": "2026-12-30",
+  "inLanguage": "en",
+  "image": "https://deploycenter.app/img/og-guides.png",
+  "author": {
+   "@type": "Person",
+   "name": "Patrick Schmetzer",
+   "url": "https://github.com/Pschmetzer/deploy-center-app"
+  },
+  "publisher": {
+   "@type": "Organization",
+   "name": "Deploy Center",
+   "url": "https://deploycenter.app/",
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://deploycenter.app/img/icon-512.png"
+   }
+  },
+  "about": {
+   "@type": "SoftwareApplication",
+   "name": "Deploy Center",
+   "url": "https://deploycenter.app/"
+  },
+  "isPartOf": {
+   "@type": "CollectionPage",
+   "name": "Deploy Center: Guides",
+   "url": "https://deploycenter.app/guides/"
+  },
+  "speakable": {
+   "@type": "SpeakableSpecification",
+   "cssSelector": [
+    "h1",
+    ".answer"
+   ]
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Does cancelling a build take the live site down?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No. Cancel stops the build that is running. The deploy that is live stays live."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Does a rollback undo a database migration?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No. It puts an earlier deploy of the code back. A migration stays applied."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Can I close everything for the weekend instead of one project?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Yes, deploys freeze add sat,sun 0 --reason \"weekend\" adds closed times to the deploy window."
+    }
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+   {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Home",
+    "item": "https://deploycenter.app/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Guides",
+    "item": "https://deploycenter.app/guides/"
+   },
+   {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Stop a deploy in an emergency",
+    "item": "https://deploycenter.app/guides/stop-a-deploy-in-an-emergency/"
+   }
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to stop a deploy in an emergency",
+  "description": "Stop a running deploy from the terminal: cancel the build, lock the project, roll back to the last good deploy and print a page for your stand-in.",
+  "step": [
+   {
+    "@type": "HowToStep",
+    "position": 1,
+    "name": "Cancel the running build",
+    "url": "https://deploycenter.app/guides/stop-a-deploy-in-an-emergency/#cancel"
+   },
+   {
+    "@type": "HowToStep",
+    "position": 2,
+    "name": "Lock the project",
+    "url": "https://deploycenter.app/guides/stop-a-deploy-in-an-emergency/#lock"
+   },
+   {
+    "@type": "HowToStep",
+    "position": 3,
+    "name": "Roll back, if it is already live",
+    "url": "https://deploycenter.app/guides/stop-a-deploy-in-an-emergency/#rollback"
+   },
+   {
+    "@type": "HowToStep",
+    "position": 4,
+    "name": "Give your stand-in one page",
+    "url": "https://deploycenter.app/guides/stop-a-deploy-in-an-emergency/#page"
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top" aria-label="Main"><div class="wrap">
+  <a class="brand" href="/"><img src="/img/icon-64.png" width="24" height="24" alt=""><span>Deploy Center</span></a>
+  <div class="links"><a href="/docs/getting-started/">Docs</a><a href="/guides/">Guides</a><a href="/vercel-build-cost-calculator/">Calculator</a><a class="opt" href="https://github.com/Pschmetzer/deploy-center-app">GitHub</a><a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Download</a></div>
+</div></nav>
+
+<main id="main" class="wrap narrow"><article>
+<p class="crumbs"><a href="/">Home</a> › <a href="/guides/">Guides</a></p>
+<h1>How to stop a deploy in an emergency</h1>
+<p class="answer">Run <code>deploys cancel my-project</code> to stop the build that is running; what is live stays live. Then <code>deploys lock my-project "why"</code> so nobody starts a new one. If the bad version is already live, roll back with <code>deploys rollback my-project</code>.</p>
+<p class="meta">Last updated <time datetime="2026-12-30">30 December 2026</time> · by Patrick Schmetzer, author of Deploy Center</p>
+<p class="langnote"><a href="/de/anleitungen/deploy-im-notfall-stoppen/" hreflang="de" lang="de">Deutsche Fassung</a></p>
+
+<p><code>my-project</code> is a made-up name. Each command below says whether it changes something.</p>
+
+<h2 id="cancel">1. Cancel the running build</h2>
+<pre tabindex="0" role="region" aria-label="Code example: Cancel the running build"><code class="language-bash">deploys cancel my-project</code></pre>
+<p>It asks first (<code>--yes</code> in a script), and it works on whichever platform the project is on. If the platform has no way to cancel a build, the command says so.</p>
+
+<h2 id="lock">2. Lock the project</h2>
+<pre tabindex="0" role="region" aria-label="Code example: Lock the project"><code class="language-bash">deploys lock my-project "checkout is broken" --for 2h
+deploys lock list</code></pre>
+<p>A locked project refuses new starts until you run <code>deploys unlock my-project</code>, or until the time of <code>--for</code> is over. A start then needs <code>--force "why"</code>, and the journal says so. The lock is kept by Deploy Center: a push that builds through auto-deploy on the host is not stopped by it, so <a href="/docs/auto-deploy/">turn auto-deploy off</a>.</p>
+
+<h2 id="rollback">3. Roll back, if it is already live</h2>
+<pre tabindex="0" role="region" aria-label="Code example: Roll back, if it is already live"><code class="language-bash">deploys rollback my-project --dry-run
+deploys rollback my-project</code></pre>
+<p><code>--dry-run</code> only says which deploy it would go back to. The second command changes production; it asks first.</p>
+
+<h2 id="page">4. Give your stand-in one page</h2>
+<pre tabindex="0" role="region" aria-label="Code example: Give your stand-in one page"><code class="language-bash">deploys emergency my-project</code></pre>
+<p>It only reads and prints what runs where, how to roll back and whom to call.</p>
+<div class="note"><p><b>Trade-offs.</b> A lock also holds back the fix until someone unlocks or forces it. A rollback brings back the old code, not an old database: check migrations first.</p></div>
+
+<h2 id="undo">Undo it</h2>
+<p>Open the project again with <code>deploys unlock my-project</code>. Then deploy the fix the usual way.</p>
+
+<h2 id="faq">Questions</h2>
+  <details><summary>Does cancelling a build take the live site down?</summary><p>No. Cancel stops the build that is running. The deploy that is live stays live.</p></details>
+  <details><summary>Does a rollback undo a database migration?</summary><p>No. It puts an earlier deploy of the code back. A migration stays applied.</p></details>
+  <details><summary>Can I close everything for the weekend instead of one project?</summary><p>Yes, <code>deploys freeze add sat,sun 0 --reason "weekend"</code> adds closed times to the deploy window.</p></details>
+
+<div class="ctabox">
+  <h2>Do it for every project in one click.</h2>
+  <p>Deploy Center is a free, open-source Mac app. It turns off auto-deploy on Vercel, Render, Netlify, Cloudflare Pages and more, shows the commits and PRs waiting to go live, and deploys what changed when you decide.</p>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Download Deploy Center for Mac</a>
+    <a class="btn" href="https://github.com/Pschmetzer/deploy-center-app">View source</a>
+  </div>
+  <p class="cli">Linux, WSL or CI? <a href="/docs/install-cli/">Install the CLI</a></p>
+</div>
+
+<p class="reference"><b>Reference:</b> <a href="/docs/cli/">All commands</a></p>
+
+<div class="related"><h2>Related</h2><ul>
+  <li><a href="/guides/emergency-switches-maintenance-attack-mode-purge-promote/">Emergency switches: maintenance mode, attack mode, cache purge and promote</a></li>
+  <li><a href="/guides/lock-a-project-or-limit-its-deploys/">Lock one project, or limit how often it is deployed</a></li>
+  <li><a href="/guides/turn-auto-deploy-back-on/">Turn auto-deploy back on, for one project or all of them</a></li>
+</ul></div>
+</article></main>
+
+<footer class="site"><div class="wrap">
+  <div class="cols">
+    <div><h2>Guides</h2><ul>
+      <li><a href="/guides/disable-vercel-auto-deploy/">Disable Vercel auto-deploy</a></li>
+      <li><a href="/guides/stop-vercel-building-every-push/">Stop Vercel building every push</a></li>
+      <li><a href="/guides/vercel-ignored-build-step/">Vercel Ignored Build Step</a></li>
+      <li><a href="/guides/render-auto-deploy-off/">Turn off Render auto-deploy</a></li>
+      <li><a href="/guides/netlify-stop-builds/">Stop Netlify builds</a></li>
+      <li><a href="/guides/save-build-minutes/">Save build minutes</a></li>
+      <li><a href="/guides/deploy-to-vercel-from-github-actions/">Deploy to Vercel from GitHub Actions</a></li>
+      <li><a href="/guides/ignored-build-step-or-auto-deploy-off/">Ignored Build Step or auto-deploy off</a></li>
+      <li><a href="/guides/cloudflare-pages-stop-builds/">Stop Cloudflare Pages builds</a></li>
+      <li><a href="/guides/aws-amplify-disable-auto-build/">Disable AWS Amplify auto-build</a></li>
+      <li><a href="/guides/digitalocean-app-platform-deploy-on-push/">Stop DigitalOcean App Platform builds</a></li>
+      <li><a href="/guides/coolify-auto-deploy-off/">Coolify: Auto Deploy off</a></li>
+      <li><a href="/guides/roll-back-vercel-render-deployment/">Roll back a Vercel or Render deploy</a></li>
+      <li><a href="/guides/reduce-vercel-costs/">Reduce Vercel costs</a></li>
+      <li><a href="/guides/auto-fix-failed-vercel-builds-with-claude/">Auto-fix failed builds with Claude</a></li>
+      <li><a href="/guides/deploy-hooks/">Deploy hooks for any host</a></li>
+      <li><a href="/claude-code/">Deploy Center + Claude Code</a></li>
+      <li><a href="/vercel-build-cost-calculator/">Build cost calculator</a></li>
+      <li><a href="/blog/ai-coding-agents-build-bill/">AI coding agents and your build bill</a></li>
+      <li><a href="/guides/">All guides</a></li>
+    </ul></div>
+    <div><h2>Deploy Center</h2><ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/blog/">Blog</a></li>
+      <li><a href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Download for Mac</a></li>
+      <li><a href="https://github.com/Pschmetzer/deploy-center-app">GitHub</a></li>
+      <li><a href="/docs/changelog/">Changelog</a></li>
+      <li><a href="/llms.txt">llms.txt</a></li>
+    </ul></div>
+    <div><h2>Legal</h2><ul>
+      <li><a href="/impressum.html">Impressum</a></li>
+      <li><a href="/privacy.html">Privacy</a></li>
+    </ul></div>
+  </div>
+  <p class="fine">Deploy Center · free and open source (MIT) · not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Koyeb, Northflank, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</p>
+</div></footer>
+<script src="/js/site.js" defer></script>
+</body>
+</html>

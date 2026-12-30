@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YJrc1vPmfvT9VNg2a2pwLmfM4jtl/dF7Vg+tgK970bs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting · Deploy Center docs</title>
+<meta name="description" content="The error messages of Deploy Center and the deploys CLI, word for word, and what to do about each.">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/docs/troubleshooting/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/docs/troubleshooting/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/docs/troubleshooting/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/docs/troubleshooting/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:title" content="Troubleshooting">
+<meta property="og:description" content="The error messages of Deploy Center and the deploys CLI, word for word, and what to do about each.">
+<meta property="og:url" content="https://deploycenter.app/docs/troubleshooting/">
+<meta property="og:image" content="https://deploycenter.app/img/og-docs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center docs: the app, the CLI and every host.">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-11-10">
+<meta property="article:modified_time" content="2026-12-29">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Troubleshooting">
+<meta name="twitter:description" content="The error messages of Deploy Center and the deploys CLI, word for word, and what to do about each.">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-docs.png">
+<meta name="twitter:image:alt" content="Deploy Center docs: the app, the CLI and every host.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.xml">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Troubleshooting", "name": "Troubleshooting", "description": "The error messages of Deploy Center and the deploys CLI, word for word, and what to do about each.", "url": "https://deploycenter.app/docs/troubleshooting/", "mainEntityOfPage": "https://deploycenter.app/docs/troubleshooting/", "inLanguage": "en", "datePublished": "2026-11-10", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://deploycenter.app/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://deploycenter.app/docs/"}, {"@type": "ListItem", "position": 3, "name": "Troubleshooting", "item": "https://deploycenter.app/docs/troubleshooting/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="/"><img src="/img/icon-64.png" alt="" width="26" height="26">Deploy Center</a>
+  <a class="section" href="/docs/">Docs</a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Search the docs</label>
+    <input id="q" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false" aria-controls="results">
+    <div class="sr" id="rstatus" role="status" aria-live="polite"></div>
+    <kbd>/</kbd>
+    <ul id="results" hidden></ul>
+  </div>
+  <a class="nav" href="/guides/">Guides</a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <button class="theme" type="button" aria-label="Switch to light mode" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Download</a>
+</div></header>
+<div class="layout">
+<aside class="side"><details id="sidenav" open><summary>Docs menu</summary>
+<nav aria-label="Docs">
+<p class="group"><a href="/docs/">Docs home</a></p>
+<p class="group">Start</p><ul>
+<li><a href="/docs/getting-started/">Getting started</a></li>
+<li><a href="/docs/howto/">How to, by task</a></li>
+<li><a href="/docs/safe-start/">Try it safely</a></li>
+<li><a href="/docs/first-start/">First start</a></li>
+<li><a href="/docs/install-cli/">Install the CLI</a></li>
+<li><a href="/docs/cli/">CLI reference</a></li>
+<li><a href="/docs/cheat-sheet/">Cheat sheet</a></li>
+<li><a href="/docs/migrating/">Moving from auto-deploy</a></li>
+</ul>
+<p class="group">Using it</p><ul>
+<li><a href="/docs/deploy-from-app/">Deploying from the app</a></li>
+<li><a href="/docs/journal/">The deploy journal</a></li>
+<li><a href="/docs/search/">Search and saved searches</a></li>
+<li><a href="/docs/auto-deploy/">Auto-deploy off and on</a></li>
+<li><a href="/docs/autofix/">Autofix</a></li>
+<li><a href="/docs/state/">Project memory</a></li>
+<li><a href="/docs/worklog/">Worklog of a pull request</a></li>
+<li><a href="/docs/tasks/">Tasks</a></li>
+<li><a href="/docs/daily-ideas/">Daily ideas</a></li>
+<li><a href="/docs/scan/">Bug scan and security check</a></li>
+<li><a href="/docs/ads/">Ads</a></li>
+<li><a href="/docs/live-errors/">Live errors</a></li>
+<li><a href="/docs/iphone/">The iPhone app</a></li>
+<li><a href="/docs/remote/">Control the Mac from the iPhone</a></li>
+<li><a href="/docs/widgets-ios/">Widgets and iPhone app</a></li>
+<li><a href="/docs/safe-deploy/">Safe deploys</a></li>
+<li><a href="/docs/guard/">Auto-deploy guard</a></li>
+<li><a href="/docs/test-logins/">Test logins</a></li>
+<li><a href="/docs/perf/">Performance guard</a></li>
+<li><a href="/docs/video-editor/">Video editor</a></li>
+<li><a href="/docs/local-sessions/">Local session counter</a></li>
+<li><a href="/docs/claude-watch/">Watching Claude Code sessions</a></li>
+<li><a href="/docs/watchdog/">Watchdog</a></li>
+<li><a href="/docs/prs/">Pull request upkeep</a></li>
+<li><a href="/docs/extras/">Extra commands</a></li>
+<li><a href="/docs/repos/">Repo upkeep</a></li>
+<li><a href="/docs/savings/">Savings: simulate and ledger</a></li>
+<li><a href="/docs/team/">Team mode</a></li>
+<li><a href="/docs/change-management/">Change management</a></li>
+<li><a href="/docs/keys/">Keys and tokens</a></li>
+<li><a href="/docs/enterprise/">Deploy Center in a company</a></li>
+<li><a href="/docs/policy/">Policy: why a deploy goes ahead</a></li>
+<li><a href="/docs/claude/">Claude in the app</a></li>
+<li><a href="/docs/chat/">Chat in the app</a></li>
+<li><a href="/docs/claude-code/">Claude Code</a></li>
+<li><a href="/docs/agent-rules/">Rules for coding agents</a></li>
+<li><a href="/docs/gitlab/">GitLab as a source</a></li>
+<li><a href="/docs/ci/">Deploy from CI</a></li>
+<li><a href="/docs/new-mac/">Set up a new Mac</a></li>
+<li><a href="/docs/uninstall/">Uninstall</a></li>
+<li><a href="/docs/upgrading/">Upgrading</a></li>
+<li><a href="/docs/recipes/">Recipes</a></li>
+<li><a href="/docs/answers/">Answers for forums</a></li>
+<li><a href="/docs/missing-guides/">Guides that are missing</a></li>
+</ul>
+<p class="group">Hosts</p><ul>
+<li><a href="/docs/deploy-hooks/">Deploy hooks (any host)</a></li>
+<li><a href="/docs/vercel/">Vercel</a></li>
+<li><a href="/docs/render/">Render</a></li>
+<li><a href="/docs/netlify/">Netlify</a></li>
+<li><a href="/docs/cloudflare-pages/">Cloudflare Pages</a></li>
+<li><a href="/docs/argo-cd/">Argo CD</a></li>
+<li><a href="/docs/cloudflare-workers/">Cloudflare Workers</a></li>
+<li><a href="/docs/aws-amplify/">AWS Amplify</a></li>
+<li><a href="/docs/digitalocean/">DigitalOcean App Platform</a></li>
+<li><a href="/docs/coolify/">Coolify</a></li>
+<li><a href="/docs/hosts/">Hosts and what they can do</a></li>
+<li><a href="/docs/fly-io/">Fly.io</a></li>
+<li><a href="/docs/railway/">Railway</a></li>
+<li><a href="/docs/heroku/">Heroku</a></li>
+<li><a href="/docs/firebase-hosting/">Firebase Hosting</a></li>
+<li><a href="/docs/github-pages/">GitHub Pages</a></li>
+<li><a href="/docs/koyeb/">Koyeb</a></li>
+<li><a href="/docs/azureswa/">Azure Static Web Apps</a></li>
+<li><a href="/docs/cloudrun/">Cloud Run</a></li>
+<li><a href="/docs/northflank/">Northflank</a></li>
+<li><a href="/docs/google-cloud-build/">Google Cloud Build</a></li>
+<li><a href="/docs/sevalla/">Sevalla</a></li>
+<li><a href="/docs/dokploy/">Dokploy</a></li>
+<li><a href="/docs/scalingo/">Scalingo</a></li>
+<li><a href="/docs/clevercloud/">Clever Cloud</a></li>
+<li><a href="/docs/platformsh/">Platform.sh</a></li>
+<li><a href="/docs/deno-deploy/">Deno Deploy</a></li>
+</ul>
+<p class="group">Reference</p><ul>
+<li><a href="/docs/command-versions/">Since which version</a></li>
+<li><a href="/docs/architecture/">Architecture in ten minutes</a></li>
+<li><a href="/docs/security-model/">Security model</a></li>
+<li><a href="/docs/iphone-data/">iPhone app: data and network</a></li>
+<li><a href="/docs/privacy-enterprise/">Data protection in a company</a></li>
+<li><a href="/docs/compliance/">Compliance (SOC 2, ISO 27001)</a></li>
+<li><a href="/docs/audit/">iPhone audit log</a></li>
+<li><a href="/docs/security-questionnaire/">Security questionnaire</a></li>
+<li><a href="/docs/mdm/">Managed iPhones (MDM)</a></li>
+<li><a href="/docs/settings/">Settings with examples</a></li>
+<li><a href="/docs/numbers/">Numbers explained</a></li>
+<li><a href="/docs/glossary/">Glossary</a></li>
+<li><a href="/docs/changelog/">Changelog</a></li>
+<li><a href="/docs/faq/">FAQ</a></li>
+<li><a href="/docs/troubleshooting/" aria-current="page">Troubleshooting</a></li>
+<li><a href="/docs/providers/">Adding a host</a></li>
+<li><a href="/docs/git-hosts/">Adding a git host</a></li>
+<li><a href="/docs/verify/">Verify a release</a></li>
+</ul>
+<p class="group">Integrations</p><ul>
+<li><a href="/docs/integrations/">Overview</a></li>
+<li><a href="/docs/integrations/action/">GitHub Action</a></li>
+<li><a href="/docs/integrations/badge/">Status badges</a></li>
+<li><a href="/docs/integrations/statuspage/">Status page</a></li>
+<li><a href="/docs/integrations/notify/">Daily summary</a></li>
+<li><a href="/docs/integrations/hooks/">pre-push hook</a></li>
+<li><a href="/docs/integrations/mcp/">MCP server</a></li>
+<li><a href="/docs/integrations/claude-code/">Claude Code plugin</a></li>
+<li><a href="/docs/integrations/digest/">Agent digest</a></li>
+<li><a href="/docs/integrations/raycast/">Raycast extension</a></li>
+<li><a href="/docs/integrations/vscode/">VS Code extension</a></li>
+<li><a href="/docs/integrations/neovim/">Neovim plugin</a></li>
+<li><a href="/docs/integrations/emacs/">Emacs package</a></li>
+<li><a href="/docs/integrations/ide/">JetBrains IDEs and Zed</a></li>
+<li><a href="/docs/integrations/fzf/">fzf picker</a></li>
+<li><a href="/docs/integrations/rofi/">rofi, wofi and dmenu</a></li>
+<li><a href="/docs/integrations/alfred/">Alfred workflow</a></li>
+<li><a href="/docs/integrations/swiftbar/">SwiftBar and xbar</a></li>
+<li><a href="/docs/integrations/prompt/">Shell prompt and tmux</a></li>
+<li><a href="/docs/integrations/streamdeck/">Stream Deck</a></li>
+<li><a href="/docs/integrations/vercel-shim/">vercel shim</a></li>
+<li><a href="/docs/integrations/docker/">Docker image</a></li>
+<li><a href="/docs/integrations/devcontainer/">Dev container feature</a></li>
+<li><a href="/docs/integrations/agent-rules/">agent-rules</a></li>
+<li><a href="/docs/integrations/backstage/">backstage</a></li>
+<li><a href="/docs/integrations/chat-command/">chat-command</a></li>
+<li><a href="/docs/integrations/discord-command/">discord-command</a></li>
+<li><a href="/docs/integrations/gh-extension/">gh-extension</a></li>
+<li><a href="/docs/integrations/hammerspoon/">hammerspoon</a></li>
+<li><a href="/docs/integrations/oh-my-zsh/">oh-my-zsh</a></li>
+<li><a href="/docs/integrations/protection-rule/">protection-rule</a></li>
+<li><a href="/docs/integrations/worker/">worker</a></li>
+</ul>
+</nav></details></aside>
+<main class="main">
+<div class="head">
+<nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li> <li><a href="/docs/">Docs</a></li> <li aria-current="page">Troubleshooting</li></ol></nav>
+<h1 id="content" tabindex="-1">Troubleshooting</h1>
+<p class="meta">Last updated <time datetime="2026-12-29">December 29, 2026</time></p>
+</div>
+<details class="toc" id="toc" open><summary>On this page</summary><nav aria-label="On this page"><p class="group">On this page</p><ul><li class="l2"><a href="#the-short-version-message-cause-fix">The short version: message, cause, fix</a></li><li class="l2"><a href="#installing">Installing</a></li><li class="l3"><a href="#homebrew-asks-you-to-trust-the-tap">Homebrew asks you to trust the tap</a></li><li class="l3"><a href="#no-admin-rights">No admin rights</a></li><li class="l3"><a href="#macos-says-the-app-cannot-be-opened-gatekeeper">macOS says the app cannot be opened (Gatekeeper)</a></li><li class="l3"><a href="#installing-the-cli-on-linux-or-wsl-with-installsh">Installing the CLI on Linux or WSL with install.sh</a></li><li class="l2"><a href="#vercel">Vercel</a></li><li class="l3"><a href="#connect-vercel--install-the-vercel-cli-then-log-in-once-in-terminal">Connect Vercel – &quot;Install the Vercel CLI, then log in once in Terminal.&quot;</a></li><li class="l3"><a href="#vercel-is-installed-nvm-volta-fnm-but-the-app-does-not-find-it">vercel is installed (nvm, volta, fnm), but the app does not find it</a></li><li class="l3"><a href="#connect-vercel--log-in-once-in-terminal-the-app-uses-that-login">Connect Vercel – &quot;Log in once in Terminal. The app uses that login.&quot;</a></li><li class="l3"><a href="#update-the-vercel-cli--your-vercel-cli-is-too-old-it-has-no-vercel-api">Update the Vercel CLI – &quot;Your Vercel CLI is too old (it has no vercel api).&quot;</a></li><li class="l3"><a href="#several-vercel-teams-choose-one-deploys-vercel-team-id">&quot;Several Vercel teams. Choose one: deploys vercel team &lt;id&gt;&quot;</a></li><li class="l3"><a href="#vercel-could-not-be-loaded-or-render-could-not-be-loaded">&quot;Vercel could not be loaded&quot; (or &quot;Render could not be loaded&quot;)</a></li><li class="l3"><a href="#project-has-no-remembered-repo-turn-its-auto-deploy-off-with-this-tool-add-it-to-vercel-reposjson-or-map-it-deploys-vercel-map-project-ownerrepo-branch">&quot;&lt;project&gt; has no remembered repo. Turn its auto-deploy off with this tool, add it to …/vercel-repos.json, or map it: deploys vercel map &lt;project&gt; &lt;owner/repo&gt; [branch]&quot;</a></li><li class="l3"><a href="#skipped-or-canceled-by-vercel-ignored-build-step">&quot;Skipped or canceled by Vercel (Ignored Build Step?)&quot;</a></li><li class="l2"><a href="#github">GitHub</a></li><li class="l3"><a href="#github-cli-is-not-logged-in-so-the-waiting-commits-and-prs-cannot-be-counted-in-terminal-gh-auth-login">&quot;GitHub CLI is not logged in, so the waiting commits and PRs cannot be counted. In Terminal: gh auth login&quot;</a></li><li class="l3"><a href="#githubs-hourly-budget-is-nearly-spent-">&quot;GitHub&#x27;s hourly budget is nearly spent …&quot;</a></li><li class="l2"><a href="#gitlab">GitLab</a></li><li class="l3"><a href="#gitlab-http-401-">&quot;gitlab: HTTP 401: …&quot;</a></li><li class="l3"><a href="#repos-on-a-self-managed-gitlab-show-no-numbers">Repos on a self-managed GitLab show no numbers</a></li><li class="l2"><a href="#render">Render</a></li><li class="l3"><a href="#connect-render">Connect Render</a></li><li class="l3"><a href="#---http-401-the-render-key-is-wrong-or-expired-deploys-render-set-key">&quot;… -&gt; HTTP 401 (the Render key is wrong or expired: deploys render set-key)&quot;</a></li><li class="l3"><a href="#---http-429-rate-limit-try-again-in-a-minute">&quot;… -&gt; HTTP 429 (rate limit: try again in a minute)&quot;</a></li><li class="l3"><a href="#---http-404-not-found-renamed-or-deleted">&quot;… -&gt; HTTP 404 (not found: renamed or deleted?)&quot;</a></li><li class="l3"><a href="#auto-deploy-turns-itself-back-on">Auto-deploy turns itself back on</a></li><li class="l2"><a href="#opt-in-hosts">Opt-in hosts</a></li><li class="l3"><a href="#netlify-is-off-turn-it-on-deploys-providers-enable-netlify">&quot;Netlify is off. Turn it on: deploys providers enable netlify&quot;</a></li><li class="l3"><a href="#no-cloudflare-api-token---no-coolify-token-">&quot;No Cloudflare API token. …&quot; / &quot;No Coolify token. …&quot;</a></li><li class="l3"><a href="#-has-no-build-hook-yet-run-deploys-netlify-autodeploy-off-">&quot;… has no build hook yet. Run: deploys netlify autodeploy-off …&quot;</a></li><li class="l3"><a href="#aws-amplify-no-apps-or-the-wrong-ones">AWS Amplify: no apps, or the wrong ones</a></li><li class="l3"><a href="#digitalocean-http-401-or-an-app-that-still-deploys-on-push">DigitalOcean: HTTP 401, or an app that still deploys on push</a></li><li class="l3"><a href="#coolify-403-api-is-disabled-or-403-on-every-application">Coolify: 403 &quot;API is disabled&quot;, or 403 on every application</a></li><li class="l3"><a href="#cloudflare-pages-unverified-or-a-deployment-that-was-skipped">Cloudflare Pages: &quot;unverified&quot; or a deployment that was skipped</a></li><li class="l3"><a href="#deploy-hook-triggered-and-nothing-more">Deploy hook: &quot;triggered&quot; and nothing more</a></li><li class="l2"><a href="#claude-mcp-and-scans">Claude, MCP and scans</a></li><li class="l3"><a href="#the-agent-says-deploys-are-not-allowed">The agent says deploys are not allowed</a></li><li class="l3"><a href="#the-mcp-server-or-the-claude-code-plugin-cannot-find-deploys">The MCP server or the Claude Code plugin cannot find deploys</a></li><li class="l3"><a href="#find-bugs-with-claude-does-nothing-or-says-it-is-not-set-up">&quot;Find bugs with Claude&quot; does nothing, or says it is not set up</a></li><li class="l3"><a href="#the-security-check-shows-a-tool-as-missing">The security check shows a tool as missing</a></li><li class="l3"><a href="#rollback-did-not-do-what-i-expected">Rollback did not do what I expected</a></li><li class="l2"><a href="#editor-launcher-and-menu-bar-add-ons">Editor, launcher and menu bar add-ons</a></li><li class="l3"><a href="#vs-code-cursor-or-windsurf-says-deploys-not-found">VS Code, Cursor or Windsurf says &quot;deploys not found&quot;</a></li><li class="l3"><a href="#raycast-finds-deploys-but-not-vercel-or-a-key-command-fails">Raycast finds deploys but not vercel, or a key command fails</a></li><li class="l3"><a href="#the-swiftbar-plugin-shows-deploys--or-the-prompt-segment-shows-nothing">The SwiftBar plugin shows Deploys ?, or the prompt segment shows nothing</a></li><li class="l3"><a href="#the-pre-push-hook-says-nothing">The pre-push hook says nothing</a></li><li class="l3"><a href="#the-vercel-shim-says-the-real-vercel-cli-was-not-found">The vercel shim says &quot;the real vercel CLI was not found&quot;</a></li><li class="l2"><a href="#a-deploy-was-refused">A deploy was refused</a></li><li class="l3"><a href="#deploy-window-closed">&quot;deploy window closed&quot;</a></li><li class="l3"><a href="#nothing-can-be-changed-observer-mode">Nothing can be changed (observer mode)</a></li><li class="l3"><a href="#deploys-says-jq-or-curl-or-bash-is-missing">deploys says jq (or curl, or bash) is missing</a></li><li class="l2"><a href="#auto-deploy-guard">Auto-deploy guard</a></li><li class="l3"><a href="#the-guard-turned-auto-deploy-off-again-but-i-wanted-it-on">The guard turned auto-deploy off again, but I wanted it on</a></li><li class="l3"><a href="#the-guard-did-nothing-on-its-first-run">The guard did nothing on its first run</a></li><li class="l2"><a href="#team-mode">Team mode</a></li><li class="l3"><a href="#observer-mode--deploys--changes-something-and-is-refused">&quot;Observer mode (…): &quot;deploys …&quot; changes something and is refused.&quot;</a></li><li class="l2"><a href="#claude-and-autofix">Claude and Autofix</a></li><li class="l3"><a href="#no-anthropic-api-key-run-pbpaste--deploys-ai-set-key-or-set-anthropic_api_key">&quot;No Anthropic API key. Run: pbpaste | deploys ai set-key (or set ANTHROPIC_API_KEY)&quot;</a></li><li class="l3"><a href="#anthropic-refused-the-key-401-check-it-in-settings--claude-in-the-app-or-deploys-ai-verify">&quot;Anthropic refused the key (401). Check it in Settings &gt; Claude in the app, or: deploys ai verify&quot;</a></li><li class="l3"><a href="#this-months-claude-cap-is-reached--of--tokens-raise-it-in-settings--claude-in-the-app-or-deploys-ai-cap-tokens">&quot;This month&#x27;s Claude cap is reached (… of … tokens). Raise it in Settings &gt; Claude in the app, or: deploys ai cap &lt;tokens&gt;&quot;</a></li><li class="l3"><a href="#that-does-not-look-like-a-routine-token-sk-ant-">&quot;That does not look like a routine token (sk-ant-...)&quot;</a></li><li class="l3"><a href="#autofix-is-running-already">&quot;autofix is running already&quot;</a></li><li class="l3"><a href="#the-config-file-is-not-valid-json-nothing-was-changed">&quot;The config file is not valid JSON. Nothing was changed.&quot;</a></li><li class="l2"><a href="#iphone">iPhone</a></li><li class="l3"><a href="#this-build-cannot-use-icloud-keychain-use-the-qr-code">&quot;This build cannot use iCloud Keychain. Use the QR code.&quot;</a></li><li class="l3"><a href="#could-not-write-to-icloud-keychain-error-">&quot;Could not write to iCloud Keychain (error …)&quot;</a></li><li class="l3"><a href="#iphone-in-a-company-network">iPhone in a company network</a></li><li class="l2"><a href="#deploying">Deploying</a></li><li class="l3"><a href="#project-is-being-started-already-wait-a-minute">&quot;&lt;project&gt; is being started already (wait a minute)&quot;</a></li><li class="l3"><a href="#no-answer-after-120-seconds--try-again">&quot;No answer after 120 seconds – try again.&quot;</a></li><li class="l3"><a href="#no-result-after-40-min--still-asking-check-the-dashboard">&quot;no result after 40 min – still asking, check the dashboard&quot;</a></li><li class="l3"><a href="#no-result-after-12-hours--check-the-dashboard">&quot;No result after 12 hours – check the dashboard&quot;</a></li><li class="l3"><a href="#not-started-the-backend-of-the-same-repo-failed">&quot;Not started: the backend of the same repo failed&quot;</a></li><li class="l3"><a href="#a-build-ran-although-auto-deploy-is-off">A build ran although auto-deploy is off</a></li><li class="l2"><a href="#updating">Updating</a></li><li class="l3"><a href="#an-update-does-not-install">An update does not install</a></li><li class="l2"><a href="#the-widget-is-not-in-the-widget-gallery">The widget is not in the widget gallery</a></li><li class="l2"><a href="#speed-mode-does-not-start">Speed mode does not start</a></li><li class="l2"><a href="#a-pull-request-is-not-merged">A pull request is not merged</a></li><li class="l2"><a href="#repo-upkeep-and-settings-files">Repo upkeep and settings files</a></li><li class="l3"><a href="#not-rescued-the-changes-in--hold-something-that-must-not-be-pushed">&quot;Not rescued: the changes in … hold something that must not be pushed&quot;</a></li><li class="l3"><a href="#deploys-repos-status-says-needs-hand">deploys repos status says needs-hand</a></li><li class="l3"><a href="#-is-not-a-deploy-center-settings-file-deploys-settings-export">&quot;… is not a Deploy Center settings file (deploys settings export)&quot;</a></li><li class="l2"><a href="#build-errors">Build errors</a></li><li class="l3"><a href="#no-output-directory">No Output Directory</a></li><li class="l3"><a href="#module-not-found">Module not found</a></li><li class="l3"><a href="#out-of-memory">Out of memory</a></li><li class="l3"><a href="#enospc-no-space-left-on-device">ENOSPC: no space left on device</a></li><li class="l3"><a href="#rate-limit-exceeded">Rate limit exceeded</a></li><li class="l3"><a href="#http-401--403">HTTP 401 / 403</a></li><li class="l2"><a href="#still-stuck">Still stuck?</a></li></ul></nav></details>
+<div class="prose">
+
+<p>Each heading is a message the app or <code>deploys</code> shows, word for word. Search this page for the text you see.</p>
+<p>In the app, an error in the log or details window has a <strong>Help</strong> button that opens the matching section here.</p>
+<p><code>deploys creds</code> shows where each platform's key comes from, whether it is accepted and how old a keychain key is. Where the keychain is off limits (CI, SSH, a locked login keychain), set <code>&lt;NAME&gt;_CMD</code>, a command that prints the key: <code>RENDER_API_KEY_CMD=&#x27;op read op://vault/render/key&#x27;</code> (1Password, pass, Vault); it is asked after the variable and before the keychain (<a href="/docs/cli/#environment-variables">CLI reference</a>).</p>
+<p><code>deploys hooks install</code> (a Git <code>pre-push</code> hook in one repo) and the <code>hooks.d</code> folder (scripts that run around a deploy, <a href="/docs/cli/#hooks-scripts-around-a-start-hooksd">CLI reference</a>) have nothing to do with each other. If a pre-deploy script does not run, look at the line <code>hooks.d: &lt;file&gt; ... was not run</code>: a file the group or others can write to, or one that is not yours, is skipped (<code>chmod go-w</code>). <code>deploys certs</code> shows which TLS certificates run out soon.</p>
+<p>Under <strong>Settings → Platforms &amp; Accounts → Health</strong>, a Vercel or Render login that has been in use for 90 days gets a note to consider renewing it. The age counts from the day the app first saw the login, so it is a nudge, not a fact about the token.</p>
+<p>First steps for any problem:</p>
+<ul><li><code>deploys doctor</code> prints what is connected as JSON: <code>jq</code>, <code>jqVersion</code>, <code>bashVersion</code>, <code>githubCli</code>, <code>githubLoggedIn</code>, <code>gitlabCli</code>, <code>gitlabLoggedIn</code>, <code>readonly</code>, and the fields of each platform that is on (Vercel: <code>vercelCli</code>, <code>vercelApi</code>, <code>vercelLoggedIn</code>; Render: <code>renderKey</code>, <code>renderKeySource</code>; deploy hooks: <code>hookReady</code>, <code>hooks</code>). For Netlify, Cloudflare, Amplify, DigitalOcean and Coolify ask the platform itself, for example <code>deploys netlify doctor</code>: their answers share field names (<code>provider</code>, and <code>key</code>, <code>tokenOk</code>, <code>error</code> for three of them), and in the combined answer only the last one of each is left.</li><li>In the app, <strong>Settings → Platforms &amp; Accounts → Health</strong> shows the same per platform as a checklist, with what to do for each problem.</li><li>In the app, <strong>Settings → Help → Copy diagnostics</strong> copies versions and what is connected, without project names or keys. Paste it into an issue.</li><li><strong>Settings → Help → Open the error log</strong> opens <code>~/Library/Logs/DeployCenter.log</code>: every failed call to <code>deploys</code> and what it said.</li><li>An environment variable can change what <code>deploys</code> does (<code>DEPLOYS_READONLY</code>, <code>DEPLOYS_NO_GITHUB</code>, <code>DEPLOYS_CONFIG</code>, …). <a href="/docs/cli/">CLI reference</a> lists them all.</li></ul>
+<p>The app runs the <code>deploys</code> script inside it (<code>Deploy Center.app/Contents/Resources/deploys</code>), so every error below can be reproduced in Terminal with the same command.</p>
+<h2 id="the-short-version-message-cause-fix">The short version: message, cause, fix<a class="anchor" href="#the-short-version-message-cause-fix" aria-label="Link to section: The short version: message, cause, fix">#</a></h2>
+<p>The messages that every host shares come from one place (<code>lib/http.sh</code>), so one table covers them. The rest of this page has the details per host.</p>
+<div class="tablewrap" role="region" aria-label="Table: The short version: message, cause, fix" tabindex="0"><table><thead><tr><th scope="col">You see</th><th scope="col">Cause</th><th scope="col">Fix</th></tr></thead><tbody><tr><td><code>-&gt; HTTP 401 (the key is wrong or expired …)</code></td><td>The key was revoked, expired or copied wrong.</td><td>Save a new key (<code>pbpaste | deploys &lt;host&gt; set-key</code>); <code>deploys creds</code> shows where each key comes from and whether it is accepted.</td></tr><tr><td><code>-&gt; HTTP 403 (the key is wrong or expired …)</code></td><td>The key lacks the permission for this call (a read-only token, a team or scope it does not cover).</td><td>Create a key with the rights the host's page in <a href="/docs/hosts/">docs/providers</a> names, and save it again.</td></tr><tr><td><code>-&gt; HTTP 403 (rate limit: … try again later)</code></td><td>GitHub answers its rate limit with 403.</td><td>Wait the seconds it names. <code>DEPLOYS_NO_GITHUB=1</code> skips the GitHub calls.</td></tr><tr><td><code>-&gt; HTTP 404 (not found: renamed or deleted?)</code>, or with what is missing: <code>(not found: no service &quot;srv-1&quot;; renamed or deleted?)</code></td><td>The project or service is gone, was renamed, or the key's account cannot see it.</td><td><code>deploys list</code> for the current names; map a renamed project again.</td></tr><tr><td><code>-&gt; HTTP 429 (rate limit: …)</code></td><td>The host's API budget is spent; several apps and scripts may share it.</td><td>Wait. Calls with a <code>Retry-After</code> are tried again by themselves, up to a minute. Fewer parallel readers, a longer refresh.</td></tr><tr><td><code>-&gt; HTTP 5xx (… had a problem: try again later)</code></td><td>The host's API is down or overloaded.</td><td>Check the host's status page; try again later. A read is retried; a start is not.</td></tr><tr><td><code>-&gt; HTTP 000 (no answer: network or timeout)</code></td><td>No network, a proxy or VPN in the way, or a timeout.</td><td>Check the connection; behind a proxy, set <code>HTTPS_PROXY</code>.</td></tr><tr><td>Fly.io: <code>HTTP 401</code> with a token from <code>fly tokens create</code></td><td>A token that starts with <code>FlyV1</code> has to be sent as it is, not as a Bearer token; an old copy was saved without the prefix.</td><td>Save the whole token including <code>FlyV1</code> again: <code>deploys fly set-key</code>.</td></tr><tr><td>Amplify: <code>credentials expired: aws sso login</code></td><td>The AWS SSO session ran out.</td><td><code>aws sso login</code> (with <code>--profile</code> if the message names one), then try again.</td></tr><tr><td><code>… repeats a cursor; not all … were read</code> (Northflank), <code>the service list repeats a page</code> (Render)</td><td>The host's paging answered the same page twice; the read stops instead of looping.</td><td>Try again later. If it stays, open an issue with the host and its <code>--debug</code> output (no key in it).</td></tr><tr><td><code>hooks.d: &lt;file&gt; … was not run</code></td><td>The script is writable by its group or others, or is not yours.</td><td><code>chmod 700</code> it; see above.</td></tr></tbody></table></div>
+<h2 id="installing">Installing<a class="anchor" href="#installing" aria-label="Link to section: Installing">#</a></h2>
+<h3 id="homebrew-asks-you-to-trust-the-tap">Homebrew asks you to trust the tap<a class="anchor" href="#homebrew-asks-you-to-trust-the-tap" aria-label="Link to section: Homebrew asks you to trust the tap">#</a></h3>
+<p>Homebrew 6 asks once before it installs from a third-party tap. Trust it, then install:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Homebrew asks you to trust the tap"><code class="language-bash">brew tap pschmetzer/tap &amp;&amp; { brew trust pschmetzer/tap 2&gt;/dev/null; brew install --cask deploy-center; }</code></pre></div>
+<h3 id="no-admin-rights">No admin rights<a class="anchor" href="#no-admin-rights" aria-label="Link to section: No admin rights">#</a></h3>
+<p><code>/Applications</code> needs an admin password. Install into your own Applications folder instead:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: No admin rights"><code class="language-bash">brew install --cask deploy-center --appdir="$HOME/Applications"</code></pre></div>
+<p>By hand: unzip the release and drag <strong>Deploy Center</strong> into <code>~/Applications</code>. The built-in updater (Sparkle) replaces the app where it is, so updates need no admin rights either.</p>
+<h3 id="macos-says-the-app-cannot-be-opened-gatekeeper">macOS says the app cannot be opened (Gatekeeper)<a class="anchor" href="#macos-says-the-app-cannot-be-opened-gatekeeper" aria-label="Link to section: macOS says the app cannot be opened (Gatekeeper)">#</a></h3>
+<p>Releases are signed with a Developer ID and notarized by Apple, so they open without a warning. If macOS still refuses:</p>
+<ol><li>Download the zip again from <a href="https://github.com/Pschmetzer/deploy-center/releases/latest" rel="noopener">the latest release</a>. A broken or partial download is the usual cause.</li><li><p>Check what Gatekeeper says:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: macOS says the app cannot be opened (Gatekeeper)"><code class="language-bash">spctl -a -vv "/Applications/Deploy Center.app"</code></pre></div>
+<p><code>accepted</code> and <code>source=Notarized Developer ID</code> is the expected answer.</p></li><li>If it says <code>rejected</code>, please open an issue with that output. Do not turn Gatekeeper off for it.</li></ol>
+<p>A build you made yourself with <code>./build.sh</code> is not notarized. Open it with right-click → <strong>Open</strong> the first time.</p>
+<h3 id="installing-the-cli-on-linux-or-wsl-with-installsh">Installing the CLI on Linux or WSL with install.sh<a class="anchor" href="#installing-the-cli-on-linux-or-wsl-with-installsh" aria-label="Link to section: Installing the CLI on Linux or WSL with install.sh">#</a></h3>
+<p>The script prints what is missing after the install, with the command for your package manager.
+Messages it may show:</p>
+<ul><li><strong>"install.sh: curl is needed to download the release (see below for jq, which deploys needs too)"</strong> or <strong>"install.sh: tar is needed to unpack the release"</strong>: install them with your package manager and run the script again.</li><li><strong>"install.sh: SHA-256 mismatch for … Nothing was installed."</strong>: the download is broken or was changed on the way. Run it again; if it repeats, open an issue and do not install by hand.</li><li><strong>"install.sh: … is not writable and sudo is missing."</strong>: use the default prefix (<code>~/.local</code>), pass <code>--prefix &quot;$HOME/.local&quot;</code>, or run as root.</li><li><strong>"install.sh: …/deploys exists and was not installed by this script (Homebrew or by hand?)"</strong>: remove that file, pick another <code>--prefix</code>, or pass <code>--force</code>.</li><li><strong>"install.sh: DEPLOYS_INSTALL_BASE is set: downloading from … instead of the GitHub releases."</strong>: something set that variable (a CI job, your shell profile). Unset it unless you put it there on purpose.</li><li><strong>"… is not on your PATH. Add it, then open a new terminal"</strong>: add the line the script prints to <code>~/.bashrc</code> or <code>~/.zshrc</code>.</li><li><strong>"install.sh: deploys is installed, but needs the required tools above before it can run."</strong>: install <code>bash</code>, <code>jq</code> and <code>curl</code> with the commands listed above it. On WSL, install them inside the Linux distribution, not on Windows.</li></ul>
+<h2 id="vercel">Vercel<a class="anchor" href="#vercel" aria-label="Link to section: Vercel">#</a></h2>
+<h3 id="connect-vercel--install-the-vercel-cli-then-log-in-once-in-terminal">Connect Vercel – "Install the Vercel CLI, then log in once in Terminal."<a class="anchor" href="#connect-vercel--install-the-vercel-cli-then-log-in-once-in-terminal" aria-label="Link to section: Connect Vercel – &quot;Install the Vercel CLI, then log in once in Terminal.&quot;">#</a></h3>
+<p>The app did not find the <code>vercel</code> command. Install it, then log in:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Connect Vercel – &quot;Install the Vercel CLI, then log in once in Terminal.&quot;"><code class="language-bash">npm i -g vercel
+vercel login</code></pre></div>
+<p>Then press <strong>Done – check again</strong>.</p>
+<h3 id="vercel-is-installed-nvm-volta-fnm-but-the-app-does-not-find-it"><code>vercel</code> is installed (nvm, volta, fnm), but the app does not find it<a class="anchor" href="#vercel-is-installed-nvm-volta-fnm-but-the-app-does-not-find-it" aria-label="Link to section: vercel is installed (nvm, volta, fnm), but the app does not find it">#</a></h3>
+<p>A Mac app does not get your Terminal's <code>PATH</code>. The app looks in <code>/opt/homebrew/bin</code>, <code>/usr/local/bin</code> and <code>~/.local/bin</code>, plus the <code>PATH</code> of your <strong>login shell</strong>, which it reads once a day.</p>
+<p>A login shell started by the app (<code>zsh -l</code>) does not read <code>~/.zshrc</code>. If nvm is set up only in <code>~/.zshrc</code>, neither <code>vercel</code> nor <code>node</code> is found. Check what the app will see:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: vercel is installed (nvm, volta, fnm), but the app does not find it"><code class="language-bash">zsh -lc 'command -v vercel node'</code></pre></div>
+<p>If that prints nothing, pick one:</p>
+<ul><li>Move the nvm (or volta, fnm) setup lines from <code>~/.zshrc</code> into <code>~/.zprofile</code>.</li><li>Or install Node with Homebrew (<code>brew install node</code>), then <code>npm i -g vercel</code>. Both land in <code>/opt/homebrew/bin</code>.</li></ul>
+<p>The app keeps the <code>PATH</code> it read for a day. To read it again now, quit the app, run the line below, and open it again:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: vercel is installed (nvm, volta, fnm), but the app does not find it (2)"><code class="language-bash">defaults delete app.deploycenter.mac searchPath</code></pre></div>
+<h3 id="connect-vercel--log-in-once-in-terminal-the-app-uses-that-login">Connect Vercel – "Log in once in Terminal. The app uses that login."<a class="anchor" href="#connect-vercel--log-in-once-in-terminal-the-app-uses-that-login" aria-label="Link to section: Connect Vercel – &quot;Log in once in Terminal. The app uses that login.&quot;">#</a></h3>
+<p><code>vercel</code> is there but not logged in. Run <code>vercel login</code>. In Terminal the same case reads:</p>
+<blockquote><p>Error: The vercel CLI is not logged in. Run: vercel login</p></blockquote>
+<h3 id="update-the-vercel-cli--your-vercel-cli-is-too-old-it-has-no-vercel-api">Update the Vercel CLI – "Your Vercel CLI is too old (it has no <code>vercel api</code>)."<a class="anchor" href="#update-the-vercel-cli--your-vercel-cli-is-too-old-it-has-no-vercel-api" aria-label="Link to section: Update the Vercel CLI – &quot;Your Vercel CLI is too old (it has no vercel api).&quot;">#</a></h3>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Update the Vercel CLI – &quot;Your Vercel CLI is too old (it has no vercel api).&quot;"><code class="language-bash">npm i -g vercel@latest</code></pre></div>
+<h3 id="several-vercel-teams-choose-one-deploys-vercel-team-id">"Several Vercel teams. Choose one: deploys vercel team &lt;id&gt;"<a class="anchor" href="#several-vercel-teams-choose-one-deploys-vercel-team-id" aria-label="Link to section: &quot;Several Vercel teams. Choose one: deploys vercel team &lt;id&gt;&quot;">#</a></h3>
+<p>Your login belongs to more than one team. The error lists each team id and name. Pick one:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: &quot;Several Vercel teams. Choose one: deploys vercel team &lt;id&gt;&quot;"><code class="language-bash">deploys vercel team team_abc123</code></pre></div>
+<p>The choice is saved in <code>~/.config/deploys/vercel-team</code>. In CI, set <code>DEPLOYS_VERCEL_TEAM</code> instead. The example workflows read it from the repository variable <code>DEPLOYS_VERCEL_TEAM</code> (<code>vars.DEPLOYS_VERCEL_TEAM</code>). Some older examples read <code>vars.VERCEL_TEAM</code>: if you copied one of those, rename the variable under Settings → Secrets and variables → Actions → Variables, or keep the old name in your copy.</p>
+<h3 id="vercel-could-not-be-loaded-or-render-could-not-be-loaded">"Vercel could not be loaded" (or "Render could not be loaded")<a class="anchor" href="#vercel-could-not-be-loaded-or-render-could-not-be-loaded" aria-label="Link to section: &quot;Vercel could not be loaded&quot; (or &quot;Render could not be loaded&quot;)">#</a></h3>
+<p>The last read of the list failed. The banner says when the list on screen is from, and the line under it is what <code>deploys</code> reported. Press <strong>Try again</strong> first: a network blip is the usual cause. Vercel reads are asked again by themselves, Render reads up to three times, so a message that stays means the problem is still there.</p>
+<ul><li><code>fetch failed</code>, <code>ETIMEDOUT</code>, <code>ENOTFOUND</code>, <code>ECONNRESET</code>, or <code>no answer from Render (network or timeout)</code>: the Mac could not reach the platform. Check the network, a VPN or a proxy.</li><li><code>no answer within … s</code>: the Vercel CLI hung. Try <code>vercel whoami</code> in Terminal: if that hangs too, the problem is the CLI or the network, not Deploy Center.</li><li>A 401 or 403 in the message: the login or key is wrong or expired. Vercel: <code>vercel login</code>. Render: see below.</li></ul>
+<p>When only the newest builds could not be read, the list still comes. The row gets a small ⓘ whose tooltip says <em>The newest builds could not be read: a build under way may not show</em>. That is a notice, not an error: the next refresh fills it in.</p>
+<h3 id="project-has-no-remembered-repo-turn-its-auto-deploy-off-with-this-tool-add-it-to-vercel-reposjson-or-map-it-deploys-vercel-map-project-ownerrepo-branch">"&lt;project&gt; has no remembered repo. Turn its auto-deploy off with this tool, add it to …/vercel-repos.json, or map it: deploys vercel map &lt;project&gt; &lt;owner/repo&gt; [branch]"<a class="anchor" href="#project-has-no-remembered-repo-turn-its-auto-deploy-off-with-this-tool-add-it-to-vercel-reposjson-or-map-it-deploys-vercel-map-project-ownerrepo-branch" aria-label="Link to section: &quot;&lt;project&gt; has no remembered repo. Turn its auto-deploy off with this tool, add it to …/vercel-repos.json, or map it: deploys vercel map &lt;project&gt; &lt;owner/repo&gt; [branch]&quot;">#</a></h3>
+<p>Deploy Center learns a project's repo when it turns auto-deploy off. A project that was disconnected some other way has no repo on record. Tell it:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: &quot;&lt;project&gt; has no remembered repo. Turn its auto-deploy off with this tool, add it to …/vercel-repos.json, or map it: deploys vercel map &lt;project&gt; &lt;owner/repo&gt; [branch]&quot;"><code class="language-bash">deploys vercel map my-project me/my-repo main</code></pre></div>
+<p>In the app such a row says <strong>repo unknown</strong>.</p>
+<h3 id="skipped-or-canceled-by-vercel-ignored-build-step">"Skipped or canceled by Vercel (Ignored Build Step?)"<a class="anchor" href="#skipped-or-canceled-by-vercel-ignored-build-step" aria-label="Link to section: &quot;Skipped or canceled by Vercel (Ignored Build Step?)&quot;">#</a></h3>
+<p>Vercel canceled the build, usually because the project's <strong>Ignored Build Step</strong> decided nothing changed. That is not an error. See <a href="/docs/glossary/#ignored-build-step">Glossary</a>.</p>
+<h2 id="github">GitHub<a class="anchor" href="#github" aria-label="Link to section: GitHub">#</a></h2>
+<h3 id="github-cli-is-not-logged-in-so-the-waiting-commits-and-prs-cannot-be-counted-in-terminal-gh-auth-login">"GitHub CLI is not logged in, so the waiting commits and PRs cannot be counted. In Terminal: gh auth login"<a class="anchor" href="#github-cli-is-not-logged-in-so-the-waiting-commits-and-prs-cannot-be-counted-in-terminal-gh-auth-login" aria-label="Link to section: &quot;GitHub CLI is not logged in, so the waiting commits and PRs cannot be counted. In Terminal: gh auth login&quot;">#</a></h3>
+<p>The GitHub CLI is optional. Without it, deploying works, but the app cannot see what is waiting on GitHub: no <strong>New changes</strong>, no counts, and <strong>Tick all changed</strong> has nothing to select.</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: &quot;GitHub CLI is not logged in, so the waiting commits and PRs cannot be counted. In Terminal: gh auth login&quot;"><code class="language-bash">brew install gh
+gh auth login</code></pre></div>
+<p><code>deploys explain my-project</code> says the same in Terminal:</p>
+<blockquote><p>unknown: the branch head is not known (gh missing or not logged in?)</p></blockquote>
+<h3 id="githubs-hourly-budget-is-nearly-spent-">"GitHub's hourly budget is nearly spent …"<a class="anchor" href="#githubs-hourly-budget-is-nearly-spent-" aria-label="Link to section: &quot;GitHub&#x27;s hourly budget is nearly spent …&quot;">#</a></h3>
+<p>GitHub allows a fixed number of API calls per hour for your login. Under 300 left, Deploy Center reads only the newest commit of each branch and skips the counts. They come back when the hour resets. <code>deploys github-budget</code> shows what is left. More: <a href="https://deploycenter.app/guides/github-api-rate-limit-with-many-repos/">GitHub's API rate limit with many repos</a>.</p>
+<h2 id="gitlab">GitLab<a class="anchor" href="#gitlab" aria-label="Link to section: GitLab">#</a></h2>
+<h3 id="gitlab-http-401-">"gitlab: HTTP 401: …"<a class="anchor" href="#gitlab-http-401-" aria-label="Link to section: &quot;gitlab: HTTP 401: …&quot;">#</a></h3>
+<p>GitLab refused the token, or glab is not logged in to that host. Run <code>deploys doctor</code>: <code>gitlabLoggedIn</code> must be true. Log in again with <code>glab auth login</code> (self-managed: <code>--hostname git.example.com</code>), or make a new personal access token with the <code>read_api</code> scope and put it in <code>GITLAB_TOKEN</code>. See <a href="/docs/gitlab/#set-up">GitLab as a source</a>.</p>
+<h3 id="repos-on-a-self-managed-gitlab-show-no-numbers">Repos on a self-managed GitLab show no numbers<a class="anchor" href="#repos-on-a-self-managed-gitlab-show-no-numbers" aria-label="Link to section: Repos on a self-managed GitLab show no numbers">#</a></h3>
+<p>The token goes only to <code>GITLAB_HOST</code>, gitlab.com when unset. Set <code>GITLAB_HOST=git.example.com</code>. The app starts <code>deploys</code> from launchd, which does not read your shell profile: put the variables in <code>~/.zprofile</code>, or use glab, which keeps its own login.</p>
+<h2 id="render">Render<a class="anchor" href="#render" aria-label="Link to section: Render">#</a></h2>
+<h3 id="connect-render">Connect Render<a class="anchor" href="#connect-render" aria-label="Link to section: Connect Render">#</a></h3>
+<p>Create an API key at dashboard.render.com → Account Settings → API Keys and paste it into the app. It is stored in your macOS keychain. In Terminal:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Connect Render"><code class="language-bash">pbpaste | deploys render set-key</code></pre></div>
+<p>Related messages:</p>
+<ul><li><code>Error: No Render API key. Create one at dashboard.render.com &gt; Account Settings &gt; API Keys, then: deploys render set-key</code></li><li><code>Error: Pipe the key in: pbpaste | deploys render set-key</code> (nothing came in on stdin)</li><li><code>Error: That does not look like a Render API key</code> (it has a space or a quote in it; copy it again)</li></ul>
+<h3 id="---http-401-the-render-key-is-wrong-or-expired-deploys-render-set-key">"… -&gt; HTTP 401 (the Render key is wrong or expired: deploys render set-key)"<a class="anchor" href="#---http-401-the-render-key-is-wrong-or-expired-deploys-render-set-key" aria-label="Link to section: &quot;… -&gt; HTTP 401 (the Render key is wrong or expired: deploys render set-key)&quot;">#</a></h3>
+<p>Render refused the key (401 or 403). It was revoked, expired, or copied wrong. Create a new one and save it again with <code>pbpaste | deploys render set-key</code>. The new key replaces the old one.</p>
+<h3 id="---http-429-rate-limit-try-again-in-a-minute">"… -&gt; HTTP 429 (rate limit: try again in a minute)"<a class="anchor" href="#---http-429-rate-limit-try-again-in-a-minute" aria-label="Link to section: &quot;… -&gt; HTTP 429 (rate limit: try again in a minute)&quot;">#</a></h3>
+<p>Render limits how fast its API may be called. Deploy Center already waits and retries twice. Try again in a minute.</p>
+<h3 id="---http-404-not-found-renamed-or-deleted">"… -&gt; HTTP 404 (not found: renamed or deleted?)"<a class="anchor" href="#---http-404-not-found-renamed-or-deleted" aria-label="Link to section: &quot;… -&gt; HTTP 404 (not found: renamed or deleted?)&quot;">#</a></h3>
+<p>The service was renamed or deleted on Render. Reload the list.</p>
+<h3 id="auto-deploy-turns-itself-back-on">Auto-deploy turns itself back on<a class="anchor" href="#auto-deploy-turns-itself-back-on" aria-label="Link to section: Auto-deploy turns itself back on">#</a></h3>
+<p>A Render <strong>Blueprint</strong> with auto-sync can apply <code>render.yaml</code> again on a push. Add <code>autoDeployTrigger: off</code> to the services in <code>render.yaml</code>. <code>deploys triggers</code> lists Blueprints with auto-sync on.</p>
+<h2 id="opt-in-hosts">Opt-in hosts<a class="anchor" href="#opt-in-hosts" aria-label="Link to section: Opt-in hosts">#</a></h2>
+<h3 id="netlify-is-off-turn-it-on-deploys-providers-enable-netlify">"Netlify is off. Turn it on: deploys providers enable netlify"<a class="anchor" href="#netlify-is-off-turn-it-on-deploys-providers-enable-netlify" aria-label="Link to section: &quot;Netlify is off. Turn it on: deploys providers enable netlify&quot;">#</a></h3>
+<p>Netlify, Cloudflare Pages, AWS Amplify, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Firebase Hosting, GitHub Pages and deploy hooks are off until you
+turn them on, so no command talks to them by accident. Run the command from the message (the name
+differs per host), then set its key. <code>deploys providers</code> lists which are on.</p>
+<h3 id="no-cloudflare-api-token---no-coolify-token-">"No Cloudflare API token. …" / "No Coolify token. …"<a class="anchor" href="#no-cloudflare-api-token---no-coolify-token-" aria-label="Link to section: &quot;No Cloudflare API token. …&quot; / &quot;No Coolify token. …&quot;">#</a></h3>
+<p>The host is on, but no key is stored for it. The message says where to create one. Then
+<code>pbpaste | deploys &lt;host&gt; set-key</code> (AWS Amplify takes a profile name instead:
+<code>echo my-profile | deploys amplify set-key</code>). Each host's page has the details:
+<a href="/docs/netlify/">Netlify</a>, <a href="/docs/cloudflare-pages/">Cloudflare Pages</a>,
+<a href="/docs/aws-amplify/">AWS Amplify</a>, <a href="/docs/digitalocean/">DigitalOcean</a>,
+<a href="/docs/coolify/">Coolify</a>, <a href="/docs/fly-io/">Fly.io</a>, <a href="/docs/railway/">Railway</a>,
+<a href="/docs/heroku/">Heroku</a>, <a href="/docs/firebase-hosting/">Firebase Hosting</a>, <a href="/docs/github-pages/">GitHub Pages</a>,
+<a href="/docs/deploy-hooks/">deploy hooks</a>.</p>
+<h3 id="-has-no-build-hook-yet-run-deploys-netlify-autodeploy-off-">"… has no build hook yet. Run: deploys netlify autodeploy-off …"<a class="anchor" href="#-has-no-build-hook-yet-run-deploys-netlify-autodeploy-off-" aria-label="Link to section: &quot;… has no build hook yet. Run: deploys netlify autodeploy-off …&quot;">#</a></h3>
+<p>Netlify deploys by hand through a build hook, which <code>autodeploy-off</code> creates. Run it once for that site.</p>
+<h3 id="aws-amplify-no-apps-or-the-wrong-ones">AWS Amplify: no apps, or the wrong ones<a class="anchor" href="#aws-amplify-no-apps-or-the-wrong-ones" aria-label="Link to section: AWS Amplify: no apps, or the wrong ones">#</a></h3>
+<p>Amplify is reached through the <code>aws</code> CLI, so <code>aws sts get-caller-identity --profile &lt;name&gt;</code> has to work first
+(<code>aws configure sso</code> or <code>aws configure</code>). Only apps in one region are listed: <code>AWS_REGION</code>, else the profile's region.
+Set <code>AWS_REGION</code> to the region of the app you expect. The identity needs the <code>amplify:</code> permissions listed in
+<a href="/docs/aws-amplify/">the Amplify page</a>. Which profile is used: <code>DEPLOYS_AMPLIFY_PROFILE</code>, then <code>AWS_PROFILE</code>, then the keychain.</p>
+<h3 id="digitalocean-http-401-or-an-app-that-still-deploys-on-push">DigitalOcean: HTTP 401, or an app that still deploys on push<a class="anchor" href="#digitalocean-http-401-or-an-app-that-still-deploys-on-push" aria-label="Link to section: DigitalOcean: HTTP 401, or an app that still deploys on push">#</a></h3>
+<p>401 means the token is wrong or expired: <code>pbpaste | deploys digitalocean set-key</code>. The token needs read and update scope
+for apps. If a component still deploys on push after <code>autodeploy-off</code>, the message names it; the previous spec is kept in
+<code>~/.config/deploys/do-specs/&lt;app-id&gt;.json</code>. See <a href="/docs/digitalocean/">the DigitalOcean page</a>.</p>
+<h3 id="coolify-403-api-is-disabled-or-403-on-every-application">Coolify: 403 "API is disabled", or 403 on every application<a class="anchor" href="#coolify-403-api-is-disabled-or-403-on-every-application" aria-label="Link to section: Coolify: 403 &quot;API is disabled&quot;, or 403 on every application">#</a></h3>
+<p>In Coolify, turn on API access under Settings &gt; Advanced. A token limited to some projects cannot use <code>/applications</code>
+at all: create one with team-wide scope and the permissions <code>read</code>, <code>write</code> and <code>deploy</code>. A plain <code>http://</code> instance
+that is not this machine is refused unless you set <code>DEPLOYS_COOLIFY_ALLOW_HTTP=1</code>. See <a href="/docs/coolify/">the Coolify page</a>.</p>
+<h3 id="cloudflare-pages-unverified-or-a-deployment-that-was-skipped">Cloudflare Pages: "unverified" or a deployment that was skipped<a class="anchor" href="#cloudflare-pages-unverified-or-a-deployment-that-was-skipped" aria-label="Link to section: Cloudflare Pages: &quot;unverified&quot; or a deployment that was skipped">#</a></h3>
+<p>Cloudflare does not document whether a deployment you create builds while push-deploys are off. Run
+<code>deploys cloudflare selftest &lt;project&gt; --yes</code> once (it uses one build); <code>deploys cloudflare doctor</code> then says
+<code>verified</code> or <code>failed</code>. See <a href="/docs/cloudflare-pages/">the Cloudflare page</a>.</p>
+<h3 id="deploy-hook-triggered-and-nothing-more">Deploy hook: "triggered" and nothing more<a class="anchor" href="#deploy-hook-triggered-and-nothing-more" aria-label="Link to section: Deploy hook: &quot;triggered&quot; and nothing more">#</a></h3>
+<p>A deploy hook has no status API, so a 2xx answer counts as ready. The URL is a secret and lives in the keychain
+(or a 0600 file on Linux); <code>deploys hook set-key &lt;name&gt;</code> replaces it. See <a href="/docs/deploy-hooks/">the hook page</a>.</p>
+<h2 id="claude-mcp-and-scans">Claude, MCP and scans<a class="anchor" href="#claude-mcp-and-scans" aria-label="Link to section: Claude, MCP and scans">#</a></h2>
+<h3 id="the-agent-says-deploys-are-not-allowed">The agent says deploys are not allowed<a class="anchor" href="#the-agent-says-deploys-are-not-allowed" aria-label="Link to section: The agent says deploys are not allowed">#</a></h3>
+<p>The MCP server is read-only by default. Deploying has to be turned on in the server's environment with
+<code>DEPLOYS_MCP_ALLOW_DEPLOY=1</code>, and then it still asks you before each deploy. Ask the agent to call
+<code>deploys_doctor</code>: its <code>mcpServer</code> part says which <code>deploys</code> the server runs (and whether from <code>DEPLOYS_BIN</code>, the
+app or <code>PATH</code>), whether writes are <code>on</code>, <code>preview</code> or <code>off</code>, the allowed projects, and how much of
+<code>DEPLOYS_MCP_MAX_DEPLOYS</code> and <code>DEPLOYS_MCP_MAX_PER_HOUR</code> is used. See <a href="/docs/integrations/mcp/">integrations/mcp</a>.</p>
+<h3 id="the-mcp-server-or-the-claude-code-plugin-cannot-find-deploys">The MCP server or the Claude Code plugin cannot find <code>deploys</code><a class="anchor" href="#the-mcp-server-or-the-claude-code-plugin-cannot-find-deploys" aria-label="Link to section: The MCP server or the Claude Code plugin cannot find deploys">#</a></h3>
+<p>It looks in this order: <code>DEPLOYS_BIN</code>, the copy inside <code>Deploy Center.app</code> (in <code>/Applications</code> or <code>~/Applications</code>),
+then <code>PATH</code>. Set <code>DEPLOYS_BIN</code> to the file you mean, and check that <code>deploys --version</code> runs in a terminal.</p>
+<h3 id="find-bugs-with-claude-does-nothing-or-says-it-is-not-set-up">"Find bugs with Claude" does nothing, or says it is not set up<a class="anchor" href="#find-bugs-with-claude-does-nothing-or-says-it-is-not-set-up" aria-label="Link to section: &quot;Find bugs with Claude&quot; does nothing, or says it is not set up">#</a></h3>
+<p>The bug scan runs the Claude Code CLI on this Mac. Install it and log in once (<code>npm i -g @anthropic-ai/claude-code</code>, then
+<code>claude login</code>), and log <code>gh</code> in, because it clones and opens the pull request. <code>deploys scan status --json</code> shows what is
+missing. A second scan of a repo is refused while one runs or while its scan PR is open, and at most 4 scans run per 24 hours
+(<code>DEPLOYS_SCAN_PER_DAY</code>). A scan whose process is gone (restart, sleep) is marked failed: keep the Mac awake for 10 to 30
+minutes. See <a href="/docs/scan/">Bug scan and security check</a>.</p>
+<h3 id="the-security-check-shows-a-tool-as-missing">The security check shows a tool as missing<a class="anchor" href="#the-security-check-shows-a-tool-as-missing" aria-label="Link to section: The security check shows a tool as missing">#</a></h3>
+<p><code>deploys check</code> needs <code>osv-scanner</code>, <code>gitleaks</code> and <code>semgrep</code> (<code>brew install osv-scanner gitleaks semgrep</code>). A missing tool is
+shown as missing and the others still run. Secrets it finds are never sent to Claude: rotate them.</p>
+<h3 id="rollback-did-not-do-what-i-expected">Rollback did not do what I expected<a class="anchor" href="#rollback-did-not-do-what-i-expected" aria-label="Link to section: Rollback did not do what I expected">#</a></h3>
+<p>A rollback goes back to the deploy before the live one, on every host except a plain deploy hook. With auto-deploy on, the
+next push deploys again, so turn it off or fix forward. A rollback works right after a deploy; it waits only while the deploy command is still running (at most a minute). It does not undo database migrations or environment changes.
+<code>deploys verify &lt;project&gt;</code> rolls back by itself on a 5xx; <code>--no-rollback</code> only reports. See <a href="/docs/safe-deploy/">Safe deploys</a>.</p>
+<h2 id="editor-launcher-and-menu-bar-add-ons">Editor, launcher and menu bar add-ons<a class="anchor" href="#editor-launcher-and-menu-bar-add-ons" aria-label="Link to section: Editor, launcher and menu bar add-ons">#</a></h2>
+<h3 id="vs-code-cursor-or-windsurf-says-deploys-not-found">VS Code, Cursor or Windsurf says "deploys not found"<a class="anchor" href="#vs-code-cursor-or-windsurf-says-deploys-not-found" aria-label="Link to section: VS Code, Cursor or Windsurf says &quot;deploys not found&quot;">#</a></h3>
+<p>The extension looks in the setting <code>deployCenter.cliPath</code>, then inside <code>Deploy Center.app</code> in <code>/Applications</code> or
+<code>~/Applications</code>, then on <code>PATH</code> (also <code>/opt/homebrew/bin</code> and <code>/usr/local/bin</code>). Set <code>deployCenter.cliPath</code> to the file
+you mean. In an SSH, WSL or Dev Container window the extension runs on your own machine and shows every project, because
+it cannot read the remote folder's git remote from there. See <a href="/docs/integrations/vscode/">integrations/vscode</a>.</p>
+<h3 id="raycast-finds-deploys-but-not-vercel-or-a-key-command-fails">Raycast finds <code>deploys</code> but not <code>vercel</code>, or a key command fails<a class="anchor" href="#raycast-finds-deploys-but-not-vercel-or-a-key-command-fails" aria-label="Link to section: Raycast finds deploys but not vercel, or a key command fails">#</a></h3>
+<p>Raycast starts commands with a short <code>PATH</code>; Homebrew's folders are added, others are not. Add the folder of <code>vercel</code> (for
+example a global npm folder) under <strong>Extra PATH</strong> in the extension's preferences. <code>deploys</code> gets only part of the
+environment: list the names a key command needs (<code>OP_SERVICE_ACCOUNT_TOKEN</code>, <code>VAULT_ADDR</code>) in <code>DEPLOYS_PASS_ENV</code>, comma
+separated. The VS Code extension works the same way. See <a href="/docs/integrations/raycast/">integrations/raycast</a>.</p>
+<h3 id="the-swiftbar-plugin-shows-deploys--or-the-prompt-segment-shows-nothing">The SwiftBar plugin shows <code>Deploys ?</code>, or the prompt segment shows nothing<a class="anchor" href="#the-swiftbar-plugin-shows-deploys--or-the-prompt-segment-shows-nothing" aria-label="Link to section: The SwiftBar plugin shows Deploys ?, or the prompt segment shows nothing">#</a></h3>
+<p><code>Deploys ?</code> means the CLI or <code>jq</code> is missing, or no project could be read; the plugin's menu says which. Install <code>jq</code>
+(<code>brew install jq</code>) and set <code>DEPLOYS</code> in the plugin's environment if the CLI is somewhere else. The prompt segment prints
+nothing while everything is live, and also until its first background refresh has finished:
+<code>deploys-prompt.sh --refresh</code> reads the CLI at once. See <a href="/docs/integrations/swiftbar/">integrations/swiftbar</a> and
+<a href="/docs/integrations/prompt/">integrations/prompt</a>.</p>
+<h3 id="the-pre-push-hook-says-nothing">The pre-push hook says nothing<a class="anchor" href="#the-pre-push-hook-says-nothing" aria-label="Link to section: The pre-push hook says nothing">#</a></h3>
+<p>It stays silent on purpose when <code>deploys</code> or <code>jq</code> is missing, the remote is not on GitHub or the check fails, and when no
+project of that repo still deploys on push. After <code>DEPLOYS_PREPUSH_TIMEOUT</code> seconds (default 20) it prints "no answer"
+and lets the push go. Check that <code>git config deploys.prepush.skip</code> is not <code>true</code> and <code>DEPLOYS_PREPUSH</code> is not <code>off</code>. See <a href="/docs/integrations/hooks/">integrations/hooks</a>.</p>
+<h3 id="the-vercel-shim-says-the-real-vercel-cli-was-not-found">The vercel shim says "the real vercel CLI was not found"<a class="anchor" href="#the-vercel-shim-says-the-real-vercel-cli-was-not-found" aria-label="Link to section: The vercel shim says &quot;the real vercel CLI was not found&quot;">#</a></h3>
+<p>Install the Vercel CLI (<code>npm i -g vercel</code>) or set <code>VERCEL_REAL_BIN</code> to it. <code>command -v vercel</code> must show the shim in
+<code>~/.local/bin</code>, before the real CLI in <code>PATH</code>. A shim that reaches itself again through a second copy or a symlink stops
+with exit 127. See <a href="/docs/integrations/vercel-shim/">integrations/vercel-shim</a>.</p>
+<h2 id="a-deploy-was-refused">A deploy was refused<a class="anchor" href="#a-deploy-was-refused" aria-label="Link to section: A deploy was refused">#</a></h2>
+<h3 id="deploy-window-closed">"deploy window closed"<a class="anchor" href="#deploy-window-closed" aria-label="Link to section: &quot;deploy window closed&quot;">#</a></h3>
+<p>A rule in <code>window.json</code> (or the shared <code>deploy-center.json</code>) says deploys are closed now. <code>deploys window</code> shows why and
+exits 1 while it is closed. In an emergency <code>--force &quot;why&quot;</code> goes through, and the reason is written to the journal.
+See <a href="/docs/safe-deploy/">Safe deploys</a>.</p>
+<h3 id="nothing-can-be-changed-observer-mode">Nothing can be changed (observer mode)<a class="anchor" href="#nothing-can-be-changed-observer-mode" aria-label="Link to section: Nothing can be changed (observer mode)">#</a></h3>
+<p>With <code>DEPLOYS_READONLY</code> set (any value but <code>0</code>, <code>false</code>, <code>no</code>, <code>off</code>) or observer mode turned on, <code>deploys</code> only reads.
+Turn it off with <code>deploys readonly off</code>, or unset the variable. See <a href="/docs/team/">Team mode</a>.</p>
+<h3 id="deploys-says-jq-or-curl-or-bash-is-missing"><code>deploys</code> says jq (or curl, or bash) is missing<a class="anchor" href="#deploys-says-jq-or-curl-or-bash-is-missing" aria-label="Link to section: deploys says jq (or curl, or bash) is missing">#</a></h3>
+<p><code>jq</code>, <code>curl</code> and <code>bash</code> are required, <code>perl</code> is optional. <code>install.sh</code> names what is missing and how to install it on your system;
+<code>deploys doctor</code> checks again.</p>
+<h2 id="auto-deploy-guard">Auto-deploy guard<a class="anchor" href="#auto-deploy-guard" aria-label="Link to section: Auto-deploy guard">#</a></h2>
+<h3 id="the-guard-turned-auto-deploy-off-again-but-i-wanted-it-on">The guard turned auto-deploy off again, but I wanted it on<a class="anchor" href="#the-guard-turned-auto-deploy-off-again-but-i-wanted-it-on" aria-label="Link to section: The guard turned auto-deploy off again, but I wanted it on">#</a></h3>
+<p>That is its job: what is on without a running allowance gets turned off. Allow it for a while
+instead, for example <code>deploys autodeploy allow vercel my-project 4</code> (4 hours), or in <strong>Settings →
+Automation &amp; Rules → Auto-deploy guard → Allow auto-deploy …</strong>. <code>deploys guard schedule off</code> stops the guard. Details: <a href="/docs/guard/">Auto-deploy guard</a>.</p>
+<h3 id="the-guard-did-nothing-on-its-first-run">The guard did nothing on its first run<a class="anchor" href="#the-guard-did-nothing-on-its-first-run" aria-label="Link to section: The guard did nothing on its first run">#</a></h3>
+<p>The first run after <code>deploys guard schedule on</code> only reports what it would turn off; it acts from
+the next run on. <code>deploys guard status</code> shows the last run; the log is
+<code>~/Library/Logs/DeployCenter-guard.log</code>.</p>
+<h2 id="team-mode">Team mode<a class="anchor" href="#team-mode" aria-label="Link to section: Team mode">#</a></h2>
+<h3 id="observer-mode--deploys--changes-something-and-is-refused">"Observer mode (…): "deploys …" changes something and is refused."<a class="anchor" href="#observer-mode--deploys--changes-something-and-is-refused" aria-label="Link to section: &quot;Observer mode (…): &quot;deploys …&quot; changes something and is refused.&quot;">#</a></h3>
+<p>This Mac is an observer: you are on the <code>observers</code> list of the repo's <code>deploy-center.json</code>, or observer mode is on here. Observers can look, not deploy. The message ends with what to do: <code>deploys readonly off</code>, unset <code>DEPLOYS_READONLY</code>, or ask to be taken off the list. See <a href="/docs/team/">Team mode</a>.</p>
+<h2 id="claude-and-autofix">Claude and Autofix<a class="anchor" href="#claude-and-autofix" aria-label="Link to section: Claude and Autofix">#</a></h2>
+<h3 id="no-anthropic-api-key-run-pbpaste--deploys-ai-set-key-or-set-anthropic_api_key">"No Anthropic API key. Run: pbpaste | deploys ai set-key (or set ANTHROPIC_API_KEY)"<a class="anchor" href="#no-anthropic-api-key-run-pbpaste--deploys-ai-set-key-or-set-anthropic_api_key" aria-label="Link to section: &quot;No Anthropic API key. Run: pbpaste | deploys ai set-key (or set ANTHROPIC_API_KEY)&quot;">#</a></h3>
+<p>Claude in the app needs your own Anthropic API key. Add it in <strong>Settings → Claude → Ask Claude &amp; Templates</strong>, or copy it and run <code>pbpaste | deploys ai set-key</code>. See <a href="/docs/claude/#turning-it-on">Claude in the app</a>.</p>
+<h3 id="anthropic-refused-the-key-401-check-it-in-settings--claude-in-the-app-or-deploys-ai-verify">"Anthropic refused the key (401). Check it in Settings &gt; Claude in the app, or: deploys ai verify"<a class="anchor" href="#anthropic-refused-the-key-401-check-it-in-settings--claude-in-the-app-or-deploys-ai-verify" aria-label="Link to section: &quot;Anthropic refused the key (401). Check it in Settings &gt; Claude in the app, or: deploys ai verify&quot;">#</a></h3>
+<p>The key was deleted or mistyped. <code>deploys ai verify</code> tests it. Make a new one at console.anthropic.com and store it again.</p>
+<h3 id="this-months-claude-cap-is-reached--of--tokens-raise-it-in-settings--claude-in-the-app-or-deploys-ai-cap-tokens">"This month's Claude cap is reached (… of … tokens). Raise it in Settings &gt; Claude in the app, or: deploys ai cap &lt;tokens&gt;"<a class="anchor" href="#this-months-claude-cap-is-reached--of--tokens-raise-it-in-settings--claude-in-the-app-or-deploys-ai-cap-tokens" aria-label="Link to section: &quot;This month&#x27;s Claude cap is reached (… of … tokens). Raise it in Settings &gt; Claude in the app, or: deploys ai cap &lt;tokens&gt;&quot;">#</a></h3>
+<p>Deploy Center stops calling Claude once your monthly cap is used up. It starts again next month, or at once if you raise the cap.</p>
+<h3 id="that-does-not-look-like-a-routine-token-sk-ant-">"That does not look like a routine token (sk-ant-...)"<a class="anchor" href="#that-does-not-look-like-a-routine-token-sk-ant-" aria-label="Link to section: &quot;That does not look like a routine token (sk-ant-...)&quot;">#</a></h3>
+<p><code>deploys autofix set-token</code> takes the token of the Claude Code routine, which starts with <code>sk-ant-</code>. Copy it again from the routine at claude.ai → Code → Routines, then <code>pbpaste | deploys autofix set-token</code>. See <a href="/docs/autofix/#setup-once">Autofix</a>.</p>
+<h3 id="autofix-is-running-already">"autofix is running already"<a class="anchor" href="#autofix-is-running-already" aria-label="Link to section: &quot;autofix is running already&quot;">#</a></h3>
+<p>Another Autofix run holds the lock, often the scheduled one. Wait for it. A run that died leaves the lock behind; it is taken over after 30 minutes.</p>
+<h3 id="the-config-file-is-not-valid-json-nothing-was-changed">"The config file is not valid JSON. Nothing was changed."<a class="anchor" href="#the-config-file-is-not-valid-json-nothing-was-changed" aria-label="Link to section: &quot;The config file is not valid JSON. Nothing was changed.&quot;">#</a></h3>
+<p><strong>Connect</strong> next to Claude Desktop (Settings → Claude → Connection &amp; Approvals) edits <code>~/Library/Application Support/Claude/claude_desktop_config.json</code> only when it is valid JSON. Fix or remove the broken file, then connect again.</p>
+<h2 id="iphone">iPhone<a class="anchor" href="#iphone" aria-label="Link to section: iPhone">#</a></h2>
+<p>How the iPhone app connects and what it does: <a href="/docs/iphone/">The iPhone app</a>.</p>
+<h3 id="this-build-cannot-use-icloud-keychain-use-the-qr-code">"This build cannot use iCloud Keychain. Use the QR code."<a class="anchor" href="#this-build-cannot-use-icloud-keychain-use-the-qr-code" aria-label="Link to section: &quot;This build cannot use iCloud Keychain. Use the QR code.&quot;">#</a></h3>
+<p>A self-built (ad hoc signed) app has no keychain group to share with the iPhone. Use <strong>Show a QR code for the iPhone …</strong> in Settings → iPhone, or install a release.</p>
+<h3 id="could-not-write-to-icloud-keychain-error-">"Could not write to iCloud Keychain (error …)"<a class="anchor" href="#could-not-write-to-icloud-keychain-error-" aria-label="Link to section: &quot;Could not write to iCloud Keychain (error …)&quot;">#</a></h3>
+<p>The Mac's keychain refused the item. The number is the keychain's error code (<code>security error &lt;number&gt;</code> in Terminal explains it); the same line is in the error log. Check that iCloud Keychain is on (System Settings → your name → iCloud → Passwords), or use the QR code instead.</p>
+<h3 id="iphone-in-a-company-network">iPhone in a company network<a class="anchor" href="#iphone-in-a-company-network" aria-label="Link to section: iPhone in a company network">#</a></h3>
+<ul><li><strong>"The certificate … is not trusted" or a TLS error</strong>: the network inspects TLS with a company certificate. Ask IT to
+install and trust its root certificate on the iPhone (MDM), or use another network. The app makes no exception for it.</li><li><strong>Timeouts behind a proxy</strong>: the phone uses the proxy iOS is set to; check that <code>api.vercel.com</code>, <code>api.render.com</code> and
+<code>api.github.com</code> are allowed on port 443.</li><li><strong>"Sign-in to the Wi-Fi needed" or HTML instead of data</strong>: a captive portal (hotel, train, guest Wi-Fi) answers before
+you have signed in. Open Safari, sign in, then refresh.</li><li><strong>Nothing loads, no error</strong>: Low Data Mode or Background App Refresh off holds back the refresh in the background;
+pull to refresh in the app.</li></ul>
+<p>The hosts, the data and the network rules for IT are in <a href="/docs/iphone-data/#for-it-networks-vpn-and-device-management">iPhone app: data and network</a>.</p>
+<h2 id="deploying">Deploying<a class="anchor" href="#deploying" aria-label="Link to section: Deploying">#</a></h2>
+<h3 id="project-is-being-started-already-wait-a-minute">"&lt;project&gt; is being started already (wait a minute)"<a class="anchor" href="#project-is-being-started-already-wait-a-minute" aria-label="Link to section: &quot;&lt;project&gt; is being started already (wait a minute)&quot;">#</a></h3>
+<p>The same project was started less than a minute ago, from the app or from Terminal. The lock stops two builds from two quick clicks. It expires after a minute, and at once if the start failed.</p>
+<h3 id="no-answer-after-120-seconds--try-again">"No answer after 120 seconds – try again."<a class="anchor" href="#no-answer-after-120-seconds--try-again" aria-label="Link to section: &quot;No answer after 120 seconds – try again.&quot;">#</a></h3>
+<p>A call to Vercel, Render or GitHub hung. Check your network and try again.</p>
+<h3 id="no-result-after-40-min--still-asking-check-the-dashboard">"no result after 40 min – still asking, check the dashboard"<a class="anchor" href="#no-result-after-40-min--still-asking-check-the-dashboard" aria-label="Link to section: &quot;no result after 40 min – still asking, check the dashboard&quot;">#</a></h3>
+<p>A deploy has had no result for 40 minutes. The app keeps asking every 30 seconds and the row stays locked, so a second paid build cannot start by accident. You also get a notification ("my-project has no result after 40 minutes"). The deploy may still be running: look in the Vercel or Render dashboard, or run <code>deploys watch my-project</code>.</p>
+<h3 id="no-result-after-12-hours--check-the-dashboard">"No result after 12 hours – check the dashboard"<a class="anchor" href="#no-result-after-12-hours--check-the-dashboard" aria-label="Link to section: &quot;No result after 12 hours – check the dashboard&quot;">#</a></h3>
+<p>The app gave up following a deploy after 12 hours. The row is free again, but a new start of the same project right away is held until you have looked. Check the dashboard to see what happened to the deploy.</p>
+<h3 id="not-started-the-backend-of-the-same-repo-failed">"Not started: the backend of the same repo failed"<a class="anchor" href="#not-started-the-backend-of-the-same-repo-failed" aria-label="Link to section: &quot;Not started: the backend of the same repo failed&quot;">#</a></h3>
+<p>When a Vercel frontend and a Render backend deploy from the same repo in one run, the frontend waits for the backend. The backend failed, so the frontend was not started. Fix the backend first.</p>
+<h3 id="a-build-ran-although-auto-deploy-is-off">A build ran although auto-deploy is off<a class="anchor" href="#a-build-ran-although-auto-deploy-is-off" aria-label="Link to section: A build ran although auto-deploy is off">#</a></h3>
+<p>Something else started it: a GitHub workflow, a deploy hook, or a Render Blueprint. List what started builds in the last 24 hours and which workflows deploy by themselves:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: A build ran although auto-deploy is off"><code class="language-bash">deploys triggers</code></pre></div>
+<h2 id="updating">Updating<a class="anchor" href="#updating" aria-label="Link to section: Updating">#</a></h2>
+<h3 id="an-update-does-not-install">An update does not install<a class="anchor" href="#an-update-does-not-install" aria-label="Link to section: An update does not install">#</a></h3>
+<p><strong>Check for Updates …</strong> (in the app menu) and the daily check use Sparkle: it reads <code>deploycenter.app/appcast.xml</code>, downloads the new version from GitHub and checks its EdDSA signature before it replaces the app. While deploys are running it waits and installs once they are done. If a check or the download fails, the app stays as it was and the error log has a line starting with <code>update failed:</code>. Install by hand from <a href="https://github.com/Pschmetzer/deploy-center/releases/latest" rel="noopener">the latest release</a>, or with <code>brew upgrade --cask --greedy deploy-center</code>.</p>
+<h2 id="the-widget-is-not-in-the-widget-gallery">The widget is not in the widget gallery<a class="anchor" href="#the-widget-is-not-in-the-widget-gallery" aria-label="Link to section: The widget is not in the widget gallery">#</a></h2>
+<p>Check the app list on the left of the gallery (search finds nothing there). If no app from outside Apple is listed at all, macOS has not loaded third-party widgets yet: restart the Mac, then look for <strong>Deploy Center</strong>. If only Deploy Center is missing, the installed copy may have no widget: <code>ls ~/Applications/&quot;Deploy Center.app&quot;/Contents/PlugIns</code> must show <code>DeployCenterWidgets.appex</code>. Reinstall from the release, or build with <code>./build.sh --widgets --install</code>.</p>
+<h2 id="speed-mode-does-not-start">Speed mode does not start<a class="anchor" href="#speed-mode-does-not-start" aria-label="Link to section: Speed mode does not start">#</a></h2>
+<p><code>deploys speed status</code> says why it is off or waiting, with the load and the merges per minute. A round waits while
+the Mac is short of memory or CPU (<code>deploys perf status</code>). A normal pass that holds the lock blocks it too:
+<code>deploys speed kick</code> ends that pass and starts a round at once. <a href="/docs/prs/">Pull request upkeep</a></p>
+<h2 id="a-pull-request-is-not-merged">A pull request is not merged<a class="anchor" href="#a-pull-request-is-not-merged" aria-label="Link to section: A pull request is not merged">#</a></h2>
+<p><code>deploys prs</code> lists your open pull requests and what blocks each one. Green pull requests are merged only with
+<code>deploys prs set autoMerge on</code>, and conflicts are fixed only with <code>deploys prs set autoResolve on</code>; both are off
+until you turn them on. Repos on the deny list (<code>deploys prs deny &lt;repo&gt;</code>) are skipped. <a href="/docs/prs/">Pull request upkeep</a></p>
+<h2 id="repo-upkeep-and-settings-files">Repo upkeep and settings files<a class="anchor" href="#repo-upkeep-and-settings-files" aria-label="Link to section: Repo upkeep and settings files">#</a></h2>
+<h3 id="not-rescued-the-changes-in--hold-something-that-must-not-be-pushed">"Not rescued: the changes in … hold something that must not be pushed"<a class="anchor" href="#not-rescued-the-changes-in--hold-something-that-must-not-be-pushed" aria-label="Link to section: &quot;Not rescued: the changes in … hold something that must not be pushed&quot;">#</a></h3>
+<p><code>deploys repos rescue</code> found a file name that looks like a secret (<code>.env</code>, <code>*.pem</code>, <code>*.key</code>, <code>id_rsa</code>, <code>credentials</code> …), text that looks like a token or a private key, a file over 5 MB, more than 300 files or a nested repository; the lines below the message name them. Add build output to <code>.gitignore</code>, move a secret out of the folder, then run the rescue again. The size limits are <code>DEPLOYS_STRANDED_MAX_FILES</code> and <code>DEPLOYS_STRANDED_MAX_KB</code>. See <a href="/docs/repos/#left-behind-work-and-its-rescue">Repo upkeep</a>.</p>
+<h3 id="deploys-repos-status-says-needs-hand"><code>deploys repos status</code> says <code>needs-hand</code><a class="anchor" href="#deploys-repos-status-says-needs-hand" aria-label="Link to section: deploys repos status says needs-hand">#</a></h3>
+<p>The checkout has uncommitted changes, a merge or rebase that is running, conflicts, or an ignored local file that switching would overwrite; the note next to it says which. <code>repos sync</code> never moves such a checkout. Commit or stash the changes (or let <code>deploys repos rescue</code> push them to a draft pull request), finish the merge, then sync again.</p>
+<h3 id="-is-not-a-deploy-center-settings-file-deploys-settings-export">"… is not a Deploy Center settings file (deploys settings export)"<a class="anchor" href="#-is-not-a-deploy-center-settings-file-deploys-settings-export" aria-label="Link to section: &quot;… is not a Deploy Center settings file (deploys settings export)&quot;">#</a></h3>
+<p><code>deploys settings import</code> and <code>settings diff</code> take only a file that <code>deploys settings export</code> or <code>settings backup</code> wrote. A file from <code>deploys config export</code> goes to <code>deploys config import</code>. "… holds a name that is not a setting that travels" means the file was edited by hand; nothing was changed.</p>
+<h2 id="build-errors">Build errors<a class="anchor" href="#build-errors" aria-label="Link to section: Build errors">#</a></h2>
+<h3 id="no-output-directory">No Output Directory<a class="anchor" href="#no-output-directory" aria-label="Link to section: No Output Directory">#</a></h3>
+<p>The build ran, but the folder the host serves was not created. Set the output directory in the project's settings on the host to the one your build writes (<code>dist</code>, <code>build</code>, <code>.next</code>, <code>out</code>), and check that the build command really builds.</p>
+<h3 id="module-not-found">Module not found<a class="anchor" href="#module-not-found" aria-label="Link to section: Module not found">#</a></h3>
+<p>An import points at a package or file the build cannot find. Add the package to <code>dependencies</code> (not only installed on your Mac), commit the lockfile, and check upper and lower case in the path: the build machine tells them apart, your Mac usually does not.</p>
+<h3 id="out-of-memory">Out of memory<a class="anchor" href="#out-of-memory" aria-label="Link to section: Out of memory">#</a></h3>
+<p>The build needs more memory than the build machine has. Give Node more (<code>NODE_OPTIONS=--max-old-space-size=4096</code> in the project's variables), turn off source maps you do not need, or pick a larger build machine.</p>
+<h3 id="enospc-no-space-left-on-device">ENOSPC: no space left on device<a class="anchor" href="#enospc-no-space-left-on-device" aria-label="Link to section: ENOSPC: no space left on device">#</a></h3>
+<p>The disk of the build machine (or of your Mac) is full. Clear the build cache on the host and deploy again; on your Mac, Deploy Center's disk view shows what takes the room.</p>
+<h3 id="rate-limit-exceeded">Rate limit exceeded<a class="anchor" href="#rate-limit-exceeded" aria-label="Link to section: Rate limit exceeded">#</a></h3>
+<p>A service answered that it was asked too often. Wait a few minutes and try again. In a build, this is often the package registry or GitHub: a token raises the limit.</p>
+<h3 id="http-401--403">HTTP 401 / 403<a class="anchor" href="#http-401--403" aria-label="Link to section: HTTP 401 / 403">#</a></h3>
+<p>The service refused the login: the key is wrong, expired, or may not do this. Sign in again (<code>vercel login</code>, <code>gh auth login</code>) or create a new key and save it in Settings.</p>
+<h2 id="still-stuck">Still stuck?<a class="anchor" href="#still-stuck" aria-label="Link to section: Still stuck?">#</a></h2>
+<p>Open an <a href="https://github.com/Pschmetzer/deploy-center/issues" rel="noopener">issue</a> with the output of <strong>Copy diagnostics</strong> and the relevant lines of the error log. Issues are public: remove project names and domains first. Never paste a key.</p>
+</div>
+</main>
+</div>
+<footer><div class="bar">
+  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/privacy.html">Privacy</a> </span>
+  <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
+</div></footer>
+<script src="/docs/assets/docs.js?v=0c0f115a09" defer></script>
+</body>
+</html>

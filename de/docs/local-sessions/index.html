@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YJrc1vPmfvT9VNg2a2pwLmfM4jtl/dF7Vg+tgK970bs='; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sitzungszähler · Deploy Center Doku</title>
+<meta name="description" content="Der Sitzungszähler zeigt, welche Claude-Code-Sitzungen auf diesem Mac laufen, wie viel sie brauchen und welche hängen.">
+<meta name="author" content="Deploy Center">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://deploycenter.app/de/docs/local-sessions/">
+<link rel="alternate" hreflang="en" href="https://deploycenter.app/docs/local-sessions/">
+<link rel="alternate" hreflang="de" href="https://deploycenter.app/de/docs/local-sessions/">
+<link rel="alternate" hreflang="x-default" href="https://deploycenter.app/docs/local-sessions/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Deploy Center">
+<meta property="og:title" content="Sitzungszähler">
+<meta property="og:description" content="Der Sitzungszähler zeigt, welche Claude-Code-Sitzungen auf diesem Mac laufen, wie viel sie brauchen und welche hängen.">
+<meta property="og:url" content="https://deploycenter.app/de/docs/local-sessions/">
+<meta property="og:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<meta property="og:locale" content="de_DE">
+<meta property="article:published_time" content="2026-11-25">
+<meta property="article:modified_time" content="2026-12-29">
+<meta property="article:author" content="https://deploycenter.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sitzungszähler">
+<meta name="twitter:description" content="Der Sitzungszähler zeigt, welche Claude-Code-Sitzungen auf diesem Mac laufen, wie viel sie brauchen und welche hängen.">
+<meta name="twitter:image" content="https://deploycenter.app/img/og-docs-de.png">
+<meta name="twitter:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.de.webmanifest">
+<link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.de.xml">
+<link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Sitzungszähler", "name": "Sitzungszähler", "description": "Der Sitzungszähler zeigt, welche Claude-Code-Sitzungen auf diesem Mac laufen, wie viel sie brauchen und welche hängen.", "url": "https://deploycenter.app/de/docs/local-sessions/", "mainEntityOfPage": "https://deploycenter.app/de/docs/local-sessions/", "inLanguage": "de", "datePublished": "2026-11-25", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://deploycenter.app/de/"}, {"@type": "ListItem", "position": 2, "name": "Doku", "item": "https://deploycenter.app/de/docs/"}, {"@type": "ListItem", "position": 3, "name": "Sitzungszähler", "item": "https://deploycenter.app/de/docs/local-sessions/"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#content">Zum Inhalt springen</a>
+<header class="top"><div class="bar">
+  <a class="brand" href="/de/"><img src="/img/icon-64.png" alt="" width="26" height="26">Deploy Center</a>
+  <a class="section" href="/de/docs/">Doku</a>
+  <div class="search" role="search">
+    <label class="sr" for="q">Die Doku durchsuchen</label>
+    <input id="q" type="search" placeholder="Doku durchsuchen" autocomplete="off" spellcheck="false" aria-controls="results">
+    <div class="sr" id="rstatus" role="status" aria-live="polite"></div>
+    <kbd>/</kbd>
+    <ul id="results" hidden></ul>
+  </div>
+  <a class="nav" href="/de/anleitungen/">Anleitungen</a>
+  <a class="gh" href="https://github.com/Pschmetzer/deploy-center-app" rel="noopener">GitHub<span aria-hidden="true"> ★</span></a>
+  <button class="theme" type="button" aria-label="Zum hellen Modus wechseln" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="dl" href="https://github.com/Pschmetzer/deploy-center-app/releases/latest">Herunterladen</a>
+</div></header>
+<div class="layout">
+<aside class="side"><details id="sidenav" open><summary>Doku-Menü</summary>
+<nav aria-label="Doku">
+<p class="group"><a href="/de/docs/">Doku-Start</a></p>
+<p class="group">Start</p><ul>
+<li><a href="/de/docs/getting-started/">Erste Schritte</a></li>
+<li><a href="/de/docs/howto/">Anleitungen nach Aufgabe</a></li>
+<li><a href="/de/docs/safe-start/">Sicher ausprobieren</a></li>
+<li><a href="/de/docs/first-start/">Erster Start</a></li>
+<li><a href="/de/docs/install-cli/">deploys</a></li>
+<li><a href="/de/docs/cli/">Kommandozeile</a></li>
+<li><a href="/de/docs/cheat-sheet/">Spickzettel</a></li>
+<li><a href="/de/docs/migrating/">Von Auto-Deploy auf Deploys per Hand umsteigen</a></li>
+</ul>
+<p class="group">Benutzen</p><ul>
+<li><a href="/de/docs/deploy-from-app/">Aus der App deployen</a></li>
+<li><a href="/de/docs/journal/">Das Deploy-Journal</a></li>
+<li><a href="/de/docs/search/">Suche und gespeicherte Suchen</a></li>
+<li><a href="/de/docs/auto-deploy/">Auto-Deploy ausschalten und wieder einschalten</a></li>
+<li><a href="/de/docs/autofix/">Autofix</a></li>
+<li><a href="/de/docs/state/">Projekt-Gedächtnis</a></li>
+<li><a href="/de/docs/worklog/">Arbeitsprotokoll eines Pull Requests</a></li>
+<li><a href="/de/docs/tasks/">Aufgaben</a></li>
+<li><a href="/de/docs/daily-ideas/">Tägliche Ideen</a></li>
+<li><a href="/de/docs/scan/">Bug-Scan</a></li>
+<li><a href="/de/docs/ads/">Anzeigen</a></li>
+<li><a href="/de/docs/live-errors/">Live-Fehler</a></li>
+<li><a href="/de/docs/iphone/">Die iPhone-App</a></li>
+<li><a href="/de/docs/remote/">Den Mac vom iPhone steuern</a></li>
+<li><a href="/de/docs/widgets-ios/">Widgets und die iOS-App</a></li>
+<li><a href="/de/docs/safe-deploy/">Sichere Deploys</a></li>
+<li><a href="/de/docs/guard/">Der Auto-Deploy-Wächter und Auto-Deploy für eine Weile erlauben</a></li>
+<li><a href="/de/docs/test-logins/">Test-Logins</a></li>
+<li><a href="/de/docs/perf/">Leistungswächter</a></li>
+<li><a href="/de/docs/video-editor/">Video-Editor</a></li>
+<li><a href="/de/docs/local-sessions/" aria-current="page">Sitzungszähler</a></li>
+<li><a href="/de/docs/claude-watch/">Claude-Code-Sitzungen im Blick</a></li>
+<li><a href="/de/docs/watchdog/">Wächter</a></li>
+<li><a href="/de/docs/prs/">Pull Requests pflegen</a></li>
+<li><a href="/de/docs/extras/">Zusatzbefehle</a></li>
+<li><a href="/de/docs/repos/">Repo-Pflege</a></li>
+<li><a href="/de/docs/savings/">Ersparnis</a></li>
+<li><a href="/de/docs/team/">Team-Modus</a></li>
+<li><a href="/de/docs/change-management/">Change-Management mit Deploy Center</a></li>
+<li><a href="/de/docs/keys/">Schlüssel und Tokens</a></li>
+<li><a href="/de/docs/enterprise/">Deploy Center im Unternehmen</a></li>
+<li><a href="/de/docs/policy/">Regeln</a></li>
+<li><a href="/de/docs/claude/">Claude in Deploy Center</a></li>
+<li><a href="/de/docs/chat/">Der Chat in der Mac-App</a></li>
+<li><a href="/de/docs/claude-code/">Deploy Center mit Claude Code</a></li>
+<li><a href="/de/docs/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/gitlab/">GitLab als Quelle</a></li>
+<li><a href="/de/docs/ci/">Beispiele</a></li>
+<li><a href="/de/docs/new-mac/">Deploy Center auf einem neuen Mac einrichten</a></li>
+<li><a href="/de/docs/uninstall/">Deinstallieren</a></li>
+<li><a href="/de/docs/upgrading/">Aktualisieren</a></li>
+<li><a href="/de/docs/recipes/">Rezepte</a></li>
+</ul>
+<p class="group">Hosts</p><ul>
+<li><a href="/de/docs/deploy-hooks/">Deploy-Hooks</a></li>
+<li><a href="/de/docs/vercel/">Vercel</a></li>
+<li><a href="/de/docs/render/">Render</a></li>
+<li><a href="/de/docs/netlify/">Netlify</a></li>
+<li><a href="/de/docs/cloudflare-pages/">Cloudflare Pages</a></li>
+<li><a href="/de/docs/argo-cd/">Argo CD in Deploy Center</a></li>
+<li><a href="/de/docs/cloudflare-workers/">Cloudflare Workers in Deploy Center</a></li>
+<li><a href="/de/docs/aws-amplify/">AWS Amplify Hosting</a></li>
+<li><a href="/de/docs/digitalocean/">DigitalOcean App Platform</a></li>
+<li><a href="/de/docs/coolify/">Coolify</a></li>
+<li><a href="/de/docs/hosts/">Hosts und was sie können</a></li>
+<li><a href="/de/docs/fly-io/">Fly.io in Deploy Center</a></li>
+<li><a href="/de/docs/railway/">Railway in Deploy Center</a></li>
+<li><a href="/de/docs/heroku/">Heroku in Deploy Center</a></li>
+<li><a href="/de/docs/firebase-hosting/">Firebase Hosting in Deploy Center</a></li>
+<li><a href="/de/docs/github-pages/">GitHub Pages in Deploy Center</a></li>
+<li><a href="/de/docs/koyeb/">Koyeb in Deploy Center</a></li>
+<li><a href="/de/docs/azureswa/">Azure Static Web Apps in Deploy Center</a></li>
+<li><a href="/de/docs/cloudrun/">Cloud Run in Deploy Center</a></li>
+<li><a href="/de/docs/northflank/">Northflank in Deploy Center</a></li>
+<li><a href="/de/docs/google-cloud-build/">Google Cloud Build in Deploy Center</a></li>
+<li><a href="/de/docs/sevalla/">Sevalla in Deploy Center</a></li>
+<li><a href="/de/docs/dokploy/">Dokploy in Deploy Center</a></li>
+<li><a href="/de/docs/scalingo/">Scalingo in Deploy Center</a></li>
+<li><a href="/de/docs/clevercloud/">Clever Cloud in Deploy Center</a></li>
+<li><a href="/de/docs/platformsh/">Platform.sh in Deploy Center</a></li>
+<li><a href="/de/docs/deno-deploy/">Deno Deploy in Deploy Center</a></li>
+</ul>
+<p class="group">Nachschlagen</p><ul>
+<li><a href="/de/docs/command-versions/">Seit welcher Version</a></li>
+<li><a href="/de/docs/architecture/">Architektur in zehn Minuten</a></li>
+<li><a href="/de/docs/security-model/">Sicherheitsmodell</a></li>
+<li><a href="/de/docs/iphone-data/">Die iPhone-App</a></li>
+<li><a href="/de/docs/privacy-enterprise/">Datenschutz im Unternehmen</a></li>
+<li><a href="/de/docs/compliance/">Compliance</a></li>
+<li><a href="/de/docs/audit/">Das Audit-Log der iPhone-App</a></li>
+<li><a href="/de/docs/security-questionnaire/">Sicherheitsfragebogen</a></li>
+<li><a href="/de/docs/mdm/">Verwaltete iPhones</a></li>
+<li><a href="/de/docs/settings/">Einstellungen, jeweils mit Beispiel</a></li>
+<li><a href="/de/docs/numbers/">Wie die App zählt</a></li>
+<li><a href="/de/docs/glossary/">Glossar</a></li>
+<li><a href="/de/docs/faq/">FAQ</a></li>
+<li><a href="/de/docs/troubleshooting/">Fehlerbehebung</a></li>
+<li><a href="/de/docs/providers/">Provider</a></li>
+<li><a href="/de/docs/git-hosts/">Einen Git-Host hinzufügen</a></li>
+<li><a href="/de/docs/verify/">Ein Release prüfen, bevor du es öffnest</a></li>
+</ul>
+<p class="group">Integrationen</p><ul>
+<li><a href="/de/docs/integrations/">Integrationen</a></li>
+<li><a href="/de/docs/integrations/action/">GitHub Action</a></li>
+<li><a href="/de/docs/integrations/badge/">Status-Badges</a></li>
+<li><a href="/de/docs/integrations/statuspage/">Statusseite</a></li>
+<li><a href="/de/docs/integrations/notify/">Tägliche Zusammenfassung</a></li>
+<li><a href="/de/docs/integrations/hooks/">pre-push-Hook</a></li>
+<li><a href="/de/docs/integrations/mcp/">MCP-Server für KI-Agenten</a></li>
+<li><a href="/de/docs/integrations/claude-code/">Claude-Code-Plugin</a></li>
+<li><a href="/de/docs/integrations/digest/">Agent-Digest und Freigabe</a></li>
+<li><a href="/de/docs/integrations/raycast/">Deploy Center für Raycast</a></li>
+<li><a href="/de/docs/integrations/vscode/">Deploy Center für VS Code, Cursor und Windsurf</a></li>
+<li><a href="/de/docs/integrations/neovim/">Deploy Center für Neovim</a></li>
+<li><a href="/de/docs/integrations/emacs/">Deploy Center für Emacs</a></li>
+<li><a href="/de/docs/integrations/ide/">Deploy Center in JetBrains-IDEs und Zed</a></li>
+<li><a href="/de/docs/integrations/fzf/">Ein Projekt mit fzf auswählen</a></li>
+<li><a href="/de/docs/integrations/rofi/">Deploys in rofi, wofi, fuzzel oder dmenu</a></li>
+<li><a href="/de/docs/integrations/alfred/">Alfred</a></li>
+<li><a href="/de/docs/integrations/swiftbar/">SwiftBar und xbar</a></li>
+<li><a href="/de/docs/integrations/prompt/">Shell-Prompt und tmux</a></li>
+<li><a href="/de/docs/integrations/streamdeck/">Stream Deck</a></li>
+<li><a href="/de/docs/integrations/vercel-shim/">vercel-Shim</a></li>
+<li><a href="/de/docs/integrations/docker/">Docker-Image</a></li>
+<li><a href="/de/docs/integrations/devcontainer/">deploys im Dev-Container oder Codespace</a></li>
+<li><a href="/de/docs/integrations/agent-rules/">Regeln für Coding-Agenten</a></li>
+<li><a href="/de/docs/integrations/backstage/">Backstage-Karte</a></li>
+<li><a href="/de/docs/integrations/chat-command/">Slash-Befehl für Slack</a></li>
+<li><a href="/de/docs/integrations/discord-command/">Discord-Slash-Befehl</a></li>
+<li><a href="/de/docs/integrations/gh-extension/">gh deploys</a></li>
+<li><a href="/de/docs/integrations/hammerspoon/">Hammerspoon</a></li>
+<li><a href="/de/docs/integrations/oh-my-zsh/">Plugin für oh-my-zsh</a></li>
+<li><a href="/de/docs/integrations/protection-rule/">Deployment-Protection-Rule</a></li>
+<li><a href="/de/docs/integrations/worker/">Empfänger</a></li>
+</ul>
+</nav></details></aside>
+<main class="main">
+<div class="head">
+<nav aria-label="Brotkrumen"><ol class="crumbs"><li><a href="/de/">Start</a></li> <li><a href="/de/docs/">Doku</a></li> <li aria-current="page">Sitzungszähler</li></ol></nav>
+<h1 id="content" tabindex="-1">Sitzungszähler</h1>
+<p class="meta">Zuletzt geändert <time datetime="2026-12-29">29. Dezember 2026</time></p>
+</div>
+<details class="toc" id="toc" open><summary>Auf dieser Seite</summary><nav aria-label="Auf dieser Seite"><p class="group">Auf dieser Seite</p><ul><li class="l2"><a href="#im-terminal">Im Terminal</a></li><li class="l2"><a href="#schwellen">Schwellen</a></li><li class="l2"><a href="#in-der-menüleiste">In der Menüleiste</a></li><li class="l2"><a href="#für-claude-code">Für Claude Code</a></li><li class="l2"><a href="#codex-cli-und-gemini-cli">Codex CLI und Gemini CLI</a></li><li class="l2"><a href="#woher-die-zahlen-kommen">Woher die Zahlen kommen</a></li><li class="l2"><a href="#cloud-sitzungen">Cloud-Sitzungen</a></li><li class="l3"><a href="#cloud-sitzungen-von-github-aus-nur-in-der-cloud-verwaist">Cloud-Sitzungen von GitHub aus: nur in der Cloud, verwaist</a></li><li class="l2"><a href="#welche-sitzungen-in-die-cloud-könnten">Welche Sitzungen in die Cloud könnten</a></li><li class="l2"><a href="#desktop-sitzungen-aller-konten">Desktop-Sitzungen aller Konten</a></li><li class="l3"><a href="#fertige-sitzungen-beenden-nur-mit-deinem-ja">Fertige Sitzungen beenden (nur mit deinem Ja)</a></li><li class="l3"><a href="#gestoppte-sitzungen">Gestoppte Sitzungen</a></li><li class="l2"><a href="#freigabe-eingang-mac-app">Freigabe-Eingang (Mac-App)</a></li><li class="l2"><a href="#der-claude-browser-cloud-sitzungen-archivieren">Der Claude-Browser: Cloud-Sitzungen archivieren</a></li><li class="l2"><a href="#tests">Tests</a></li><li class="l2"><a href="#sitzungen-die-auf-eine-freigabe-warten">Sitzungen, die auf eine Freigabe warten</a></li></ul></nav></details>
+<div class="prose">
+
+<p>20 oder 30 Claude-Code-Sitzungen gleichzeitig sind in Ordnung. Nicht in Ordnung: zehn Aufgaben, die im selben Moment
+als zehn Sitzungen starten, wo eine bis drei Sitzungen sie nacheinander abarbeiten könnten, oder dieselbe Aufgabe
+doppelt. <code>deploys local-sessions</code> zählt die Sitzungen auf diesem Mac, findet zusammen gestartete Aufgaben auf einem Repo,
+markiert doppelte und untätige und listet die überzähligen zum Schließen. Sie beendet nie selbst eine Sitzung.</p>
+<p>Englisch: <a href="/docs/local-sessions/">Local session counter</a></p>
+<h2 id="im-terminal">Im Terminal<a class="anchor" href="#im-terminal" aria-label="Link zum Abschnitt: Im Terminal">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Im Terminal"><code class="language-bash">deploys local-sessions                 # jede Sitzung: PID, untätig seit, CPU, RAM, Zustand, Titel und Ordner; doppelte, untätige, Hinweis
+deploys local-sessions --json          # dasselbe für Skripte, die App und den MCP-Server (deploys_local_sessions)
+deploys local-sessions stop 4242       # was das Beenden dieser Sitzung täte
+deploys local-sessions stop 4242 --yes # diese Sitzung beenden; die Transkript-Datei bleibt, die Claude-App zeigt sie evtl. als gestoppt</code></pre></div>
+<p>Was markiert wird:</p>
+<div class="tablewrap" role="region" aria-label="Tabelle: Im Terminal" tabindex="0"><table><thead><tr><th scope="col">Markierung</th><th scope="col">Bedeutet</th></tr></thead><tbody><tr><td>zusammen gestartet</td><td>Mehr als <code>bundle-to</code> (Standard 3) Sitzungen auf einem Repository, jede höchstens <code>burst-min</code> (Standard 10) Minuten nach der vorigen angelegt (seine Worktrees zählen als das Repository). Die über die ersten drei hinaus sind mit „close“ markiert: diese Aufgaben gehören in die ersten Sitzungen.</td></tr><tr><td>doppelt</td><td>Zwei Sitzungen mit demselben Titel (Groß-/Kleinschreibung, Leerzeichen und Satzzeichen ignoriert): sehr wahrscheinlich dieselbe Aufgabe zweimal gestartet.</td></tr><tr><td>selber Ordner</td><td>Zwei Sitzungen arbeiten in einem Ordner (demselben Worktree): sie können sich gegenseitig überschreiben. Verschiedene Worktrees eines Repositorys sind in Ordnung.</td></tr><tr><td>untätig</td><td>Länger als <code>idle-min</code> (Standard 60 Minuten) keine Aktivität, und weder busy noch über 20 % CPU.</td></tr></tbody></table></div>
+<p>Gelb wird die Zahl erst nahe an einer Grenze: bei <code>max-local</code> (Standard 30). Die eigene Sitzungsgrenze der App lässt sich
+auf dem Mac nicht lesen, deshalb ist das eine Einstellung. Bei zusammen gestarteten Aufgaben, einer doppelten oder
+gelber Zahl lautet der Hinweis „bundle tasks“ (Aufgaben bündeln). Wann eine Aufgabe angelegt wurde, sagt der erste
+Zeitstempel ihres Protokolls, nicht der Prozessstart: Hat die Desktop-App alle ihre Sitzungen auf einmal neu gestartet,
+gelten sie nicht als „zusammen gestartet“.</p>
+<h2 id="schwellen">Schwellen<a class="anchor" href="#schwellen" aria-label="Link zum Abschnitt: Schwellen">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Schwellen"><code class="language-bash">deploys local-sessions set max-local 30   # gelb ab so vielen Sitzungen auf diesem Mac
+deploys local-sessions set max-cloud 30   # für eine Cloud-Zählung, siehe „Cloud-Sitzungen“
+deploys local-sessions set bundle-to 3    # wie viele zusammen gestartete Aufgaben eine Gruppe haben dürfen
+deploys local-sessions set burst-min 10   # „zusammen“: jede innerhalb von so vielen Minuten nach der vorigen, im selben Repo
+deploys local-sessions set idle-min 60    # untätig nach so vielen Minuten ohne Aktivität</code></pre></div>
+<p>Gespeichert in <code>~/.config/deploys/local-sessions.json</code>.</p>
+<h2 id="in-der-menüleiste">In der Menüleiste<a class="anchor" href="#in-der-menüleiste" aria-label="Link zum Abschnitt: In der Menüleiste">#</a></h2>
+<p>Im Menü steht „Claude Code: 24 auf diesem Mac“ (Cloud-Sessions haben eine eigene Zeile) mit grünem oder gelbem Punkt. Darunter das Menü
+„Aufgaben bündeln“, das jede zusammen gestartete Gruppe nennt („shop: 6 innerhalb von 4 min gestartet – höchstens 3“)
+und die überzähligen Sitzungen auflistet, dann die doppelten, den Sitzungen im
+selben Ordner und den untätigen; ein Klick fragt nach
+und beendet dann die Sitzung. Ohne diesen Klick wird nichts beendet. Abschalten: Einstellungen → Start &amp; Menüleiste →
+„Claude-Code-Sitzungen auf diesem Mac zeigen“.</p>
+<h2 id="für-claude-code">Für Claude Code<a class="anchor" href="#für-claude-code" aria-label="Link zum Abschnitt: Für Claude Code">#</a></h2>
+<p>Der MCP-Server hat das reine Lesewerkzeug <code>deploys_local_sessions</code> mit demselben JSON, sodass eine Sitzung die Zahl
+prüfen kann, bevor sie neue startet. Sie kann keine Sitzung beenden.</p>
+<h2 id="codex-cli-und-gemini-cli">Codex CLI und Gemini CLI<a class="anchor" href="#codex-cli-und-gemini-cli" aria-label="Link zum Abschnitt: Codex CLI und Gemini CLI">#</a></h2>
+<p><code>deploys local-sessions</code> listet auch laufende Sitzungen der Codex CLI und der Gemini CLI, mit Ordner, Branch und Alter
+(<code>others</code> im JSON). Nur lesend: gelesen werden die Prozessliste und der Arbeitsordner jedes Prozesses, nie die Dateien
+dieser Werkzeuge, also weder Unterhaltungen noch Anmeldungen; die Befehlszeile wird nicht ausgegeben. Der Server der
+Codex-Desktop-App und MCP-Server werden nicht aufgeführt. Sie zählen nicht zu den Schwellen.</p>
+<h2 id="woher-die-zahlen-kommen">Woher die Zahlen kommen<a class="anchor" href="#woher-die-zahlen-kommen" aria-label="Link zum Abschnitt: Woher die Zahlen kommen">#</a></h2>
+<p>Alles nur lesend:</p>
+<ul><li><code>~/.claude/sessions/&lt;pid&gt;.json</code>: eine kleine Datei je laufendem Claude-Code-Prozess (CLI und Desktop-App) mit Sitzungs-Id,
+Ordner, Titel und Zustand. Es werden nur die <code>.json</code>-Dateien gelesen, nie die Dateien daneben.</li><li><code>ps</code>: ob die PID lebt und ein Claude-Prozess ist und vor der Sitzung gestartet wurde (so zählt eine PID nicht, die
+ein anderer Prozess wiederverwendet hat); CPU und RAM der Sitzung und alles, was sie gestartet hat.</li><li><code>~/.claude/projects/*/&lt;Sitzungs-Id&gt;.jsonl</code>: das Protokoll; dessen Änderungszeit ist die letzte Aktivität, sein erster
+Zeitstempel der Zeitpunkt, an dem die Aufgabe entstand. Ohne Protokoll zählt der Prozessstart für beides.</li></ul>
+<h2 id="cloud-sitzungen">Cloud-Sitzungen<a class="anchor" href="#cloud-sitzungen" aria-label="Link zum Abschnitt: Cloud-Sitzungen">#</a></h2>
+<p>Cloud-Sitzungen, wie GitHub sie sieht (gemergt, wartend, hängend), zeigt <code>deploys sessions</code> und das Fenster
+„Cloud-Sessions“. Dieser Zähler deckt den Mac ab. Wie viele Cloud-Sitzungen gerade laufen, lässt sich auf dem Mac nicht
+lesen, deshalb steht im JSON <code>&quot;cloud&quot;: {&quot;count&quot;: null, &quot;status&quot;: &quot;unknown&quot;}</code>. Was geprüft wurde:</p>
+<ul><li><code>claude --help</code> und <code>claude agents --json --all</code>: Die CLI listet lokale und Hintergrundsitzungen dieses Macs; nichts
+darin markiert oder listet Cloud-Sitzungen.</li><li><code>~/.claude/sessions/</code>: nur lokale Prozesse.</li><li>Die eigenen Sitzungsdateien der Desktop-App unter <code>~/Library/Application Support/Claude/claude-code-sessions/</code>: Eine
+lokale Sitzung vermerkt die Ids der Cloud-Sitzungen, die sie gestartet hat, aber weder, ob diese noch laufen, noch
+einen Zeitstempel dazu, die meisten Ids gehören also zu beendeten Sitzungen. Im Web oder am Telefon gestartete
+Cloud-Sitzungen sind auf diesem Mac gar nicht vermerkt. Die „bridge“-Ids sind Remote-Control-Verbindungen, keine
+Cloud-Sitzungen.</li><li>Die Sitzungsliste der Desktop-App, wie eine Claude-Sitzung sie sieht: nur Sitzungen dieses Macs.</li><li>Der Browser-Speicher der App (IndexedDB, Local Storage) wurde nicht gelesen: privat und mit jeder App-Version anders.</li><li>GitHub (<code>deploys sessions</code>): die Branches und Pull Requests, die Cloud-Sitzungen in den beobachteten Repos pushen. Ein
+guter Blick darauf, was fertig ist oder wartet, aber er sieht nur beobachtete Repos und nur Sitzungen, die gepusht
+haben, ist also auch keine Zählung der laufenden Sitzungen.</li></ul>
+<p>Eines davon als „läuft“ zu zählen, wäre geraten, deshalb tut das Werkzeug es nicht. Die Schwelle <code>max-cloud</code> bleibt für
+den Tag, an dem es eine verlässliche Quelle gibt.</p>
+<h3 id="cloud-sitzungen-von-github-aus-nur-in-der-cloud-verwaist">Cloud-Sitzungen von GitHub aus: nur in der Cloud, verwaist<a class="anchor" href="#cloud-sitzungen-von-github-aus-nur-in-der-cloud-verwaist" aria-label="Link zum Abschnitt: Cloud-Sitzungen von GitHub aus: nur in der Cloud, verwaist">#</a></h3>
+<p><code>deploys sessions</code> leitet die Cloud-Sitzungen aus den <code>claude/</code>-Branches und Pull Requests der beobachteten Repos ab
+und zeigt so auch Sitzungen, die nie auf diesem Mac liefen. Jede Zeile trägt:</p>
+<ul><li><code>lastActivity</code>: das Neueste aus letztem Commit, letzter Änderung des Pull Requests und seinem Merge oder Schließen.</li><li><code>local</code>: <code>true</code>, wenn eine Claude-Code-Sitzung auf diesem Mac (<code>deploys local-sessions</code>) den Branch ausgecheckt hat.
+Die anderen sind Sitzungen nur in der Cloud; <code>summary.cloudOnly</code> zählt die laufenden (offen, wartend, hängend,
+gepusht), und der Text sagt „N running only in the cloud“. Zeilen dieses Macs enden mit „(on this Mac)“.</li><li>Zustand <code>orphaned</code> (verwaist): ein Branch, der nie einen Pull Request hatte (GitHub zählt offene, gemergte und
+geschlossene) und seit <code>orphan</code> Stunden keinen Commit (24; <code>deploys sessions set orphan &lt;h&gt;</code>). Meist eine Sitzung, die
+ohne einen endete oder abbrach. Verwaiste Branches stehen auch dann in der Liste, wenn sie älter als das Zeitfenster
+sind (die neuesten 50 je Repo), und <code>summary.orphaned</code> zählt sie. Das Fenster „Cloud-Sessions“ zeigt sie mit einem
+lila Zähler, meldet jeden einmal, wenn „Mitteilungen“ an ist, und bietet die Nachfrage zum Kopieren an. Gelöscht wird
+nichts: den Branch zu entfernen, bleibt dir.</li></ul>
+<p><code>deploys overlap</code> und <code>deploys claude-quality</code> lesen dieselben Repos.</p>
+<h2 id="welche-sitzungen-in-die-cloud-könnten">Welche Sitzungen in die Cloud könnten<a class="anchor" href="#welche-sitzungen-in-die-cloud-könnten" aria-label="Link zum Abschnitt: Welche Sitzungen in die Cloud könnten">#</a></h2>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Codebeispiel: Welche Sitzungen in die Cloud könnten"><code class="language-bash">deploys cloud-fit [--json]    # lokale Sitzungen, die nichts von diesem Mac brauchen, und warum die anderen bleiben</code></pre></div>
+<p>Eine lokale Sitzung braucht diesen Mac, wenn ihr Repo ein Xcode-Projekt oder -Workspace oder ein <code>Package.swift</code> hat,
+eine lokale Datenbank (eine Compose-Datei mit einem <code>postgres</code>-, <code>mysql</code>-, <code>mariadb</code>-, <code>mongo</code>-, <code>redis</code>-Image ...,
+<code>supabase/config.toml</code> oder eine Datenbank-URL auf <code>localhost</code>, <code>127.0.0.1</code>, <code>host.docker.internal</code> oder <code>*.orb.local</code>
+in <code>.env</code>, <code>.env.local</code> oder <code>.env.development</code>; die Zeile wird nur geprüft, nie ausgegeben), wenn unter der Sitzung ein
+Simulator, <code>xcodebuild</code>, <code>xcrun</code>, ein Datenbankserver, <code>docker</code> oder OrbStack läuft, oder wenn das Repo kein
+GitHub-Remote hat (eine Cloud-Sitzung klont von GitHub). Alle anderen passen in die Cloud: Ihre Aufgabe kann eine
+Cloud-Sitzung (Claude Code im Web) übernehmen, die lokale schließt, und der Mac bekommt ihren Speicher zurück.
+<code>perf status</code> und <code>deploys morning</code> zeigen die Zahl als Hinweis. Nur lesend: nichts wird verschoben oder beendet.</p>
+<h2 id="desktop-sitzungen-aller-konten">Desktop-Sitzungen aller Konten<a class="anchor" href="#desktop-sitzungen-aller-konten" aria-label="Link zum Abschnitt: Desktop-Sitzungen aller Konten">#</a></h2>
+<p>Ein Blick kostet wenig: ein <code>find</code> listet alle Protokolle, und wie jedes endet, steht in
+<code>~/.config/deploys/desktop-sessions-tails.json</code>, bis sich Größe oder Zeit ändern. Die App liest die Liste jede Minute, solange
+das letzte Lesen unter 2 CPU-Sekunden kostete (<code>readCpu</code> im JSON), sonst alle fünf Minuten und sofort, wenn eine neue
+Freigabefrage erscheint. Im Hintergrund warten ihre Speed-Ansichten und das Freigabe-Fenster auch am Netzteil länger.</p>
+<p><code>deploys desktop-sessions [--json]</code> zeigt die Code-Sitzungen der Claude-Desktop-App für jedes auf diesem Mac
+angemeldete Konto: offen, fertig aber noch offen, wartet auf dich, läuft, mit der Liste. Nur lesend: es archiviert und
+beendet nichts. Archivieren macht
+die Claude-App selbst: in jedem Konto „Auto-archive sessions when their pull request closes“ einschalten
+(Einstellungen → Claude Code). Die App archiviert eine Sitzung dann, wenn ihr Pull Request gemergt oder geschlossen wird,
+auch während sie weiterläuft. Deploy Center ändert die Sitzungsdateien der App nicht: Sie sind privater Zustand der App,
+und eine Änderung liefe der laufenden App in die Quere.</p>
+<p>Fertig wird vorsichtig beurteilt. Eine Sitzung gilt nur dann als fertig, wenn:</p>
+<ul><li>sie mindestens einen Pull Request hat und jeder gemergt oder geschlossen ist,</li><li>sie nicht läuft: Kein lebender Claude-Code-Prozess dafür (<code>~/.claude/sessions/*.json</code>, zugeordnet über <code>hostSessionId</code>
+oder die CLI-Sitzungs-Id, mit noch lebender PID) oder <code>claude agents --json</code> sagt nicht <code>busy</code>,</li><li>niemand gefragt wird: <code>interruptedAwaitingPerson</code> ist nicht gesetzt, die Zusammenfassung hat kein <code>needs_action</code>, und
+der Prozess ist nicht <code>waiting</code>,</li><li>ihre Zusammenfassung nicht <code>review_ready</code> oder <code>blocked</code> ist.</li></ul>
+<p>Ein lebender, aber untätiger Prozess hält eine Sitzung nicht davon ab, fertig zu sein (die App hält Prozesse offener
+Sitzungen vor). Eine abgeschlossene Sitzung ohne Pull Request gilt erst nach <code>idleHours</code>
+als untätig (Standard 4; in <code>desktop-sessions.json</code> oder je Aufruf mit <code>--idle-hours N</code>).</p>
+<p>Woher es liest: <code>~/Library/Application Support/Claude/claude-code-sessions/&lt;konto&gt;/&lt;org&gt;/local_*.json</code>, eine Datei je
+Desktop-Sitzung (Titel, Ordner, Branch, Pull Requests, letzte Aktivität, archiviert oder nicht). Gelesen wird nur
+<code>local_*.json</code>, nie <code>.key</code>-Dateien, IndexedDB oder Local Storage, und dort wird nie etwas geschrieben. <code>claude auth status --json</code> markiert das benutzte Konto; nur seine <code>orgId</code> wird gelesen. Gehört dieselbe Org zu mehr als einem Kontoordner,
+sind mehrere markiert, und das JSON sagt <code>&quot;activeAmbiguous&quot;: true</code>.</p>
+<p>Konten heißen „Account N (erste 8 Hex-Zeichen)“, nie nach der E-Mail. Eigene Namen kommen nach
+<code>~/.config/deploys/desktop-sessions.json</code>:</p>
+<div class="code" data-lang="json"><pre tabindex="0" role="region" aria-label="Codebeispiel: Desktop-Sitzungen aller Konten"><code class="language-json">{"labels": {"&lt;kontoordner-id&gt;": "Arbeit"}, "idleHours": 24, "stoppedMin": 10}</code></pre></div>
+<p>In der Menüleiste (mit „Claude-Code-Sitzungen auf diesem Mac zeigen“) öffnet eine Zeile „Fertig, noch offen: 14 in 5
+Konten“ die Liste je Konto mit diesem Hinweis. Eine Mitteilung kommt nur für eine Sitzung, die neu fertig wurde oder neu
+auf dich wartet; der erste Blick nach der Installation bleibt still.</p>
+<p>Stehen gebliebene Sitzungen (Nutzungslimit, API-Fehler, mitten im Schritt abgebrochen, seit <code>stoppedMin</code> Minuten
+untätig) zeigt der Befehl als <code>stopped</code> mit einem Link <code>claude://claude.ai/epitaxy/&lt;id&gt;</code>, der sie in der Claude-App
+öffnet. Selbst fortgesetzt wird nichts: von außen gibt es dafür keinen sauberen Weg (unten unter „Warum es kein
+automatisches Fortsetzen gibt“).</p>
+<h3 id="fertige-sitzungen-beenden-nur-mit-deinem-ja">Fertige Sitzungen beenden (nur mit deinem Ja)<a class="anchor" href="#fertige-sitzungen-beenden-nur-mit-deinem-ja" aria-label="Link zum Abschnitt: Fertige Sitzungen beenden (nur mit deinem Ja)">#</a></h3>
+<p>Das eigene Auto-Archivieren der Claude-App ist nicht verlässlich, wenn du Konten wechselst, deshalb schaut Deploy Center
+in die Dateien jedes Kontos auf diesem Mac. Eine Sitzung ist ein <strong>Kandidat</strong>, wenn sie seit <code>idleHours</code> (Standard 4, der
+spätere Zeitpunkt aus letzter Aktivität und Protokoll) untätig ist und entweder fertig ist (alle Pull Requests gemergt
+oder geschlossen) oder keinen Pull Request und keinen laufenden Prozess hat. Nie Kandidat ist sie, solange sie läuft, auf
+dich wartet, angepinnt ist (wenn die Datei es sagt), einen offenen Pull Request hat, stehen geblieben ist (Limit, Fehler,
+abgebrochen) oder einen Werkzeugaufruf ohne Ergebnis zeigt.</p>
+<ul><li><code>deploys desktop-sessions [--json] [--idle-hours N]</code> listet sie (<code>candidates</code> im JSON: Kontoname, Titel, Ordner,
+Pull Requests, letzte Aktivität, PID).</li><li>MCP: <code>deploys_desktop_sessions</code> listet sie, nur lesend. <code>deploys_desktop_close</code> (mit <code>DEPLOYS_MCP_SESSION_CONTROL=1</code>)
+beendet sie, nachdem der Server selbst den Menschen gefragt hat.</li><li><code>deploys desktop-sessions close [--idle-hours N] [--yes]</code> beendet den Prozess jedes Kandidaten, der noch läuft
+(SIGTERM, nach erneuter Prüfung, dass die PID noch der Prozess dieser Sitzung ist). Ohne <code>--yes</code> wird nur gelistet. Im
+Menü gibt es „Fertige Sitzungen beenden“, das zuerst fragt.</li></ul>
+<p>Die Schwelle ist auch ein Stepper (1 bis 48 Stunden) in den Einstellungen; er liest und schreibt <code>idleHours</code> in
+<code>desktop-sessions.json</code>, CLI, MCP-Server und Menü nutzen also denselben Wert, und die übrigen Schlüssel (<code>labels</code>,
+<code>stoppedMin</code>) bleiben.</p>
+<p>Beenden stoppt nur den Prozess und gibt damit Speicher frei. Es schreibt nie das JSON der App und setzt nie <code>isArchived</code>:
+Archiviert wird durch das Beenden nicht. Es gibt keinen Timer, keinen LaunchAgent und keine Schleife; nichts läuft, wenn
+nicht du (oder ein Client, den du bestätigt hast) darum bittest.</p>
+<h4 id="archivieren-warteschlange-dann-die-claude-app">Archivieren (Warteschlange, dann die Claude-App)<a class="anchor" href="#archivieren-warteschlange-dann-die-claude-app" aria-label="Link zum Abschnitt: Archivieren (Warteschlange, dann die Claude-App)">#</a></h4>
+<p>Ab 20 fertigen, noch offenen Sitzungen (<code>cleanupAt</code> in <code>desktop-sessions.json</code> oder Einstellungen, 0 = aus) fragt die App höchstens einmal am Tag mit einer Liste, welche vorgemerkt werden sollen. Ruhende Sitzungen ohne Pull Request stehen mit darin, aber ohne Haken (<code>archive --resting &lt;id&gt;</code>).</p>
+<p>Deploy Center schreibt nicht in die Dateien der Claude-App. Die Kapsel
+„Claude: N fertig“ im Hauptfenster (und <code>deploys desktop-sessions archive &lt;local_id…&gt;|--finished</code>, MCP
+<code>deploys_desktop_archive</code>) schreibt nur eine Warteschlange (<code>archive-queue.json</code> im Konfigurationsordner), nur für
+fertige Sitzungen (nie laufend, wartend, angepinnt, stehen geblieben oder mit offenem PR). <code>archive --prompt</code> gibt den
+Prompt aus (nur Ids, höchstens 20), der die vorgemerkten Sitzungen des angemeldeten Kontos mit dem eigenen Werkzeug der
+Claude-App archiviert; die Kapsel öffnet ihn als neuen Claude-Entwurf (<code>claude://code/new?q=…</code>), du sendest ihn ab, und
+Claude fragt dich vor dem Archivieren. Sitzungen eines nicht angemeldeten Kontos bleiben vorgemerkt. <code>archive --status</code>
+zeigt je Eintrag „pending“ oder „archived“ (aus der Datei der Sitzung selbst gelesen, nur lesend). Rückgängig:
+Archiv-Liste in Claude → Wiederherstellen. Deploy Center hat dafür keinen Timer.</p>
+<p><strong>Untätige Sitzungen weiterlaufen lassen: ein Schalter, ein Abstand und ein Zeitfenster.</strong> <code>deploys desktop-sessions nudge on|off|status</code>,
+<code>nudge every &lt;Minuten&gt;</code> (10–1440) und <code>nudge window HH:MM HH:MM|always</code> (ein Fenster darf über Mitternacht gehen), auch im
+Menü unter dem Schalter („Alle“, „Wann“), speichern <code>{&quot;enabled&quot;, &quot;everyMin&quot;, &quot;from&quot;, &quot;to&quot;}</code> in <code>~/.config/deploys/nudge.json</code>:
+an, alle 30 Minuten und immer, wenn die Datei fehlt. Deploy Center merkt sich nur die Einstellungen und stößt selbst
+nichts an: Was untätigen Sitzungen „mach weiter“ schickt (etwa eine geplante Aufgabe in der Claude-App, die alle
+15 Minuten läuft), führt zuerst <code>deploys desktop-sessions nudge due</code> aus und macht nur weiter, wenn es <code>due</code> ausgibt (Exit 0).
+<code>due</code> merkt sich die Zeit (<code>lastRun</code>), damit der hier gesetzte Abstand gilt, egal wie der Zeitplan der Aufgabe ist.</p>
+<h3 id="gestoppte-sitzungen">Gestoppte Sitzungen<a class="anchor" href="#gestoppte-sitzungen" aria-label="Link zum Abschnitt: Gestoppte Sitzungen">#</a></h3>
+<p>Eine Sitzung, die weder fertig ist, noch läuft, noch jemanden fragt, gilt als <strong>gestoppt</strong>, wenn das Ende ihres Protokolls
+(<code>~/.claude/projects/*/&lt;cliSessionId&gt;.jsonl</code>, die letzten 80 Zeilen) zeigt, dass der letzte Zug nicht fertig wurde, und sie
+seit <code>stoppedMin</code> Minuten (10) untätig ist:</p>
+<ul><li><code>limit</code>: die letzte Antwort ist eine Meldung über das Nutzungslimit; ihr Text „resets …“ wird angezeigt,</li><li><code>error</code>: ein API-Fehler (<code>api_error</code>, ein Serverfehler, „connection lost“),</li><li><code>cut</code>: ein Werkzeugergebnis oder eine Eingabe ohne Antwort danach (der Prozess ist gestorben oder die App mitten im Zug neu gestartet).</li></ul>
+<p>Nie gestoppt: ein Zug, den du selbst angehalten hast (<code>[Request interrupted by user</code>), ein Werkzeugaufruf ohne Ergebnis
+(das kann eine Berechtigungsfrage sein), ein fertiger Zug (<code>stop_hook_summary</code> oder eine einfache Antwort), eine Mitteilung
+über eine Hintergrundaufgabe nach einem fertigen Zug sowie alles, was fertig, laufend oder wartend ist. Behalten werden nur
+die Art des letzten Eintrags und seine uuid (der Haltepunkt); Gesprächstext verlässt das Protokoll nie, außer der
+Zeit des Limits.</p>
+<p>Jede Sitzung hat <code>openUrl</code> (<code>claude://claude.ai/epitaxy/&lt;lokale Id&gt;</code>), das sie in der Claude-App öffnet. Das Menü listet
+gestoppte Sitzungen mit einem Knopf „In Claude öffnen“. Mitteilungen dazu sind optional (ein Schalter in diesem Menü),
+je Haltepunkt einmal, höchstens 6 pro Stunde und 30 pro Tag.</p>
+<p><strong>Gestoppte Sitzungen wecken.</strong> <code>deploys desktop-sessions wake on|off|status</code> (auch <code>deploys jobs wake on</code> und die Zeile
+„Stehen gebliebenen Claude-Sitzungen nach dem Limit-Reset ein „weiter“ hinterlegen (startet sie nicht)“ unter den Hintergrundjobs in den Einstellungen) richtet einen Job ein,
+der alle 10 Minuten <code>deploys desktop-sessions wake run --yes</code> ausführt; aus, bis du ihn einschaltest. Jede <strong>gestoppte</strong> Sitzung
+(oben) bekommt ein „weiter“ über den Posteingang der Sitzungssteuerung (<code>deploys control send</code>; das Plugin deploy-center mit
+<code>session_control</code> an übergibt es beim nächsten Schritt der Sitzung). Das <strong>startet</strong> eine gestoppte Sitzung <strong>nicht</strong>:
+sie hat keinen nächsten Schritt, bis ihr jemand schreibt, und nichts wird als geweckt gemeldet. Fällig ist es: bei einem Nutzungslimit, sobald die Reset-Zeit vorbei ist
+(gelesen aus dem Hinweis „resets 3pm (Area/City)“, plus 2 Minuten; ohne Zeit 5 Stunden nach dem Stopp), bei einem API-Fehler
+oder einem abgebrochenen Zug nach <code>wakeAfterMin</code> Minuten (30, in <code>desktop-sessions.json</code>). Ein Zug, den du selbst angehalten
+hast („[Request interrupted by user“), gilt nie als gestoppt und wird also nie geweckt. Jeder Haltepunkt wird einmal geweckt
+(<code>wake-state.json</code>); ein neuer Stopp, nachdem sie wieder lief, zählt neu. <code>wake run</code> ohne <code>--yes</code> listet, was fällig ist und wann.
+Von der Claude-App wird nichts geschrieben.</p>
+<p><strong>Warnen, wenn Auto-Archivieren aus ist.</strong> <code>deploys desktop-sessions warn on|off|status</code> (auch <code>deploys jobs warn-archive on</code> und der Schalter „Warnen, wenn Auto-Archivieren
+in einem Claude-Konto aus ist“ unter den Hintergrundjobs in den Einstellungen) speichert <code>warnAutoArchive</code> in
+<code>desktop-sessions.json</code>, aus, bis du es einschaltest. Ist er an, schickt jeder Blick auf die Sitzungen (die App schaut alle
+fünf Minuten, oder dieser Befehl) je Claude-Konto eine Mitteilung, dessen gemerkte Einstellung „Auto-archive sessions when
+their pull request closes“ aus ist, mit dem Weg dorthin (Claude → Einstellungen → Claude Code). Ein Konto wird einmal gewarnt
+und erst wieder, nachdem die Einstellung zwischendurch an war (<code>warnedOff</code> in <code>claude-accounts.json</code>). <code>--json</code> nennt in
+<code>archiveWarnings</code> die gerade gewarnten Konten. Ein reiner Lesedurchlauf (<code>DEPLOYS_READONLY</code>) warnt nie.</p>
+<p><strong>Warum es kein automatisches Fortsetzen gibt.</strong> Geprüft wurde: <code>claude --bg --resume &lt;id&gt;</code> setzt eine Sitzung nur dann
+unter derselben Id fort, wenn kein Prozess sie ausführt, und startet eine Kopie, wenn einer läuft (<code>claude --help</code>). Die
+Desktop-App hält für jede offene Sitzung des benutzten Kontos einen Prozess, also wäre für dieses Konto jedes Fortsetzen
+eine Kopie auf demselben Protokoll. Für die anderen Konten ist <code>claude</code> nicht angemeldet, und ein Fortsetzen liefe unter dem
+falschen Konto. Der eigene Weg der App, eine Nachricht in eine Sitzung zu schicken, steht nur Claude-Sitzungen in der App
+offen. Deploy Center erkennt also, sagt Bescheid und verlinkt, und du (oder eine Claude-Sitzung in der App) machst weiter.</p>
+<p>Das benutzte Konto kommt aus <code>oauthAccount.accountUuid</code> in <code>~/.claude.json</code> (nur dieses Feld wird gelesen); es benennt den
+Kontoordner. Fehlt es, dient die <code>orgId</code> aus <code>claude auth status</code> als Ersatz.</p>
+<h2 id="freigabe-eingang-mac-app">Freigabe-Eingang (Mac-App)<a class="anchor" href="#freigabe-eingang-mac-app" aria-label="Link zum Abschnitt: Freigabe-Eingang (Mac-App)">#</a></h2>
+<p>Solange eine Claude-Sitzung auf dich wartet, zeigt die Menüleiste eine rote Zahl. Ein Klick öffnet den
+Eingang: je Sitzung eine Karte mit Titel, Konto, Wartezeit und, wo lesbar, der ganzen Anfrage.</p>
+<div class="tablewrap" role="region" aria-label="Tabelle: Freigabe-Eingang (Mac-App)" tabindex="0"><table><thead><tr><th scope="col">Was</th><th scope="col">Erkannt</th><th scope="col">Im Eingang beantwortbar</th></tr></thead><tbody><tr><td>Die Sitzung, die ein Claude-Fenster zeigt, auch Cloud-Sitzungen</td><td>ganzer Anfragetext</td><td>Genehmigen, Ablehnen</td></tr><tr><td>Eine andere Desktop-Sitzung dieses Macs</td><td>dass sie wartet (Sitzungsdateien oder Plugin-Option <code>session_control</code>)</td><td>Sitzung öffnen</td></tr><tr><td>Eine Cloud-Sitzung, die kein Fenster zeigt, eines im Claude-Browser angemeldeten Kontos</td><td>dass sie wartet, Freigabe oder Rückfrage (Liste von claude.ai)</td><td>Sitzung öffnen (im Claude-Browser)</td></tr><tr><td>Eine Cloud-Sitzung eines dort nicht angemeldeten Kontos</td><td>nein, der Eingang nennt das Konto</td><td>nein</td></tr></tbody></table></div>
+<p>Die App liest das Fenster mit der Bedienungshilfen-Erlaubnis (Systemeinstellungen → Datenschutz &amp; Sicherheit →
+Bedienungshilfen). Jedes Genehmigen und Ablehnen verlangt Touch ID oder dein Passwort und liest die Anfrage danach neu:
+Ein geänderter Text wird nicht gedrückt. Ohne Sitzungs-ID auf der Seite gibt es keine Knöpfe, und kein Genehmigen, wenn ein
+Teil der Anfrage verborgen oder zu lang ist oder ein Kästchen oder Menü sie ausweiten könnte. Gedrückt werden nur Antworten, die einmal gelten, nie „immer erlauben“. Es gibt
+dafür keinen Befehl, keinen Link, keinen Kurzbefehl, kein AppleScript und kein MCP-Werkzeug.</p>
+<p><strong>Cloud-Sitzungen.</strong> Für jedes im Claude-Browser (unten) angemeldete Konto liest die App die Liste von claude.ai/code
+etwa alle fünf Minuten, solange der Bildschirm an ist, im Akkubetrieb oder unter Last seltener. Sie nutzt den Leser des
+Archivierens in einer unsichtbaren Webansicht und klickt nichts; eine ohnehin gelesene Liste (stündliches Archivieren)
+wird nicht noch einmal geladen. Eine wartende Zeile bekommt eine Karte und eine Mitteilung. Die Liste sagt nicht, ob
+die Sitzung auf eine Freigabe oder eine Antwort wartet, deshalb erscheint beides, und die Wartezeit zählt ab dem ersten
+Lesen, das sie sah. <strong>Sitzung öffnen</strong> zeigt genau diese Sitzung im Claude-Browser, im Tab ihres Kontos, und du
+antwortest dort; der Eingang hat dafür kein Genehmigen oder Ablehnen. Er nennt jedes Konto, das nicht angemeldet ist,
+dessen letztes Lesen fehlschlug oder alt ist, das noch nicht gelesen wurde oder gar keine Sitzung listete.</p>
+<h2 id="der-claude-browser-cloud-sitzungen-archivieren">Der Claude-Browser: Cloud-Sitzungen archivieren<a class="anchor" href="#der-claude-browser-cloud-sitzungen-archivieren" aria-label="Link zum Abschnitt: Der Claude-Browser: Cloud-Sitzungen archivieren">#</a></h2>
+<p>Die Mac-App hat ein eigenes Fenster <strong>Claude-Browser</strong>. Hast du dich dort bei claude.ai angemeldet (einmal je
+Claude-Konto; das Passwort bleibt bei dir, die Anmeldung im Cookie-Speicher dieses Fensters), <strong>archiviert die App einmal
+pro Stunde fertige Cloud-Sitzungen. Das ist standardmäßig an</strong> und tut nichts, solange kein Konto angemeldet ist.</p>
+<p>Archiviert wird nur, wenn alles gilt: ihre Pull Requests sind gemergt oder geschlossen, sie läuft nicht, wartet nicht und
+ist nicht angeheftet, nichts darin ist ungelesen, und Deploy Center sieht sie seit 24 Stunden so (der erste Lauf merkt
+sich also nur, was da ist). Im Fenster der Claude-Konten wählst du 4, 24 oder 72 Stunden, für alle Konten oder für eines (die Uhr daneben). Eine Sitzung mit offenem Pull Request bleibt. Die App klickt nur auf „Archivieren“; gelöscht
+wird nie etwas. „… jetzt archivieren“ im Fenster der Claude-Konten überspringt die 24 Stunden und die Ungelesen-Regel und
+fragt vorher.</p>
+<ul><li><strong>Abschalten:</strong> Fenster der Claude-Konten, „Cloud-Sitzungen automatisch archivieren“.</li><li><strong>Was passiert ist:</strong> <code>cloud-cleaner-journal.jsonl</code> in <code>~/.config/deploys</code>. Der „Testlauf“ zeigt, was archiviert würde.</li><li><strong>Rückgängig:</strong> Claudes Liste „Archiviert“, „Wiederherstellen“.</li><li><strong>Im Terminal</strong> (die App muss laufen): <code>deploys claude status | list | archive &lt;session_id&gt; | open [&lt;session_id&gt;] | cleanup [--test]</code>.
+<code>archive</code> archiviert genau diese Sitzung sofort.</li></ul>
+<h2 id="tests">Tests<a class="anchor" href="#tests" aria-label="Link zum Abschnitt: Tests">#</a></h2>
+<p><code>tests/localsessions-tests.sh</code> läuft auf erfundenen Dateien: <code>DEPLOYS_LOCAL_SESSIONS_FIXTURE</code> (ein Ordner mit einer
+<code>ps</code>-Ausgabe), <code>DEPLOYS_LOCAL_SESSIONS_DIR</code> (die Sitzungsdateien), <code>DEPLOYS_CLAUDE_PROJECTS</code> (die Protokolle) und
+<code>DEPLOYS_LOCAL_SESSIONS_NOW</code> (die Uhr). Mit gesetztem <code>DEPLOYS_LOCAL_SESSIONS_FIXTURE</code> sendet <code>stop --yes</code> nichts.</p>
+<p><code>tests/sessions-tests.sh</code> antwortet mit einem erfundenen <code>gh</code>; <code>DEPLOYS_SESSIONS_LOCAL</code> (nur mit <code>DEPLOYS_TESTING=1</code>) ist
+die JSON-Liste der <code>owner/name#branch</code>, die die Sitzungen auf diesem Mac ausgecheckt haben.</p>
+<p><code>tests/desktopsessions-tests.sh</code> läuft auf erfundenen Kontoordnern mit erfundenen UUIDs: <code>DEPLOYS_DESKTOP_SESSIONS_BASE</code>
+(der Ordner <code>claude-code-sessions</code>), <code>DEPLOYS_LOCAL_SESSIONS_DIR</code> (die Live-Dateien), <code>DEPLOYS_DESKTOP_SESSIONS_FIXTURE</code>
+(ein Ordner mit <code>auth.json</code>, <code>agents.json</code>, <code>alive</code> und <code>claude.json</code>, damit <code>claude</code>, <code>kill -0</code> und <code>~/.claude.json</code> nie
+benutzt werden), <code>DEPLOYS_CLAUDE_PROJECTS</code> (erfundene Protokolle) und <code>DEPLOYS_DESKTOP_SESSIONS_NOW</code> (die Uhr).</p>
+<h2 id="sitzungen-die-auf-eine-freigabe-warten">Sitzungen, die auf eine Freigabe warten<a class="anchor" href="#sitzungen-die-auf-eine-freigabe-warten" aria-label="Link zum Abschnitt: Sitzungen, die auf eine Freigabe warten">#</a></h2>
+<p><code>deploys waiting-sessions</code> stellt die Sitzungen, die an einer Freigabe hängen, an den Anfang seiner Liste, und die App (mit
+eingeschalteter Claude-Code-Zeile) schickt für jede neu blockierte eine Mitteilung mit ihrem Titel.
+<code>deploys waiting-sessions --notify</code> tut dasselbe von der Befehlszeile aus. Nie wird für dich etwas angeklickt oder
+genehmigt.</p>
+<p>Was gelesen wird, nur auf diesem Mac:</p>
+<ul><li><code>claude agents --json</code>: <code>status</code> „waiting“ mit <code>waitingFor</code> „permission prompt“, „sandbox request“ (ein Host, den die
+Sitzung noch nicht erreichen darf) oder „worker request“. Eine Rückfrage von Claude („input needed“) ist keine Freigabe.</li><li>Die Heartbeats von <code>deploys control</code> (Plugin-Option <code>session_control</code>) und die Markierungen von <code>hook-log.sh</code>, für eine
+offene Berechtigungsfrage.</li></ul>
+<p>Ob Sitzungen der Claude-Desktop-App <code>waitingFor</code> an <code>claude agents</code> melden, wurde auf keinem Mac geprüft; mit dem Plugin
+oder dem Hook werden sie so oder so gesehen.</p>
+<p><strong>Cloud-Sitzungen stehen nicht in dieser Liste.</strong> Weder der Mac noch GitHub zeigt, dass eine Cloud-Sitzung wartet,
+deshalb rät <code>deploys waiting-sessions</code> nicht. Der Freigabe-Eingang der Mac-App (oben) liest sie für die in seinem
+Claude-Browser angemeldeten Konten von claude.ai.</p>
+</div>
+</main>
+</div>
+<footer><div class="bar">
+  <span>Deploy Center · MIT · <a href="/">deploycenter.app</a></span>
+  <span><a href="/docs/changelog/">Changelog</a> · <a href="https://github.com/Pschmetzer/deploy-center-app/issues" rel="noopener">Issues</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a> </span>
+  <span class="fine">Not affiliated with Vercel, Render, Netlify, Cloudflare, AWS, DigitalOcean, Coolify, Fly.io, Railway, Heroku, Google, Dokploy, Koyeb, Northflank, Clever Cloud, Platform.sh, Deno, GitHub, GitLab or Anthropic. Claude is a trademark of Anthropic.</span>
+</div></footer>
+<script src="/docs/assets/docs.js?v=0c0f115a09" defer></script>
+</body>
+</html>
