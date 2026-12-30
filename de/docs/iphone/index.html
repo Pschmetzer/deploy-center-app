@@ -438,7 +438,8 @@ GitHub-Token, das eine Organisation nicht sieht, lässt deren Pull Requests leer
 <p>Die Regeln, die ein Deploy durchläuft, an einer Stelle: das Gerät (Code), die Geräteverwaltung deiner Organisation,
 deine Rolle, der am Mac gesetzte Freeze (<code>deploys freeze</code>, Stand des letzten Feeds vom Mac; Rollbacks bleiben
 frei), die Teamdatei (<code>deploy-center.json</code>: Freeze, Fenster, Freigaben und die weiteren Regeln
-<a href="/de/docs/team/#weitere-regeln">der Team-Seite</a>), dann das Ticket. Ein Projekt aus einem privaten Repo braucht ein GitHub-Token, das es lesen darf: ohne kann das
+<a href="/de/docs/team/#weitere-regeln">der Team-Seite</a>), dann das Ticket (<code>requireTicket</code>: die Deploy-Frage hat dafür ein Feld, ein dort eingetragenes Ticket zählt wie eines im
+Commit und kommt ins Audit-Log; ein Kurzbefehl oder „Alle deployen“ hat kein Feld, dort muss der Commit es nennen). Ein Projekt aus einem privaten Repo braucht ein GitHub-Token, das es lesen darf: ohne kann das
 iPhone nicht erkennen, ob es eine Teamdatei gibt, und ein Deploy ist gesperrt. Ein gesperrter Knopf bleibt sichtbar, mit Schloss und
 Grund in Worten statt Codes; Codes stehen in der Diagnose und im Audit-Log. Für Firmen:
 <a href="/de/docs/enterprise/">Deploy Center in a company</a> und <a href="/de/docs/security-model/">Security model</a>.</p>

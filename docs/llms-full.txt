@@ -738,7 +738,7 @@ deploys new-deps --repo <owner/name> --pr <n> [--json]   # the same for one pull
 deploys new-errors <project> [--json]               # runtime errors never seen before the live release (exit 1); the first run records
 deploys note <project> "text"           # one line in the journal (result `note`, 200 characters); it shows in `timeline`. A text that looks like a secret is refused. Touches no platform.
 deploys notfound-check [<project>...] [--exit-zero] [--json]   # what a made-up path on each production address answers, following redirects. A problem: 200 (a soft 404: search engines index the error page and monitors see nothing wrong; common for single-page apps) or a server error. Notes: a redirect before the answer, a 404 page with no link back. Most problems first; exit 1 on a problem (--exit-zero: 0 all the same). Also a row of the Mac app's "Site checks" card. Reads only
-deploys notify "<text>" | check [--hours N] [--dry-run] | status   # a notice on this Mac and a push webhook; check tells about a red build, a signed-out Claude account, a waiting session
+deploys notify "<text>" [--second] | check [--hours N] [--dry-run] | status   # a notice on this Mac and a push webhook; check tells about a red build, a signed-out Claude account, a waiting session
 deploys notify schedule on|off|status    # run `notify check` every 15 minutes by itself (also in Settings → Notifications, with the webhook and a test)
 deploys notify-rule set <project> all|failures|none [--until <date>] | remove <project> | [list] [--json]   # which notices one project sends (chat, e-mail and `notify check`): all, only what went wrong, or none until that day; `shop-*` for several
 deploys notify-test [--json]            # one test message through the desktop notification, `DEPLOYS_NOTIFY_CMD` (the message on its stdin and in `$DEPLOYS_MESSAGE`) and the push webhook, with the exit code and the time of your command (20 seconds at most) and `ok` or the HTTP code of the webhook (never its URL); `--json` has a `webhook` object; exit 1 when one fails or does not answer. Starts nothing, changes no file
@@ -764,7 +764,7 @@ deploys pairs [--days 90] [--within 10m] [--min 3] [--json]   # projects that ar
 deploys park [<project> <commit> ["reason"]|remove <project> <commit>|check [<project>]] [--json]   # mark a waiting commit "not yet"; check exits 1 when the next deploy would take one along; `deploy`, `deploy-changed`, `plan`, `changed --why` and the Claude Code plugin's question name it then (reads GitHub only, blocks nothing). In the Mac app: right-click a waiting commit, "Not live yet"; the deploy question warns and names the commit before it
 deploys permission-modes [--json]                   # which permission mode is active: the default of ~/.claude/settings.json, each local session, "bypass permissions" per account (only read, nothing is set; cloud sessions: unknown)
 deploys pg-idle [--yes] | on|off                      # stop local Postgres servers nobody used for 60 min (data stays)
-deploys phone-feed [--refresh|--refresh-all] [--part <name>] [--json] | status [--json]   # what the iPhone app cannot read itself, as one versioned JSON document the Mac app passes on: deploys today and failed, deploys a day for 14 days, build minutes and cost of 7 days, the deploy window (closed now, why, and when it next opens or closes), who is on call, with a `deploys slo set` goal how each project stands against it (the worst 20, 30 days), observer mode (on, and whether from DEPLOYS_READONLY, `deploys readonly on` or the team's observers); with --refresh also the budget (and the project and team lines near or over), the savings, domain and certificate expiry, the custom domains whose DNS does not point at their host, the Claude session counts and how many added lines of each waiting project look like a secret (count and file names only) (kept between refreshes, null when unknown; `--part <name>` reads one part again, `status` says how old each part is and how big the feed is). Counts and dates only: no key, no env value, no commit text. DEPLOYS_PHONE_FEED_NOW and DEPLOYS_PHONE_FEED_SELF (tests)
+deploys phone-feed [--refresh|--refresh-all] [--part <name>] [--json] | status [--json]   # what the iPhone app cannot read itself, as one versioned JSON document the Mac app passes on: deploys today and failed, deploys a day for 14 days, build minutes and cost of 7 days, the deploy window (closed now, why, and when it next opens or closes), who is on call, with a `deploys slo set` goal how each project stands against it (the worst 20, 30 days), observer mode (on, and whether from DEPLOYS_READONLY, `deploys readonly on` or the team's observers), the four DORA metrics of 30 days (the lead time from the merge times deploys dora already kept); with --refresh also the budget (and the project and team lines near or over), the savings, domain and certificate expiry, the custom domains whose DNS does not point at their host, the Claude session counts and how many added lines of each waiting project look like a secret (count and file names only) (kept between refreshes, null when unknown; `--part <name>` reads one part again, `status` says how old each part is and how big the feed is). Counts and dates only: no key, no env value, no commit text. DEPLOYS_PHONE_FEED_NOW and DEPLOYS_PHONE_FEED_SELF (tests)
 deploys phone-setup-link [--provider vercel|render|github]... [--vercel-team <id>] [--github-org <org>]... [--team-repo <owner/name>]... [--label <text>] [--from-config] [--json] | check <link> [--json]   # a deploycenter://setup link for the iPhone app (hosts, Vercel team, GitHub organizations, repos with a deploy-center.json, a label) that never holds a key: a key-like name or value, an unknown name or a value that does not fit refuses the whole link; check says what a link fills in. --from-config: the providers on here and the repos of deploys team. QR: qrencode -t ansiutf8 '<link>'. The app's rules are ios/App/SetupLink.swift (same cases); the app shows what such a link sets and asks before it applies it
 deploys plain [--lang en|de] [--json]   # how things stand in short sentences without technical words, and the one thing to do next (for whoever does not know what a build is)
 deploys plan [--when-green] [--status] [--skip-failed] [--only-green-risk] [--since 1d] [--only <p>] [--exclude <p>] [--platform <p>] [--max <n>]  # the same list with an estimate per build and the sum (starts nothing); --since: only what changed in that time; --status: asks the public status pages of these hosts and GitHub and names an incident (incidents in --json), the plan stays as it is
@@ -942,7 +942,7 @@ sys-watch reads how full this computer is: the disk of your home folder, memory 
 
 stuck-checks lists runs of vitest, jest, tsc, eslint and playwright (more names under "names") that have run longer than the limit and were started under one of your Claude Code or Claude desktop sessions. Processes of other users, and anything that does not hang below a Claude session (your terminal, an editor, a service), are never listed or touched. The limit is 30 minutes, set with --min N or in ~/.config/deploys/stuck-checks.json: {"limitMin": 30, "perName": {"playwright": 60}, "names": ["bazel"]}. Without --yes it only lists, with the tool, the process id, the times and the memory (never the command line: it can hold a token). --yes ends the listed runs and what they started (TERM, and KILL after 5 seconds for what stayed); --pid N ends one. A run that stays on purpose (--watch, -w of tsc and vitest, --ui, playwright show-report or test-server) is marked (watch): --yes leaves it, only --yes --pid N ends it. deploys perf reap does the same on a schedule, see Performance guard.
 
-notify sends a notice and nothing else: it starts no build, deploy or rollback. deploys notify "text" goes to the macOS notification (osascript; DEPLOYS_NOTIFY=0 turns it off), to DEPLOYS_NOTIFY_CMD (the text on its stdin) and to a push webhook. The webhook URL (https only) is DEPLOYS_NOTIFY_URL or the first line of ~/.config/deploys/notify-webhook (chmod 600); a second line plain posts the bare text as ntfy wants it; otherwise the format follows the host (DEPLOYS_NOTIFY_FORMAT sets it by hand: Slack, Discord, ntfy, Teams, Telegram and more, as for integrations/notify), and the text is cut to the service's limit and escaped, so @everyone or <!channel> in a session title pings nobody. The shared code is integrations/lib/post.sh, shipped next to deploys. The URL is given to curl on its standard input, so it is on no command line, and it is never printed, logged or written to the journal: a failure names the HTTP code or curl's exit code only. notify status shows which channels are set up; notify-test sends a test message through all of them, the webhook included (ok or the HTTP code, never the URL; exit 1 when it fails). notify check reads what is already there and tells about each finding once: a project whose newest build in the journal is red (within --hours, default 6), a named Claude account that is signed out (deploys prs claude accounts; only when the claude program is found) and a Claude desktop session that waits for you. What was told is kept in notify-state.json, so the next run is quiet; --dry-run only prints. Run it on a schedule: examples/scheduled/.
+notify sends a notice and nothing else: it starts no build, deploy or rollback. deploys notify "text" goes to the macOS notification (osascript; DEPLOYS_NOTIFY=0 turns it off), to DEPLOYS_NOTIFY_CMD (the text on its stdin) and to a push webhook. The webhook URL (https only) is DEPLOYS_NOTIFY_URL or the first line of ~/.config/deploys/notify-webhook (chmod 600); a second line plain posts the bare text as ntfy wants it; otherwise the format follows the host (DEPLOYS_NOTIFY_FORMAT sets it by hand: Slack, Discord, ntfy, Teams, Telegram and more, as for integrations/notify), and the text is cut to the service's limit and escaped, so @everyone or <!channel> in a session title pings nobody. The shared code is integrations/lib/post.sh, shipped next to deploys. The URL is given to curl on its standard input, so it is on no command line, and it is never printed, logged or written to the journal: a failure names the HTTP code or curl's exit code only. notify status shows which channels are set up; notify-test sends a test message through all of them, the webhook included (ok or the HTTP code, never the URL; exit 1 when it fails). deploys notify "text" --second posts only to a second person: the https URL on the first line of notify-webhook-second (the app uses it when an outage stays unacknowledged). notify check reads what is already there and tells about each finding once: a project whose newest build in the journal is red (within --hours, default 6), a named Claude account that is signed out (deploys prs claude accounts; only when the claude program is found) and a Claude desktop session that waits for you. What was told is kept in notify-state.json, so the next run is quiet; --dry-run only prints. Run it on a schedule: examples/scheduled/.
 
 idle-archive leaves a session alone while a shell runs under it. Not counted: Claude Code's git watcher shells, and a shell that has run as long as the idle minutes and used under a second of CPU. The idle time is the last real work in the transcript: a message from another program (a nudge, a notice) answered without an edit, commit, push, pull request or new session does not reset it.
 
@@ -1162,6 +1162,8 @@ deploys ai explain|notes|ship my-project   # ask Claude with your own key, see C
 deploys ai ask my-project --question "will this run a migration?"   # your own question; its commits and log go along
 printf '%s' "my question" | deploys ai ask my-project --question -   # the question from stdin: it does not show up in the process list
 deploys ai local llama3.2   # a model in Ollama on this Mac answers instead, no API key (off: Claude again; alone: what is installed)
+deploys ai cap --day 50000   # a daily token cap beside the monthly one (off removes it)
+deploys ai history   # what you asked, with the tokens of each request (--json: with the answers)
 deploys ai slow my-project            # why its builds take long (ai risk = ai ship)
 deploys ai notes my-project --tone internal --length short   # release notes for the team (or customer), short or normal
 deploys ai release-draft my-project --tag v1.2.0 < notes.md   # the notes as a draft release on GitHub (nothing is published)
@@ -1401,6 +1403,10 @@ One file per command: cli/more/ (<command>.en.txt); python3 scripts/cli_ref.py p
 DEPLOYS_CLAUDE_HOME (default ~/.claude): the Claude Code folder deploys compact writes to besides the saved accounts.
 
 deploys runpod: your Runpod account. status shows the balance and what is spent per hour, list the pods, start <id> and stop <id> control one, delete <id> --yes removes it for good, and run -- <command> runs a command with RUNPOD_API_KEY in its environment. Save the key once with deploys runpod set-key (read from stdin, kept in the macOS keychain as runpod-api-key); deploys creds then lists it. A key you already gave to runpodctl doctor (~/.runpod/config.toml) is taken into the keychain by itself, also a newer one later.
+
+deploys banking: what your bank and PayPal statements say you paid, read-only (no payments, no bank logins). import [<file>...] reads CAMT.052/053, MT940 or CSV files (without a file: the watched folder set with folder <path>|off), list [<search>], recurring and summary show transactions, subscriptions, alerts and monthly totals, rules add <text> <category> sorts them; --json for scripts. Data stays in <config>/banking with mode 0600, IBANs are masked. Needs python3.
+
+deploys mail: the Mail extension (Python 3, standard library). accounts, folders, list, show (leaves a message unread unless --open) and move read any IMAP account; send asks for a typed yes unless the app's Send button calls it; watch [on|off|status|run] checks for new mail every 5 minutes and runs your rules, rules, log and undo <id> show and take back what they did; summary counts new and unanswered mail. Nothing is deleted. Passwords are in the Keychain only.
 
 deploys balances: the prepaid credit of every service account (Anthropic, OpenAI, Gemini, OpenRouter, DataForSEO), the projects that spend it and its state. scan finds the services by the variable names of your Vercel projects; set <id> --amount <n> --account <name> --projects <a,b> records what the billing page says (open <id>; a new account whose id does not start with one of these service names needs --service); in the app, "Connect" reads the amount from the billing page you signed in to, every hour (set <id> --read <n>). key <id> <project> takes a new key from stdin, asks Anthropic whether it works and has credit, and changes the variable the project already has at Vercel, in every environment that variable covers; it does not deploy. watch looks for "out of credit" answers in the production logs and warns, schedule on does so every hour. DEPLOYS_BALANCES_FIXTURE (tests): a folder with variable names and log lines instead of Vercel.
 
@@ -1980,7 +1986,7 @@ added in the diff that look like a key or a password assignment; the value is ne
 lockfiles ([{file, additions, deletions}]), unverified (commits without a verified
 signature) and per commit verified / verification.
 - deploys autofix status --json: summary {handedOver, opened, merged, redeployed}.
-- deploys costs --json: missingDays, months. services (cost per kind of service over the window) and newServices (billed, but not in the older half of the days read). Shown only; nothing is capped or blocked.
+- deploys costs --json: missingDays, months. services (cost per kind of service over the window), weekServices (the same for the last 7 days) and newServices (billed, but not in the older half of the days read). Shown only; nothing is capped or blocked.
 - deploys doctor: githubRateLimit {remaining, limit, resetAt} (null without a GitHub login).
 - The journal: lines the CLI writes carry prevHash, the SHA-256 of the line before as it stands in the file, its newline included (a CR before the newline is part of the line, so a rewrite with other line endings shows as a change).
 - The journal, after deploy --wait: when the end is seen (live, failed or cancelled), a second line follows the "Started …" one, with seconds (the time the deploy took), deployId, sha and followUp:true (not counted as another deploy). A --timeout writes none.
@@ -2231,7 +2237,7 @@ deploys nightly fix on|off | review on [1-7]|off | skip|unskip <owner/repo> | li
 deploys ai explain|notes|ship <p> | ask Claude (your own Anthropic key): why a build failed, plain release notes (--lang en|de|fr|...), is it safe to ship | 
 deploys ai ask <p> --question "…" | your own question about a project (its commits and log go along) | 
 deploys ai slow <p> | risk <p> | why its builds take long; risk = ship | 
-deploys ai set-key | verify | model [<id> | <question> <id|auto>] | cap [<n>] | status | forget-key | (see docs/CLAUDE-IN-APP.md) | 
+deploys ai set-key | verify | model [<id> | <question> <id|auto>] | cap [<n> | --day <n>|off] | history | status | forget-key | (see docs/CLAUDE-IN-APP.md) | 
 deploys costs [days] | Vercel charges per day and kind of service (Vercel only) | 
 deploys netlify lock|unlock <s> [--yes] | lock or unlock the published deploy | 
 deploys triggers | builds nobody started from here, deploying workflows, Blueprints | 
@@ -2521,7 +2527,7 @@ For a spreadsheet, a wiki or a browser: deploys dora --csv | --markdown | --html
 
 The report counts deploys and failures (with the rate), the build minutes (the measured seconds of builds that ran), the five slowest builds and the projects, each against the same span before. It adds what auto-deploy off saved: the estimate of deploys ledger, which asks GitHub and the hosts (--no-savings leaves it out).
 
-In the Mac app the same report is View → Report … (⌃⌘B): a week or a month, exported as CSV (one line per project) or PDF. It reads this Mac's journal and the savings ledger the app already keeps; nothing is sent anywhere.
+In the Mac app the same report is View → Report … (⌃⌘B): a week or a month, with charts of the deploys per day (per week for a long span) and the build minutes by project, exported as CSV (one line per project) or PDF. It reads this Mac's journal and the savings ledger the app already keeps; nothing is sent anywhere.
 
 ### Reports on the iPhone
 
@@ -3887,7 +3893,8 @@ not see an organization leaves its pull requests empty; the app names the organi
 The rules a deploy goes through, in one place: the device (passcode), your organization's device management, your role,
 the freeze set on the Mac (deploys freeze, as of the last feed from the Mac; rollbacks stay free),
 the team file (deploy-center.json: freeze, window, approvals, and the further rules of the team page),
-then the ticket. A project of a private repository needs a GitHub token that can read it: without one the phone cannot
+then the ticket (requireTicket: the deploy question has a field for it, and a ticket typed there counts like one in the
+commit and goes into the audit log; a shortcut or "Deploy all" has no field, so the commit has to name it). A project of a private repository needs a GitHub token that can read it: without one the phone cannot
 tell whether a team file exists, and a deploy is locked. A refused button stays visible with a lock and the reason, in words, not codes; codes are in the
 diagnostics and the audit log. For companies: Deploy Center in a company and Security model.
 
@@ -8132,6 +8139,7 @@ projects.<name>.checks | Paths asked after a deploy (deploys verify) |
 changeClasses | Your own size limits for a standard change: {"maxFiles": 80, "maxLines": 2000}, at the top or per project. A larger change is a normal one. maxFiles is 30 and maxLines 500 when left out; lockfiles and generated files do not count as lines. Read by deploys cab and the iPhone's approvals; nothing is stopped, and overrides.json does not count here | 
 cooldownMinutes | A production deploy waits until the newest commit is that many minutes old; --force with a reason goes past it (deploys change) | 
 requireTicket, previewPolicy, rollbackPolicy, bulkPolicy, exceptions | What previews, rollbacks and many projects at once need, a ticket in the change, and exceptions with an end (Policy: why a deploy goes ahead) | 
+requireVerify | true, at the top or per project: after a production deploy started on the iPhone, the project page asks to confirm that it was checked, and writes that to the app's audit log. It stops nothing; the Mac does not read it (Change management) | 
 
 health and window are stored and shown here. The safe-deploy checks use them (health check
 after a deploy, deploy windows). This file only says what they are.
@@ -8993,9 +9001,9 @@ needs --force "first deploy". deploys rollback <project> (with --yes) is the way
 
 deploys verify <project> asks the health paths of the project (health, checks) after a deploy and rolls back when
 they fail (unless --no-rollback). A failed check and its rollback are written to the journal; a passed check prints
-its result and writes nothing. On the iPhone, the confirmation that a deploy was checked goes to the app's audit log
-(deploy.verified); a production deploy that went live more than 30 minutes ago without one is listed for a reminder
-(ChangeLog.unverified).
+its result and writes nothing. With "requireVerify": true in
+deploy-center.json, the iPhone's project page shows a "Check confirmed" button after a deploy started there; it writes
+deploy.verified to the app's audit log. It holds nothing up: the next deploy goes out without it.
 
 ### 6. Keep the record
 
@@ -9482,6 +9490,11 @@ It never holds a deploy back, and each opening uses tokens.
 - Monthly cap: 300,000 tokens by default. It is checked before every request; once reached,
 nothing is sent until the next month or until you raise it. The tally is kept on this Mac
 (~/.config/deploys/ai-usage.json), so the Anthropic Console stays the source of truth for billing.
+- Daily cap: optional, none by default (Settings, or deploys ai cap --day <tokens>). It counts this Mac's local
+day and is checked before every request, like the monthly one.
+- What did I ask? Every answered request is kept in ~/.config/deploys/ai-asked.jsonl (the newest 200, readable
+by you only): date, project, model, tokens, your own question and the answer, masked. Settings shows it with the
+month's most expensive request; deploys ai history does in Terminal. deploys ai forget-key deletes it.
 
 ### Privacy
 
@@ -9522,6 +9535,8 @@ deploys ai model claude-sonnet-5-5    # one model for every question: claude-hai
 deploys ai model ship claude-opus-5-5 # one question's own model (explain, notes, ship, review, ask, slow); `auto` clears it
 deploys ai ask my-project --question "why was the build slower yesterday?"
 deploys ai cap 500000                 # tokens per month
+deploys ai cap --day 50000            # tokens per day too; `--day off` removes it
+deploys ai history                    # what you asked, tokens per request
 deploys ai status                     # key set (never the key) and from where, model, cap, used this month
 deploys ai forget-key
 ```
@@ -13409,7 +13424,7 @@ Company notes: daily summary, categories switched off, ended clients | enterpris
 Company notes: fingerprint of the managed configuration seen last, notes waiting for the daily summary | enterpriseFingerprint, enterpriseDigest | app preferences | overwritten; the waiting notes also with "Remove all keys" | 
 Projects of those clients (their keys) | clientsFaceIDProjects | app preferences | with the client list; "Hand the device back" | 
 Wall display: screen stays on, and whether the offer was answered | wallMode, wallModeOffered | app preferences | until changed | 
-Audit log of this iPhone (what was done here, incidents), hash-chained, masked | audit-YYYY-MM.jsonl (older versions: audit.jsonl); audit.probe for a moment, blanks only, to see whether the log can be written | Application Support, not in backups | kept; with 90 or 365 days chosen (or set by MDM), older monthly files go | 
+Audit log of this iPhone (what was done here, incidents), hash-chained, masked | audit-YYYY-MM.jsonl (older versions: audit.jsonl); audit.probe for a moment, blanks only, to see whether the log can be written | Application Support, in iCloud and computer backups (left out with the managed setting auditLogInBackup off) | kept; with 90 or 365 days chosen (or set by MDM), older monthly files go | 
 Notes per project and their dates | projectNotes, projectNotesAt | app preferences | by you; "Hand the device back" | 
 Mac remote control: the outbox and the commands you ran, favourites | remoteLog, remoteShellHistory, remoteFavs | app preferences | "Delete history", "Clear" in Data of this app, "Remove all keys" (favourites: deleting the app) | 
 Hosts paused in Settings (their names, no keys) | pausedHosts | app preferences | switching it off, "Remove all keys" | 
@@ -13441,7 +13456,7 @@ rollbacks started on this iPhone today with name, host and time), approvals.json
 
 An iCloud or Finder backup holds the app preferences. It holds no key (ThisDeviceOnly), no cached list, no build log
 and no widget snapshot (all left out of backups). On a new iPhone from a backup you get your settings, notes and
-notification inbox back, and enter or hand over your keys again (the Mac's iPhone link, a QR code or typing).
+notification inbox back, and the audit log (unless auditLogInBackup is off), and enter or hand over your keys again (the Mac's iPhone link, a QR code or typing).
 
 The Mac's feed (over the iCloud keychain, with the iPhone link on) also carries the list of its owners.json: which
 person or team looks after which project. The project's details and the search owner: read it.
@@ -13871,7 +13886,7 @@ folder on the phone, not in the folder it shares with the widgets. It is not in 
 The chain goes on across files: the first line of a month carries the hash of the last line of the month before, so
 the files read one after the other verify as one. A month goes whole once it ended longer ago than the retention period:
 90 or 365 days when the person picks one (without a period nothing goes), and a managed configuration can set or
-lengthen it (auditRetentionDays) and stop the person from clearing the log (auditLogLocked), see Managed iPhones (MDM). The newest file never goes. An older single file
+lengthen it (auditRetentionDays) and stop the person from clearing the log (auditLogLocked), see Managed iPhones (MDM). The files are part of iCloud and computer backups, so the record survives a lost or broken phone; auditLogInBackup set to false keeps them on the phone only. The newest file never goes. An older single file
 audit.jsonl stays the first part and keeps its last 5,000 lines.
 
 ### Checking it
@@ -13964,7 +13979,7 @@ deploy.started | deploy | yes | A deploy to production or preview was started fr
 rollback.started | rollback | yes | A rollback was started from the phone. | 
 deploy.cancelled | cancel | yes | A running build was cancelled from the phone. | 
 pr.merged | merge | yes | A pull request was merged from the phone, after the team rules and Face ID. | 
-deploy.verified | verify | not yet | The check after going live was confirmed (requireVerify). | 
+deploy.verified | verify | yes | The check after going live was confirmed (requireVerify). | 
 policy.refused | refused | yes | A deploy or rollback was refused: an approval missing, a freeze, a closed window, the role. With the reason. | 
 deploy.breakglass | force | yes | A production deploy through a freeze or a closed window, with the written reason (break glass). | 
 deploy.followup | followup | not yet | The follow-up note of a break-glass deploy (as deploys change ack). | 
@@ -14140,6 +14155,7 @@ renderOwnerIds | list | Only these Render workspaces (tea-…), comma-separated.
 teamFileRepo | text | owner/name of the one repo whose deploy-center.json holds the team rules for every project. | 
 auditRetentionDays | number | 1 to 3650. The person can keep it longer, not shorter. | 
 auditLogLocked | true/false | On: the audit log on the phone cannot be cleared. | 
+auditLogInBackup | true/false | Off: the audit log is left out of iCloud and computer backups. Without the key it is in them, so the record survives a lost phone. | 
 supportEmail | text | Your IT's e-mail address, used when no support address is set. | 
 workHours | text | Like mon-fri 08:00-18:00: production deploys from the phone only then. | 
 timeZone | text | Like Europe/Berlin, for the work hours and the freeze calendar. Set it with workHours: without it the work hours count in the zone the iPhone had when it first read them, and the configuration lists a problem. Empty: UTC for freezes. | 
@@ -14172,7 +14188,7 @@ A switch takes true or false, also as the text true or false. When a value canno
 
 Key | What applies then | 
 role | viewer | 
-allow… switches, showCosts | false (off) | 
+allow… switches, showCosts, auditLogInBackup | false (off) | 
 requireAppLock, biometricsOnly, strictKeyProtection, typeToConfirm, requireAdminPin, hideAdminTab, hideProjectNames, githubFineGrainedOnly, auditLogLocked, screenshotProtection, managedPasteboard, feedbackDisabled, maskIPs | true (on) | 
 allowedProviders, vercelTeamIds, renderOwnerIds, githubOrgs, allowedLinkHosts, allowedDeployTargets, allowedEmailDomains | nothing allowed | 
 blockedProjects, readOnlyProjects | every project (*) | 
@@ -21401,6 +21417,8 @@ changed rule to <p>_json. --json turns <p> list into <p> json and <p> deploy int
 {name, id, auto, deployable, paused, repo, ref, domain, url, dashboardUrl, lastAt, lastState, lastSha, lastMsg, fetchError, phase}. Every key is present; unknown values are null.
 
 - id: what the other functions take. For Vercel it is the project name; for Render the srv- id.
+- projectId (optional, Vercel): the host's own id. It stays when a project is renamed, so the app moves pins and
+notes to the new name.
 - auto: a push still deploys it (null: not known, the platform's own Git connection is not read). deployable: this tool can start a deploy (the repo is known).
 Vercel: only a repo written down counts. A project connected to Git without one is deployable:false
 with repoUnknown:true and is never built from its live link (deploys vercel map writes it down).

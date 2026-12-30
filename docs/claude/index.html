@@ -248,7 +248,10 @@ masked one as for the fixed questions (<code>deploys ai ask</code>).</li><li><st
 "Put this live now?" dialog of a project marked critical asks "Is this safe to ship?" and shows a traffic light.
 It never holds a deploy back, and each opening uses tokens.</li><li><strong>Monthly cap:</strong> 300,000 tokens by default. It is checked before every request; once reached,
 nothing is sent until the next month or until you raise it. The tally is kept on this Mac
-(<code>~/.config/deploys/ai-usage.json</code>), so the Anthropic Console stays the source of truth for billing.</li></ul>
+(<code>~/.config/deploys/ai-usage.json</code>), so the Anthropic Console stays the source of truth for billing.</li><li><strong>Daily cap:</strong> optional, none by default (Settings, or <code>deploys ai cap --day &lt;tokens&gt;</code>). It counts this Mac's local
+day and is checked before every request, like the monthly one.</li><li><strong>What did I ask?</strong> Every answered request is kept in <code>~/.config/deploys/ai-asked.jsonl</code> (the newest 200, readable
+by you only): date, project, model, tokens, your own question and the answer, masked. Settings shows it with the
+month's most expensive request; <code>deploys ai history</code> does in Terminal. <code>deploys ai forget-key</code> deletes it.</li></ul>
 <h2 id="privacy">Privacy<a class="anchor" href="#privacy" aria-label="Link to section: Privacy">#</a></h2>
 <ul><li>No server of ours in between and no telemetry: the app (through <code>deploys</code>) talks straight to <code>api.anthropic.com</code>.</li><li>The key lives in the macOS keychain (item <code>deploy-center-anthropic</code>), written by <code>deploys ai set-key</code>
 over stdin. It is never printed and never passed as a command argument.</li><li>The key is taken in this order: <code>DEPLOYS_ANTHROPIC_API_KEY</code>, then <code>ANTHROPIC_API_KEY</code>, then the
@@ -277,6 +280,8 @@ deploys ai model claude-sonnet-5-5    # one model for every question: claude-hai
 deploys ai model ship claude-opus-5-5 # one question's own model (explain, notes, ship, review, ask, slow); `auto` clears it
 deploys ai ask my-project --question "why was the build slower yesterday?"
 deploys ai cap 500000                 # tokens per month
+deploys ai cap --day 50000            # tokens per day too; `--day off` removes it
+deploys ai history                    # what you asked, tokens per request
 deploys ai status                     # key set (never the key) and from where, model, cap, used this month
 deploys ai forget-key</code></pre></div>
 <p><strong>Which model answers.</strong> Without a choice, each question uses the model that fits it: the small one (Haiku) explains

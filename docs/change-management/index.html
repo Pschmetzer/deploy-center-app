@@ -27,7 +27,7 @@
 <meta property="og:image:alt" content="Deploy Center docs: the app, the CLI and every host.">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-19">
-<meta property="article:modified_time" content="2026-12-25">
+<meta property="article:modified_time" content="2026-12-30">
 <meta property="article:author" content="https://deploycenter.app/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Change management with Deploy Center">
@@ -41,7 +41,7 @@
 <link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.xml">
 <link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Change management with Deploy Center", "name": "Change management with Deploy Center", "description": "Class, approve, schedule, roll back and record changes to production with Deploy Center, as ITIL and SOC 2 read it.", "url": "https://deploycenter.app/docs/change-management/", "mainEntityOfPage": "https://deploycenter.app/docs/change-management/", "inLanguage": "en", "datePublished": "2026-12-19", "dateModified": "2026-12-25", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://deploycenter.app/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://deploycenter.app/docs/"}, {"@type": "ListItem", "position": 3, "name": "Change management", "item": "https://deploycenter.app/docs/change-management/"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Change management with Deploy Center", "name": "Change management with Deploy Center", "description": "Class, approve, schedule, roll back and record changes to production with Deploy Center, as ITIL and SOC 2 read it.", "url": "https://deploycenter.app/docs/change-management/", "mainEntityOfPage": "https://deploycenter.app/docs/change-management/", "inLanguage": "en", "datePublished": "2026-12-19", "dateModified": "2026-12-30", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://deploycenter.app/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://deploycenter.app/docs/"}, {"@type": "ListItem", "position": 3, "name": "Change management", "item": "https://deploycenter.app/docs/change-management/"}]}]</script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -208,7 +208,7 @@
 <div class="head">
 <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li> <li><a href="/docs/">Docs</a></li> <li aria-current="page">Change management</li></ol></nav>
 <h1 id="content" tabindex="-1">Change management with Deploy Center</h1>
-<p class="meta">Last updated <time datetime="2026-12-25">December 25, 2026</time></p>
+<p class="meta">Last updated <time datetime="2026-12-30">December 30, 2026</time></p>
 </div>
 <details class="toc" id="toc" open><summary>On this page</summary><nav aria-label="On this page"><p class="group">On this page</p><ul><li class="l2"><a href="#1-class-the-change">1. Class the change</a></li><li class="l2"><a href="#2-approve-it">2. Approve it</a></li><li class="l2"><a href="#3-ship-it-in-an-agreed-time">3. Ship it in an agreed time</a></li><li class="l2"><a href="#a-change-note">A change note</a></li><li class="l2"><a href="#4-have-a-way-back">4. Have a way back</a></li><li class="l2"><a href="#5-check-it-after-it-went-live">5. Check it after it went live</a></li><li class="l2"><a href="#6-keep-the-record">6. Keep the record</a></li><li class="l2"><a href="#on-the-iphone">On the iPhone</a></li></ul></nav></details>
 <div class="prose">
@@ -253,9 +253,9 @@ needs <code>--force &quot;first deploy&quot;</code>. <code>deploys rollback &lt;
 <h2 id="5-check-it-after-it-went-live">5. Check it after it went live<a class="anchor" href="#5-check-it-after-it-went-live" aria-label="Link to section: 5. Check it after it went live">#</a></h2>
 <p><code>deploys verify &lt;project&gt;</code> asks the health paths of the project (<code>health</code>, <code>checks</code>) after a deploy and rolls back when
 they fail (unless <code>--no-rollback</code>). A failed check and its rollback are written to the journal; a passed check prints
-its result and writes nothing. On the iPhone, the confirmation that a deploy was checked goes to the app's audit log
-(<code>deploy.verified</code>); a production deploy that went live more than 30 minutes ago without one is listed for a reminder
-(<code>ChangeLog.unverified</code>).</p>
+its result and writes nothing. With <code>&quot;requireVerify&quot;: true</code> in
+<code>deploy-center.json</code>, the iPhone's project page shows a "Check confirmed" button after a deploy started there; it writes
+<code>deploy.verified</code> to the app's audit log. It holds nothing up: the next deploy goes out without it.</p>
 <h2 id="6-keep-the-record">6. Keep the record<a class="anchor" href="#6-keep-the-record" aria-label="Link to section: 6. Keep the record">#</a></h2>
 <ul><li>The journal (<code>deploys journal</code>, <code>deploys journal verify</code>) has every deploy, rollback and <code>--force</code> with who and why, in
 a hash chain that shows a changed or removed line.</li><li>The team journal has every approval asked for, given and forced.</li><li><code>deploys compliance</code> checks the controls (approvals set, a freeze or window, observers) and collects the evidence for

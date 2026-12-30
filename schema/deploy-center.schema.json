@@ -291,6 +291,9 @@
     "requireTicket": {
       "$ref": "#/$defs/requireTicket"
     },
+    "requireVerify": {
+      "$ref": "#/$defs/requireVerify"
+    },
     "cooldownMinutes": {
       "$ref": "#/$defs/cooldownMinutes"
     },
@@ -650,6 +653,9 @@
         "requireTicket": {
           "$ref": "#/$defs/requireTicket"
         },
+        "requireVerify": {
+          "$ref": "#/$defs/requireVerify"
+        },
         "cooldownMinutes": {
           "$ref": "#/$defs/cooldownMinutes"
         },
@@ -999,6 +1005,10 @@
           "description": "Approvals each project needs then (the higher of this and approvals counts)."
         }
       }
+    },
+    "requireVerify": {
+      "type": "boolean",
+      "description": "true: after a production deploy from the iPhone, the project asks to confirm that it was checked; the confirmation goes into the app's audit log. It stops nothing."
     },
     "requireTicket": {
       "type": "boolean",

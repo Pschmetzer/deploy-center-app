@@ -235,7 +235,11 @@ unter den üblichen Obergrenzen. Ist Autofix nicht eingerichtet, bietet er statt
 wenn der Schalter an ist und ein Key gespeichert ist.</p>
 <ul><li><strong>Modell:</strong> Ohne Auswahl nimmt jede Frage das passende Modell: das kleine (Haiku 5.5) erklärt Fehler, schreibt Notes und beantwortet eigene Fragen, das große (Opus 5.5) urteilt bei „Kann das live gehen?“, prüft die Änderungen und kostet mehr je Token. Wählst du in den Einstellungen ein Modell, gilt es für alle Fragen; <code>deploys ai model &lt;Frage&gt; &lt;Modell&gt;</code> legt eins für eine Frage fest (<code>auto</code> hebt es auf).</li><li><strong>Eigene Frage:</strong> im Antwort-Sheet unter der Antwort ins Feld tippen (bis 2000 Zeichen); der Kontext ist derselbe maskierte wie bei den festen Fragen (<code>deploys ai ask</code>).</li><li><strong>Prüfung vor dem Live-Schalten:</strong> Mit <em>Kritische Projekte vor dem Live-Schalten prüfen</em> (Einstellungen, standardmäßig aus) fragt der Dialog „Jetzt live schalten?“ bei einem als kritisch markierten Projekt gleich „Kann das live gehen?“ und zeigt eine Ampel (niedrig, mittel, hoch; ein nicht lesbares Urteil ist grau, nie grün). Sie hält nie einen Deploy auf, Deploy und Abbrechen gehen auch während Claude noch antwortet, und jedes Öffnen kostet Tokens.</li><li><strong>Monatslimit:</strong> Standard sind 300.000 Tokens. Es wird vor jeder Anfrage geprüft; ist es erreicht,
 wird nichts mehr gesendet, bis der nächste Monat beginnt oder du es erhöhst. Die Zählung liegt auf diesem Mac
-(<code>~/.config/deploys/ai-usage.json</code>); für die Abrechnung bleibt die Anthropic Console maßgeblich.</li></ul>
+(<code>~/.config/deploys/ai-usage.json</code>); für die Abrechnung bleibt die Anthropic Console maßgeblich.</li><li><strong>Tageslimit:</strong> wahlweise, ohne Vorgabe (Einstellungen oder <code>deploys ai cap --day &lt;Tokens&gt;</code>). Es zählt den
+Kalendertag dieses Macs und wird wie das Monatslimit vor jeder Anfrage geprüft.</li><li><strong>Was habe ich gefragt?</strong> Jede beantwortete Anfrage steht in <code>~/.config/deploys/ai-asked.jsonl</code> (die neuesten 200,
+nur für dich lesbar): Datum, Projekt, Modell, Tokens, deine eigene Frage und die Antwort, maskiert. Die
+Einstellungen zeigen das samt der teuersten Anfrage des Monats, im Terminal <code>deploys ai history</code>.
+<code>deploys ai forget-key</code> löscht es.</li></ul>
 <h2 id="datenschutz">Datenschutz<a class="anchor" href="#datenschutz" aria-label="Link zum Abschnitt: Datenschutz">#</a></h2>
 <ul><li>Kein Server von uns dazwischen und keine Telemetrie: Die App (über <code>deploys</code>) spricht direkt mit <code>api.anthropic.com</code>.</li><li>Der Key liegt im macOS-Schlüsselbund (Eintrag <code>deploy-center-anthropic</code>), geschrieben von <code>deploys ai set-key</code>
 über stdin. Er wird nie ausgegeben und nie als Befehlsargument übergeben.</li><li>Der Key wird in dieser Reihenfolge genommen: <code>DEPLOYS_ANTHROPIC_API_KEY</code>, dann <code>ANTHROPIC_API_KEY</code>, dann der
@@ -265,6 +269,8 @@ deploys ai model claude-sonnet-5-5    # ein Modell für alle Fragen: claude-haik
 deploys ai model ship claude-opus-5-5 # eigenes Modell für eine Frage (explain, notes, ship, review, ask, slow); `auto` hebt es auf
 deploys ai ask my-project --question "warum war der Build gestern langsamer?"
 deploys ai cap 500000                 # Tokens pro Monat
+deploys ai cap --day 50000            # zusätzlich Tokens pro Tag; `--day off` nimmt es weg
+deploys ai history                    # was du gefragt hast, Tokens je Anfrage
 deploys ai status                     # Key gesetzt (nie der Key selbst) und woher, Modell, Limit, Verbrauch in diesem Monat
 deploys ai forget-key</code></pre></div>
 <p>Hänge <code>--json</code> an <code>explain</code>, <code>notes</code> und <code>ship</code>, um <code>{text, model, tokens, used, cap}</code> zu bekommen.</p>

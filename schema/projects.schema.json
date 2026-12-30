@@ -67,6 +67,13 @@
         ],
         "description": "owner/name."
       },
+      "projectId": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Vercel's own project id; it stays when the project is renamed."
+      },
       "repoUnknown": {
         "type": "boolean",
         "description": "Connected to Git, but the repo is not written down (deploys vercel map)."

@@ -422,7 +422,8 @@ not see an organization leaves its pull requests empty; the app names the organi
 <p>The rules a deploy goes through, in one place: the device (passcode), your organization's device management, your role,
 the freeze set on the Mac (<code>deploys freeze</code>, as of the last feed from the Mac; rollbacks stay free),
 the team file (<code>deploy-center.json</code>: freeze, window, approvals, and the further rules of <a href="/docs/team/#more-rules">the team page</a>),
-then the ticket. A project of a private repository needs a GitHub token that can read it: without one the phone cannot
+then the ticket (<code>requireTicket</code>: the deploy question has a field for it, and a ticket typed there counts like one in the
+commit and goes into the audit log; a shortcut or "Deploy all" has no field, so the commit has to name it). A project of a private repository needs a GitHub token that can read it: without one the phone cannot
 tell whether a team file exists, and a deploy is locked. A refused button stays visible with a lock and the reason, in words, not codes; codes are in the
 diagnostics and the audit log. For companies: <a href="/docs/enterprise/">Deploy Center in a company</a> and <a href="/docs/security-model/">Security model</a>.</p>
 <ul><li>A notification action, a link or a handoff made for one commit only opens the project when another commit waits now.</li><li>If the connection breaks while a deploy is asked for, the audit log says "unclear" and adds the outcome later.</li><li><strong>Settings → Audit log</strong> lists what was done on this iPhone, a section per day. It opens on today; "All" shows the

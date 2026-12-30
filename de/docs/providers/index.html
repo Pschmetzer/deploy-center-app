@@ -321,7 +321,8 @@ bei jedem Einschalten ausgegeben (ein Host, der eingestellt wird). <code>&lt;p&g
 <code>&quot;$0&quot; &quot;$1&quot; deploy-json</code> aus autofix).</p>
 <h3 id="felder-von-_json">Felder von <code>_json</code><a class="anchor" href="#felder-von-_json" aria-label="Link zum Abschnitt: Felder von _json">#</a></h3>
 <p><code>{name, id, auto, deployable, paused, repo, ref, domain, url, dashboardUrl, lastAt, lastState, lastSha, lastMsg, fetchError, phase}</code>. Jeder Schlüssel ist vorhanden; unbekannte Werte sind <code>null</code>.</p>
-<ul><li><code>id</code>: was die anderen Funktionen nehmen. Bei Vercel ist es der Projektname; bei Render die <code>srv-</code>-ID.</li><li><code>auto</code>: ein Push deployt es noch. <code>deployable</code>: dieses Werkzeug kann einen Deploy starten (das Repo ist bekannt).
+<ul><li><code>id</code>: was die anderen Funktionen nehmen. Bei Vercel ist es der Projektname; bei Render die <code>srv-</code>-ID.</li><li><code>projectId</code> (optional, Vercel): die eigene ID des Hosts. Sie bleibt, wenn ein Projekt umbenannt wird; die App zieht
+dann Anheftungen und Notizen auf den neuen Namen um.</li><li><code>auto</code>: ein Push deployt es noch. <code>deployable</code>: dieses Werkzeug kann einen Deploy starten (das Repo ist bekannt).
 Vercel: nur ein aufgeschriebenes Repo zählt. Ein Projekt, das ohne eins mit Git verbunden ist, ist <code>deployable:false</code>
 mit <code>repoUnknown:true</code> und wird nie aus seiner Live-Verbindung gebaut (<code>deploys vercel map</code> schreibt es auf).</li><li><code>repo</code> ist <code>owner/name</code> auf GitHub, <code>ref</code> der Branch. Beide braucht „changed“.</li><li><code>rootDir</code> (optional): der Ordner eines Monorepos, aus dem das Projekt baut (Vercels Root Directory, Renders
 <code>rootDir</code>, Netlifys Base Directory). Wo die verglichenen Commits ihre Pfade nennen, zählt ein Projekt damit nur
