@@ -7,6 +7,19 @@
   <updated>2027-01-01T00:00:00Z</updated>
   <author><name>Deploy Center</name></author>
   <entry>
+    <title>Deploy Center 0.21.1</title>
+    <link href="https://github.com/Pschmetzer/deploy-center-app/releases/tag/v0.21.1"/>
+    <id>https://github.com/Pschmetzer/deploy-center-app/releases/tag/v0.21.1</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <content type="html">&lt;ul&gt;&lt;li&gt;Claude account list: an account whose plan ended or whose payment is past due is marked &amp;quot;Blocked&amp;quot; in red and is no longer suggested or switched to.&lt;/li&gt;
+&lt;li&gt;Settings → Licenses is redesigned: type a name, press Return, and a ready-to-send invite is on the clipboard. The app menu has &amp;quot;Invite someone…&amp;quot;.&lt;/li&gt;
+&lt;li&gt;deploys logins page: when a page moved to another host, the answer now says that this does not mean signed out and how to keep the app&amp;#x27;s own path.&lt;/li&gt;
+&lt;li&gt;&amp;quot;In progress&amp;quot;: an estimate of when everything is done, &amp;quot;Move to a free account&amp;quot; for a session whose account is full, and &amp;quot;Move to top&amp;quot; for waiting tasks. The same counts and times show in the iPhone app.&lt;/li&gt;
+&lt;li&gt;deploys dispatch eta and deploys dispatch move; your order of the queue (dispatch next, dispatch order) now also applies to your own waiting tasks.&lt;/li&gt;
+&lt;li&gt;Fixed: the Waiting tile no longer counts down to the next start while an account is free.&lt;/li&gt;
+&lt;li&gt;&amp;quot;In progress&amp;quot; is a board now: tiles for what needs you, works and waits, when each account takes work again, one list of what needs you (with Open) and one card per repository with its tasks grouped by area.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+  <entry>
     <title>Deploy Center 0.21.0</title>
     <link href="https://github.com/Pschmetzer/deploy-center-app/releases/tag/v0.21.0"/>
     <id>https://github.com/Pschmetzer/deploy-center-app/releases/tag/v0.21.0</id>

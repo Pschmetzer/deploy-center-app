@@ -6,6 +6,22 @@
     <description>Updates for Deploy Center</description>
     <language>en</language>
     <item>
+      <title>Version 0.21.1</title>
+      <pubDate>Fri, 01 Jan 2027 06:24:14 GMT</pubDate>
+      <sparkle:version>0.21.1</sparkle:version>
+      <sparkle:shortVersionString>0.21.1</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <sparkle:fullReleaseNotesLink>https://github.com/Pschmetzer/deploy-center-app/releases/tag/v0.21.1</sparkle:fullReleaseNotesLink>
+      <description sparkle:format="markdown">- Claude account list: an account whose plan ended or whose payment is past due is marked "Blocked" in red and is no longer suggested or switched to.
+- Settings → Licenses is redesigned: type a name, press Return, and a ready-to-send invite is on the clipboard. The app menu has "Invite someone…".
+- `deploys logins page`: when a page moved to another host, the answer now says that this does not mean signed out and how to keep the app's own path.
+- "In progress": an estimate of when everything is done, "Move to a free account" for a session whose account is full, and "Move to top" for waiting tasks. The same counts and times show in the iPhone app.
+- `deploys dispatch eta` and `deploys dispatch move`; your order of the queue (`dispatch next`, `dispatch order`) now also applies to your own waiting tasks.
+- Fixed: the Waiting tile no longer counts down to the next start while an account is free.
+- "In progress" is a board now: tiles for what needs you, works and waits, when each account takes work again, one list of what needs you (with Open) and one card per repository with its tasks grouped by area.</description>
+      <enclosure url="https://github.com/Pschmetzer/deploy-center-app/releases/download/v0.21.1/DeployCenter-0.21.1-universal.zip" length="75435316" type="application/octet-stream" sparkle:edSignature="EPkfihxFIH+BpYZQylMQ+0YuzPjNX4QPWRmaf0+AIwkDWNrIBST3uEF0eyyYa93aP+RlJGqjTvZK/yTalN+KDw==" />
+    </item>
+    <item>
       <title>Version 0.21.0</title>
       <pubDate>Fri, 01 Jan 2027 05:18:03 GMT</pubDate>
       <sparkle:version>0.21.0</sparkle:version>
