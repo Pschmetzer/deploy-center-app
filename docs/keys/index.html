@@ -27,7 +27,7 @@
 <meta property="og:image:alt" content="Deploy Center docs: the app, the CLI and every host.">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-19">
-<meta property="article:modified_time" content="2026-12-30">
+<meta property="article:modified_time" content="2026-12-31">
 <meta property="article:author" content="https://deploycenter.app/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Keys and tokens">
@@ -41,7 +41,7 @@
 <link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.xml">
 <link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Keys and tokens", "name": "Keys and tokens", "description": "Which permissions to give the Vercel, Render and GitHub keys, one key per device, end dates, rotation, single sign-on and what a company sets.", "url": "https://deploycenter.app/docs/keys/", "mainEntityOfPage": "https://deploycenter.app/docs/keys/", "inLanguage": "en", "datePublished": "2026-12-19", "dateModified": "2026-12-30", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://deploycenter.app/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://deploycenter.app/docs/"}, {"@type": "ListItem", "position": 3, "name": "Keys and tokens", "item": "https://deploycenter.app/docs/keys/"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Keys and tokens", "name": "Keys and tokens", "description": "Which permissions to give the Vercel, Render and GitHub keys, one key per device, end dates, rotation, single sign-on and what a company sets.", "url": "https://deploycenter.app/docs/keys/", "mainEntityOfPage": "https://deploycenter.app/docs/keys/", "inLanguage": "en", "datePublished": "2026-12-19", "dateModified": "2026-12-31", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://deploycenter.app/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://deploycenter.app/docs/"}, {"@type": "ListItem", "position": 3, "name": "Keys and tokens", "item": "https://deploycenter.app/docs/keys/"}]}]</script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -150,6 +150,16 @@
 <li><a href="/docs/deno-deploy/">Deno Deploy</a></li>
 </ul>
 <p class="group">Reference</p><ul>
+<li><a href="/docs/banking/">Banking: your bank account</a></li>
+<li><a href="/docs/paypal/">PayPal: purchases and subscriptions</a></li>
+<li><a href="/docs/spotify/">Spotify: a remote control</a></li>
+<li><a href="/docs/shop/">Shop hub: your Shopify shops</a></li>
+<li><a href="/docs/invoices/">Invoices: collect them for the accountant</a></li>
+<li><a href="/docs/customers/">Customer inbox: requests and reply drafts</a></li>
+<li><a href="/docs/ads-advisor/">Ads advisor: expensive campaigns, budgets and ad ideas</a></li>
+<li><a href="/docs/content/">Content planner: ideas, calendar and ready-to-post export</a></li>
+<li><a href="/docs/expiry/">Expiry watcher: due dates and reminders</a></li>
+<li><a href="/docs/briefing/">Morning briefing: one page each morning</a></li>
 <li><a href="/docs/command-versions/">Since which version</a></li>
 <li><a href="/docs/architecture/">Architecture in ten minutes</a></li>
 <li><a href="/docs/security-model/">Security model</a></li>
@@ -208,9 +218,9 @@
 <div class="head">
 <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li> <li><a href="/docs/">Docs</a></li> <li aria-current="page">Keys and tokens</li></ol></nav>
 <h1 id="content" tabindex="-1">Keys and tokens</h1>
-<p class="meta">Last updated <time datetime="2026-12-30">December 30, 2026</time></p>
+<p class="meta">Last updated <time datetime="2026-12-31">December 31, 2026</time></p>
 </div>
-<details class="toc" id="toc" open><summary>On this page</summary><nav aria-label="On this page"><p class="group">On this page</p><ul><li class="l2"><a href="#where-keys-live">Where keys live</a></li><li class="l2"><a href="#permissions-to-tick">Permissions to tick</a></li><li class="l3"><a href="#where-the-token-pages-are">Where the token pages are</a></li><li class="l2"><a href="#end-dates-and-warnings">End dates and warnings</a></li><li class="l2"><a href="#rotation">Rotation</a></li><li class="l2"><a href="#when-a-key-may-be-known">When a key may be known</a></li><li class="l2"><a href="#sign-in-to-github-with-a-code">Sign in to GitHub with a code</a></li><li class="l2"><a href="#single-sign-on-saml">Single sign-on (SAML)</a></li><li class="l2"><a href="#access-review">Access review</a></li><li class="l2"><a href="#for-auditors-soc-2-cc61">For auditors: SOC 2 CC6.1</a></li><li class="l2"><a href="#when-someone-leaves">When someone leaves</a></li><li class="l2"><a href="#for-the-it-mdm-keys">For the IT (MDM keys)</a></li></ul></nav></details>
+<details class="toc" id="toc" open><summary>On this page</summary><nav aria-label="On this page"><p class="group">On this page</p><ul><li class="l2"><a href="#where-keys-live">Where keys live</a></li><li class="l2"><a href="#saved-keys-of-your-own">Saved keys of your own</a></li><li class="l3"><a href="#import-generate-projects">Import, generate, projects</a></li><li class="l2"><a href="#permissions-to-tick">Permissions to tick</a></li><li class="l3"><a href="#where-the-token-pages-are">Where the token pages are</a></li><li class="l2"><a href="#end-dates-and-warnings">End dates and warnings</a></li><li class="l2"><a href="#rotation">Rotation</a></li><li class="l2"><a href="#when-a-key-may-be-known">When a key may be known</a></li><li class="l2"><a href="#sign-in-to-github-with-a-code">Sign in to GitHub with a code</a></li><li class="l2"><a href="#single-sign-on-saml">Single sign-on (SAML)</a></li><li class="l2"><a href="#access-review">Access review</a></li><li class="l2"><a href="#for-auditors-soc-2-cc61">For auditors: SOC 2 CC6.1</a></li><li class="l2"><a href="#when-someone-leaves">When someone leaves</a></li><li class="l2"><a href="#for-the-it-mdm-keys">For the IT (MDM keys)</a></li><li class="l2"><a href="#sign-in-with-touch-id-and-with-a-passkey">Sign in with Touch ID, and with a passkey</a></li></ul></nav></details>
 <div class="prose">
 
 <p>How Deploy Center holds the API keys of Vercel, Render and GitHub on a Mac and an iPhone, which permissions to give
@@ -237,6 +247,42 @@ AirDrop. Keys are personal: do not pass yours on to a colleague; each person cre
 a key was saved. Copy something else afterwards, or clear the clipboard yourself.</li><li>The key of the Mac link (iCloud Keychain, or the QR code of the Mac) is <em>borrowed</em>: the same key on two devices.
 The iPhone app says so and recommends a key of its own, so a lost phone is revoked without stopping the Mac. A
 company can forbid borrowed keys (<code>allowLinkedKeys = false</code>).</li></ul>
+<h2 id="saved-keys-of-your-own">Saved keys of your own<a class="anchor" href="#saved-keys-of-your-own" aria-label="Link to section: Saved keys of your own">#</a></h2>
+<p>For a key another program needs, such as a store token (a Vercel Blob <code>BLOB_READ_WRITE_TOKEN</code>): enter it once, under
+<em>Settings → Platforms → Saved keys</em> or in a terminal, and every later run takes it from the keychain.</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Saved keys of your own"><code class="language-bash">deploys creds add BLOB_READ_WRITE_TOKEN                # asked once, at a hidden prompt
+deploys creds run BLOB_READ_WRITE_TOKEN -- npm run upload
+deploys creds list                                     # names, variable and age, never a value
+deploys creds remove BLOB_READ_WRITE_TOKEN</code></pre></div>
+<p>A key that a web page shows can go into the keychain without you copying it:</p>
+<div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: Saved keys of your own (2)"><code class="language-bash">deploys creds add BLOB_READ_WRITE_TOKEN --from https://vercel.com/...   # the page of the store that shows the token</code></pre></div>
+<p>The app opens the page in a window of its own with the built-in browser's sign-ins. Show the value there; the app
+takes it, asks for Touch ID or the password and stores it. <code>deploys logins page|click|type</code> cannot reach that window,
+and it is left out of screen pictures and the accessibility tree. A program with full control of your screen is not
+something an app can shut out for certain. At the hidden prompt you can also paste a whole <code>VAR=&quot;value&quot;</code> line.</p>
+<p>The name is the variable the command gets; <code>--env</code> names another one, so two stores can each have their own entry
+(<code>deploys creds add blob-shop --env BLOB_READ_WRITE_TOKEN</code>). <code>add</code> with a known name replaces the value.</p>
+<p>The value is never an argument, is not written to the journal or a file (the list, <code>saved-keys.json</code>, holds names,
+variables and dates) and what the command prints has it replaced with <code>[redacted]</code>, also in base64, hex and URL encoding.
+<strong>The filter is no sandbox</strong>: the command itself holds the key and can send it anywhere or print it changed, so run
+only commands you trust. Its output goes through a pipe, so a program may leave out colours.</p>
+<p>In the app, saving, replacing or removing a key asks for Touch ID or the Mac's password. The terminal commands do not
+ask: unattended runs use them, and a check in a script could simply be skipped.</p>
+<p>More with saved keys:</p>
+<ul><li><code>add --note &quot;shop uploads&quot; --expires 2030-12-31</code> says what a key is for and until when; <code>list</code> also shows the last use.
+An expired key still runs and says so.</li><li><code>add --from-env VAR</code> takes the value from a variable of your shell.</li><li><code>run a,b -- &lt;command&gt;</code> hands over several keys; <code>run --as VAR a -- &lt;command&gt;</code> uses another variable once.</li><li><code>set</code> changes variable, note and date, <code>rename</code> the name, both without the value. <code>remove a b</code> removes several.</li><li><code>list --older 180</code> shows keys to replace. A <code>BLOB_READ_WRITE_TOKEN</code>, GitHub or Stripe key with an unusual start is named.</li></ul>
+<h3 id="import-generate-projects">Import, generate, projects<a class="anchor" href="#import-generate-projects" aria-label="Link to section: Import, generate, projects">#</a></h3>
+<ul><li><code>import .env.local</code> saves the variables whose names look secret (<code>KEY</code>, <code>TOKEN</code>, <code>SECRET</code>, <code>PASSWORD</code>,
+<code>DATABASE_URL</code>, not the public ones); <code>--only A,B</code>, <code>--all</code>, <code>--dry-run</code> and <code>--replace</code> change that. The file stays
+where it is.</li><li><code>add WEBHOOK_SECRET --generate</code> makes a random secret that nobody ever sees.</li><li><code>run --stdin docker-token -- docker login -u name --password-stdin</code> hands the value to a login that reads it there.</li><li>A project can list the keys it needs in <code>.deploys-keys</code>, one name per line (<code>name:VAR</code> for another variable). It
+holds no values and can be committed. <code>run . -- &lt;command&gt;</code> hands them over and says which; <code>missing</code> names those you
+still have to add. Read the file of a repository you do not know before you run it.</li><li><code>info &lt;name&gt;</code> shows the last use and the program; <code>check</code> says whether every key can still be read and is in date.
+<code>--expires 90d</code> counts from today. <code>list --unused 90</code> finds keys nothing used for that long.</li><li><code>add &lt;name&gt; --from-clipboard</code> takes the key you copied and empties the clipboard. Entering the saved value again says
+so instead of "replaced".</li><li><code>run --dry-run a:VAR</code> shows which variable gets which key; <code>name:VAR</code> renames one of several. <code>list shop</code> searches,
+<code>list --expiring</code> shows what has ended or ends within 30 days, and <code>start-day</code> names keys that need attention.</li><li><code>check .</code> checks the project's keys; <code>rename</code> updates its <code>.deploys-keys</code>. Agents see the names through the MCP tool
+<code>deploys_saved_keys</code>, never a value.</li><li><code>missing --add</code> asks for each missing key of the project in turn; <code>use &lt;name&gt;</code> writes names into <code>.deploys-keys</code>.</li></ul>
+<p>A value has 8 to 2000 printable ASCII characters, without quotes or backslashes. Without a keychain, <code>DEPLOYS_KEY_STORE=file</code>
+keeps it in a file only you can read, as for the other keys.</p>
 <h2 id="permissions-to-tick">Permissions to tick<a class="anchor" href="#permissions-to-tick" aria-label="Link to section: Permissions to tick">#</a></h2>
 <p>The iPhone app reads and starts deploys on Vercel and Render; from GitHub it only reads. Give it exactly this:</p>
 <div class="tablewrap" role="region" aria-label="Table: Permissions to tick" tabindex="0"><table><thead><tr><th scope="col">Host</th><th scope="col">Permission</th></tr></thead><tbody><tr><td>github</td><td>Contents: read</td></tr><tr><td>github</td><td>Pull requests: read</td></tr><tr><td>github</td><td>Checks: read</td></tr><tr><td>github</td><td>Commit statuses: read</td></tr><tr><td>github</td><td>Metadata: read</td></tr><tr><td>github</td><td>Actions: read</td></tr><tr><td>github</td><td>Deployments: read</td></tr><tr><td>vercel</td><td>Scope: the team (not Full Account)</td></tr><tr><td>vercel</td><td>Expiration: 90 days</td></tr><tr><td>render</td><td>One key per device (Render keys have no scopes)</td></tr></tbody></table></div>
@@ -303,6 +349,9 @@ enforces them yet (see the top of this page): also use the hosts' own settings (
 <div class="tablewrap" role="region" aria-label="Table: For the IT (MDM keys)" tabindex="0"><table><thead><tr><th scope="col">Key</th><th scope="col">Effect</th></tr></thead><tbody><tr><td><code>keyMaxAgeDays</code></td><td>Recommend a new key after this many days</td></tr><tr><td><code>strictKeyProtection</code></td><td>Keys readable only while the phone is unlocked</td></tr><tr><td><code>githubFineGrainedOnly</code></td><td>Refuse classic GitHub tokens</td></tr><tr><td><code>allowLinkedKeys</code></td><td><code>false</code>: no keys borrowed from the Mac link</td></tr><tr><td><code>githubOAuthClientId</code></td><td>Your GitHub App's client ID for the sign-in with a code</td></tr><tr><td><code>allowKeyEdit</code></td><td><code>false</code>: a set key cannot be replaced; deleting and entering a missing one stay possible</td></tr></tbody></table></div>
 <p>The app reports back (managed app feedback) which hosts have a key, the oldest key's age and the soonest end in days,
 never a key, a login or a name. A key itself is never set by MDM: every MDM admin could read it.</p>
+<h2 id="sign-in-with-touch-id-and-with-a-passkey">Sign in with Touch ID, and with a passkey<a class="anchor" href="#sign-in-with-touch-id-and-with-a-passkey" aria-label="Link to section: Sign in with Touch ID, and with a passkey">#</a></h2>
+<p>For a saved login the browser bar shows <strong>Sign in with Touch ID</strong> on that site's https pages (also in the key window): after Touch ID or the Mac's password the app fills the form of the main frame and submits it. Save the login under Tools &gt; Logins &gt; Add, before or after signing in. A password left on the page is cleared after a few seconds and stays hidden from sessions.</p>
+<p>Passkeys do not work in the built-in browser. With Chrome or another Chromium browser installed, <strong>Sign in with a passkey</strong> (Tools &gt; Logins) and the key window open one over Deploy Center (only to sign in; a key is still read in the app's protected window), with a profile of its own and no debugging port. Sign in there and close the window; after Touch ID the site's cookies go into the built-in browser. That profile's cookies are cleared afterwards. Its window is left out of <code>deploys screen</code> pictures, but not out of other screen captures. A passkey saved only in your normal Chrome profile is not available there; one in iCloud Keychain, on your phone or on a security key should be.</p>
 </div>
 </main>
 </div>

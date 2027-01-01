@@ -2,7 +2,7 @@
 
 > Invite-only Mac app, Mac widgets and bash CLI that turns off Git auto-deploy on Vercel, Render and other hosts, so you stop paying for a build on every push. It shows the commits and pull requests waiting to go live and the build costs, and deploys what changed when you decide. Made for AI coding: the agent pushes as often as it likes, you deploy once; Autofix hands a failed build to a Claude Code routine that opens a fix PR; Claude in the app explains failures, writes release notes and checks if a change is safe to ship; Claude Desktop and Claude Code connect through an MCP server and a Claude Code plugin.
 
-- Version: 0.20.0 (macOS app and `deploys` CLI).
+- Version: 0.21.0 (macOS app and `deploys` CLI).
 - Hosts: Vercel and Render on by default; Netlify, Cloudflare Pages, AWS Amplify, DigitalOcean App Platform, Coolify, Fly.io, Railway, Heroku, Firebase Hosting, GitHub Pages, Dokploy, Google Cloud Build, Sevalla, Koyeb, Northflank, Scalingo, Azure Static Web Apps, Cloud Run, Clever Cloud, Platform.sh, Argo CD, Cloudflare Workers, Deno Deploy and any deploy hook opt-in (26 providers in all). Sources: GitHub and GitLab.
 - Safe deploys: in the CLI only when CI is green (`--when-green`), a site check with automatic rollback, deploy windows, a risk score, and a guard that turns auto-deploy off again every 30 minutes.
 - Savings: a simulator before you switch and a ledger afterwards, all marked as estimates.
@@ -283,6 +283,8 @@
 - [Managed iPhones (MDM)](https://deploycenter.app/docs/mdm/): Managed app configuration for the iPhone app: every key, policy codes, feedback, hosts for the firewall and offboarding.
 - [Policy: why a deploy goes ahead](https://deploycenter.app/docs/policy/)
 - [Savings](https://deploycenter.app/docs/savings/)
+- [Banking](https://deploycenter.app/docs/banking/): read a private account's transactions through Enable Banking, read-only, with the key kept in the Mac's keychain.
+- [PayPal](https://deploycenter.app/docs/paypal/): deploys paypal reads your PayPal purchases and automatic payments, read-only.
 - [Auto-deploy guard](https://deploycenter.app/docs/guard/)
 - [Test logins](https://deploycenter.app/docs/test-logins/): deploys logins test: a test account for each repo, made by a few lines of the repo itself, with the password only in the keychain; examples for Node with Prisma, Drizzle or Supabase, Django, Laravel and Rails.
 - [Pull request upkeep](https://deploycenter.app/docs/prs/)
@@ -306,6 +308,14 @@
 - [Settings with examples](https://deploycenter.app/docs/settings/)
 - [Search and saved searches](https://deploycenter.app/docs/search/)
 - [Deploying from the app](https://deploycenter.app/docs/deploy-from-app/)
+- [Invoices](https://deploycenter.app/docs/invoices/): deploys invoices, an extension that collects invoices for the accountant, matches them with your bank and packs each month into a folder and zip; it sends nothing.
+- [Expiry watcher](https://deploycenter.app/docs/expiry/): deploys expiry, an extension that lists what runs out when and reminds you.
+- [Customer inbox](https://deploycenter.app/docs/customers/): deploys customers, an extension that keeps customer requests in one list, each with a reply draft you approve.
+- [Content planner](https://deploycenter.app/docs/content/): deploys content, an extension that plans a week of posts and exports them ready to post.
+- [Morning briefing](https://deploycenter.app/docs/briefing/): deploys briefing, an extension with one page for the start of the day.
+- [Ads advisor](https://deploycenter.app/docs/ads-advisor/): deploys ads-advisor, an extension on top of Ads that looks at the campaign numbers and says what to try.
+- [Spotify](https://deploycenter.app/docs/spotify/): an extension that is a remote control for Spotify over the official Web API; off until you switch it on.
+- [Shop hub](https://deploycenter.app/docs/shop/): deploys shop shows orders, revenue and stock of your Shopify shops, read-only.
 - [The deploy journal](https://deploycenter.app/docs/journal/): verify, CSV export, monthly report.
 - [How to, by task](https://deploycenter.app/docs/howto/): Six tasks in a few deploys commands: first deploy, rollback, team setup, lower build costs, moving to another host and many Claude sessions.
 - [Try it safely](https://deploycenter.app/docs/safe-start/): Try Deploy Center without risk: only look first, then turn off auto-deploy for one project, then for all.

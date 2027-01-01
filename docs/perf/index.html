@@ -27,7 +27,7 @@
 <meta property="og:image:alt" content="Deploy Center docs: the app, the CLI and every host.">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-11-25">
-<meta property="article:modified_time" content="2026-12-30">
+<meta property="article:modified_time" content="2026-12-31">
 <meta property="article:author" content="https://deploycenter.app/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Performance guard">
@@ -41,7 +41,7 @@
 <link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.xml">
 <link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Performance guard", "name": "Performance guard", "description": "deploys perf shows how full the Mac is, holds heavy checks like tsc or next build until there is room, and finds orphaned dev processes.", "url": "https://deploycenter.app/docs/perf/", "mainEntityOfPage": "https://deploycenter.app/docs/perf/", "inLanguage": "en", "datePublished": "2026-11-25", "dateModified": "2026-12-30", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://deploycenter.app/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://deploycenter.app/docs/"}, {"@type": "ListItem", "position": 3, "name": "Performance guard", "item": "https://deploycenter.app/docs/perf/"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Performance guard", "name": "Performance guard", "description": "deploys perf shows how full the Mac is, holds heavy checks like tsc or next build until there is room, and finds orphaned dev processes.", "url": "https://deploycenter.app/docs/perf/", "mainEntityOfPage": "https://deploycenter.app/docs/perf/", "inLanguage": "en", "datePublished": "2026-11-25", "dateModified": "2026-12-31", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://deploycenter.app/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://deploycenter.app/docs/"}, {"@type": "ListItem", "position": 3, "name": "Performance guard", "item": "https://deploycenter.app/docs/perf/"}]}]</script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -150,6 +150,16 @@
 <li><a href="/docs/deno-deploy/">Deno Deploy</a></li>
 </ul>
 <p class="group">Reference</p><ul>
+<li><a href="/docs/banking/">Banking: your bank account</a></li>
+<li><a href="/docs/paypal/">PayPal: purchases and subscriptions</a></li>
+<li><a href="/docs/spotify/">Spotify: a remote control</a></li>
+<li><a href="/docs/shop/">Shop hub: your Shopify shops</a></li>
+<li><a href="/docs/invoices/">Invoices: collect them for the accountant</a></li>
+<li><a href="/docs/customers/">Customer inbox: requests and reply drafts</a></li>
+<li><a href="/docs/ads-advisor/">Ads advisor: expensive campaigns, budgets and ad ideas</a></li>
+<li><a href="/docs/content/">Content planner: ideas, calendar and ready-to-post export</a></li>
+<li><a href="/docs/expiry/">Expiry watcher: due dates and reminders</a></li>
+<li><a href="/docs/briefing/">Morning briefing: one page each morning</a></li>
 <li><a href="/docs/command-versions/">Since which version</a></li>
 <li><a href="/docs/architecture/">Architecture in ten minutes</a></li>
 <li><a href="/docs/security-model/">Security model</a></li>
@@ -208,7 +218,7 @@
 <div class="head">
 <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li> <li><a href="/docs/">Docs</a></li> <li aria-current="page">Performance guard</li></ol></nav>
 <h1 id="content" tabindex="-1">Performance guard</h1>
-<p class="meta">Last updated <time datetime="2026-12-30">December 30, 2026</time></p>
+<p class="meta">Last updated <time datetime="2026-12-31">December 31, 2026</time></p>
 </div>
 <details class="toc" id="toc" open><summary>On this page</summary><nav aria-label="On this page"><p class="group">On this page</p><ul><li class="l2"><a href="#how-full-is-the-mac">How full is the Mac?</a></li><li class="l2"><a href="#the-gate-heavy-commands-wait-for-room">The gate: heavy commands wait for room</a></li><li class="l3"><a href="#claude-code-hook">Claude Code hook</a></li><li class="l3"><a href="#tests-off-on-this-mac">Tests off on this Mac</a></li><li class="l2"><a href="#cleanup-and-notifications">Cleanup and notifications</a></li><li class="l2"><a href="#hung-and-orphaned-processes-reap">Hung and orphaned processes (reap)</a></li><li class="l2"><a href="#docker-simulators-and-caches">Docker, simulators and caches</a></li><li class="l2"><a href="#disk-space">Disk space</a></li><li class="l3"><a href="#installers-app-leftovers-mail-ios-logs-ai-models">Installers, app leftovers, Mail, iOS, logs, AI models</a></li><li class="l3"><a href="#routine-upkeep-weekly">Routine upkeep (weekly)</a></li><li class="l2"><a href="#shedding-load-under-memory-pressure">Shedding load under memory pressure</a></li><li class="l3"><a href="#dev-servers-of-finished-work">Dev servers of finished work</a></li><li class="l3"><a href="#mcp-servers">MCP servers</a></li><li class="l3"><a href="#quitting-apps">Quitting apps</a></li><li class="l3"><a href="#lower-priority-for-heavy-checks">Lower priority for heavy checks</a></li><li class="l3"><a href="#check-runs-are-no-longer-paused">Check runs are no longer paused</a></li><li class="l2"><a href="#shared-build-cache-turborepo-remote-cache">Shared build cache (Turborepo remote cache)</a></li><li class="l2"><a href="#warnings-before-it-gets-tight">Warnings before it gets tight</a></li><li class="l2"><a href="#is-the-mac-still-as-fast">Is the Mac still as fast?</a></li><li class="l2"><a href="#docker-stacks-over-time">Docker stacks over time</a></li><li class="l2"><a href="#what-could-run-elsewhere">What could run elsewhere</a></li><li class="l2"><a href="#settings">Settings</a></li><li class="l2"><a href="#night-window-for-heavy-local-runs">Night window for heavy local runs</a></li><li class="l2"><a href="#the-app">The app</a></li><li class="l3"><a href="#the-performance-window">The performance window</a></li><li class="l3"><a href="#relieve-the-mac">Relieve the Mac</a></li><li class="l3"><a href="#cooling-pad">Cooling pad</a></li><li class="l2"><a href="#reports-from-the-history">Reports from the history</a></li><li class="l3"><a href="#who-uses-the-mac-and-why-it-was-full">Who uses the Mac, and why it was full</a></li><li class="l3"><a href="#what-the-load-brake-and-the-protection-brought">What the load brake and the protection brought</a></li><li class="l3"><a href="#the-load-elsewhere-prometheus-claude-code-status-line-reports">The load elsewhere: Prometheus, Claude Code, status line, reports</a></li><li class="l2"><a href="#reading-once-for-several-commands">Reading once for several commands</a></li></ul></nav></details>
 <div class="prose">
@@ -383,7 +393,7 @@ that name, links are not followed), and finished Claude worktrees (pull request
 merged, no changes). Run by hand it also takes <code>node_modules</code> and build output (also Rust <code>target</code> and SwiftPM <code>.build</code>) of projects unchanged for 14 days
 (<code>DEPLOYS_DEPS_DAYS</code>), Claude worktrees and <code>scratchDirs</code> folders unused for the transcript days, and Claude Code
 transcripts older than that (<code>disk transcript-days</code>, else <code>cleanupPeriodDays</code> in <code>~/.claude/settings.json</code>, else 30, Claude Code's default; an invalid value deletes none),
-packed into <code>disk/backup/transcripts</code> for 7 days. It never touches the Trash, Docker volumes or containers, the Claude
+packed into <code>disk/backup/transcripts</code> for 7 days. Transcripts of pinned, not archived Claude app sessions always stay; while a session entry of the app cannot be read, no transcript goes. A packed copy that holds a pinned session without a transcript does not expire (<code>deploys disk transcripts restore --pinned</code>). <code>deploys disk transcripts</code> shows what goes, keeps sessions of your choice and brings one back from the packed copies. It never touches the Trash, Docker volumes or containers, the Claude
 app's own folders, downloaded models in <code>~/.cache/huggingface</code>, or bun and pip caches.
 <a href="/docs/cli/#disk-what-is-gone-for-good-what-can-come-back">CLI reference</a> says what can be brought back.</p>
 <p>Before a worktree goes, its ignored files are copied to <code>disk/backup</code> (build output, <code>node_modules</code> and

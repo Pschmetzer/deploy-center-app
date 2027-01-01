@@ -92,6 +92,20 @@
         ],
         "description": "The production branch."
       },
+      "plan": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The instance type, where the host names one (Render)."
+      },
+      "instances": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "How many instances run, where the host says (Render)."
+      },
       "rootDir": {
         "type": [
           "string",
@@ -297,6 +311,24 @@
       "pendingPartial": {
         "type": "boolean",
         "description": "true: the two counts are a floor."
+      },
+      "pendingAdditions": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Lines added by the waiting commits; null: the host did not say."
+      },
+      "pendingDeletions": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Lines removed by the waiting commits; null: the host did not say."
+      },
+      "pendingLinesPartial": {
+        "type": "boolean",
+        "description": "true: the two line counts are a floor."
       },
       "pendingList": {
         "type": [

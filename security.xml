@@ -4,8 +4,26 @@
   <link href="https://deploycenter.app/security.xml" rel="self"/>
   <link href="https://deploycenter.app/docs/changelog/"/>
   <id>https://deploycenter.app/security.xml</id>
-  <updated>2026-12-30T00:00:00Z</updated>
+  <updated>2027-01-01T00:00:00Z</updated>
   <author><name>Deploy Center</name></author>
+  <entry>
+    <title>Deploy Center 0.21.0</title>
+    <link href="https://github.com/Pschmetzer/deploy-center-app/releases/tag/v0.21.0"/>
+    <id>https://github.com/Pschmetzer/deploy-center-app/releases/tag/v0.21.0</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <content type="html">&lt;ul&gt;&lt;li&gt;Banking: a private account can be connected through Enable Banking, read-only: deploys banking connect, sync and disconnect. The key stays in the keychain, you give consent at your bank yourself, and you are reminded before it ends.&lt;/li&gt;
+&lt;li&gt;A failed GitHub read now says why: limit reached with its reset time, offline, a refused token or not signed in, instead of &amp;quot;check gh auth status&amp;quot;. The app&amp;#x27;s pull request inbox says the same.&lt;/li&gt;
+&lt;li&gt;Customer inbox: longest waiting first, search, notes, put off and reopen, sender history, your signature, ignored senders can be restored, answer figures.&lt;/li&gt;
+&lt;li&gt;Saved keys: import a .env file, make random secrets, pass a key on stdin, list a project&amp;#x27;s keys in .deploys-keys, see details and check them; the app gets search, sort, import and check.&lt;/li&gt;
+&lt;li&gt;A network or server error while the Claude browser checks an account no longer marks it signed out, so the hourly cleanup keeps running for it.&lt;/li&gt;
+&lt;li&gt;GitHub being offline or a refused token in GH_TOKEN is no longer reported as &amp;quot;run gh auth login&amp;quot;; a used-up limit says in how many minutes it is back, and deploys limits shows the reset time of each budget.&lt;/li&gt;
+&lt;li&gt;The license server now refuses a request over 16 KB and compares a token&amp;#x27;s signature in constant time.&lt;/li&gt;
+&lt;li&gt;Cloud Build, Dokploy and Sevalla: under a profile, set-key now saves to that profile&amp;#x27;s keychain item. Before, it overwrote the default account&amp;#x27;s key, and the profile never found the saved one.&lt;/li&gt;
+&lt;li&gt;The repository&amp;#x27;s curl and secret checks no longer pass a bad line because of a trailing comment, a second command, -sH/-su or a pipe inside $( ).&lt;/li&gt;
+&lt;li&gt;Security: the table of background jobs in SECURITY.md now lists keep (deploys jobs keep).&lt;/li&gt;
+&lt;li&gt;New extension Mail (off until installed): a built-in client for any IMAP/SMTP account (Gmail app password, Proton Mail Bridge, custom), passwords in the Keychain only.&lt;/li&gt;
+&lt;li&gt;Security: mail HTML is shown with JavaScript off and remote content blocked, and deploys mail send needs the Send button of the app or a yes typed at a terminal.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;… and 9 more: https://deploycenter.app/docs/changelog/&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>Deploy Center 0.20.0</title>
     <link href="https://github.com/Pschmetzer/deploy-center-app/releases/tag/v0.20.0"/>

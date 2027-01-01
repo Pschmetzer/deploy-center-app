@@ -27,7 +27,7 @@
 <meta property="og:image:alt" content="Deploy Center Doku: die App, die CLI und jeder Host.">
 <meta property="og:locale" content="de_DE">
 <meta property="article:published_time" content="2026-12-13">
-<meta property="article:modified_time" content="2026-12-29">
+<meta property="article:modified_time" content="2026-12-30">
 <meta property="article:author" content="https://deploycenter.app/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Claude-Code-Plugin">
@@ -41,7 +41,7 @@
 <link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.de.xml">
 <link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Claude-Code-Plugin", "name": "Claude-Code-Plugin", "description": "Das Claude-Code-Plugin: sagt nach einem Push, was wartet, liest fehlgeschlagene Build-Logs und deployt erst nach deinem Ja.", "url": "https://deploycenter.app/de/docs/integrations/claude-code/", "mainEntityOfPage": "https://deploycenter.app/de/docs/integrations/claude-code/", "inLanguage": "de", "datePublished": "2026-12-13", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://deploycenter.app/de/"}, {"@type": "ListItem", "position": 2, "name": "Doku", "item": "https://deploycenter.app/de/docs/"}, {"@type": "ListItem", "position": 3, "name": "Integrationen", "item": "https://deploycenter.app/de/docs/integrations/"}, {"@type": "ListItem", "position": 4, "name": "Claude-Code-Plugin", "item": "https://deploycenter.app/de/docs/integrations/claude-code/"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Claude-Code-Plugin", "name": "Claude-Code-Plugin", "description": "Das Claude-Code-Plugin: sagt nach einem Push, was wartet, liest fehlgeschlagene Build-Logs und deployt erst nach deinem Ja.", "url": "https://deploycenter.app/de/docs/integrations/claude-code/", "mainEntityOfPage": "https://deploycenter.app/de/docs/integrations/claude-code/", "inLanguage": "de", "datePublished": "2026-12-13", "dateModified": "2026-12-30", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "https://deploycenter.app/de/"}, {"@type": "ListItem", "position": 2, "name": "Doku", "item": "https://deploycenter.app/de/docs/"}, {"@type": "ListItem", "position": 3, "name": "Integrationen", "item": "https://deploycenter.app/de/docs/integrations/"}, {"@type": "ListItem", "position": 4, "name": "Claude-Code-Plugin", "item": "https://deploycenter.app/de/docs/integrations/claude-code/"}]}]</script>
 </head>
 <body>
 <a class="skip" href="#content">Zum Inhalt springen</a>
@@ -148,6 +148,16 @@
 <li><a href="/de/docs/deno-deploy/">Deno Deploy in Deploy Center</a></li>
 </ul>
 <p class="group">Nachschlagen</p><ul>
+<li><a href="/de/docs/banking/">Banking</a></li>
+<li><a href="/de/docs/paypal/">PayPal</a></li>
+<li><a href="/de/docs/spotify/">Spotify</a></li>
+<li><a href="/de/docs/shop/">Shop-Zentrale</a></li>
+<li><a href="/de/docs/invoices/">Rechnungen für die Steuerberatung</a></li>
+<li><a href="/de/docs/customers/">Kundeneingang</a></li>
+<li><a href="/de/docs/ads-advisor/">Anzeigen-Berater</a></li>
+<li><a href="/de/docs/content/">Content-Planer</a></li>
+<li><a href="/de/docs/expiry/">Ablauf-Wächter</a></li>
+<li><a href="/de/docs/briefing/">Morgenbriefing</a></li>
 <li><a href="/de/docs/command-versions/">Seit welcher Version</a></li>
 <li><a href="/de/docs/architecture/">Architektur in zehn Minuten</a></li>
 <li><a href="/de/docs/security-model/">Sicherheitsmodell</a></li>
@@ -205,7 +215,7 @@
 <div class="head">
 <nav aria-label="Brotkrumen"><ol class="crumbs"><li><a href="/de/">Start</a></li> <li><a href="/de/docs/">Doku</a></li> <li><a href="/de/docs/integrations/">Integrationen</a></li> <li aria-current="page">Claude-Code-Plugin</li></ol></nav>
 <h1 id="content" tabindex="-1">Claude-Code-Plugin</h1>
-<p class="meta">Zuletzt geändert <time datetime="2026-12-29">29. Dezember 2026</time></p>
+<p class="meta">Zuletzt geändert <time datetime="2026-12-30">30. Dezember 2026</time></p>
 </div>
 <details class="toc" id="toc" open><summary>Auf dieser Seite</summary><nav aria-label="Auf dieser Seite"><p class="group">Auf dieser Seite</p><ul><li class="l2"><a href="#installieren">Installieren</a></li><li class="l2"><a href="#was-es-mitbringt">Was es mitbringt</a></li><li class="l2"><a href="#der-hook">Der Hook</a></li><li class="l2"><a href="#das-arbeitsprotokoll-eines-pull-requests">Das Arbeitsprotokoll eines Pull Requests</a></li><li class="l2"><a href="#das-projekt-gedächtnis-beim-sitzungsstart">Das Projekt-Gedächtnis beim Sitzungsstart</a></li><li class="l2"><a href="#vor-einem-deploy-und-nach-einem-fehlschlag">Vor einem Deploy und nach einem Fehlschlag</a></li><li class="l3"><a href="#nach-dem-ship-befehl-eine-zeile-wenn-der-build-fertig-ist">Nach dem Ship-Befehl: eine Zeile, wenn der Build fertig ist</a></li><li class="l2"><a href="#sitzungssteuerung">Sitzungssteuerung</a></li><li class="l3"><a href="#eine-ruhende-sitzung-wecken">Eine ruhende Sitzung wecken</a></li><li class="l2"><a href="#statuszeile">Statuszeile</a></li><li class="l2"><a href="#mcp-server">MCP-Server</a></li><li class="l2"><a href="#dateien">Dateien</a></li><li class="l2"><a href="#tests">Tests</a></li><li class="l2"><a href="#doku-der-es-folgt">Doku, der es folgt</a></li></ul></nav></details>
 <div class="prose">
@@ -283,7 +293,7 @@ Wrappern (<code>command</code>, <code>env</code>, <code>nohup</code>, <code>time
 Befehl, den <code>deploys readonly</code> ablehnen würde, auch als <code>deploys &lt;Plattform&gt; &lt;Verb&gt;</code>: <code>autodeploy allow</code>,
 <code>freeze clear|remove</code>, <code>ignore</code>, <code>unlock</code>, <code>limit &lt;p&gt; off</code>, <code>guard schedule off</code>, <code>cancel</code>, <code>autodeploy-on|off</code>,
 <code>verify</code> ohne <code>--no-rollback</code> (kann zurückrollen), <code>autoship run --yes</code>, <code>prs run --yes</code>, <code>prepare run</code>, <code>guard</code>,
-<code>autofix</code>, <code>schedule</code>, <code>tasks</code>, <code>team propose --yes</code> und so weiter, und vor <code>readonly off</code>. Er fragt auch, bevor eine Schutzregel gelockert wird: <code>team remove</code>, <code>team pin</code>, <code>hooks uninstall</code>, <code>remote pair</code> und <code>remote classes set … on</code>. Befehle, die nur lesen (<code>list</code>, <code>status</code>), und die
+<code>autofix</code>, <code>schedule</code>, <code>tasks</code>, <code>team propose --yes</code> und so weiter, und vor <code>readonly off</code>; auch vor <code>mail send|move|undo|dismiss</code> und Änderungen an Mail-Konten, -Regeln und -Prüfung, <code>runpod start|stop|delete|run</code>, <code>mac-steps run</code>, <code>dispatch loop</code> und dem Umschalten des Zeitplans von <code>actions</code> oder <code>mac-steps</code>. Er fragt auch, bevor eine Schutzregel gelockert wird: <code>team remove</code>, <code>team pin</code>, <code>hooks uninstall</code>, <code>remote pair</code> und <code>remote classes set … on</code>. Befehle, die nur lesen (<code>list</code>, <code>status</code>), und die
 Dry-Runs, die die CLI beachtet, gehen durch. Er fragt auch vor einem Schreibzugriff (<code>sed -i</code>, <code>&gt;</code>, <code>tee</code>, <code>mv</code>, <code>rm</code>) auf
 <code>~/.config/deploys/{window,rules,ignored,overrides,vercel-repos,schedule,project-locks,limits}.json</code>, auf <code>team-repos</code>, <code>team-pins</code>, <code>team-file-repo</code> und <code>remote/</code> (gekoppelte Telefone und was sie dürfen),
 und bevor ein Befehl eine der Schreibregeln des MCP-Servers oder diese Sperre setzt
@@ -295,9 +305,9 @@ Claude eine dieser Dateien mit einem Editor-Werkzeug ändert, und vor der Änder
 (<code>.mcp.json</code>, <code>~/.claude.json</code>, <code>settings.json</code>, ein Shell-Profil, eine <code>.env</code>), deren neuer Text eine dieser
 Schreibregeln nennt. Code und Doku, die sie nennen (<code>.mjs</code>, <code>.md</code>, <code>.sh</code>), bleiben unberührt. Gleicher Schalter wie oben.</li><li><a href="/docs/"><code>hooks/perf-gate.sh</code></a> gehört nicht zur <code>hooks.json</code> des Plugins: Kopiere es nach <code>~/.claude/hooks/</code>
 und füge den Eintrag hinzu, den <code>deploys perf hook</code> ausgibt. Es hält schwere Befehle (Build, Test, Install; auch hinter
-<code>env</code>, <code>bash -c</code>, <code>sudo</code>, <code>npx -y</code>, <code>node_modules/.bin/</code>) zurück, bis der Mac Luft hat. Nur ein Befehl, der selbst
+<code>env</code>, <code>bash -c</code>, <code>sudo</code>, <code>npx -y</code>, <code>node_modules/.bin/</code>) zurück, bis der Mac Luft hat, höchstens 2 Minuten. Nur ein Befehl, der selbst
 <code>deploys perf gate|wait</code> <em>ist</em>, geht ungeprüft durch. Einstellungen: <code>DEPLOYS_PERF_GATE=0</code> (aus), <code>DEPLOYS_PERF_LIB</code>,
-<code>DEPLOYS_PERF_MAX_WAIT</code> (Standard 10m), <code>DEPLOYS_PERF_HEAVY_EXTRA</code> (ein erweiterter regulärer Ausdruck für weitere
+<code>DEPLOYS_PERF_MAX_WAIT</code> (Standard und Höchstwert 2m), <code>DEPLOYS_PERF_HEAVY_EXTRA</code> (ein erweiterter regulärer Ausdruck für weitere
 Befehle) und <code>~/.config/deploys/heavy.txt</code> (ein Ausdruck je Zeile). Liegt <a href="/docs/"><code>hook-log.sh</code></a> daneben in
 <code>~/.claude/hooks/</code>, schreibt es eine Zeile, wenn es einen Befehl blockiert oder 5 s oder länger hält, für <code>deploys hook-stats</code>.</li><li><a href="/docs/"><code>scripts/after-failure.sh</code></a> (PostToolUseFailure, und PostToolUse für einen Deploy, dessen
 Ausgabe die eigene Fehlerzeile der CLI, eine <code>Error:</code>-Zeile oder „build … failed“ enthält, wenn <code>| tail</code> oder <code>|| true</code>

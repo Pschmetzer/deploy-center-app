@@ -10,7 +10,7 @@ Claude Code can write the code, push it and read what is waiting to go live, whi
 claude mcp add deploys -- node /path/to/deploy-center/integrations/mcp/server.mjs
 ```
 
-Replace the path with where you cloned the repo; the server needs Node 22 or newer and the `deploys` CLI. In Claude Code you can add the plugin instead, which brings skills and slash commands (among them `/deploys-fix`, `/deploys-incident` and `/deploys-rollback`; [the full list](https://deploycenter.app/docs/)) and hooks, one of which prints a line after a push about what is waiting.
+Replace the path with where you cloned the repo; the server needs Node 22 or newer and the `deploys` CLI. In Claude Code you can add the plugin instead, which brings skills and slash commands (among them `/deploys-fix`, `/deploys-incident` and `/deploys-rollback`; [the full list](https://deploycenter.app/docs/claude-code/)) and hooks, one of which prints a line after a push about what is waiting.
 
 ## The loop
 

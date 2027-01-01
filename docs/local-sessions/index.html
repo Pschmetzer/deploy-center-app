@@ -27,7 +27,7 @@
 <meta property="og:image:alt" content="Deploy Center docs: the app, the CLI and every host.">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-11-25">
-<meta property="article:modified_time" content="2026-12-29">
+<meta property="article:modified_time" content="2026-12-31">
 <meta property="article:author" content="https://deploycenter.app/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Session counter">
@@ -41,7 +41,7 @@
 <link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.xml">
 <link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Session counter", "name": "Session counter", "description": "deploys local-sessions counts the Claude Code sessions on this Mac and finds tasks started together that belong in one to three sessions.", "url": "https://deploycenter.app/docs/local-sessions/", "mainEntityOfPage": "https://deploycenter.app/docs/local-sessions/", "inLanguage": "en", "datePublished": "2026-11-25", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://deploycenter.app/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://deploycenter.app/docs/"}, {"@type": "ListItem", "position": 3, "name": "Local session counter", "item": "https://deploycenter.app/docs/local-sessions/"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Session counter", "name": "Session counter", "description": "deploys local-sessions counts the Claude Code sessions on this Mac and finds tasks started together that belong in one to three sessions.", "url": "https://deploycenter.app/docs/local-sessions/", "mainEntityOfPage": "https://deploycenter.app/docs/local-sessions/", "inLanguage": "en", "datePublished": "2026-11-25", "dateModified": "2026-12-31", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://deploycenter.app/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://deploycenter.app/docs/"}, {"@type": "ListItem", "position": 3, "name": "Local session counter", "item": "https://deploycenter.app/docs/local-sessions/"}]}]</script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -150,6 +150,16 @@
 <li><a href="/docs/deno-deploy/">Deno Deploy</a></li>
 </ul>
 <p class="group">Reference</p><ul>
+<li><a href="/docs/banking/">Banking: your bank account</a></li>
+<li><a href="/docs/paypal/">PayPal: purchases and subscriptions</a></li>
+<li><a href="/docs/spotify/">Spotify: a remote control</a></li>
+<li><a href="/docs/shop/">Shop hub: your Shopify shops</a></li>
+<li><a href="/docs/invoices/">Invoices: collect them for the accountant</a></li>
+<li><a href="/docs/customers/">Customer inbox: requests and reply drafts</a></li>
+<li><a href="/docs/ads-advisor/">Ads advisor: expensive campaigns, budgets and ad ideas</a></li>
+<li><a href="/docs/content/">Content planner: ideas, calendar and ready-to-post export</a></li>
+<li><a href="/docs/expiry/">Expiry watcher: due dates and reminders</a></li>
+<li><a href="/docs/briefing/">Morning briefing: one page each morning</a></li>
 <li><a href="/docs/command-versions/">Since which version</a></li>
 <li><a href="/docs/architecture/">Architecture in ten minutes</a></li>
 <li><a href="/docs/security-model/">Security model</a></li>
@@ -208,9 +218,9 @@
 <div class="head">
 <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li> <li><a href="/docs/">Docs</a></li> <li aria-current="page">Local session counter</li></ol></nav>
 <h1 id="content" tabindex="-1">Session counter</h1>
-<p class="meta">Last updated <time datetime="2026-12-29">December 29, 2026</time></p>
+<p class="meta">Last updated <time datetime="2026-12-31">December 31, 2026</time></p>
 </div>
-<details class="toc" id="toc" open><summary>On this page</summary><nav aria-label="On this page"><p class="group">On this page</p><ul><li class="l2"><a href="#in-the-terminal">In the terminal</a></li><li class="l2"><a href="#thresholds">Thresholds</a></li><li class="l2"><a href="#in-the-menu-bar">In the menu bar</a></li><li class="l2"><a href="#for-claude-code">For Claude Code</a></li><li class="l2"><a href="#codex-cli-and-gemini-cli">Codex CLI and Gemini CLI</a></li><li class="l2"><a href="#where-the-figures-come-from">Where the figures come from</a></li><li class="l2"><a href="#cloud-sessions">Cloud sessions</a></li><li class="l3"><a href="#cloud-sessions-seen-from-github-only-in-the-cloud-orphaned">Cloud sessions seen from GitHub: only in the cloud, orphaned</a></li><li class="l2"><a href="#which-sessions-could-run-in-the-cloud">Which sessions could run in the cloud</a></li><li class="l2"><a href="#desktop-sessions-across-accounts">Desktop sessions across accounts</a></li><li class="l3"><a href="#ending-finished-sessions-with-your-yes">Ending finished sessions (with your yes)</a></li><li class="l3"><a href="#stopped-sessions">Stopped sessions</a></li><li class="l2"><a href="#approval-inbox-mac-app">Approval inbox (Mac app)</a></li><li class="l2"><a href="#the-claude-browser-archiving-cloud-sessions">The Claude browser: archiving cloud sessions</a></li><li class="l2"><a href="#tests">Tests</a></li><li class="l2"><a href="#sessions-blocked-on-an-approval">Sessions blocked on an approval</a></li></ul></nav></details>
+<details class="toc" id="toc" open><summary>On this page</summary><nav aria-label="On this page"><p class="group">On this page</p><ul><li class="l2"><a href="#in-the-terminal">In the terminal</a></li><li class="l2"><a href="#thresholds">Thresholds</a></li><li class="l2"><a href="#in-the-menu-bar">In the menu bar</a></li><li class="l2"><a href="#for-claude-code">For Claude Code</a></li><li class="l2"><a href="#codex-cli-and-gemini-cli">Codex CLI and Gemini CLI</a></li><li class="l2"><a href="#where-the-figures-come-from">Where the figures come from</a></li><li class="l2"><a href="#cloud-sessions">Cloud sessions</a></li><li class="l3"><a href="#cloud-sessions-seen-from-github-only-in-the-cloud-orphaned">Cloud sessions seen from GitHub: only in the cloud, orphaned</a></li><li class="l2"><a href="#which-sessions-could-run-in-the-cloud">Which sessions could run in the cloud</a></li><li class="l2"><a href="#desktop-sessions-across-accounts">Desktop sessions across accounts</a></li><li class="l3"><a href="#ending-finished-sessions-with-your-yes">Ending finished sessions (with your yes)</a></li><li class="l3"><a href="#stopped-sessions">Stopped sessions</a></li><li class="l2"><a href="#approval-inbox-mac-app">Approval inbox (Mac app)</a></li><li class="l2"><a href="#the-claude-browser-archiving-cloud-sessions">The Claude browser: archiving cloud sessions</a></li><li class="l2"><a href="#tests">Tests</a></li><li class="l2"><a href="#sessions-blocked-on-an-approval">Sessions blocked on an approval</a></li><li class="l2"><a href="#taking-over-sessions-after-an-account-switch">Taking over sessions after an account switch</a></li></ul></nav></details>
 <div class="prose">
 
 <p>Twenty or thirty Claude Code sessions at once are fine. What is not: ten tasks started at the same moment as ten
@@ -345,16 +355,20 @@ on, every 30 minutes and always when the file is missing. Deploy Center only kee
 itself: whatever sends "keep going" to idle sessions (for example a scheduled task in the Claude app that fires every
 15 minutes) runs <code>deploys desktop-sessions nudge due</code> first and goes on only when it prints <code>due</code> (exit 0). <code>due</code>
 remembers the time (<code>lastRun</code>), so the interval set here holds whatever the task's own schedule is.</p>
-<p><strong>Wake stopped sessions.</strong> <code>deploys desktop-sessions wake on|off|status</code> (also <code>deploys jobs wake on</code>, and the row
-"Leave a "weiter" for stopped Claude sessions after the limit resets (does not start them)" among the background jobs in Settings) installs a job that runs
-<code>deploys desktop-sessions wake run --yes</code> every 10 minutes; off until turned on. Each <strong>stopped</strong> session (below) gets
-one "weiter" through the session control inbox (<code>deploys control send</code>, the deploy-center plugin with
-<code>session_control</code> on hands it over at the session's next step). This does <strong>not</strong> start a stopped session: it has no
-next step until someone sends it a message, and nothing is reported as woken. It is due for: a usage limit once its reset time has passed (read from
-the "resets 3pm (Area/City)" note, plus 2 minutes; without a time, 5 hours after the stop), an API error or a cut-off
-turn after <code>wakeAfterMin</code> minutes (30, in <code>desktop-sessions.json</code>). A turn you stopped yourself ("[Request interrupted
-by user") is never stopped, so it is never woken. Each stop point is woken once (<code>wake-state.json</code>); a new stop after it
-ran again counts again. <code>wake run</code> without <code>--yes</code> lists what is due and when. Nothing of the Claude app is written.</p>
+<p><strong>Restart interrupted sessions.</strong> <code>deploys desktop-sessions wake on|off|status</code> (also <code>deploys jobs wake on</code>, and the row
+"Restart interrupted Claude sessions" among the background jobs in Settings) installs a job that runs
+<code>deploys desktop-sessions wake run --yes</code> at login and every 10 minutes; off until turned on. It picks <strong>stopped</strong> sessions
+(below) and sessions whose process died in a tool call. One without a running process is started again in its folder
+(<code>claude --bg --resume &lt;id&gt; -- &quot;weiter…&quot;</code>, only for the account the CLI is signed in to); one that is still running, or older than two days (a usage limit: eight), gets
+a "weiter" through the session control inbox, read at its next step. Due: a usage limit once its reset time has passed
+(read from the "resets 3pm (Area/City)" note, plus 2 minutes; without a time, 5 hours after the stop), a cut-off turn
+without a process at once, an API error after <code>wakeAfterMin</code> minutes (30, in <code>desktop-sessions.json</code>). Never started:
+archived sessions, turns you stopped yourself, sessions ended with Stop or <code>deploys local-sessions stop</code>, and everything
+while speed focus is on. Under memory pressure one per run. One notification says what was restarted. Each stop point
+counts once (<code>wake-state.json</code>). <code>wake run</code> without <code>--yes</code> lists what is due and when.</p>
+<p><strong>Long jobs.</strong> <code>deploys jobs keep [--name &lt;name&gt;] -- &lt;command&gt;</code> runs the command in the background and starts it again
+(at login and every 10 minutes) until it exits 0. <code>deploys jobs keep list</code>, <code>keep remove &lt;id&gt;</code> (ends it), <code>keep off</code>.
+The command line is stored in the config folder: pass secrets with <code>deploys creds run</code>, never as arguments.</p>
 <p><strong>Warn when auto-archive is off.</strong> <code>deploys desktop-sessions warn on|off|status</code> (also <code>deploys jobs warn-archive on</code>,
 and the switch "Warn when auto-archive is off in a Claude account" among the background jobs in Settings) stores
 <code>warnAutoArchive</code> in <code>desktop-sessions.json</code>, off until turned on. While it is on, each look at the sessions (the
@@ -382,12 +396,11 @@ uuid (the stop point) are kept; no conversation text leaves the transcript, exce
 <p>Each session has <code>openUrl</code> (<code>claude://claude.ai/epitaxy/&lt;local id&gt;</code>), which opens it in the Claude app. The menu lists
 stopped sessions with an "Open in Claude" button. Notifications for them are opt-in (a switch in that menu), once
 per stop point, at most 6 an hour and 30 a day.</p>
-<p><strong>Why there is no automatic resume.</strong> What was checked: <code>claude --bg --resume &lt;id&gt;</code> continues a session under the
-same id only when no process runs it, and starts a copy when one does (<code>claude --help</code>). The desktop app keeps a
-process for each open session of the account in use, so for that account every resume would be a copy on the same
-transcript. For the other accounts <code>claude</code> is not signed in, and a resume would run under the wrong account. The
-app's own way to send a message into a session is only open to Claude sessions inside the app. So Deploy Center
-detects, tells and links, and the person (or a Claude session in the app) continues.</p>
+<p><strong>What is resumed and what is not.</strong> <code>claude --bg --resume &lt;id&gt;</code> continues a session under the same id only when no
+process runs it, and starts a copy when one does (<code>claude --help</code>). So the wake job (above) starts only sessions without a
+process, and only those of the account the CLI is signed in to. The desktop app keeps a process for each open session, and
+for the other accounts <code>claude</code> is not signed in: those are told and linked, and you (or a Claude session in the app)
+continue.</p>
 <p>The account in use comes from <code>oauthAccount.accountUuid</code> in <code>~/.claude.json</code> (only that field is read); it names the
 account folder. Without it the <code>orgId</code> of <code>claude auth status</code> is the fallback.</p>
 <h2 id="approval-inbox-mac-app">Approval inbox (Mac app)<a class="anchor" href="#approval-inbox-mac-app" aria-label="Link to section: Approval inbox (Mac app)">#</a></h2>
@@ -440,6 +453,12 @@ plugin or the hook they are seen either way.</p>
 <p><strong>Cloud sessions are not in this list.</strong> Neither the Mac nor GitHub shows that a cloud session waits, so
 <code>deploys waiting-sessions</code> does not guess. The Mac app's approval inbox (above) reads them from claude.ai for the
 accounts signed in to its Claude browser.</p>
+<h2 id="taking-over-sessions-after-an-account-switch">Taking over sessions after an account switch<a class="anchor" href="#taking-over-sessions-after-an-account-switch" aria-label="Link to section: Taking over sessions after an account switch">#</a></h2>
+<p>Every look at the sessions remembers, per account, those that stand at the usage limit (<code>takeover.json</code>, config folder).
+When the Claude app's account changes, the app asks once whether to take over those of the account before: one new Claude
+session per project with the transcript paths (the person sends the prompt); one without a transcript goes to
+<code>deploys dispatch start</code> by repo and branch, else it is listed as not transferable. Cloud sessions keep no file on this
+Mac and are not seen. View without side effects: <code>deploys desktop-sessions takeover [--dry-run] [--json]</code>.</p>
 </div>
 </main>
 </div>

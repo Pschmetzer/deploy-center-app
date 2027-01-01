@@ -6,6 +6,24 @@
     <description>Updates for Deploy Center</description>
     <language>en</language>
     <item>
+      <title>Version 0.21.0</title>
+      <pubDate>Fri, 01 Jan 2027 05:18:03 GMT</pubDate>
+      <sparkle:version>0.21.0</sparkle:version>
+      <sparkle:shortVersionString>0.21.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+      <sparkle:fullReleaseNotesLink>https://github.com/Pschmetzer/deploy-center-app/releases/tag/v0.21.0</sparkle:fullReleaseNotesLink>
+      <description sparkle:format="markdown">### Highlights
+
+- Banking: import bank or PayPal statements, or connect a private account read-only, and see what you really pay.
+- Marketplace: categories, filters, search, "Update all" and better detail pages.
+- Morning briefing, content planner, customer inbox, ads advisor and automations do much more.
+- A failed GitHub read now says why, and uses less of the limit.
+- The Vercel approval lock catches more hidden ways to deploy.
+
+[All changes](https://github.com/Pschmetzer/deploy-center-app/releases/tag/v0.21.0)</description>
+      <enclosure url="https://github.com/Pschmetzer/deploy-center-app/releases/download/v0.21.0/DeployCenter-0.21.0-universal.zip" length="75239177" type="application/octet-stream" sparkle:edSignature="osasOAzrRoe3rTTpgPf0/3jTRBCSzIlzS8cWHhoTt66Pf63p9qK0yuSJFBX+TXq3AG8zDxjyxawQD1clXt5ACQ==" />
+    </item>
+    <item>
       <title>Version 0.20.0</title>
       <pubDate>Wed, 30 Dec 2026 08:40:52 GMT</pubDate>
       <sparkle:version>0.20.0</sparkle:version>

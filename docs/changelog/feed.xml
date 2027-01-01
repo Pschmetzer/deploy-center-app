@@ -4,8 +4,26 @@
   <link href="https://deploycenter.app/docs/changelog/feed.xml" rel="self"/>
   <link href="https://deploycenter.app/docs/changelog/"/>
   <id>https://deploycenter.app/docs/changelog/</id>
-  <updated>2026-12-30T00:00:00Z</updated>
+  <updated>2027-01-01T00:00:00Z</updated>
   <author><name>Deploy Center</name></author>
+  <entry>
+    <title>Deploy Center 0.21.0</title>
+    <link href="https://github.com/Pschmetzer/deploy-center-app/releases/tag/v0.21.0"/>
+    <id>https://github.com/Pschmetzer/deploy-center-app/releases/tag/v0.21.0</id>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <content type="html">&lt;ul&gt;&lt;li&gt;Banking: import bank or PayPal statements, or connect a private account read-only, and see what you really pay.&lt;/li&gt;
+&lt;li&gt;Marketplace: categories, filters, search, &amp;quot;Update all&amp;quot; and better detail pages.&lt;/li&gt;
+&lt;li&gt;Morning briefing, content planner, customer inbox, ads advisor and automations do much more.&lt;/li&gt;
+&lt;li&gt;A failed GitHub read now says why, and uses less of the limit.&lt;/li&gt;
+&lt;li&gt;The Vercel approval lock catches more hidden ways to deploy.&lt;/li&gt;
+&lt;li&gt;deploys actions off / status / schedule: GitHub Actions are switched off in every repository you administer (and the organization policy where allowed). The perf agent repeats this hourly; on by default (job actions-off, switch under the Actions audit in Settings).&lt;/li&gt;
+&lt;li&gt;Low disk now frees what can be made again without waiting for its age limit: the Docker build cache, Xcode DerivedData, Node&amp;#x27;s compile cache, npx installs and idle repository copies go first (a long merge pass no longer keeps the caches locked).&lt;/li&gt;
+&lt;li&gt;Fixed: a hanging simulator, npm, pnpm, yarn or brew step could hold the automatic cleanup for hours; each has a time limit now. Fixed an awk error in the summary of worktrees that were kept.&lt;/li&gt;
+&lt;li&gt;Ads advisor: share a budget by what pays, the budget for a results goal, savings at a glance, a proposal for results dearer than their worth, dismiss with a reason, mute for some days, history as CSV and new warnings.&lt;/li&gt;
+&lt;li&gt;Ads advisor: a card, a trend and 7/30/90 days per campaign, compare two, funnel, clicks without results, break-even, a worth per campaign, hidden proposals and your own rules in one place.&lt;/li&gt;
+&lt;li&gt;Automations: new triggers (large file, stopped program, uncommitted work, feed entry, certificate), why and check commands, rules that act only once, and more in the app window.&lt;/li&gt;
+&lt;li&gt;Automations: triggers for a changed web page, a quiet backup folder and a low battery, an action that appends to a file, hours and end date, one action for all events, a notification on top, pause all, stats, coming dates, CSV log, editable drafts.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;… and 211 more: https://deploycenter.app/docs/changelog/&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>Deploy Center 0.20.0</title>
     <link href="https://github.com/Pschmetzer/deploy-center-app/releases/tag/v0.20.0"/>

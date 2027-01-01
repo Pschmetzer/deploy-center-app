@@ -27,7 +27,7 @@
 <meta property="og:image:alt" content="Deploy Center docs: the app, the CLI and every host.">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-11-10">
-<meta property="article:modified_time" content="2026-12-30">
+<meta property="article:modified_time" content="2026-12-31">
 <meta property="article:author" content="https://deploycenter.app/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Safe deploys">
@@ -41,7 +41,7 @@
 <link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.xml">
 <link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Safe deploys", "name": "Safe deploys", "description": "Batch many pushes into one deploy: deploy only when CI is green, a site check with automatic rollback, deploy windows and a risk score.", "url": "https://deploycenter.app/docs/safe-deploy/", "mainEntityOfPage": "https://deploycenter.app/docs/safe-deploy/", "inLanguage": "en", "datePublished": "2026-11-10", "dateModified": "2026-12-30", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://deploycenter.app/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://deploycenter.app/docs/"}, {"@type": "ListItem", "position": 3, "name": "Safe deploys", "item": "https://deploycenter.app/docs/safe-deploy/"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Safe deploys", "name": "Safe deploys", "description": "Batch many pushes into one deploy: deploy only when CI is green, a site check with automatic rollback, deploy windows and a risk score.", "url": "https://deploycenter.app/docs/safe-deploy/", "mainEntityOfPage": "https://deploycenter.app/docs/safe-deploy/", "inLanguage": "en", "datePublished": "2026-11-10", "dateModified": "2026-12-31", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://deploycenter.app/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://deploycenter.app/docs/"}, {"@type": "ListItem", "position": 3, "name": "Safe deploys", "item": "https://deploycenter.app/docs/safe-deploy/"}]}]</script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -150,6 +150,16 @@
 <li><a href="/docs/deno-deploy/">Deno Deploy</a></li>
 </ul>
 <p class="group">Reference</p><ul>
+<li><a href="/docs/banking/">Banking: your bank account</a></li>
+<li><a href="/docs/paypal/">PayPal: purchases and subscriptions</a></li>
+<li><a href="/docs/spotify/">Spotify: a remote control</a></li>
+<li><a href="/docs/shop/">Shop hub: your Shopify shops</a></li>
+<li><a href="/docs/invoices/">Invoices: collect them for the accountant</a></li>
+<li><a href="/docs/customers/">Customer inbox: requests and reply drafts</a></li>
+<li><a href="/docs/ads-advisor/">Ads advisor: expensive campaigns, budgets and ad ideas</a></li>
+<li><a href="/docs/content/">Content planner: ideas, calendar and ready-to-post export</a></li>
+<li><a href="/docs/expiry/">Expiry watcher: due dates and reminders</a></li>
+<li><a href="/docs/briefing/">Morning briefing: one page each morning</a></li>
 <li><a href="/docs/command-versions/">Since which version</a></li>
 <li><a href="/docs/architecture/">Architecture in ten minutes</a></li>
 <li><a href="/docs/security-model/">Security model</a></li>
@@ -208,7 +218,7 @@
 <div class="head">
 <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li> <li><a href="/docs/">Docs</a></li> <li aria-current="page">Safe deploys</li></ol></nav>
 <h1 id="content" tabindex="-1">Safe deploys</h1>
-<p class="meta">Last updated <time datetime="2026-12-30">December 30, 2026</time></p>
+<p class="meta">Last updated <time datetime="2026-12-31">December 31, 2026</time></p>
 </div>
 <details class="toc" id="toc" open><summary>On this page</summary><nav aria-label="On this page"><p class="group">On this page</p><ul><li class="l2"><a href="#1-deploy-when-ci-is-green">1. Deploy when CI is green</a></li><li class="l2"><a href="#2-health-check-with-auto-rollback">2. Health check with auto-rollback</a></li><li class="l3"><a href="#a-page-that-answers-and-still-is-broken">A page that answers and still is broken</a></li><li class="l2"><a href="#3-deploy-window--freeze">3. Deploy window / freeze</a></li><li class="l3"><a href="#calendar-import">Calendar import</a></li><li class="l2"><a href="#4-risk-light">4. Risk light</a></li><li class="l2"><a href="#4b-secrets-check">4b. Secrets check</a></li><li class="l2"><a href="#4c-feature-flags-of-the-waiting-commits-vercel">4c. Feature flags of the waiting commits (Vercel)</a></li><li class="l2"><a href="#5-more-brakes-in-the-app">5. More brakes in the app</a></li><li class="l2"><a href="#6-staged-releases">6. Staged releases</a></li></ul></nav></details>
 <div class="prose">
@@ -312,6 +322,7 @@ with the window and the reason. These still go out inside a window:</p>
 <div class="code" data-lang="bash"><pre tabindex="0" role="region" aria-label="Code example: 3. Deploy window / freeze (3)"><code class="language-bash">deploys window          # Open / Closed, and which rule
 deploys window --json   # {"denied":true,"reason":"fri 15:00–24:00",…}</code></pre></div>
 <p><code>deploys window</code> exits 1 while the window is closed. With <code>--json</code> it exits 0 (the verdict is in the answer) unless window.json cannot be read (2).</p>
+<p><code>&quot;exempt&quot;: [&quot;my-app&quot;]</code> next to <code>deny</code> lets these projects deploy at any time (locks still apply). <code>deploys instant on my-app</code> does both (the exemption and <code>schedule every 15m --skip-failed --only my-app</code>), <code>deploys instant off my-app</code> takes it back; in the app it is "Deploy at once" in the right-click menu of a project.</p>
 <p><strong>Strict: one run a day and nothing else.</strong> With <code>&quot;strict&quot;: true</code> next to <code>deny</code>, only
 <code>deploys deploy-changed --yes --by-rules</code> (what <code>deploys schedule daily</code> runs) starts builds, and only while the window is
 open. <code>--force</code> does not count, and previews are refused too. Rollbacks still work, and a merge or a migration builds

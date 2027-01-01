@@ -27,7 +27,7 @@
 <meta property="og:image:alt" content="Deploy Center docs: the app, the CLI and every host.">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-11-10">
-<meta property="article:modified_time" content="2026-12-29">
+<meta property="article:modified_time" content="2026-12-30">
 <meta property="article:author" content="https://deploycenter.app/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Claude Code plugin">
@@ -41,7 +41,7 @@
 <link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.xml">
 <link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Claude Code plugin", "name": "Claude Code plugin", "description": "A Claude Code plugin: the MCP server, a skill, commands and a push hook, so Claude knows how deploys work.", "url": "https://deploycenter.app/docs/integrations/claude-code/", "mainEntityOfPage": "https://deploycenter.app/docs/integrations/claude-code/", "inLanguage": "en", "datePublished": "2026-11-10", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://deploycenter.app/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://deploycenter.app/docs/"}, {"@type": "ListItem", "position": 3, "name": "Integrations", "item": "https://deploycenter.app/docs/integrations/"}, {"@type": "ListItem", "position": 4, "name": "Claude Code plugin", "item": "https://deploycenter.app/docs/integrations/claude-code/"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Claude Code plugin", "name": "Claude Code plugin", "description": "A Claude Code plugin: the MCP server, a skill, commands and a push hook, so Claude knows how deploys work.", "url": "https://deploycenter.app/docs/integrations/claude-code/", "mainEntityOfPage": "https://deploycenter.app/docs/integrations/claude-code/", "inLanguage": "en", "datePublished": "2026-11-10", "dateModified": "2026-12-30", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://deploycenter.app/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://deploycenter.app/docs/"}, {"@type": "ListItem", "position": 3, "name": "Integrations", "item": "https://deploycenter.app/docs/integrations/"}, {"@type": "ListItem", "position": 4, "name": "Claude Code plugin", "item": "https://deploycenter.app/docs/integrations/claude-code/"}]}]</script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -150,6 +150,16 @@
 <li><a href="/docs/deno-deploy/">Deno Deploy</a></li>
 </ul>
 <p class="group">Reference</p><ul>
+<li><a href="/docs/banking/">Banking: your bank account</a></li>
+<li><a href="/docs/paypal/">PayPal: purchases and subscriptions</a></li>
+<li><a href="/docs/spotify/">Spotify: a remote control</a></li>
+<li><a href="/docs/shop/">Shop hub: your Shopify shops</a></li>
+<li><a href="/docs/invoices/">Invoices: collect them for the accountant</a></li>
+<li><a href="/docs/customers/">Customer inbox: requests and reply drafts</a></li>
+<li><a href="/docs/ads-advisor/">Ads advisor: expensive campaigns, budgets and ad ideas</a></li>
+<li><a href="/docs/content/">Content planner: ideas, calendar and ready-to-post export</a></li>
+<li><a href="/docs/expiry/">Expiry watcher: due dates and reminders</a></li>
+<li><a href="/docs/briefing/">Morning briefing: one page each morning</a></li>
 <li><a href="/docs/command-versions/">Since which version</a></li>
 <li><a href="/docs/architecture/">Architecture in ten minutes</a></li>
 <li><a href="/docs/security-model/">Security model</a></li>
@@ -208,7 +218,7 @@
 <div class="head">
 <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li> <li><a href="/docs/">Docs</a></li> <li><a href="/docs/integrations/">Integrations</a></li> <li aria-current="page">Claude Code plugin</li></ol></nav>
 <h1 id="content" tabindex="-1">Claude Code plugin</h1>
-<p class="meta">Last updated <time datetime="2026-12-29">December 29, 2026</time></p>
+<p class="meta">Last updated <time datetime="2026-12-30">December 30, 2026</time></p>
 </div>
 <details class="toc" id="toc" open><summary>On this page</summary><nav aria-label="On this page"><p class="group">On this page</p><ul><li class="l2"><a href="#install">Install</a></li><li class="l2"><a href="#what-it-adds">What it adds</a></li><li class="l2"><a href="#the-hook">The hook</a></li><li class="l2"><a href="#the-worklog-of-a-pull-request">The worklog of a pull request</a></li><li class="l2"><a href="#the-project-memory-at-session-start">The project memory at session start</a></li><li class="l2"><a href="#before-a-deploy-and-after-a-failure">Before a deploy and after a failure</a></li><li class="l3"><a href="#after-the-ship-command-a-line-when-the-build-is-done">After the ship command: a line when the build is done</a></li><li class="l2"><a href="#session-control">Session control</a></li><li class="l3"><a href="#wake-a-resting-session">Wake a resting session</a></li><li class="l2"><a href="#status-line">Status line</a></li><li class="l2"><a href="#mcp-server">MCP server</a></li><li class="l2"><a href="#files">Files</a></li><li class="l2"><a href="#tests">Tests</a></li><li class="l2"><a href="#docs-this-follows">Docs this follows</a></li></ul></nav></details>
 <div class="prose">
@@ -284,7 +294,7 @@ rule of the gate), and every edit of a guarded file, is asked with a fixed quest
 <code>for</code>/<code>if</code> bodies and an unreadable program (<code>$D deploy web</code>, <code>$(which deploys) deploy web</code>) are all asked about. A
 second class asks before every other command that <code>deploys readonly</code> would refuse, also as <code>deploys &lt;platform&gt; &lt;verb&gt;</code>:
 <code>autodeploy allow</code>, <code>freeze clear|remove</code>, <code>ignore</code>, <code>unlock</code>, <code>limit &lt;p&gt; off</code>, <code>guard schedule off</code>, <code>cancel</code>, <code>autodeploy-on|off</code>, <code>verify</code> without <code>--no-rollback</code> (it may roll back), <code>autoship run --yes</code>,
-<code>prs run --yes</code>, <code>prepare run</code>, <code>guard</code>, <code>autofix</code>, <code>schedule</code>, <code>tasks</code>, <code>team propose --yes</code> and so on, and <code>readonly off</code>. It asks too before a safeguard is loosened outside observer mode: <code>team remove</code>, <code>team pin</code>, <code>hooks uninstall</code>, <code>remote pair</code> and <code>remote classes set … on</code>. Commands that
+<code>prs run --yes</code>, <code>prepare run</code>, <code>guard</code>, <code>autofix</code>, <code>schedule</code>, <code>tasks</code>, <code>team propose --yes</code> and so on, and <code>readonly off</code>; also before <code>mail send|move|undo|dismiss</code> and changes to mail accounts, rules and the watch, <code>runpod start|stop|delete|run</code>, <code>mac-steps run</code>, <code>dispatch loop</code> and switching the <code>actions</code> or <code>mac-steps</code> schedule. It asks too before a safeguard is loosened outside observer mode: <code>team remove</code>, <code>team pin</code>, <code>hooks uninstall</code>, <code>remote pair</code> and <code>remote classes set … on</code>. Commands that
 only read (<code>list</code>, <code>status</code>) and the dry runs the CLI honours pass. It also asks before a write (<code>sed -i</code>, <code>&gt;</code>, <code>tee</code>, <code>mv</code>, <code>rm</code>) to
 <code>~/.config/deploys/{window,rules,ignored,overrides,vercel-repos,schedule,project-locks,limits}.json</code>, to <code>team-repos</code>, <code>team-pins</code>, <code>team-file-repo</code> and <code>remote/</code> (paired phones and what they may do),
 and before a command sets one of the MCP server's write rules or this gate (<code>DEPLOYS_MCP_ALLOW_DEPLOY</code>,
@@ -295,9 +305,9 @@ Claude edits one of those same files with an editor tool, and before an edit of 
 <code>~/.claude.json</code>, <code>settings.json</code>, a shell profile, a <code>.env</code>) whose new text names one of those write rules. Code and
 docs that name them (<code>.mjs</code>, <code>.md</code>, <code>.sh</code>) are left alone. Same switch as above.</li><li><a href="/docs/"><code>hooks/perf-gate.sh</code></a> is not part of the plugin's <code>hooks.json</code>: copy it to <code>~/.claude/hooks/</code>
 and add the entry <code>deploys perf hook</code> prints. It holds heavy commands (build, test, install; also behind <code>env</code>,
-<code>bash -c</code>, <code>sudo</code>, <code>npx -y</code>, <code>node_modules/.bin/</code>) until the Mac has room. Only a command that <em>is</em>
+<code>bash -c</code>, <code>sudo</code>, <code>npx -y</code>, <code>node_modules/.bin/</code>) until the Mac has room, 2 minutes at most. Only a command that <em>is</em>
 <code>deploys perf gate|wait</code> passes unchecked. Settings: <code>DEPLOYS_PERF_GATE=0</code> (off), <code>DEPLOYS_PERF_LIB</code>,
-<code>DEPLOYS_PERF_MAX_WAIT</code> (default 10m), <code>DEPLOYS_PERF_HEAVY_EXTRA</code> (an extended regular expression for more commands)
+<code>DEPLOYS_PERF_MAX_WAIT</code> (default and most 2m), <code>DEPLOYS_PERF_HEAVY_EXTRA</code> (an extended regular expression for more commands)
 and <code>~/.config/deploys/heavy.txt</code> (one expression per line). With <a href="/docs/"><code>hook-log.sh</code></a> next to it
 in <code>~/.claude/hooks/</code> it writes a line when it blocks or holds a command 5 s or more, for <code>deploys hook-stats</code>.</li><li><a href="/docs/"><code>scripts/after-failure.sh</code></a> (PostToolUseFailure, and PostToolUse for a deploy whose
 output has the CLI's own failure line, an <code>Error:</code> line or "build … failed", when <code>| tail</code> or <code>|| true</code> hid the exit

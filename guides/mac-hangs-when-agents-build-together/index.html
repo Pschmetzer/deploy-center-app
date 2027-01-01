@@ -42,6 +42,7 @@
 <link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.xml">
 <link rel="manifest" href="/site.webmanifest">
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="/css/tokens.css">
 <link rel="stylesheet" href="/css/site.css">
 <script type="application/ld+json">
 [
@@ -97,7 +98,7 @@
     "name": "Does the gate stop my agents?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "No. It holds a heavy command until there is room and then starts it. It never stops a running session."
+     "text": "No. It holds a heavy command until there is room, for 2 minutes at most, and then starts it. It never stops a running session."
     }
    },
    {
@@ -113,7 +114,7 @@
     "name": "What if the Mac stays overloaded?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "After the wait a yellow Mac starts the command anyway. A red Mac does not: the command exits with code 75, unless you pass --fail-open."
+     "text": "After 2 minutes the command starts anyway. It is refused (exit code 75) only while macOS reports critical memory pressure, and not with --fail-open."
     }
    },
    {
@@ -195,7 +196,7 @@
 <main id="main" class="wrap narrow"><article>
 <p class="crumbs"><a href="/">Home</a> › <a href="/guides/">Guides</a></p>
 <h1>A build gate for Claude Code agents that hang your Mac</h1>
-<p class="answer">Put a gate in front of heavy commands. <code>deploys perf gate -- npm run verify</code> starts the command only when memory pressure, swapping and load leave room, and a Claude Code hook can do the same for every command an agent runs. Nothing is stopped; commands wait.</p>
+<p class="answer">Put a gate in front of heavy commands. <code>deploys perf gate -- npm run verify</code> starts the command when memory pressure, swapping and load leave room, or after 2 minutes at the latest, and a Claude Code hook can do the same for every command an agent runs. Nothing is stopped; commands wait.</p>
 <p class="meta">Last updated <time datetime="2026-12-30">30 December 2026</time> · by Patrick Schmetzer, author of Deploy Center</p>
 <p class="langnote"><a href="/de/anleitungen/mac-haengt-wenn-agenten-zusammen-bauen/" hreflang="de" lang="de">Deutsche Fassung</a></p>
 
@@ -206,11 +207,11 @@
 deploys perf status --json   # the same for scripts</code></pre>
 <p>Green means memory pressure is normal, nothing swaps and the load is under one per core. Yellow means busy. Red means overloaded: critical memory pressure, swap almost full and still growing, or a very high load.</p>
 <h2 id="gate">2. Make heavy commands wait</h2>
-<p>The gate holds a command until there is room, then runs it:</p>
-<pre tabindex="0" role="region" aria-label="Code example: Make heavy commands wait"><code class="language-bash">deploys perf gate --max-wait 10m -- npm run verify</code></pre>
-<p>A command starts when memory pressure is normal (or at "warn" with little swapping), the load is under 1 per core (now and over five minutes), fewer heavy checks run than the cap, and the last start through the gate was at least 20 seconds ago, so the new process shows up before the next one starts. After <code>--max-wait</code> a yellow Mac starts the command anyway; a red one does not (exit code 75) unless you add <code>--fail-open</code>. If the guard itself fails, the command runs.</p>
+<p>The gate holds a command until there is room, for 2 minutes at most, then runs it:</p>
+<pre tabindex="0" role="region" aria-label="Code example: Make heavy commands wait"><code class="language-bash">deploys perf gate -- npm run verify</code></pre>
+<p>A command starts when memory pressure is normal (or at "warn" with little swapping), the load is under 1 per core (now and over five minutes), fewer heavy checks run than the cap, and the last start through the gate was at least 20 seconds ago, so the new process shows up before the next one starts. A wait lasts 2 minutes at most, also with a longer <code>--max-wait</code>; then the command starts. It is refused (exit code 75) only while macOS reports critical memory pressure, and not with <code>--fail-open</code>. If the guard itself fails, the command runs.</p>
 <h2 id="hook">3. Let Claude Code use the gate</h2>
-<p>A <code>PreToolUse</code> hook for the Bash tool recognises heavy commands such as <code>tsc</code>, <code>vitest</code>, <code>eslint</code>, <code>next build</code>, <code>npm run verify</code> or <code>docker build</code>, and lets light ones through at once. A heavy one waits for room; when the Mac stays red, the command is not started and Claude is told to wait or to use a cloud session.</p>
+<p>A <code>PreToolUse</code> hook for the Bash tool recognises heavy commands such as <code>tsc</code>, <code>vitest</code>, <code>eslint</code>, <code>next build</code>, <code>npm run verify</code> or <code>docker build</code>, and lets light ones through at once. A heavy one waits for room, 2 minutes at most; only while memory pressure is critical is it not started, and Claude is told to wait or to use a cloud session.</p>
 <pre tabindex="0" role="region" aria-label="Code example: Let Claude Code use the gate"><code class="language-bash">deploys perf hook    # prints the entry for ~/.claude/settings.json; nothing is changed</code></pre>
 <p>Copy <code>perf-gate.sh</code> from the plugin's <code>hooks</code> folder to <code>~/.claude/hooks/</code> and add the printed entry under <code>hooks.PreToolUse</code>. <code>DEPLOYS_PERF_GATE=0</code> turns the hook off for one session.</p>
 <div class="note"><p><b>Trade-offs.</b> A gate makes the second and third build slower, on purpose. It never stops a live session, and it does not make one build faster. If a Mac is red all day, run fewer sessions or move some to the cloud.</p></div>
@@ -224,9 +225,9 @@ deploys cloud-move --yes   # ask them to commit, push and move</code></pre>
 <p><a href="/">Deploy Center</a> shows the same level as a green, yellow or red dot in the menu bar and next to the build costs; a click opens the reason and the biggest consumers.</p>
 
 <h2 id="faq">Questions</h2>
-  <details><summary>Does the gate stop my agents?</summary><p>No. It holds a heavy command until there is room and then starts it. It never stops a running session.</p></details>
+  <details><summary>Does the gate stop my agents?</summary><p>No. It holds a heavy command until there is room, for 2 minutes at most, and then starts it. It never stops a running session.</p></details>
   <details><summary>What is a heavy command?</summary><p>A test, type check, lint, build or Docker build such as tsc, vitest, eslint, next build, npm run verify or docker build, run as a command of its own. grep tsc is not heavy.</p></details>
-  <details><summary>What if the Mac stays overloaded?</summary><p>After the wait a yellow Mac starts the command anyway. A red Mac does not: the command exits with code 75, unless you pass --fail-open.</p></details>
+  <details><summary>What if the Mac stays overloaded?</summary><p>After 2 minutes the command starts anyway. It is refused (exit code 75) only while macOS reports critical memory pressure, and not with --fail-open.</p></details>
   <details><summary>Does it need a server or an account?</summary><p>No. It reads the kernel&#x27;s memory pressure, swap and load on your own Mac.</p></details>
 
 <div class="ctabox">

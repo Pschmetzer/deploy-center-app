@@ -2,7 +2,7 @@
 
 # A build gate for Claude Code agents that hang your Mac
 
-Put a gate in front of heavy commands. `deploys perf gate -- npm run verify` starts the command only when memory pressure, swapping and load leave room, and a Claude Code hook can do the same for every command an agent runs. Nothing is stopped; commands wait.
+Put a gate in front of heavy commands. `deploys perf gate -- npm run verify` starts the command when memory pressure, swapping and load leave room, or after 2 minutes at the latest, and a Claude Code hook can do the same for every command an agent runs. Nothing is stopped; commands wait.
 
 Running many Claude Code sessions on one Mac works until a dozen of them start `tsc`, `vitest` or `next build` at the same moment. Memory fills up, macOS starts swapping, and the whole Mac hangs, the sessions you are watching included. The cause is not one build but all of them at once.
 
@@ -19,17 +19,17 @@ Green means memory pressure is normal, nothing swaps and the load is under one p
 
 ## 2. Make heavy commands wait
 
-The gate holds a command until there is room, then runs it:
+The gate holds a command until there is room, for 2 minutes at most, then runs it:
 
 ```
-deploys perf gate --max-wait 10m -- npm run verify
+deploys perf gate -- npm run verify
 ```
 
-A command starts when memory pressure is normal (or at "warn" with little swapping), the load is under 1 per core (now and over five minutes), fewer heavy checks run than the cap, and the last start through the gate was at least 20 seconds ago, so the new process shows up before the next one starts. After `--max-wait` a yellow Mac starts the command anyway; a red one does not (exit code 75) unless you add `--fail-open`. If the guard itself fails, the command runs.
+A command starts when memory pressure is normal (or at "warn" with little swapping), the load is under 1 per core (now and over five minutes), fewer heavy checks run than the cap, and the last start through the gate was at least 20 seconds ago, so the new process shows up before the next one starts. A wait lasts 2 minutes at most, also with a longer `--max-wait`; then the command starts. It is refused (exit code 75) only while macOS reports critical memory pressure, and not with `--fail-open`. If the guard itself fails, the command runs.
 
 ## 3. Let Claude Code use the gate
 
-A `PreToolUse` hook for the Bash tool recognises heavy commands such as `tsc`, `vitest`, `eslint`, `next build`, `npm run verify` or `docker build`, and lets light ones through at once. A heavy one waits for room; when the Mac stays red, the command is not started and Claude is told to wait or to use a cloud session.
+A `PreToolUse` hook for the Bash tool recognises heavy commands such as `tsc`, `vitest`, `eslint`, `next build`, `npm run verify` or `docker build`, and lets light ones through at once. A heavy one waits for room, 2 minutes at most; only while memory pressure is critical is it not started, and Claude is told to wait or to use a cloud session.
 
 ```
 deploys perf hook    # prints the entry for ~/.claude/settings.json; nothing is changed
@@ -59,7 +59,7 @@ deploys cloud-move --yes   # ask them to commit, push and move
 
 ### Does the gate stop my agents?
 
-No. It holds a heavy command until there is room and then starts it. It never stops a running session.
+No. It holds a heavy command until there is room, for 2 minutes at most, and then starts it. It never stops a running session.
 
 ### What is a heavy command?
 
@@ -67,7 +67,7 @@ A test, type check, lint, build or Docker build such as tsc, vitest, eslint, nex
 
 ### What if the Mac stays overloaded?
 
-After the wait a yellow Mac starts the command anyway. A red Mac does not: the command exits with code 75, unless you pass --fail-open.
+After 2 minutes the command starts anyway. It is refused (exit code 75) only while macOS reports critical memory pressure, and not with --fail-open.
 
 ### Does it need a server or an account?
 

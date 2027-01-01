@@ -27,7 +27,7 @@
 <meta property="og:image:alt" content="Deploy Center docs: the app, the CLI and every host.">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-11-28">
-<meta property="article:modified_time" content="2026-12-29">
+<meta property="article:modified_time" content="2026-12-31">
 <meta property="article:author" content="https://deploycenter.app/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Tasks">
@@ -41,7 +41,7 @@
 <link rel="search" type="application/opensearchdescription+xml" title="Deploy Center" href="/opensearch.xml">
 <link rel="stylesheet" href="/docs/assets/docs.css?v=e6abc2a573">
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Tasks", "name": "Tasks", "description": "deploys tasks sends prompts of your own to a Claude Code routine for the repos you pick, once, hourly, daily or weekly; it opens pull requests and never…", "url": "https://deploycenter.app/docs/tasks/", "mainEntityOfPage": "https://deploycenter.app/docs/tasks/", "inLanguage": "en", "datePublished": "2026-11-28", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://deploycenter.app/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://deploycenter.app/docs/"}, {"@type": "ListItem", "position": 3, "name": "Tasks", "item": "https://deploycenter.app/docs/tasks/"}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Tasks", "name": "Tasks", "description": "deploys tasks sends prompts of your own to a Claude Code routine for the repos you pick, once, hourly, daily or weekly; it opens pull requests and never…", "url": "https://deploycenter.app/docs/tasks/", "mainEntityOfPage": "https://deploycenter.app/docs/tasks/", "inLanguage": "en", "datePublished": "2026-11-28", "dateModified": "2026-12-31", "author": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "publisher": {"@type": "Organization", "name": "Deploy Center", "url": "https://deploycenter.app/", "logo": "https://deploycenter.app/img/icon-192.png"}, "isPartOf": {"@type": "WebSite", "name": "Deploy Center", "url": "https://deploycenter.app/"}, "about": {"@type": "SoftwareApplication", "name": "Deploy Center", "operatingSystem": "macOS", "applicationCategory": "DeveloperApplication", "url": "https://deploycenter.app/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://deploycenter.app/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://deploycenter.app/docs/"}, {"@type": "ListItem", "position": 3, "name": "Tasks", "item": "https://deploycenter.app/docs/tasks/"}]}]</script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -150,6 +150,16 @@
 <li><a href="/docs/deno-deploy/">Deno Deploy</a></li>
 </ul>
 <p class="group">Reference</p><ul>
+<li><a href="/docs/banking/">Banking: your bank account</a></li>
+<li><a href="/docs/paypal/">PayPal: purchases and subscriptions</a></li>
+<li><a href="/docs/spotify/">Spotify: a remote control</a></li>
+<li><a href="/docs/shop/">Shop hub: your Shopify shops</a></li>
+<li><a href="/docs/invoices/">Invoices: collect them for the accountant</a></li>
+<li><a href="/docs/customers/">Customer inbox: requests and reply drafts</a></li>
+<li><a href="/docs/ads-advisor/">Ads advisor: expensive campaigns, budgets and ad ideas</a></li>
+<li><a href="/docs/content/">Content planner: ideas, calendar and ready-to-post export</a></li>
+<li><a href="/docs/expiry/">Expiry watcher: due dates and reminders</a></li>
+<li><a href="/docs/briefing/">Morning briefing: one page each morning</a></li>
 <li><a href="/docs/command-versions/">Since which version</a></li>
 <li><a href="/docs/architecture/">Architecture in ten minutes</a></li>
 <li><a href="/docs/security-model/">Security model</a></li>
@@ -208,7 +218,7 @@
 <div class="head">
 <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li> <li><a href="/docs/">Docs</a></li> <li aria-current="page">Tasks</li></ol></nav>
 <h1 id="content" tabindex="-1">Tasks</h1>
-<p class="meta">Last updated <time datetime="2026-12-29">December 29, 2026</time></p>
+<p class="meta">Last updated <time datetime="2026-12-31">December 31, 2026</time></p>
 </div>
 <details class="toc" id="toc" open><summary>On this page</summary><nav aria-label="On this page"><p class="group">On this page</p><ul><li class="l2"><a href="#the-daily-tasks-window">The Daily Tasks window</a></li><li class="l2"><a href="#several-claude-accounts">Several Claude accounts</a></li><li class="l2"><a href="#setup-once-per-claude-account">Setup (once per Claude account)</a></li><li class="l2"><a href="#routine-prompt-paste-into-the-routine">Routine prompt (paste into the routine)</a></li><li class="l2"><a href="#tasks-you-hand-out-yourself">Tasks you hand out yourself</a></li><li class="l2"><a href="#commands">Commands</a></li><li class="l2"><a href="#tasksjson">tasks.json</a></li></ul></nav></details>
 <div class="prose">
@@ -267,7 +277,10 @@ costs its share before it does any work, so tasks share sessions:</p>
 <ul><li><strong>One task</strong> waits up to 5 minutes for more single tasks of the same repo and model and goes out with them in one
 session, at most 5 per session. A full session goes out at once. <code>--now</code> does not wait and takes the waiting ones along.
 <code>deploys dispatch set collectMinutes &lt;0-30&gt;</code> changes the window; 0 turns it off.</li><li><strong>Several tasks</strong> go into as many sessions as 5 tasks each need, at most 3. <code>--sessions &lt;n&gt;</code> above half the number of
-tasks (rounded up) is lowered to that, with a line saying so; <code>--split</code> keeps your number.</li></ul>
+tasks (rounded up) is lowered to that, with a line saying so; <code>--split</code> keeps your number.</li><li><strong>Your own bundle size</strong> (Settings &gt; Sessions, or <code>deploys dispatch set perSession &lt;1-20&gt;</code>) comes before all of that:
+every start and every loop round then fills sessions with that many tasks, whatever <code>--sessions</code> or <code>--split</code> say.</li></ul>
+<p>The app's "In progress" window shows everything under way: these tasks, Claude Code sessions on this Mac, other cloud
+sessions and builds, each with what it is doing, and on top why waiting tasks do not start.</p>
 <p><code>deploys dispatch status</code>, <code>dispatch waiting</code> and the app say why a task waits. A session with several tasks does them one
 after the other, one pull request each.</p>
 <h2 id="commands">Commands<a class="anchor" href="#commands" aria-label="Link to section: Commands">#</a></h2>

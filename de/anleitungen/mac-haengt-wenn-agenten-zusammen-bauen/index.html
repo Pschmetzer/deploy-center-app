@@ -98,7 +98,7 @@
     "name": "Hält die Bremse meine Agenten an?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "Nein. Sie hält einen schweren Befehl zurück, bis Platz ist, und startet ihn dann. Eine laufende Sitzung beendet sie nie."
+     "text": "Nein. Sie hält einen schweren Befehl zurück, bis Platz ist, höchstens 2 Minuten, und startet ihn dann. Eine laufende Sitzung beendet sie nie."
     }
    },
    {
@@ -114,7 +114,7 @@
     "name": "Was, wenn der Mac überlastet bleibt?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "Nach der Wartezeit startet ein gelber Mac den Befehl trotzdem. Ein roter nicht: Der Befehl endet mit Code 75, außer du gibst --fail-open an."
+     "text": "Nach 2 Minuten startet der Befehl trotzdem. Abgelehnt (Exit-Code 75) wird er nur, solange macOS kritischen Speicherdruck meldet, und nicht mit --fail-open."
     }
    },
    {
@@ -196,7 +196,7 @@
 <main id="main" class="wrap narrow"><article>
 <p class="crumbs"><a href="/de/">Startseite</a> › <a href="/de/anleitungen/">Anleitungen</a></p>
 <h1>Eine Lastbremse, wenn Claude-Code-Agenten deinen Mac lahmlegen</h1>
-<p class="answer">Setze eine Bremse vor schwere Befehle. <code>deploys perf gate -- npm run verify</code> startet den Befehl erst, wenn Speicherdruck, Swappen und Last Platz lassen, und ein Claude-Code-Hook macht dasselbe für jeden Befehl eines Agenten. Nichts wird beendet; Befehle warten.</p>
+<p class="answer">Setze eine Bremse vor schwere Befehle. <code>deploys perf gate -- npm run verify</code> startet den Befehl, wenn Speicherdruck, Swappen und Last Platz lassen, spätestens nach 2 Minuten, und ein Claude-Code-Hook macht dasselbe für jeden Befehl eines Agenten. Nichts wird beendet; Befehle warten.</p>
 <p class="meta">Zuletzt aktualisiert am <time datetime="2026-12-30">30. Dezember 2026</time> · von Patrick Schmetzer, Autor von Deploy Center</p>
 <p class="langnote"><a href="/guides/mac-hangs-when-agents-build-together/" hreflang="en" lang="en">English version</a></p>
 
@@ -207,11 +207,11 @@
 deploys perf status --json   # dasselbe für Skripte</code></pre>
 <p>Grün heißt: Speicherdruck normal, nichts swappt, Last unter einem Prozess pro Kern. Gelb heißt ausgelastet. Rot heißt überlastet: kritischer Speicherdruck, Swap fast voll und weiter wachsend oder sehr hohe Last.</p>
 <h2 id="gate">2. Schwere Befehle warten lassen</h2>
-<p>Die Bremse hält einen Befehl zurück, bis Platz ist, und startet ihn dann:</p>
-<pre tabindex="0" role="region" aria-label="Codebeispiel: Schwere Befehle warten lassen"><code class="language-bash">deploys perf gate --max-wait 10m -- npm run verify</code></pre>
-<p>Ein Befehl startet, wenn der Speicherdruck normal ist (oder auf „warn“ mit wenig Swappen), die Last unter 1 pro Kern liegt (jetzt oder über fünf Minuten), weniger schwere Checks laufen als erlaubt und der letzte Start durch die Bremse mindestens 20 Sekunden zurückliegt. So ist der neue Prozess sichtbar, bevor der nächste startet. Nach <code>--max-wait</code> startet ein gelber Mac den Befehl trotzdem, ein roter nicht (Exit-Code 75), außer du gibst <code>--fail-open</code> an. Versagt die Bremse selbst, läuft der Befehl.</p>
+<p>Die Bremse hält einen Befehl zurück, bis Platz ist, höchstens 2 Minuten, und startet ihn dann:</p>
+<pre tabindex="0" role="region" aria-label="Codebeispiel: Schwere Befehle warten lassen"><code class="language-bash">deploys perf gate -- npm run verify</code></pre>
+<p>Ein Befehl startet, wenn der Speicherdruck normal ist (oder auf „warn“ mit wenig Swappen), die Last unter 1 pro Kern liegt (jetzt oder über fünf Minuten), weniger schwere Checks laufen als erlaubt und der letzte Start durch die Bremse mindestens 20 Sekunden zurückliegt. So ist der neue Prozess sichtbar, bevor der nächste startet. Eine Wartezeit dauert höchstens 2 Minuten, auch mit längerem <code>--max-wait</code>; dann startet der Befehl. Abgelehnt (Exit-Code 75) wird er nur, solange macOS kritischen Speicherdruck meldet, und nicht mit <code>--fail-open</code>. Versagt die Bremse selbst, läuft der Befehl.</p>
 <h2 id="hook">3. Claude Code die Bremse nutzen lassen</h2>
-<p>Ein <code>PreToolUse</code>-Hook für das Bash-Werkzeug erkennt schwere Befehle wie <code>tsc</code>, <code>vitest</code>, <code>eslint</code>, <code>next build</code>, <code>npm run verify</code> oder <code>docker build</code> und lässt leichte sofort durch. Ein schwerer wartet auf Platz. Bleibt der Mac rot, startet der Befehl nicht, und Claude bekommt den Hinweis, zu warten oder eine Cloud-Sitzung zu nutzen.</p>
+<p>Ein <code>PreToolUse</code>-Hook für das Bash-Werkzeug erkennt schwere Befehle wie <code>tsc</code>, <code>vitest</code>, <code>eslint</code>, <code>next build</code>, <code>npm run verify</code> oder <code>docker build</code> und lässt leichte sofort durch. Ein schwerer wartet auf Platz, höchstens 2 Minuten. Nur bei kritischem Speicherdruck startet er nicht, und Claude bekommt den Hinweis, zu warten oder eine Cloud-Sitzung zu nutzen.</p>
 <pre tabindex="0" role="region" aria-label="Codebeispiel: Claude Code die Bremse nutzen lassen"><code class="language-bash">deploys perf hook    # gibt den Eintrag für ~/.claude/settings.json aus; geändert wird nichts</code></pre>
 <p>Kopiere <code>perf-gate.sh</code> aus dem Ordner <code>hooks</code> des Plugins nach <code>~/.claude/hooks/</code> und trage den ausgegebenen Eintrag unter <code>hooks.PreToolUse</code> ein. <code>DEPLOYS_PERF_GATE=0</code> schaltet den Hook für eine Sitzung aus.</p>
 <div class="note"><p><b>Abwägungen.</b> Die Bremse macht den zweiten und dritten Build absichtlich langsamer. Sie beendet nie eine laufende Sitzung und macht keinen einzelnen Build schneller. Ist ein Mac den ganzen Tag rot, lass weniger Sitzungen laufen oder verlege einige in die Cloud.</p></div>
@@ -225,9 +225,9 @@ deploys cloud-move --yes   # bitten, zu committen, zu pushen und umzuziehen</cod
 <p><a href="/de/">Deploy Center</a> zeigt dieselbe Stufe als grünen, gelben oder roten Punkt in der Menüleiste und neben den Build-Kosten. Ein Klick öffnet den Grund und die größten Verbraucher.</p>
 
 <h2 id="fragen">Fragen</h2>
-  <details><summary>Hält die Bremse meine Agenten an?</summary><p>Nein. Sie hält einen schweren Befehl zurück, bis Platz ist, und startet ihn dann. Eine laufende Sitzung beendet sie nie.</p></details>
+  <details><summary>Hält die Bremse meine Agenten an?</summary><p>Nein. Sie hält einen schweren Befehl zurück, bis Platz ist, höchstens 2 Minuten, und startet ihn dann. Eine laufende Sitzung beendet sie nie.</p></details>
   <details><summary>Was ist ein schwerer Befehl?</summary><p>Ein Test, eine Typprüfung, ein Lint, ein Build oder ein Docker-Build wie tsc, vitest, eslint, next build, npm run verify oder docker build, als eigener Befehl ausgeführt. grep tsc ist nicht schwer.</p></details>
-  <details><summary>Was, wenn der Mac überlastet bleibt?</summary><p>Nach der Wartezeit startet ein gelber Mac den Befehl trotzdem. Ein roter nicht: Der Befehl endet mit Code 75, außer du gibst --fail-open an.</p></details>
+  <details><summary>Was, wenn der Mac überlastet bleibt?</summary><p>Nach 2 Minuten startet der Befehl trotzdem. Abgelehnt (Exit-Code 75) wird er nur, solange macOS kritischen Speicherdruck meldet, und nicht mit --fail-open.</p></details>
   <details><summary>Braucht das einen Server oder ein Konto?</summary><p>Nein. Sie liest Speicherdruck, Swap und Last des Kernels auf deinem eigenen Mac.</p></details>
 
 <div class="ctabox">
